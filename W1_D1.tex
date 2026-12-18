@@ -1,0 +1,547 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Week 1, Day 1 Board Notes : Section 1.1 & Section 1.2
+%
+%  Times throughout. All shown work is dark red; nothing else
+%  is colored.
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%  The switch a few lines below picks the layout. The CONTENT is
+%  identical either way -- same examples, same wording, same dark-red
+%  solutions. Only the page size, margins and font size change.
+%
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  \newif has to sit ABOVE \documentclass. That is legal: \newif and
+%  \iftablet are plain TeX primitives and work before the class is
+%  loaded, even though \usepackage and friends do not.
+%=====================================================================
+
+%  HOW TO USE THIS FILE
+%  --------------------
+%  * Everything in a numbered EXAMPLE or a framed DEFINITION box is
+%    meant to go on the board for students to copy.
+%  * Text in \say{...} is instructor patter -- say it, do not write it.
+%  * \ans{...} hides/shows worked answers. Flip \solutionstrue to
+%    \solutionsfalse below to print a "board-blank" version for yourself.
+%  * Times in the right-hand tag of each segment are individual budgets.
+%  * To loosen the layout, raise the margin in \geometry and raise
+%    \parskip / the \segment vspace values in the COMMANDS block.
+%=====================================================================
+
+\newif\iftablet
+\tabletfalse        % <-- change to \tabletfalse for the Letter printout
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  % 6.5 x 10.4 in is a 10:16 ratio, which matches the Galaxy Tab A9+
+  % screen, so the page fills the display in portrait with no
+  % letterboxing. Keep the 1 : 1.6 ratio if you resize.
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+
+%---------------------------- solution color ------------------------
+% The ONLY color in the document. Everything else stays black.
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- toggles -------------------------------
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse prints a blank teaching copy
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{W1\_D1}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Sections 1.1--1.2}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+% Segment heading with a time budget tag
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% Instructor patter -- do NOT write on the board
+\newcommand{\say}[1]{\par\vspace{6pt}{\small\itshape$\rhd$~#1}\par\vspace{6pt}}
+
+% Hidden/shown answer
+\newcommand{\ans}[1]{\ifsolutions{\color{solred}#1}\fi}
+
+% Definition box -- unfilled, thin black rule
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% Example environment
+\newcounter{exnum}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+% "You try" prompt
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries Week 1, Day 1:} Variables, Expressions, Equations, and Fractions\\[3pt]
+  {\small Section 1.1 -- Introduction to Algebra \quad$\bullet$\quad Section 1.2 -- Fractions in Algebra}\\[3pt]
+  {\small\itshape Class length 120 min $-$ 20 min syllabus $=$ \textbf{100 min of math}}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+\say{Opening line for the day: ``The slides are posted, so we are not going to read them together. We are going to \emph{do} problems. Copy what I put on the board --- that is your study guide.''}
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 1.1 (48 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. What algebra is doing}{5 min}
+
+\begin{defbox}{Three words to write down}
+\begin{itemize}[leftmargin=1.3em]
+  \item A \textbf{variable} is a letter that stands for a number we do not know yet, or a number that changes.
+  \item An \textbf{algebraic expression} combines variables and numbers with $+$, $-$, $\times$, $\div$, powers, or roots. \emph{No equal sign.}
+  \item An \textbf{equation} says two expressions are equal. \emph{It has an equal sign.}
+\end{itemize}
+\end{defbox}
+
+\say{Sunscreen example from the slides, told out loud, not written: if you burn in $x$ minutes with no sunscreen, SPF 6 lets you stay out $6x$ minutes. That is all a variable is --- a placeholder for a number you have not measured yet.}
+
+\textbf{Quick sort (do this out loud, students call it out).} Expression or equation?
+\[
+3x+7 \qquad 5x-2=15 \qquad \frac{x+4}{2} \qquad 3(z-1)=4(z+7)
+\]
+\ans{Expression, equation, expression, equation.}
+
+%---------------------------------------------------------------
+\segment{2. Order of operations}{4 min}
+
+\begin{defbox}{PEMDAS --- the order every time}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{P} Grouping symbols first: $(\ )$, $[\ ]$, fraction bars.
+  \item \textbf{E} Exponents.
+  \item \textbf{MD} Multiply and divide, \emph{left to right}.
+  \item \textbf{AS} Add and subtract, \emph{left to right}.
+\end{enumerate}
+\end{defbox}
+
+\say{Stress the ``left to right'' part. $12 \div 3 \times 2$ is $8$, not $2$. This is the single most common place students lose points all semester.}
+
+%---------------------------------------------------------------
+\segment{3. Evaluating expressions}{10 min}
+
+\begin{example}[Evaluate $2(x+6)$ for $x = 10$.]
+\ans{%
+\begin{align*}
+2(x+6) &= 2(10+6) && \text{Replace } x \text{ with } 10.\\
+       &= 2(16)   && \text{Parentheses first.}\\
+       &= 32
+\end{align*}}
+\end{example}
+
+\begin{example}[Evaluate $8 + 2(x-3)^2$ for $x = 6$.]
+\ans{%
+\begin{align*}
+8 + 2(x-3)^2 &= 8 + 2(6-3)^2 && \text{Substitute.}\\
+             &= 8 + 2(3)^2   && \text{Grouping first.}\\
+             &= 8 + 2(9)     && \text{Exponent next.}\\
+             &= 8 + 18       && \text{Multiply.}\\
+             &= 26           && \text{Add.}
+\end{align*}}
+\end{example}
+
+\begin{example}[Evaluate $\dfrac{5x+y}{3y-x}$ for $x = 4$ and $y = 2$.]
+\say{Point out that the fraction bar is a grouping symbol --- top and bottom get simplified completely before you divide.}
+\ans{%
+\[
+\frac{5(4)+2}{3(2)-4} \;=\; \frac{20+2}{6-4} \;=\; \frac{22}{2} \;=\; 11
+\]}
+\end{example}
+
+\youtry{Evaluate $\dfrac{4x-y}{x+y}$ for $x = 5$, $y = 3$. \hfill \ans{$\dfrac{20-3}{5+3} = \dfrac{17}{8}$}}
+
+%---------------------------------------------------------------
+\segment{4. English $\rightarrow$ algebraic expression}{9 min}
+
+\begin{defbox}{Signal words}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Operation} & \textbf{Words that signal it}\\
+\midrule
+Addition       & sum, plus, increased by, more than, total\\
+Subtraction    & difference, minus, decreased by, less than, fewer than\\
+Multiplication & product, times, of, twice, double, per\\
+Division       & quotient, divided by, ratio, per, split evenly\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{defbox}
+
+\say{Big warning: ``less than'' and ``subtracted from'' \textbf{flip the order}. Everything else reads left to right. Put a star next to those two on the board.}
+
+\begin{example}[Let $x$ be the number. Write each phrase as an expression.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item the product of $6$ and a number \hfill \ans{$6x$}
+  \item a number added to $4$ \hfill \ans{$4+x$}
+  \item three times a number, increased by $5$ \hfill \ans{$3x+5$}
+  \item $7$ less than a number \hfill \ans{$x-7$ \quad(\emph{not} $7-x$)}
+  \item twice a number subtracted from $12$ \hfill \ans{$12-2x$}
+  \item the quotient of $15$ and a number \hfill \ans{$\dfrac{15}{x}$}
+\end{enumerate}
+\end{example}
+
+\begin{example}[Word problem.] A rideshare charges a \$2.50 pickup fee plus \$1.75 for each mile driven. Write an expression for the cost of a ride of $m$ miles.
+\ans{%
+\[
+2.50 + 1.75m
+\]
+Then evaluate at $m=12$: \quad $2.50 + 1.75(12) = 2.50 + 21.00 = \$23.50$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Is this number a solution?}{8 min}
+
+\begin{defbox}{Solution of an equation}
+A \textbf{solution} is a value of the variable that makes the equation \emph{true}.\\[2pt]
+\textbf{To check:} substitute the number, simplify each side separately, then compare.
+If the two sides match, it is a solution.
+\end{defbox}
+
+\begin{example}[Is $x = 4$ a solution of $5x - 3 = 17$?]
+\ans{%
+\begin{align*}
+5(4) - 3 &\overset{?}{=} 17\\
+20 - 3   &\overset{?}{=} 17\\
+17       &= 17 \quad \text{True.}
+\end{align*}
+Yes, $4$ is a solution.}
+\end{example}
+
+\begin{example}[Is $x = 3$ a solution of $4x + 2 = 6x - 5$?]
+\say{Emphasize: work the two sides \emph{independently}. Do not move anything across the equal sign --- we are only checking, not solving.}
+\ans{%
+\begin{align*}
+\text{Left: } 4(3)+2 &= 14\\
+\text{Right: } 6(3)-5 &= 13\\
+14 &\ne 13 \quad \text{False.}
+\end{align*}
+No, $3$ is not a solution.}
+\end{example}
+
+\begin{example}[Is $x = 6$ a solution of $9x - 3 = 42$?]
+\ans{$9(6)-3 = 54-3 = 51 \ne 42$. \quad No.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. English $\rightarrow$ equation}{5 min}
+
+\say{Same signal words as before, plus the words that mean ``$=$'': \emph{equals, gives, yields, is, is the same as, will be, results in}.}
+
+\begin{example}[Let $x$ be the number. Write each sentence as an equation.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item The quotient of a number and $6$ is $5$. \hfill \ans{$\dfrac{x}{6} = 5$}
+  \item Seven decreased by twice a number yields $1$. \hfill \ans{$7 - 2x = 1$}
+  \item Five more than three times a number is the same as the number decreased by $11$. \hfill \ans{$3x+5 = x-11$}
+\end{enumerate}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. Formulas and mathematical models}{7 min}
+
+\begin{defbox}{Formula / mathematical model}
+A \textbf{formula} is an equation that relates two or more variables.
+A formula together with the meaning of its variables is a \textbf{mathematical model}
+of a real situation. Models are usually \emph{approximate}, not exact.
+\end{defbox}
+
+\begin{example}[Crickets as a thermometer.] One variety of cricket chirps faster as it warms up:
+\[
+T = 0.3n + 40
+\]
+where $n$ is chirps per minute and $T$ is temperature in $^\circ$F.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item You count $50$ chirps in a minute. What is the temperature?
+        \hfill \ans{$T = 0.3(50)+40 = 15+40 = 55^\circ$F}
+  \item You count $100$ chirps in a minute. \hfill \ans{$T = 30+40 = 70^\circ$F}
+\end{enumerate}
+\say{Then ask: if a thermometer reads $53^\circ$ and the model says $55^\circ$, is the model wrong? No --- models trade a little accuracy for a lot of convenience. Good moment to make the point once and move on.}
+\end{example}
+
+\begin{example}[Gym membership.] A gym charges a \$40 one-time sign-up fee plus \$25 per month. Let $m$ be the number of months and $C$ the total cost in dollars.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Write the model. \hfill \ans{$C = 25m + 40$}
+  \item Find the cost of a $9$-month membership. \hfill \ans{$C = 25(9)+40 = 225+40 = \$265$}
+  \item Answer in a sentence. \hfill \ans{Nine months at this gym costs \$265.}
+\end{enumerate}
+\say{Insist on part (c) every time. ``265'' is not an answer; ``\$265 for nine months'' is. This habit is exactly what MATH 1215 will require of them later.}
+\end{example}
+
+\vspace{2pt}
+\begin{center}\rule{0.45\textwidth}{0.4pt}\\[2pt]\textbf{\small 5-MINUTE BREAK}\\[2pt]\rule{0.45\textwidth}{0.4pt}\end{center}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 1.2 (47 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{8. Fraction vocabulary}{3 min}
+
+\begin{defbox}{Words to write down}
+In $\dfrac{5}{7}$, the top number $5$ is the \textbf{numerator} and the bottom number $7$ is the \textbf{denominator}. Read it ``five sevenths''; it means $5$ of $7$ equal parts of a whole.\\[2pt]
+The \textbf{natural numbers} are the counting numbers $1, 2, 3, 4, 5, \dots$\\[2pt]
+A \textbf{mixed number} is a natural number plus a fraction, written without the $+$ sign, like $2\frac{3}{4}$.\\[2pt]
+An \textbf{improper fraction} has a numerator greater than or equal to its denominator, like $\frac{11}{4}$.
+\end{defbox}
+
+%---------------------------------------------------------------
+\segment{9. Mixed numbers $\leftrightarrow$ improper fractions}{7 min}
+
+\begin{defbox}{Both directions}
+\textbf{Mixed $\rightarrow$ improper:} multiply the denominator by the whole number, add the numerator, keep the same denominator.\\[2pt]
+\textbf{Improper $\rightarrow$ mixed:} divide the denominator into the numerator.
+Write \; quotient$\dfrac{\text{remainder}}{\text{original denominator}}$.
+\end{defbox}
+
+\begin{example}[Convert $2\frac{5}{8}$ to an improper fraction.]
+\ans{$2\frac{5}{8} = \dfrac{2\cdot 8 + 5}{8} = \dfrac{16+5}{8} = \dfrac{21}{8}$}
+\end{example}
+
+\begin{example}[Convert $\frac{5}{3}$ to a mixed number.]
+\ans{$5 \div 3$ is $1$ with remainder $2$, so $\dfrac{5}{3} = 1\frac{2}{3}$.}
+\end{example}
+
+\begin{example}[Word problem.] A recipe calls for $\frac{17}{4}$ cups of flour. Your measuring cup holds one cup. How many full cups and what fraction of a cup do you need?
+\ans{$17 \div 4$ is $4$ with remainder $1$, so $\dfrac{17}{4} = 4\frac{1}{4}$ cups: four full cups plus a quarter cup.}
+\end{example}
+
+\youtry{$3\frac{3}{4} = $ \ans{$\frac{15}{4}$} \qquad and \qquad $\frac{23}{5} = $ \ans{$4\frac{3}{5}$}}
+
+%---------------------------------------------------------------
+\segment{10. Prime factorization}{5 min}
+
+\begin{defbox}{Prime and composite}
+A \textbf{prime number} is a natural number greater than $1$ whose only factors are $1$ and itself:
+$2, 3, 5, 7, 11, 13, 17, 19, 23, 29, \dots$ \; ($2$ is the only even prime.)\\[2pt]
+A \textbf{composite number} is a natural number greater than $1$ that is not prime.
+Every composite number can be written as a product of primes.
+\end{defbox}
+
+\begin{example}[Find the prime factorization of $36$.]
+\say{Start with any two factors --- it does not matter which pair. Everyone lands on the same answer. That is worth showing by having two students give you different starting pairs.}
+\ans{%
+\[
+36 = 4 \cdot 9 = (2\cdot 2)(3 \cdot 3) = 2^2 \cdot 3^2
+\]
+Starting from $6 \cdot 6$ instead: $ (2\cdot3)(2\cdot3) = 2^2\cdot 3^2$. Same answer.}
+\end{example}
+
+\youtry{$90 = $ \ans{$2 \cdot 3^2 \cdot 5$} \qquad $84 = $ \ans{$2^2 \cdot 3 \cdot 7$}}
+
+%---------------------------------------------------------------
+\segment{11. Reducing fractions}{6 min}
+
+\begin{defbox}{Fundamental principle of fractions}
+For a fraction $\dfrac{a}{b}$ and any nonzero number $c$: \quad
+$\dfrac{a \cdot c}{b \cdot c} = \dfrac{a}{b}$\\[2pt]
+\textbf{To reduce:} write the prime factorization of the numerator and denominator, then divide out every factor they share.
+\end{defbox}
+
+\begin{example}[Reduce $\frac{10}{15}$.]
+\ans{$\dfrac{10}{15} = \dfrac{2 \cdot 5}{3 \cdot 5} = \dfrac{2}{3}$}
+\end{example}
+
+\begin{example}[Reduce $\frac{24}{36}$.]
+\ans{$\dfrac{24}{36} = \dfrac{2^3 \cdot 3}{2^2 \cdot 3^2} = \dfrac{2}{3}$}
+\end{example}
+
+\begin{example}[Reduce $\frac{13}{15}$.]
+\ans{$13$ and $15$ share no factor other than $1$, so $\dfrac{13}{15}$ is already in lowest terms.}
+\end{example}
+
+\begin{example}[Word problem.] Of the $24$ students in a section, $18$ passed the first quiz. What fraction passed, in lowest terms?
+\ans{$\dfrac{18}{24} = \dfrac{2\cdot3\cdot3}{2\cdot2\cdot2\cdot3} = \dfrac{3}{4}$ --- three quarters of the class.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{12. Multiplying fractions}{5 min}
+
+\begin{defbox}{Multiplying}
+$\dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{a \cdot c}{b \cdot d}$ \quad ---
+multiply straight across, then reduce. Convert any mixed numbers to improper fractions \emph{first}.
+\end{defbox}
+
+\begin{example}[Multiply $\frac{4}{11} \cdot \frac{2}{3}$.]
+\ans{$\dfrac{4 \cdot 2}{11 \cdot 3} = \dfrac{8}{33}$ \quad (already reduced)}
+\end{example}
+
+\begin{example}[Multiply $3\frac{2}{5} \cdot 1\frac{1}{2}$.]
+\ans{$3\tfrac{2}{5} \cdot 1\tfrac{1}{2} = \dfrac{17}{5} \cdot \dfrac{3}{2} = \dfrac{51}{10} = 5\tfrac{1}{10}$}
+\end{example}
+
+\begin{example}[Word problem.] A recipe uses $\frac{2}{3}$ cup of sugar per batch. You are making $1\frac{1}{2}$ batches. How much sugar?
+\ans{$\dfrac{2}{3} \cdot \dfrac{3}{2} = \dfrac{6}{6} = 1$ cup.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{13. Dividing fractions}{5 min}
+
+\begin{defbox}{Dividing}
+$\dfrac{a}{b} \div \dfrac{c}{d} = \dfrac{a}{b} \cdot \dfrac{d}{c}$ \quad ---
+change division to multiplication, and flip the \emph{second} fraction (its \textbf{reciprocal}).
+\end{defbox}
+
+\say{The phrase students remember: ``keep, change, flip.'' Say it once, then make them justify it on the word problem below --- dividing by $\frac{5}{8}$ really is asking ``how many $\frac{5}{8}$s fit?''}
+
+\begin{example}[Divide $\frac{5}{4} \div \frac{3}{8}$.]
+\ans{$\dfrac{5}{4} \div \dfrac{3}{8} = \dfrac{5}{4} \cdot \dfrac{8}{3} = \dfrac{40}{12} = \dfrac{10}{3} = 3\tfrac{1}{3}$}
+\end{example}
+
+\begin{example}[Divide $3\frac{3}{8} \div 2\frac{1}{4}$.]
+\ans{$\dfrac{27}{8} \div \dfrac{9}{4} = \dfrac{27}{8} \cdot \dfrac{4}{9} = \dfrac{108}{72} = \dfrac{3}{2} = 1\tfrac{1}{2}$}
+\end{example}
+
+\begin{example}[Word problem.] A board $7\frac{1}{2}$ feet long is cut into pieces $\frac{5}{8}$ of a foot long. How many pieces do you get?
+\ans{$\dfrac{15}{2} \div \dfrac{5}{8} = \dfrac{15}{2} \cdot \dfrac{8}{5} = \dfrac{120}{10} = 12$ pieces.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{14. Adding and subtracting: same denominator}{3 min}
+
+\begin{defbox}{Identical denominators}
+$\dfrac{a}{b} + \dfrac{c}{b} = \dfrac{a+c}{b}$ \qquad
+$\dfrac{a}{b} - \dfrac{c}{b} = \dfrac{a-c}{b}$\\[2pt]
+Combine the numerators; the denominator does not change. Then reduce.
+\end{defbox}
+
+\begin{example}[$\frac{2}{11} + \frac{3}{11}$ \quad and \quad $\frac{5}{6} - \frac{1}{6}$]
+\ans{$\dfrac{5}{11}$ \qquad and \qquad $\dfrac{4}{6} = \dfrac{2}{3}$}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{15. Adding and subtracting: unlike denominators}{8 min}
+
+\begin{defbox}{Unlike denominators}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Find the \textbf{least common denominator (LCD)}: factor each denominator into primes, then take each prime the greatest number of times it appears in any one denominator.
+  \item Rewrite each fraction with the LCD.
+  \item Add or subtract the numerators; keep the LCD.
+  \item Reduce.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Add $\frac{2}{15} + \frac{5}{9}$.]
+\ans{%
+Factor: $15 = 3 \cdot 5$ and $9 = 3 \cdot 3$. LCD $= 3 \cdot 3 \cdot 5 = 45$.
+\[
+\frac{2}{15}\cdot\frac{3}{3} + \frac{5}{9}\cdot\frac{5}{5}
+= \frac{6}{45} + \frac{25}{45}
+= \frac{31}{45}
+\]}
+\end{example}
+
+\begin{example}[Add $\frac{1}{2} + \frac{3}{5}$.]
+\ans{LCD $=10$. \quad $\dfrac{5}{10} + \dfrac{6}{10} = \dfrac{11}{10} = 1\tfrac{1}{10}$}
+\end{example}
+
+\begin{example}[Subtract $3\frac{1}{6} - 1\frac{11}{12}$.]
+\ans{$\dfrac{19}{6} - \dfrac{23}{12} = \dfrac{38}{12} - \dfrac{23}{12} = \dfrac{15}{12} = \dfrac{5}{4} = 1\tfrac{1}{4}$}
+\end{example}
+
+\begin{example}[Word problem.] You worked $3\frac{1}{2}$ hours Monday and $2\frac{3}{4}$ hours Tuesday. How many hours total? At \$14 per hour, what did you earn?
+\ans{%
+\[
+\frac{7}{2} + \frac{11}{4} = \frac{14}{4} + \frac{11}{4} = \frac{25}{4} = 6\tfrac{1}{4}\text{ hours}
+\qquad
+14 \cdot \frac{25}{4} = \frac{350}{4} = \$87.50
+\]}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{16. Fractions inside algebra}{5 min}
+
+\say{This is the payoff segment --- it ties 1.2 back to 1.1. Everything they just did with numbers now shows up inside expressions, equations, and formulas.}
+
+\begin{example}[Translate.] Let $x$ be the number. Write ``two-thirds of a number, decreased by $6$'' as an expression.
+\ans{$\dfrac{2}{3}x - 6$}
+\say{Note for you: the textbook slide reads this phrase as $\frac{2}{3}(x-6)$. If a student brings that up, it is a genuinely ambiguous sentence --- use it as a one-minute lesson on why the comma and the parentheses matter, then move on.}
+\end{example}
+
+\begin{example}[Formula.] Convert $77^\circ$F to Celsius using $C = \dfrac{5}{9}(F - 32)$.
+\ans{%
+\[
+C = \frac{5}{9}(77 - 32) = \frac{5}{9}(45) = \frac{225}{9} = 25
+\]
+$77^\circ$F is equivalent to $25^\circ$C.}
+\end{example}
+
+\begin{example}[Check a solution with fractions.] Is $x = \frac{1}{7}$ a solution of $x + \frac{2}{9}x = 1$?
+\ans{%
+\[
+\frac{1}{7} + \frac{2}{9}\cdot\frac{1}{7}
+= \frac{1}{7} + \frac{2}{63}
+= \frac{9}{63} + \frac{2}{63}
+= \frac{11}{63} \ne 1
+\]
+No --- $\frac{1}{7}$ is not a solution.}
+\end{example}
+
+\vspace{5pt}\hrule\vspace{3pt}
+\say{If you are running long, the safe cuts are: Segment 10 (prime factorization --- fold it into reducing), the second example in Segment 13 (keep the board-cutting word problem), and Segment 16's third example. Never cut Segment 15 --- unlike denominators is the skill they will need on Week 1, Day 2.}
+
+\end{document}

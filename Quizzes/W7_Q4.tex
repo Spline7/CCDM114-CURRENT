@@ -1,0 +1,284 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  QUIZ 4 : Sections 3.1 - 3.4
+%
+%  * Exactly two pages, so it prints on one sheet double-sided.
+%  * 6 problems, 50 points + 5 extra credit, sized for a 15-minute
+%    quiz. All numbers are small integers -- no calculator needed.
+%      Problem 1 (14 pts + 2 EC)  Sec 3.1/3.3  Two points on a grid:
+%                                    plot, (EC) name the quadrants,
+%                                    draw the line, guess the sign of
+%                                    the slope, then compute it with
+%                                    the slope formula (given)
+%      Problem 2 (6 pts)  Sec 3.1  Which ordered pairs are solutions?
+%      Problem 3 (10 pts) Sec 3.2  Find both intercepts, then graph
+%                                    the line using them (grid given)
+%      Problem 4 (12 pts) Sec 3.4  Two lines in y = mx + b form: slope
+%                                    and y-intercept of each, then
+%                                    parallel or perpendicular
+%      Problem 5 (8 pts)  Sec 3.4  Rewrite standard form in slope-
+%                                    intercept form (y = mx + b given)
+%      Problem 6 (+3 EC)  Sec 3.2  Equation of a horizontal line
+%  Required points: 14+6+10+12+8 = 50.
+%  Extra credit:    +2 (Problem 1b) +3 (Problem 6) = +5.
+%
+%  THE ONE TOGGLE
+%  --------------
+%      \keyfalse  -> the student copy (current)
+%      \keytrue   -> the same two pages with answers in dark red
+%
+%  Answers are typeset in a ZERO-HEIGHT box, so they drop into the
+%  blank work space without moving anything. Both versions are two
+%  pages and break in exactly the same place.
+%
+%  ADJUSTING THE WORK SPACE
+%  ------------------------
+%  Every problem ends with \work{...}, which is inches of blank room
+%  underneath it. The page is full, so if you add space in one place
+%  take it out of another or you will spill onto a third page.
+%  \workscale scales every one of them at once.
+%
+%  THE COORDINATE GRIDS (Problems 1 and 3)
+%  ---------------------------------------
+%  \cgrid{...} draws a blank rectangular coordinate system from -6 to
+%  6 on both axes, with a light grid line at every unit and labels at
+%  every 2 units. Anything wrapped in \ifkey ... \fi inside the braces
+%  appears only on the key -- that's how the plotted points and lines
+%  show up only in key mode. The optional argument is the size of one
+%  grid square: \cgrid[0.2in]{...} makes a smaller grid.
+%=====================================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\usepackage{newtxtext,newtxmath}}
+  {\usepackage{mathptmx}}
+
+\usepackage[letterpaper,top=0.5in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+
+%---------------------------- answer key toggle ----------------------
+\newif\ifkey
+\keytrue            % <-- \keytrue prints the answer key
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
+\rhead{\footnotesize Page \thepage\ of 2}
+\lfoot{\footnotesize \textbf{September 30, 2026}}
+\rfoot{\footnotesize Sections 3.1--3.4}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+
+%---------------------------- commands -------------------------------
+% Numbered problem. The argument is the LEAD-IN LINE only, so that the
+% point tag rides on the same line. Multi-part lists go after the call.
+\newcounter{prob}
+\newcommand{\prob}[2][5]{%
+  \par\vspace{5pt}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 pts)}\par\nobreak}
+
+% Same numbering as \prob, but the point tag is raw text -- used when a
+% problem's tag isn't just "(N pts)", e.g. it also carries extra credit.
+\newcommand{\probx}[2]{%
+  \par\vspace{5pt}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{#1}\par\nobreak}
+
+% Blank work space, in inches.
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+% Answer-key overlay: zero height, so it never shifts the layout.
+% NOTE: the \par and both \nointerlineskip's fire in BOTH modes. If the
+% skip-suppression only happened in key mode, the student copy would be
+% one baseline taller per problem and would break onto a third page.
+\newcommand{\key}[1]{%
+  \par\nointerlineskip
+  \ifkey
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+  \fi
+  \nointerlineskip}
+
+% \blk[width]{answer} is a fill-in blank. Student copy prints a rule of
+% exactly that width; the key prints the answer in the same fixed-width
+% box, so nothing on the line shifts between the two versions.
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\color{solred}#2\else\rule{#1}{0.4pt}\fi}}
+
+% Answer bubbles. \bub is an empty bubble in both versions; \bubk is
+% the correct bubble -- a star on the key, an empty bubble otherwise.
+\newcommand{\bub}{\makebox[0.9em][c]{$\bigcirc$}}
+\newcommand{\bubk}{\makebox[0.9em][c]{\ifkey\textcolor{solred}{$\bigstar$}\else$\bigcirc$\fi}}
+% Check boxes, same idea (Problem 2 is "check all that apply").
+\newcommand{\cbx}{\makebox[1em][c]{$\square$}}
+\newcommand{\cbxk}{\makebox[1em][c]{\ifkey\textcolor{solred}{$\boxtimes$}\else$\square$\fi}}
+
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%---------------------------- coordinate grid ------------------------
+% \cgrid[unit]{extra drawing commands} -- a blank rectangular
+% coordinate system from -6 to 6. Wrap graded-in marks in
+% \ifkey ... \fi so only the key shows them.
+\tikzset{
+  keyline/.style = {line width=1.2pt, solred, latex-latex},
+  keydot/.style  = {solred, fill=solred},
+  keylbl/.style  = {solred, font=\scriptsize\bfseries, fill=white, inner sep=1pt},
+}
+\newcommand{\cgrid}[2][0.225in]{%
+  \begin{tikzpicture}[x=#1, y=#1, line cap=round]
+    \draw[black!35, line width=0.35pt, step=1] (-6,-6) grid (6,6);
+    \draw[-latex, line width=0.7pt] (-6.5,0) -- (6.7,0)
+         node[right, font=\scriptsize] {$x$};
+    \draw[-latex, line width=0.7pt] (0,-6.5) -- (0,6.7)
+         node[above, font=\scriptsize] {$y$};
+    \foreach \i in {-6,-4,-2,2,4,6} {
+      \draw[line width=0.6pt] (\i,0.15) -- (\i,-0.15);
+      \draw[line width=0.6pt] (0.15,\i) -- (-0.15,\i);
+      \node[font=\tiny, below=1pt, fill=white, inner sep=0.6pt] at (\i,-0.15) {$\i$};
+      \node[font=\tiny, left=1pt,  fill=white, inner sep=0.6pt] at (-0.15,\i) {$\i$};
+    }
+    #2
+  \end{tikzpicture}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Quiz 4}\\[2pt]
+\end{center}
+
+\vspace{4pt}
+\noindent
+\textbf{Name:} \rule{2.8in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill \textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/50}
+
+\vspace{10pt}
+
+%=====================  PAGE 1 : Sections 3.1 and 3.3  ================
+\probx{(14 pts + 2 extra credit)}{Consider the two points $A(-2,\,-5)$ and $B(3,\,5)$.}
+\vspace{4pt}
+\noindent
+\begin{minipage}[t]{0.53\linewidth}
+\vspace{0pt}
+\begin{enumerate}[label=(\alph*)]
+  \item Plot and label points $A$ and $B$ on the coordinate system at the right. \hfill (4 pts)
+\end{enumerate}
+\vspace{0.35in}
+
+\begin{enumerate}[label=(\alph*),start=2]
+  \item \textbf{Extra Credit:} Name each point's quadrant. \hfill (+2 pts)
+\end{enumerate}
+\vspace{6pt}\hspace*{2.0em}$A$: Quadrant \blk[0.5in]{III} \qquad $B$: Quadrant \blk[0.5in]{I}
+\vspace{0.35in}
+
+\begin{enumerate}[label=(\alph*),start=3]
+  \item Using a straightedge (or your best freehand line), draw the line that passes
+        through $A$ and $B$. It doesn't have to be perfect. \hfill (2 pts)
+\end{enumerate}
+\vspace{0.35in}
+
+\begin{enumerate}[label=(\alph*),start=4]
+  \item Is the slope of your line positive or negative? \hfill (2 pts)
+\end{enumerate}
+\vspace{6pt}\hspace*{2.0em}\bubk\ Positive \qquad \bub\ Negative
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}
+\centering
+\cgrid{%
+  \ifkey
+    \draw[keyline] (-2.8,-6.6) -- (3.8,6.6);
+    \fill[keydot] (-2,-5) circle (3pt);
+    \fill[keydot] (3,5)  circle (3pt);
+    \node[keylbl, left=4pt] at (-2,-5) {$A$};
+    \node[keylbl, right=4pt] at (3,5)  {$B$};
+  \fi
+}
+\end{minipage}
+
+\vspace{12pt}
+\begin{enumerate}[label=(\alph*),start=5]
+  \item Now find the slope of the line \textbf{algebraically}, using the slope formula
+        \hfill (6 pts)\\[4pt]
+        \hspace*{1.5in}$m = \dfrac{\text{change in } y}{\text{change in } x} = \dfrac{y_2 - y_1}{x_2 - x_1}$
+        \hfill $m = $ \blk[0.7in]{$2$}\hspace*{1.2em}
+\end{enumerate}
+\key{\vspace*{4pt}\hspace*{2.0em}$m = \dfrac{5-(-5)}{3-(-2)} = \dfrac{10}{5} = 2$. \; Positive, which agrees with part (d).}
+\work{1.9}
+
+\prob[6]{Determine whether each ordered pair is a solution of the equation $2x + 3y = 12$.}
+% \vspace{2pt}\hspace*{2.0em}Check \textbf{all} that are solutions.\par
+\vspace{6pt}
+\hspace*{3.0em}\cbxk\ $(3,\,2)$ \hspace{4.5in} \cbx\ $(6,\,1)$\par
+\key{\hspace*{2.0em}$(3,2)$: $6 + 6 = 12$ \checkmark \hspace{4.0in}
+$(6,1)$: $12 + 3 = 15 \ne 12$}
+\work{2.2}
+
+\newpage
+%=====================  PAGE 2 : Sections 3.2 - 3.4  ==================
+\probx{(10 pts + 2 extra credit)}{Consider the equation $3x - 2y = 12$.}
+\begin{enumerate}[label=(\alph*)]
+  \item Find the $x$-intercept. \hfill (5 pts)
+\end{enumerate}
+\vspace{4pt}\hspace*{2.0em}$x$-intercept: \blk[0.8in]{$4$, i.e.\ $(4,0)$}
+\key{\hspace*{2.0em}Let $y = 0$: $3x = 12 \Rightarrow x = 4$.}
+\work{1.3}
+
+\begin{enumerate}[label=(\alph*),start=2]
+  \item Find the $y$-intercept. \hfill (5 pts)
+\end{enumerate}
+\vspace{4pt}\hspace*{2.0em}$y$-intercept: \blk[0.8in]{$-6$, i.e.\ $(0,-6)$}
+\key{\hspace*{2.0em}Let $x = 0$: $-2y = 12 \Rightarrow y = -6$.}
+\work{1.3}
+
+\begin{enumerate}[label=(\alph*),start=3]
+  \item \textbf{Extra Credit:} Plot both intercepts on the coordinate system on page 1. \hfill (+2 pts)
+\end{enumerate}
+\work{0.3}
+
+\prob[12]{Find the slope and $y$-intercept of each line. Are the lines parallel or perpendicular?}
+\vspace{8pt}\hspace*{2.0em}\makebox[1.3in][l]{$y = 3x - 1$}
+Slope: \blk[0.7in]{$3$} \;(2 pts) \hspace{0.5in}
+$y$-intercept: \blk[1.05in]{$-1$, i.e.\ $(0,-1)$} \;(2 pts)\par
+\vspace{10pt}\hspace*{2.0em}\makebox[1.3in][l]{$y = -\dfrac{1}{3}x + 2$}
+Slope: \blk[0.7in]{$-\tfrac{1}{3}$} \;(2 pts) \hspace{0.5in}
+$y$-intercept: \blk[1.05in]{$2$, i.e.\ $(0,2)$} \;(2 pts)\par
+\vspace{10pt}\hspace*{2.0em}The lines are: \quad \bub\ Parallel \qquad \bubk\ Perpendicular \hfill (4 pts)\hspace*{1.2em}
+\key{\hspace*{2.0em}Both are already in $y = mx + b$ form. The slopes $3$ and $-\tfrac{1}{3}$ are not
+equal, so the lines are not parallel. Their product is $3 \cdot \left(-\tfrac{1}{3}\right) = -1$,
+so the lines are \textbf{perpendicular}.}
+\work{0.9}
+
+\prob[8]{The equation $\;4x + 2y = 6\;$ is in \textbf{standard form}. Rewrite it in
+\textbf{slope-intercept form}, $\;y = mx + b$.}
+\vspace{6pt}\hspace*{2.0em}$y = $ \blk[1.2in]{$-2x + 3$}
+\key{\hspace*{2.0em}Subtract $4x$ from both sides: $2y = -4x + 6$. Divide every term by $2$: $y = -2x + 3$.}
+\work{1.6}
+
+\probx{(+2 extra credit)}{\textbf{Extra Credit:} Write the equation of the
+\textbf{horizontal} line that passes through the point $(2,\,-4)$.}
+\vspace{6pt}\hspace*{2.0em}The equation is \blk[1.0in]{$y = -4$}
+\key{\hspace*{2.0em}Every point on a horizontal line has the same $y$-value, so $y = -4$.}
+\work{0.3}
+
+\end{document}

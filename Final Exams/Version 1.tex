@@ -1,0 +1,307 @@
+%=====================================================================
+%  CCDM 114 FINAL EXAM -- Version 1 (Updated October 2013)
+%  Clean LaTeX re-typeset of the departmental PDF. Wording, numbering,
+%  point values and page breaks follow the original exactly.
+%  Font setup copied from the CCDM 114N Midterm 1 file.
+%=====================================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\usepackage{newtxtext,newtxmath}}
+  {\usepackage{mathptmx}}
+
+\usepackage[letterpaper,top=0.75in,bottom=1.05in,left=0.8in,right=0.8in,%
+            footskip=0.45in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{enumitem}
+
+%---------------------------- footer ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\cfoot{%
+  \rule{\linewidth}{1.6pt}\\[4pt]
+  \makebox[\linewidth]{%
+    \makebox[0.36\linewidth][l]{CCDM 114 Final Exam Version 1}%
+    \makebox[0.36\linewidth][l]{Updated October 2013}%
+    \hfill Page \thepage\hspace*{0.5in}}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+%---------------------------- commands -------------------------------
+% \ans{pts}{label}: right-aligned "(3 pts) 1. ______"
+\newcommand{\ans}[2]{\par\hfill(#1)~#2\,\rule{2.2in}{0.4pt}\par}
+% \ansfull{pts}{label}: answer line running the full width
+\newcommand{\ansfull}[2]{\par\noindent(#1)~#2\,\hrulefill\par}
+\newcommand{\blank}[1]{\rule{#1}{0.4pt}}
+
+% 20 x 20 grid, -10..10, labels only at the ends of the axes
+\newcommand{\examgrid}{%
+  \begin{tikzpicture}[x=0.16in,y=0.16in]
+    \draw[gray!70, line width=0.4pt] (-10,-10) grid[step=1] (10,10);
+    \draw[line width=0.6pt] (-10,-10) rectangle (10,10);
+    \draw[-latex, line width=1.8pt] (0,0) -- (10,0);
+    \draw[-latex, line width=1.8pt] (0,0) -- (-10,0);
+    \draw[-latex, line width=1.8pt] (0,0) -- (0,10);
+    \draw[-latex, line width=1.8pt] (0,0) -- (0,-10);
+    \node[font=\footnotesize, above] at (0,10.1) {10};
+    \node[font=\footnotesize, below] at (0,-10.1) {$-\,10$};
+    \node[font=\footnotesize, left]  at (-10.1,0) {$-\,10$};
+    \node[font=\footnotesize, right] at (10.1,0) {10};
+  \end{tikzpicture}}
+
+%=====================================================================
+\begin{document}
+
+%=========================  PAGE 1  ==================================
+\textbf{CCDM 114 FINAL EXAM} \hfill \textbf{NAME:} \blank{2.4in}
+
+\vspace{14pt}
+\textbf{INSTRUCTOR:} \blank{1.6in} \hfill \textbf{SECTION:} \blank{0.9in}
+\hfill \textbf{DATE:} \blank{0.9in}
+
+\vspace{14pt}
+Directions: This exam has 24 questions.
+\begin{itemize}[nosep,leftmargin=0.55in,label=$\bullet$]
+  \item Give exact answers ONLY unless the question requests a decimal approximation.
+  \item Simplify all answers completely.
+  \item When appropriate, answers should include correct units.
+  \item Show all work.
+\end{itemize}
+
+\vspace{12pt}
+1. Simplify: $|7| - 15 \div (8-5) \bullet 2^2$
+\vfill
+\ans{3 pts}{1.}
+
+\vspace{18pt}
+2. Translate the following into an algebraic equation and solve: Five less
+than the product of eight and a number is eighty-three.
+\vfill
+\ans{3 pts}{2.}
+
+\vspace{18pt}
+3. Solve: $7(x+3) - 6x = 5(3-x)$
+\vfill
+\ans{3 pts}{3.}
+
+\vspace{18pt}
+4. Solve: $\dfrac{1}{4}x - \dfrac{1}{12} = \dfrac{1}{3}x + \dfrac{1}{12}$
+\vfill\vfill
+\ans{3 pts}{4.}
+
+\newpage
+%=========================  PAGE 2  ==================================
+5. Solve the following inequality and graph on a number line:
+
+\vspace{8pt}
+\hspace*{0.4in}$-3(x-5) \le 21$
+
+\vspace{1.0in}
+\hfill
+\begin{tikzpicture}[x=0.215in]
+  \draw[latex-latex, line width=0.6pt] (-10.6,0) -- (10.6,0);
+  \foreach \i in {-10,...,10} {\draw[line width=0.5pt] (\i,0.09) -- (\i,-0.09);}
+  \foreach \i in {1,...,10} {
+    \node[font=\scriptsize, below=1pt] at (-\i,-0.09) {$^{-}\i$};
+    \node[font=\scriptsize, below=1pt] at (\i,-0.09) {$^{+}\i$};
+  }
+  \node[font=\scriptsize, below=1pt] at (0,-0.09) {$0$};
+\end{tikzpicture}
+
+\vspace{0.75in}
+\ans{4 pts}{5.}
+
+\vspace{20pt}
+6. Given the linear equation $2x + 3y = 12$, answer or do the following.
+
+\begin{enumerate}[label=\alph*.,leftmargin=0.75in,itemsep=10pt,topsep=10pt]
+  \item Rewrite the equation in slope -- intercept form \blank{2.1in}. (2 pts)
+  \item State the slope\blank{0.9in}. (1 pt)
+  \item State the $y$ -- intercept in point $(0,\,b)$ form \blank{2.0in}. ( 1 pt)
+  \item Graph and label at least two points. (2 pts)
+\end{enumerate}
+
+\vspace{10pt}
+\hspace*{0.6in}\examgrid
+
+\newpage
+%=========================  PAGE 3  ==================================
+7. Find the slope of the line through the given points: $(-1,\,4)$, $(2,\,1)$
+\vspace{0.85in}
+\par\hfill(3 pts)~7.\ \ \blank{1.6in}\hspace*{0.3in}\par
+
+\vspace{18pt}
+8.\hspace{0.45in}a. Write the equation of the line in slope-intercept form
+given the slope $m = -2$ and the $y$-intercept $(0,\,3)$.
+\vspace{0.6in}
+\ans{2 pts}{8a.}
+
+\vspace{20pt}
+\hspace*{0.6in}b. Is the line increasing or decreasing? Explain.
+
+\vspace{22pt}
+\ansfull{2 pts}{8b.}
+
+\vspace{18pt}
+9. Write the equation of the line in slope-intercept form given the slope of
+the line is $m = 5$ and the line passes through the point $(4,\,3)$.
+\vspace{1.1in}
+\ans{3 pts}{9.}
+
+\vspace{12pt}
+10. Solve the following systems of equations algebraically or graphically:
+$\left\{\begin{array}{r@{\;}c@{\;}l}
+  4x + 2y &=& 32\\
+  x - y &=& 2
+\end{array}\right.$
+\vfill
+\ans{4 pts}{10.}
+
+\newpage
+%=========================  PAGE 4  ==================================
+\textbf{11. Translate into a system of equations and solve. Include correct
+units in your solution.}
+
+\vspace{8pt}
+If Sarah has 17 bills in her wallet worth \$130, all fives and tens, how many
+of each bill does she have?
+\vspace{2.4in}
+\ansfull{6 pts}{11.}
+
+\vspace{20pt}
+12. Simplify: $(3b^3 + 2b^2 + 3b) - (-4b^2 + 8b - 6)$
+\vspace{1.0in}
+\ans{3 pts}{12.}
+
+\vspace{14pt}
+13. \ Multiply and Simplify.
+
+\vspace{14pt}
+a. $(4x+5)(3x-7)$
+\vspace{0.85in}
+\ans{3 pts}{13a.}
+
+\vspace{4pt}
+b. $(5x+4)^2$
+\vfill
+\ans{3 pts}{13b.}
+
+\newpage
+%=========================  PAGE 5  ==================================
+14. Simplify.
+
+\vspace{10pt}
+a. $\left(2y^3z^2\right)^4$
+\vspace{0.35in}
+\ans{3 pts}{14a.}
+
+\vspace{10pt}
+b. $\dfrac{-4r^3y^2}{16r^2y^4}$
+\vspace{0.75in}
+\ans{3 pts}{14b.}
+
+\vspace{18pt}
+15. The height $h$ in feet of a baseball after $t$ seconds can be modeled by
+the equation \ $h = -16t^2 + 60t + 25$. Find the height of the baseball in 4
+seconds. Include correct units.
+\vspace{1.0in}
+\ans{3 pts}{15.}
+
+\vspace{14pt}
+16. Factor Completely.
+
+\vspace{10pt}
+a. $4y^3 + 52y^2 + 48y$
+\vspace{1.4in}
+\ans{4 pts}{16a.}
+
+\vspace{20pt}
+b. $100x^2 - 81y^2$
+\vfill
+\ans{3 pts}{16b.}
+
+\newpage
+%=========================  PAGE 6  ==================================
+17. Use factoring to solve the following equation: $3x^2 - 14x - 5 = 0$
+\vspace{2.0in}
+\ans{4 pts}{17.}
+
+\vspace{12pt}
+\textbf{18. Translate into an equation and solve algebraically. Include
+correct units in your answer.}
+
+\vspace{8pt}
+A rectangular field has a length 3 feet more than it is width. If the area of
+the field is 130 square feet, what are the dimensions of the rectangular field?
+\vspace{2.2in}
+\ansfull{6 pts}{18.}
+
+\vspace{24pt}
+19. Perform the indicated operations and simplify the following expression:
+$\dfrac{x-2}{x^2-4} \cdot \dfrac{x^2+6x+8}{x-4}$
+\vfill
+\ans{4 pts}{19.}
+
+\newpage
+%=========================  PAGE 7  ==================================
+20. Solve: $\dfrac{16}{(y+2)} = \dfrac{4}{(3-y)}$
+\vspace{1.5in}
+\ans{3 pts}{20.}
+
+\vspace{20pt}
+21. Simplify. Assume all variables are non-negative:
+
+\vspace{12pt}
+a. $\sqrt{2y} \cdot \sqrt{50y^7}$
+\vspace{0.9in}
+\ans{2 pts}{21a.}
+
+\vspace{20pt}
+b. $\dfrac{\sqrt{48b^6}}{\sqrt{3b^2}}$
+\vspace{1.0in}
+\ans{2 pts}{21b.}
+
+\vspace{20pt}
+22. Solve the radical equation: $\sqrt{x+2} = 5$
+\vfill
+\ans{3 pts}{22.}
+
+\vspace{0.3in}
+
+\newpage
+%=========================  PAGE 8  ==================================
+23. Use the quadratic formula $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ \ to
+solve: $x^2 + 5x - 2 = 0$
+\vspace{1.25in}
+\ans{3 pts}{23.}
+
+\vspace{22pt}
+24. \ Use the quadratic equation $y = x^2 - 2x - 3$ to answer the following
+questions.
+
+\vspace{14pt}
+\hspace*{0.25in}a. Identify the following points of the graph of y:
+
+\vspace{10pt}
+\hspace*{0.25in}vertex : \ \blank{1.4in}(1 pt) \hspace{0.55in}
+y-intercept: \blank{1.2in} (1 pt)
+
+\vspace{10pt}
+\hspace*{0.25in}x-intercept(s): \ \blank{2.4in} (2 pts)
+
+\vspace{14pt}
+\hspace*{0.25in}b. \ Sketch a graph of y. Label the vertex and the x and y
+intercepts. (2 pts)
+
+\vspace{10pt}
+\hspace*{0.3in}\examgrid
+
+\end{document}

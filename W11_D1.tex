@@ -1,0 +1,1013 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Week 11, Day 1 Board Notes : Sections 6.3 and 6.4
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%  Same switch as every prior file this semester. The CONTENT is
+%  identical either way -- same segments, same examples, same colors.
+%  Only the page size, margins and font size change.
+%
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX (\begin{talkbox}{Title} ... \end{talkbox}) --
+%                 a rule you SAY and point at, but do NOT write out.
+%
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, BACK TO THE LONG DAY. This file is the whole period, and
+%  the period is 120 minutes again. Same shape as last time: the
+%  pacing plan runs on MINUTES INTO CLASS (+0:00 to +2:00), with a
+%  10-minute BREAK between the two sections. Budget: 120 minutes with
+%  everything, 97 minutes with every blue item cut. Take the break
+%  when Part I ends, not at a fixed time.
+%
+%  Second, THE LAST TWO FACTORING SECTIONS BEFORE THE STRATEGY.
+%  6.3 finishes trinomials (leading coefficient not 1 -- the
+%  2x^2 + 7x + 3 that W10_D2 deferred). 6.4 is pattern recognition:
+%  difference of squares, perfect square trinomials, sum and
+%  difference of cubes. If a student asks "how do I know which method
+%  to use?", that is 6.5, and it is not today. Today's answer is
+%  only: GCF first, then look at what is left.
+%
+%  Third, THE SENTENCE HAS NOT CHANGED. Factoring is multiplying run
+%  backward, and you check every factorization by multiplying it
+%  forward again:
+%       (2x+1)(x+3)  = 2x^2 + 7x + 3       -> FOIL, firsts not x.x (6.3)
+%       (x+5)(x-5)   = x^2 - 25            -> special products, 5.3 (6.4)
+%  Part I is FOIL run backward when the leading coefficient is not 1.
+%  Trial and error is the W10_D2 search with a bigger pool; grouping
+%  is the W10_D2 search with ac in place of c, followed by the 6.1
+%  grouping move. Part II is the 5.3 special products run backward.
+%  The single most common wrong answer today is SWAPPED SIGNS:
+%  6x^2 - 13x - 8 = (3x + 8)(2x - 1), which FOILs to +13x. Right
+%  size, wrong sign -- swap the two signs. The runner-up is
+%  FACTORING A SUM OF SQUARES: x^2 + 25 = (x + 5)(x - 5) or (x + 5)^2.
+%  It is prime. Third place is STOPPING EARLY: 2x(9x^2 - 1).
+%  Say the "run it backward" sentence in Segment 1, again in
+%  Segment 8, and point at it after that.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 7 and 13),
+%  same routine as last time. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit these:
+%    - Same problem as last time, worse. Every "Objective #n: Example"
+%      slide is an embedded Word document full of Equation Editor
+%      objects. When the decks were converted (to PDF, and to .pptx),
+%      those slides came out GARBLED -- overlapping, unreadable
+%      glyphs -- or blank: in 6.3, slides 17-27 and 34-39; in 6.4,
+%      slides 14-23, 29-34 and 40-45. In the converted .pptx of 6.3,
+%      every one of those slides points at the SAME (broken) embedded
+%      object, so none of them shows its own problem. Opened in
+%      PowerPoint itself the slides should be fine. The slides that
+%      use bare equation objects (6.3, slides 10-16 and 30-32; 6.4,
+%      slides 9-13, 28 and 39) converted correctly. Every problem on
+%      the broken slides is an Example in this file, and its \say line
+%      names the slides.
+%    - 6.3, slide 8 vs. slide 33: slide 8's trial table for
+%      6x^2 - 13x - 8 lists 16 factorizations, and 12 of them have a
+%      common factor inside one binomial -- (3x + 2)(2x - 4), for one.
+%      Slide 33 then says "do not even try" (2x - 4)(3x + 2). This file
+%      teaches the slide-33 rule FIRST and uses it to shrink the table
+%      to four rows. Example \ref{ex:sixteen}.
+%    - 6.3, slide 12: same thing on a smaller scale, and labeled
+%      "some of the possible factorizations." Three of its six rows
+%      fail the slide-33 rule. Example \ref{ex:tefirst}.
+%    - 6.3, slides 30-32: the grouping method is demonstrated on
+%      x^2 + x - 12, whose leading coefficient is 1. Correct, but
+%      students ask why. Example \ref{ex:aone} (blue) says why.
+%    - 6.4 never states that a SUM of two squares is prime, but slides
+%      11-12 and 22-23 leave x^2 + 1 and 9x^2 + 4 unfactored without a
+%      word. The talkbox in Segment 9 says it.
+%    - 6.4, slide 28: writes 25y^2 = (-5y)^2 and calls the middle term
+%      "twice the product of 4x and -5y," then writes the next line in
+%      A^2 - 2AB + B^2 form with B = 5y. Both choices of B give the
+%      right answer, but the slide uses both at once. Example
+%      \ref{ex:pstslide} (blue).
+%    - 6.4, slide 13: leaves (x + 3)(x + 3)(x - 3). This file writes
+%      (x + 3)^2 (x - 3). Same answer. Example \ref{ex:groupdos} (blue).
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in
+%  this file are all correct as written.
+%
+%  NARRATION BUDGET is unchanged: narrate the first example of a
+%  segment, half-speed the second, take the third from the room.
+%
+%  THREE BOARD BOXES today: Factoring ax^2 + bx + c by Trial and
+%  Error (written one line at a time in Segments 1, 2, 3),
+%  Factoring ax^2 + bx + c by Grouping (Segment 5), and Factoring
+%  Special Forms (written one line at a time in Segments 9, 11, 12).
+%  The trial-and-error box should stay up through the break -- its
+%  first line (GCF first) is used again in Segments 10 and 13.
+%  Budget about 5 minutes of writing.
+%
+%  EXAMPLE NUMBERING picks up at 396. W10_D2 ended at Example 395
+%  (4x^3 - 4x^2 - 24x). Blue examples are numbered whether or not you
+%  taught them, so this holds even if you cut items last time. If you
+%  wrote extra numbered examples since, set \setcounter{exnum} to
+%  whatever you actually last wrote. The \say lines refer back to
+%  W10_D2's Examples 364, 371, 379, 380 and 386 by number.
+%
+%  DAY CODE: this file assumes the class after W10_D2 is W11_D1. If
+%  your calendar differs, change \daycode and \daytitle.
+%
+%  No TikZ, same as every day this semester.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- change to \tablettrue for the Galaxy Tab A9+ layout
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+
+%---------------------------- toggles -------------------------------
+% These two are INDEPENDENT. All four combinations compile.
+%
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%                                     (fine on the tablet, NOT for the camera)
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS EVER DELETED FROM THE PAGE. When a toggle is off, the
+% affected material is typeset in WHITE. It still occupies exactly the
+% same space, so the layout, the page breaks and -- the point of the
+% exercise -- the blank room under each Example heading are identical
+% in every version.
+%
+% CAVEAT: white text is invisible but it is still TEXT. Anyone who
+% selects-all in the PDF, or feeds it to a screen reader, gets the
+% answers back. The 6.3/6.4 homework is graded, so do not post the
+% \solutionstrue version.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue              % <-- \patterfalse blanks the instructor notes:
+                        %     every \say line, every green talkbox, the
+                        %     "(optional)" tags, and the whole front
+                        %     matter (pacing plan, cut list, colors key)
+
+% Extra line spacing inside a BLANKED answer, so the gap is sized for
+% handwriting rather than for 11pt type. 1.0 = exactly the typeset
+% height. Has no effect when \solutionstrue.
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- day label -----------------------------
+\newcommand{\daycode}{W11\_D1}            % <-- header
+\newcommand{\daytitle}{Week 11, Day 1:}   % <-- title line
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{\daycode}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Sections 6.3 and 6.4}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% Instructor patter. Hidden (white) but still spaced when \patterfalse.
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+% Short instructor aside inside a segment heading ("never cut" etc.).
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+% Worked answer. \solutionsfalse does NOT delete it -- it recolors it
+% white and opens the leading, leaving a correctly-sized blank.
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{395}         % <-- W10_D2 ended at Ex 395
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+% Small factor-pair table (same as W10_D2), used in grouping answers.
+\newcommand{\pairtable}[2]{%
+  \begin{tabular}[t]{@{}c@{\quad}c@{}}
+  \textbf{#1} & \textbf{sum}\\ \midrule
+  #2
+  \end{tabular}}
+
+% Trial-and-error table: candidate factorization | Outside + Inside.
+\newcommand{\trialtable}[1]{%
+  \begin{tabular}[t]{@{}l@{\qquad}l@{}}
+  \textbf{try} & \textbf{Outside $+$ Inside}\\ \midrule
+  #1
+  \end{tabular}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries \daytitle} Factoring Trinomials Whose Leading Coefficient Is Not 1, and Factoring Special Forms\\[3pt]
+  {\small Section 6.3 -- Trinomials Whose Leading Coefficient Is Not 1 \;$\cdot$\; Section 6.4 -- Factoring Special Forms}\\[3pt]
+  {\small\itshape Whole period: \textbf{120 min} with all optional content and a 10-minute break, \textbf{97 min} with every blue item cut.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing plan, colors key, cut list ----
+\ifpatter
+%
+\begin{defbox}{Pacing Plan --- Minutes into Class, Not the Wall Clock}
+\begin{tabular}{@{}rl@{}}
+\textbf{+0:00--0:04} & Where Last Class Ran Out (Segment 1)\\
+\textbf{+0:04--0:13} & Trial and Error When $c$ Is Positive (Segment 2)\\
+\textbf{+0:13--0:24} & Trial and Error When $c$ Is Negative (Segment 3)\\
+\textbf{+0:24--0:29} & Trinomials in Two Variables (Segment 4)\\
+\textbf{+0:29--0:40} & Factoring by Grouping: the $ac$ Method (Segment 5)\\
+\textbf{+0:40--0:48} & GCF First, Then the Trinomial (Segment 6)\\
+\textbf{+0:48--0:56} & Pair Practice, 6.3 (Segment 7)\\
+\textbf{+0:56--1:06} & \textbf{BREAK}\\
+\textbf{+1:06--1:10} & Special Products Run Backward (Segment 8)\\
+\textbf{+1:10--1:19} & The Difference of Two Squares (Segment 9)\\
+\textbf{+1:19--1:27} & Factoring Completely (Segment 10)\\
+\textbf{+1:27--1:35} & Perfect Square Trinomials (Segment 11)\\
+\textbf{+1:35--1:46} & The Sum and Difference of Two Cubes (Segment 12)\\
+\textbf{+1:46--1:55} & Pair Practice, 6.4 (Segment 13)\\
+\textbf{+1:55--2:00} & Close (Segment 14)\\
+\end{tabular}\\[4pt]
+\textbf{Hard checkpoints.} At \textbf{+0:13} you must be starting
+Segment 3: the $c<0$ table is the longest stretch of the day, and it
+cannot be rushed. At \textbf{+0:29} you must be starting grouping
+(Segment 5). \textbf{Do not shorten the break to catch up}; cut blue
+items instead. Part II must start by \textbf{+1:06}. At \textbf{+1:35}
+you must be starting the cubes (Segment 12); never cut it --- it is
+the one formula in 6.4 that students cannot rebuild from Chapter 5.
+If you are running long, cut the blue items in the order below until
+you fit.\\[4pt]
+\textbf{If you finish early,} give the minutes back as more pair
+practice from the homework; do not start 6.5.
+\end{defbox}
+
+\begin{defbox}{Reading the Colors and the Boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in this file.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} Three today: Trial and Error, Grouping, Factoring Special Forms.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.
+\end{defbox}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{Part I is FOIL run backward when the first terms are not both
+$x$.} The leading coefficient gets into the middle term, so either
+try combinations until Outside $+$ Inside is right, or find two
+numbers that multiply to $ac$ and add to $b$ and then group.\\[4pt]
+The single idea that holds the day together: \textbf{factoring is
+multiplying run backward --- and every factorization is checked by
+multiplying it forward again.}\\[4pt]
+\textbf{Part II is the special products run backward.} Learn to see
+squares and cubes; then $A^2-B^2$, $A^2\pm 2AB+B^2$, and $A^3\pm B^3$
+each have a formula, and $A^2+B^2$ is prime.
+\end{talkbox}
+
+\begin{defbox}{Cut List, in the Order You Should Cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:twovar2}}} in Segment 4 (2 min) --- $2x^2-7xy+3y^2$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:cubes4}}} in Segment 12 (2 min) --- $x^3y^3+64$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:pstslide}}} in Segment 11 (2 min) --- $16x^2-40xy+25y^2$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:dos4}}} in Segment 9 (2 min) --- $25x^4-9y^6$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:te4}}} in Segment 2 (2 min) --- $4x^2+12x+5$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:aone}}} in Segment 5 (2 min) --- $x^2+x-12$ by grouping.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:groupdos}}} in Segment 10 (3 min) --- $x^3+3x^2-9x-27$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:neglead}}} in Segment 6 (2 min) --- $-2x^2-5x+12$.
+  \item \textcolor{optblue}{\textbf{Practice (c)--(d)}} in Segment 7 (3 min).
+  \item \textcolor{optblue}{\textbf{Practice (d)--(e)}} in Segment 13 (3 min).
+\end{enumerate}
+That is 23 minutes of slack: all ten cut, the class is 97 minutes.
+\textbf{Never cut} Segments 1--6 (all of 6.3), Segments 8--12, the
+first half of either practice set, or the break. Practice goes last
+on this list on purpose.
+\end{defbox}
+
+\say{Opening line: ``Last class somebody asked about $2x^2+7x+3$ and I said: not today. Today. Before the break: trinomials whose first term is not just $x^2$. After the break: four patterns you will learn to spot on sight. The sentence has not changed: factoring is multiplying run backward --- and you check every answer by multiplying it forward again.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries Part I --- Section 6.3: Trinomials Whose Leading Coefficient Is Not 1 (56 Minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. Where Last Class Ran Out \pnote{never cut}}{4 min}
+
+\begin{defbox}{Factoring $ax^2+bx+c$ by Trial and Error}
+\textbf{First:} \ factor out the GCF (the \textbf{negative} of the GCF if $a<0$).\\[5pt]
+\textbf{1.} \ \textbf{Firsts:} \ list the pairs of first terms whose product is $ax^2$.\\
+\textbf{2.} \ \textbf{Lasts:} \ list the pairs of last terms whose product is $c$.\\
+\textbf{3.} \ \textbf{Try} combinations until \textbf{Outside $+$ Inside} $= bx$.\\[5pt]
+\textbf{If $c>0$:} \ both last terms have the \textbf{sign of $b$}. \qquad \textbf{If $c<0$:} \ the last terms have \textbf{opposite} signs.\\[5pt]
+\textbf{Shortcuts:} \ no GCF in the trinomial $\Rightarrow$ \textbf{no common factor inside either binomial} --- cross those out.\\
+\hspace*{1.5em}Right size, wrong sign $\Rightarrow$ \textbf{swap the two signs}. \qquad \textbf{Check:} FOIL.
+\end{defbox}
+
+\say{Write only the ``First: factor out the GCF'' line now --- it is W10\_D2's Segment 12, and it is always first. Steps 1--3, the $c>0$ line and the Check line go up in Segment 2; the $c<0$ line and both shortcuts in Segment 3. This box stays up through the break.}
+
+\begin{example}[Multiply $(2x+1)(x+3)$. Then factor $2x^2+7x+3$.]\label{ex:first}
+\ans{%
+\[
+(2x+1)(x+3)=2x^2+\underbrace{6x}_{\text{O}}+\underbrace{x}_{\text{I}}+3=2x^2+7x+3
+\qquad\text{so}\qquad
+2x^2+7x+3=\mathbf{(2x+1)(x+3)}
+\]}
+\say{Fully narrated (not in the deck --- it is the trinomial W10\_D2 put off). Circle the 6. ``The Lasts still multiply to 3. But the middle is not $1+3$ --- the Outside product is $2x\cdot 3$. The 2 out front got into the middle term. That is the whole reason last class's shortcut breaks, and the whole reason today needs a new method.''}
+\end{example}
+
+\begin{talkbox}{Same Sentence, Bigger Pool}
+``Last class there was only one way to make $x^2$: $x$ times $x$. Now
+there may be several ways to make the first term, several ways to
+make the last term, and which goes \emph{where} matters. So there is
+more to try. Two ways to organize the trying: trial and error, which
+is next, and grouping, in Segment 5.''
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{2. Trial and Error When $c$ Is Positive \pnote{never cut}}{9 min}
+
+\say{Write Steps 1--3, the $c>0$ line and the Check line of the box now. The deck's version is slides 4--5.}
+
+\begin{example}[Factor: \ $6x^2+19x+15$.]\label{ex:tefirst}
+\ans{%
+Firsts: \ $(6x)(x)$ or $(3x)(2x)$. \quad Lasts: \ $b,c>0$, so both positive: \ $1\cdot 15$ or $3\cdot 5$, in either order.\\[3pt]
+No GCF, so cross out on sight anything like $(6x+15)$, $(3x+3)$, $(6x+3)$, $(3x+15)$. \ What is left:\\[3pt]
+\trialtable{%
+  $(6x+1)(x+15)$ & $90x+x=91x$\\
+  $(6x+5)(x+3)$  & $18x+5x=23x$\\
+  $(3x+1)(2x+15)$ & $45x+2x=47x$\\
+  $(3x+5)(2x+3)$ & $9x+10x=19x$ \ \checkmark\\
+}
+\[
+6x^2+19x+15=\mathbf{(2x+3)(3x+5)}\qquad\text{Check: } 6x^2+10x+9x+15=6x^2+19x+15.
+\]}
+\say{Fully narrated. Deck slides 11--13. Slide 12's table shows ``some of'' the possibilities, and three of its six rows --- $(x+1)(6x+15)$, $(3x+3)(2x+5)$, $(6x+3)(x+5)$ --- have a common factor inside a binomial. Do not write the shortcut line yet (that is Segment 3); just cross those three out and say ``we will see why in ten minutes.'' Which order you try the rows in does not matter; stop when you hit $19x$.}
+\end{example}
+
+\begin{example}[Factor: \ $5x^2-14x+8$.]
+\ans{%
+$c=+8$, $b=-14$: \ both last terms negative. \quad Firsts: only $(5x)(x)$.\\[3pt]
+\trialtable{%
+  $(5x-1)(x-8)$ & $-40x-x=-41x$\\
+  $(5x-8)(x-1)$ & $-5x-8x=-13x$\\
+  $(5x-2)(x-4)$ & $-20x-2x=-22x$\\
+  $(5x-4)(x-2)$ & $-10x-4x=-14x$ \ \checkmark\\
+}
+\[
+5x^2-14x+8=\mathbf{(5x-4)(x-2)}
+\]}
+\say{Half speed (not in the deck). Same sign rule as W10\_D2: positive $c$, so the signs match, and $b$ says which. New today: $1,8$ and $8,1$ are \emph{different} rows, because the $5x$ multiplies whichever number lands in the other binomial.}
+\end{example}
+
+\youtry{Factor: $3x^2+10x+8$.
+        \ans{$(3x+2)(x+4)$ gives $12x+2x=14x$; \ $(3x+4)(x+2)$ gives $6x+4x=10x$. \ $\mathbf{(3x+4)(x+2)}$.}}
+
+\say{Not in the deck. One minute. The near miss $(3x+2)(x+4)$ is the point: right Firsts, right Lasts, wrong \emph{places}.}
+
+\begin{optional}
+\begin{example}[Factor: \ $4x^2+12x+5$. \cuttable]\label{ex:te4}
+\ans{%
+Firsts: $(4x)(x)$ or $(2x)(2x)$. \quad Lasts: $1\cdot 5$.\qquad
+\trialtable{%
+  $(4x+1)(x+5)$ & $20x+x=21x$\\
+  $(4x+5)(x+1)$ & $4x+5x=9x$\\
+  $(2x+1)(2x+5)$ & $10x+2x=12x$ \ \checkmark\\
+}
+\qquad $\mathbf{(2x+1)(2x+5)}$.}
+\say{From the room, two minutes (not in the deck). Students forget $(2x)(2x)$ is a way to make $4x^2$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Trial and Error When $c$ Is Negative \pnote{never cut}}{11 min}
+
+\say{Write the $c<0$ line and both shortcut lines of the box now.}
+
+\begin{talkbox}{Why the Common-Factor Shortcut Works}
+``If one binomial had a common factor --- say $(2x-4)$, which is
+$2(x-2)$ --- then that 2 would be a factor of the whole product, and
+the trinomial would have had a GCF. We already pulled out the GCF.
+So: no GCF in the trinomial, no common factor inside either
+binomial. Cross those rows out without multiplying.'' That is the
+deck's slide 33.
+\end{talkbox}
+
+\begin{example}[Factor: \ $6x^2-13x-8$.]\label{ex:sixteen}
+\ans{%
+Firsts: $(3x)(2x)$ or $(6x)(x)$. \quad Lasts of $-8$: \ $1(-8)$, \ $-1(8)$, \ $2(-4)$, \ $-2(4)$, in either order.\\[3pt]
+16 possible rows. Cross out every row with $2x\pm 2$, $2x\pm 4$, $2x\pm 8$, $6x\pm 2$, $6x\pm 4$, $6x\pm 8$. \ Four are left:\\[3pt]
+\trialtable{%
+  $(6x+1)(x-8)$ & $-48x+x=-47x$\\
+  $(6x-1)(x+8)$ & $48x-x=47x$\\
+  $(3x+8)(2x-1)$ & $-3x+16x=13x$ \ \ (right size, wrong sign)\\
+  $(3x-8)(2x+1)$ & $3x-16x=-13x$ \ \checkmark\\
+}
+\[
+6x^2-13x-8=\mathbf{(3x-8)(2x+1)}\qquad\text{Check: } 6x^2+3x-16x-8=6x^2-13x-8.
+\]}
+\say{Fully narrated. Deck slides 6--9. Put slide 8 up for ten seconds: 16 rows, and 12 of them --- including $(3x+2)(2x-4)$ --- are rows that slide 33 says ``do not even try.'' Say it before a student does: the deck tries them to show you everything; you do not have to. Then point at the $+13x$ row: \textbf{this is the most common wrong answer of the day}. Its size is right and its sign is wrong, so swap the two signs. Every $c<0$ row comes with a twin whose O$+$I is the negative.}
+\end{example}
+
+\begin{example}[Factor: \ $6x^2+19x-7$.]
+\ans{%
+Lasts of $-7$: \ $1(-7)$ or $-1(7)$, either order. \ None can have a common factor, so all eight rows stay.\\[3pt]
+\trialtable{%
+  $(6x+1)(x-7)$ & $-42x+x=-41x$\\
+  $(6x-7)(x+1)$ & $6x-7x=-x$\\
+  $(3x+1)(2x-7)$ & $-21x+2x=-19x$ \ \ (swap the signs \ldots)\\
+  $(3x-1)(2x+7)$ & $21x-2x=19x$ \ \checkmark\\
+}
+\[
+6x^2+19x-7=\mathbf{(3x-1)(2x+7)}
+\]}
+\say{Half speed. Deck slides 17--22 (garbled in the converted copies). The deck's table has all eight rows; once you hit $-19x$, the swap rule gives the answer in one more step, so four rows is enough on the board. Check by FOIL: $6x^2+21x-2x-7$.}
+\end{example}
+
+\begin{example}[Factor: \ $2x^2-5x-12$.]
+\ans{%
+\[
+(2x-3)(x+4)\to 8x-3x=+5x \ \text{(wrong sign; swap)}\qquad
+2x^2-5x-12=\mathbf{(2x+3)(x-4)}
+\]
+Check: \ $2x^2-8x+3x-12=2x^2-5x-12$.}
+\say{From the room (not in the deck). Let them land on $(2x-3)(x+4)$ first if they will --- then swap.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Trinomials in Two Variables \pnote{never cut}}{5 min}
+
+\begin{example}[Factor: \ $3x^2-13xy+4y^2$.]
+\ans{%
+Firsts: $(3x)(x)$. \quad Lasts of $4y^2$, both negative (since $c>0$, $b<0$): \ $(-y)(-4y)$ or $(-2y)(-2y)$.\\[3pt]
+\trialtable{%
+  $(3x-4y)(x-y)$ & $-3xy-4xy=-7xy$\\
+  $(3x-2y)(x-2y)$ & $-6xy-2xy=-8xy$\\
+  $(3x-y)(x-4y)$ & $-12xy-xy=-13xy$ \ \checkmark\\
+}
+\[
+3x^2-13xy+4y^2=\mathbf{(3x-y)(x-4y)}
+\]}
+\say{Fully narrated. Deck slides 23--27 (garbled in the converted copies). Same as W10\_D2's Segment 11: the $y$ rides along with the numbers. Check: $3x^2-12xy-xy+4y^2$. Wrong answer: $(3x-1)(x-4)$ --- FOIL it and the $y$'s are gone.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor: \ $2x^2-7xy+3y^2$. \cuttable]\label{ex:twovar2}
+\ans{%
+$(2x-3y)(x-y)\to -2xy-3xy=-5xy$; \quad $(2x-y)(x-3y)\to -6xy-xy=-7xy$ \checkmark. \qquad $\mathbf{(2x-y)(x-3y)}$.}
+\say{From the room, two minutes (not in the deck).}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Factoring by Grouping: the $ac$ Method \pnote{never cut}}{11 min}
+
+\begin{defbox}{Factoring $ax^2+bx+c$ by Grouping}
+\textbf{1.} \ Multiply the leading coefficient and the constant: \ $ac$.\\[3pt]
+\textbf{2.} \ Find two integers whose \textbf{product is $ac$} and whose \textbf{sum is $b$}.\\[3pt]
+\textbf{3.} \ \textbf{Rewrite the middle term} $bx$ as a sum, using those two integers.\\[3pt]
+\textbf{4.} \ \textbf{Factor by grouping.} \ (If the third term is negative, factor a negative out of the second group.)
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slide 29, plus last class's rule in parentheses.}
+
+\begin{talkbox}{Last Class's Search, With $ac$ in Place of $c$}
+``Step 2 is exactly W10\_D2's search --- multiply to something, add
+to $b$ --- except the something is $ac$ instead of $c$. Then instead
+of writing the answer down, you split the middle term into two pieces
+and finish with 6.1's grouping. No guessing: if no pair works, the
+trinomial is prime.'' Point back at Example~\ref{ex:first}:
+$2x^2+7x+3$ has $ac=6$, and $6+1=7$ --- the $6x+x$ we circled.
+\end{talkbox}
+
+\begin{example}[Factor by grouping: \ $3x^2-x-10$.]
+\ans{%
+$ac=3(-10)=-30$. \ Product $-30$, sum $-1$:\qquad
+\pairtable{factors of $-30$}{%
+  $-30,\ 1$ & $-29$\\
+  $-15,\ 2$ & $-13$\\
+  $-10,\ 3$ & $-7$\\
+  $-6,\ 5$ & $-1$ \ \checkmark\\
+}
+\[
+\begin{aligned}
+3x^2-x-10&=3x^2+5x-6x-10 &&\text{split the middle term}\\
+&=x(3x+5)-2(3x+5) &&\text{GCF of each group; $-2$, not $2$}\\
+&=\mathbf{(3x+5)(x-2)} &&\text{common binomial}
+\end{aligned}
+\]
+Check: \ $3x^2-6x+5x-10=3x^2-x-10$.}
+\say{Fully narrated. Deck slides 34--35 (garbled in the converted copies). Say the step name on every line, pointing at the box. Then ask: what if we had written $-6x+5x$ instead? Do it: $3x(x-2)+5(x-2)=(x-2)(3x+5)$. Same answer --- the order of the split does not matter.}
+\end{example}
+
+\begin{example}[Factor by grouping: \ $8x^2-10x+3$.]
+\ans{%
+$ac=24$; product $24$, sum $-10$: \ $-4$ and $-6$.
+\[
+8x^2-4x-6x+3=4x(2x-1)-3(2x-1)=\mathbf{(2x-1)(4x-3)}
+\]}
+\say{Half speed. Deck slides 36--37. The trap is the second group, $-6x+3$: factor out $-3$, not $3$, so the parentheses match --- last class's Example 379. Wrong answer: $4x(2x-1)-3(2x+1)$; multiply back and the constant is $-3$, not $+3$.}
+\end{example}
+
+\begin{example}[Factor by grouping: \ $5x^2+14xy-3y^2$.]
+\ans{%
+$ac=5(-3)=-15$; product $-15$, sum $14$: \ $15$ and $-1$.
+\[
+5x^2+15xy-xy-3y^2=5x(x+3y)-y(x+3y)=\mathbf{(x+3y)(5x-y)}
+\]}
+\say{From the room (not in the deck). Callback to W10\_D2's Example 380(b), if you taught it: there we were \emph{handed} $5x^2-xy+15xy-3y^2$ and told not to combine the middle. Now you know where those four terms came from. Watch the $-y(x+3y)$: the lost 1 lives here --- the term is $-xy$, so what comes out is $-y$, and $x+3y$ is what is left.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor by grouping: \ $x^2+x-12$. \cuttable]\label{ex:aone}
+\ans{%
+$ac=1(-12)=-12$; sum $1$: \ $4$ and $-3$. \quad
+$x^2+4x-3x-12=x(x+4)-3(x+4)=\mathbf{(x+4)(x-3)}$.}
+\say{From the room, two minutes. Deck slides 30--32 --- this is the deck's only fully worked grouping example, and its leading coefficient is 1. Students ask why. Answer: when $a=1$, $ac=c$, so Step 2 \emph{is} W10\_D2's search, and grouping is one extra step you could skip. The method works for every $a$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. GCF First, Then the Trinomial \pnote{never cut}}{8 min}
+
+\begin{talkbox}{The Box's First Line, Used}
+Point at the ``First'' line of the trial-and-error box. ``\textbf{Always
+look for a GCF first.} Two reasons. The numbers get smaller, so
+there is less to try. And sometimes what is left has leading
+coefficient 1, and you are back in last class.'' Deck slide 33,
+point 1.
+\end{talkbox}
+
+\begin{example}[Factor completely: \ $10y^5-17y^4+3y^3$.]
+\ans{%
+\[
+\begin{aligned}
+10y^5-17y^4+3y^3&=y^3(10y^2-17y+3) &&\text{GCF first}\\
+&=y^3(10y^2-15y-2y+3) &&ac=30:\ -15,\,-2\\
+&=y^3\bigl[5y(2y-3)-1(2y-3)\bigr]\\
+&=\mathbf{y^3(5y-1)(2y-3)}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 14--16, which do it by trial and error (four rows; the winner is $(5y-1)(2y-3)$ at $-17y$). Grouping is shown here to give both methods one problem in common. The $-1(2y-3)$ is the lost 1 again --- last class's Example 371. Do not lose the $y^3$; it is part of the answer.}
+\end{example}
+
+\begin{example}[Factor completely: \ $4y^3+12y^2-72y$.]
+\ans{%
+\[
+4y^3+12y^2-72y=4y(y^2+3y-18)=\mathbf{4y(y+6)(y-3)}\qquad\text{product $-18$, sum $3$: \ $6$ and $-3$}
+\]}
+\say{Half speed. Deck slide 10. After the GCF comes out, the leading coefficient is 1: this is a W10\_D2 problem in disguise.}
+\end{example}
+
+\begin{example}[Factor completely: \ $5y^4+13y^3+6y^2$.]
+\ans{%
+\[
+5y^4+13y^3+6y^2=y^2(5y^2+13y+6)=\mathbf{y^2(5y+3)(y+2)}
+\]}
+\say{From the room. Deck slides 38--39 (garbled in the converted copies). By grouping: $ac=30$, so $10$ and $3$: $5y(y+2)+3(y+2)$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $-2x^2-5x+12$. \cuttable]\label{ex:neglead}
+\ans{%
+\[
+-2x^2-5x+12=-1(2x^2+5x-12)=\mathbf{-(2x-3)(x+4)}
+\]}
+\say{From the room, two minutes (not in the deck). W10\_D2's Segment 4: negative leading coefficient, so pull out $-1$ and flip every sign. Check: $(2x-3)(x+4)=2x^2+5x-12$. Wrong answer: $-(2x+3)(x-4)$, which is $-(2x^2-5x-12)$ --- one flip too many.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Pair Practice --- 6.3 \pnote{never cut the first half}}{8 min}
+
+\say{Pairs, about five minutes of work, then one problem on the board. Let each pair choose trial and error or grouping. Walk the room and look for exactly two things: swapped signs, and a grouping that stops at a sum of two products. None of these four is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Factor: $3x^2+7x+2$.\\
+        \ans{$(3x+2)(x+1)\to 5x$; \ $(3x+1)(x+2)\to 6x+x=7x$. \ $\mathbf{(3x+1)(x+2)}$.}
+  \item Factor: $4x^2-4x-15$.\\
+        \ans{$ac=-60$; product $-60$, sum $-4$: $-10$ and $6$. \ $4x^2-10x+6x-15=2x(2x-5)+3(2x-5)=\mathbf{(2x-5)(2x+3)}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Factor completely: $6x^3+15x^2-9x$. \cuttable\\
+        \ans{$3x(2x^2+5x-3)=\mathbf{3x(2x-1)(x+3)}$.}
+  \item Factor: $6x^2-7xy-3y^2$. \cuttable\\
+        \ans{$ac=-18$; sum $-7$: $-9$ and $2$. \ $3x(2x-3y)+y(2x-3y)=\mathbf{(2x-3y)(3x+y)}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board -- it has the best wrong answers: $(2x+5)(2x-3)$ (swapped signs; FOIL gives $+4x$), $(4x-5)(x+3)$ (right Firsts and Lasts, wrong places; gives $+7x$), $2x(2x-5)+3(2x-5)$ (stopped early --- a sum, not a product; W10\_D2's Example 364(c)), and $(2x-5)(2x-3)$ (forgot $c$ is negative). Ask the room to match each to its slip.}
+
+%=====================================================================
+\begin{center}\large\bfseries Break --- 10 Minutes\end{center}
+\vspace{-2pt}\hrule
+\say{Leave the trial-and-error box up through the break; its first line (GCF first) is used again in Segments 10 and 13.}
+%=====================================================================
+
+%=====================================================================
+\needspace{14\baselineskip}
+\begin{center}\large\bfseries Part II --- Section 6.4: Factoring Special Forms (54 Minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{8. Special Products Run Backward \pnote{never cut}}{4 min}
+
+\begin{talkbox}{The Sentence, Second Time --- Now It Is Section 5.3}
+Write $(x+5)(x-5)=x^2-25$ and $(x+5)^2=x^2+10x+25$. ``You
+multiplied these in 5.3 with formulas, not FOIL. \textbf{Factoring
+is multiplying run backward} --- so if you can recognize the
+\emph{answer} of a special product, you can write down its factors
+without trying anything.'' Deck slides 5--6 and 26--27 make the same
+point with arrows.
+\end{talkbox}
+
+\begin{example}[Which are perfect squares? Which are perfect cubes? \ (a) $49x^2$ \quad (b) $8x^3$ \quad (c) $64x^6$ \quad (d) $9y^5$ \quad (e) $27y^9$]
+\ans{%
+(a) square: $(7x)^2$. \quad
+(b) cube: $(2x)^3$. \quad
+(c) \textbf{both}: $(8x^3)^2$ and $(4x^2)^3$. \quad
+(d) neither: odd exponent, and 9 is not a cube. \quad
+(e) cube: $(3y^3)^3$.\\[3pt]
+Squares: $1,4,9,16,25,36,49,64,81,100,121,144$; \ even exponents. \quad Cubes: $1,8,27,64,125,216,1000$; \ exponents divisible by 3.}
+\say{From the room (not in the deck), two minutes. Write the two lists of numbers in a corner of the board and leave them. To take the square root of $x^{10}$, halve the exponent; for a cube root, divide it by 3.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{9. The Difference of Two Squares \pnote{never cut}}{9 min}
+
+\begin{defbox}{Factoring Special Forms}
+\textbf{Difference of two squares:} \ $A^2-B^2=(A+B)(A-B)$. \qquad A \textbf{sum} of two squares $A^2+B^2$ is \textbf{prime}.\\[5pt]
+\textbf{Perfect square trinomials:} \ $A^2+2AB+B^2=(A+B)^2$, \qquad $A^2-2AB+B^2=(A-B)^2$.\\[5pt]
+\textbf{Sum of two cubes:} \ $A^3+B^3=(A+B)(A^2-AB+B^2)$.\\
+\textbf{Difference of two cubes:} \ $A^3-B^3=(A-B)(A^2+AB+B^2)$.\\
+\hspace*{1.5em}The trinomial factor in a cube factorization does \textbf{not} factor further.\\[5pt]
+\textbf{Always:} GCF first; then check whether any factor factors again.
+\end{defbox}
+
+\say{Write only the difference-of-squares line now (deck slide 4). The perfect-square line goes up in Segment 11, the cubes lines in Segment 12, the ``Always'' line in Segment 10.}
+
+\begin{example}[Factor: \ $x^2-81$.]
+\ans{%
+\[
+x^2-81=x^2-9^2=\mathbf{(x+9)(x-9)}\qquad\text{Check: } x^2-9x+9x-81=x^2-81.
+\]}
+\say{Fully narrated. Deck slides 14--15 (garbled in the converted copies). Point at the check: the Outside and Inside cancel. ``There is a middle term --- it is $0x$. W10\_D2's way works too: two numbers that multiply to $-81$ and add to $0$. They are $9$ and $-9$. The formula is just faster.''}
+\end{example}
+
+\begin{example}[Factor: \ $36x^2-25$.]
+\ans{%
+\[
+36x^2-25=(6x)^2-5^2=\mathbf{(6x+5)(6x-5)}
+\]}
+\say{Half speed. Deck slides 16--17. Name $A$ and $B$ out loud before writing the answer: $A=6x$, $B=5$. Wrong answer: $(36x+25)(36x-25)$ --- $A$ is the thing being squared, not the square.}
+\end{example}
+
+\begin{example}[Factor: \ $25-4x^{10}$.]
+\ans{%
+\[
+25-4x^{10}=5^2-(2x^5)^2=\mathbf{(5+2x^5)(5-2x^5)}
+\]}
+\say{From the room. Deck slides 18--19. The number is first this time; $A=5$, $B=2x^5$. Watch for $2x^{10}$ inside the parentheses (did not halve the exponent) and for $(5-2x^5)^2$.}
+\end{example}
+
+\begin{talkbox}{A Sum of Squares Is Prime}
+Write $x^2+25$. ``Is this $(x+5)(x-5)$? Multiply it: $x^2-25$. Is it
+$(x+5)^2$? That has a $10x$. Last class's search: multiply to $+25$,
+add to $0$ --- two numbers with the same sign never add to 0. So
+$x^2+25$ is \textbf{prime}.'' The deck relies on this without ever
+saying it: slides 11--12 and 22--23 leave $x^2+1$ and $9x^2+4$
+alone.
+\end{talkbox}
+
+\youtry{Factor, or say it is prime: (a) $x^2+49$ \quad (b) $9x^2-4y^2$.
+        \ans{(a) \textbf{Prime}. \quad (b) $(3x)^2-(2y)^2=\mathbf{(3x+2y)(3x-2y)}$.}}
+
+\say{One minute. (a) is not in the deck; (b) is deck slides 5--6.}
+
+\begin{optional}
+\begin{example}[Factor: \ $25x^4-9y^6$. \cuttable]\label{ex:dos4}
+\ans{%
+\[
+25x^4-9y^6=(5x^2)^2-(3y^3)^2=\mathbf{(5x^2+3y^3)(5x^2-3y^3)}
+\]}
+\say{From the room, two minutes. Deck slide 9. Halve every exponent.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{10. Factoring Completely \pnote{never cut}}{8 min}
+
+\say{Write the ``Always'' line of the special-forms box now. Point at the trial-and-error box's first line while you do.}
+
+\begin{example}[Factor completely: \ $18x^3-2x$.]
+\ans{%
+\[
+\begin{aligned}
+18x^3-2x&=2x(9x^2-1) &&\text{GCF first}\\
+&=2x\bigl[(3x)^2-1^2\bigr]\\
+&=\mathbf{2x(3x+1)(3x-1)} &&\text{difference of squares}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 20--21. Third-place wrong answer of the day: $2x(9x^2-1)$, stopped early. Also watch the GCF step: $2x$ leaves $-1$, not $0$ --- the lost 1, for the third class in a row. And $18x^3-2x$ is not itself a difference of squares; 18 is not a perfect square. The GCF is what makes it one.}
+\end{example}
+
+\begin{example}[Factor completely: \ $81x^4-16$.]
+\ans{%
+\[
+\begin{aligned}
+81x^4-16&=(9x^2)^2-4^2=(9x^2+4)(9x^2-4)\\
+&=\mathbf{(9x^2+4)(3x+2)(3x-2)} &&\text{$9x^2-4$ factors again; $9x^2+4$ is prime}
+\end{aligned}
+\]}
+\say{Half speed. Deck slides 22--23 (and the same shape as $x^4-1$ on slides 11--12). Two factors look alike; only the minus one factors. Point back at the sum-of-squares talkbox.}
+\end{example}
+
+\begin{example}[Factor completely: \ $3x^2-75$.]
+\ans{%
+\[
+3x^2-75=3(x^2-25)=\mathbf{3(x+5)(x-5)}
+\]}
+\say{From the room. Deck slides 7--8. Someone will write $(3x+15)(x-5)$: it multiplies out correctly, but $3x+15$ has a common factor of 3. Same lesson as W10\_D2's last segment.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $x^3+3x^2-9x-27$. \cuttable]\label{ex:groupdos}
+\ans{%
+\[
+\begin{aligned}
+x^3+3x^2-9x-27&=x^2(x+3)-9(x+3) &&\text{grouping}\\
+&=(x+3)(x^2-9)\\
+&=(x+3)(x+3)(x-3)=\mathbf{(x+3)^2(x-3)}
+\end{aligned}
+\]}
+\say{From the room, three minutes. Deck slide 13, which stops at $(x+3)(x+3)(x-3)$; the exponent form is the same answer. 6.1 and 6.4 in one problem --- and the place where students stop at $(x+3)(x^2-9)$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{11. Perfect Square Trinomials \pnote{never cut}}{8 min}
+
+\say{Write the perfect-square line of the special-forms box now (deck slide 25).}
+
+\begin{talkbox}{Three Checks Before You Use the Formula}
+``First term a perfect square? Last term a perfect square --- and
+\emph{positive}? Middle term exactly $2$ times $A$ times $B$? All
+three yes: the answer is $(A\pm B)^2$, with the sign of the middle
+term. Any no: it is not a perfect square trinomial, so use
+Segment 2, 3 or 5.''
+\end{talkbox}
+
+\begin{example}[Factor: \ $x^2+14x+49$.]
+\ans{%
+\[
+x^2+14x+49=x^2+2\cdot x\cdot 7+7^2=\mathbf{(x+7)^2}
+\]}
+\say{Fully narrated. Deck slides 29--30. Run the three checks out loud: $x^2$ yes, $49=7^2$ yes, $2\cdot x\cdot 7=14x$ yes. Then the W10\_D2 cross-check: $7\cdot 7=49$, $7+7=14$. Wrong answer: $(x+7)(x-7)$; and in the other direction, $(x+7)^2=x^2+49$, the 5.3 slip.}
+\end{example}
+
+\begin{example}[Factor: \ $16x^2-56x+49$.]
+\ans{%
+\[
+16x^2-56x+49=(4x)^2-2\cdot 4x\cdot 7+7^2=\mathbf{(4x-7)^2}
+\]}
+\say{Half speed. Deck slides 31--32. Middle check: $2\cdot 4x\cdot 7=56x$, and its sign is minus, so $(A-B)^2$.}
+\end{example}
+
+\begin{example}[Factor: \ $4x^2+12xy+9y^2$.]
+\ans{%
+$(2x)^2+2\cdot 2x\cdot 3y+(3y)^2=\mathbf{(2x+3y)^2}$.}
+\say{From the room. Deck slides 33--34.}
+\end{example}
+
+\begin{example}[Is it a perfect square trinomial? Factor it either way. \ (a) $x^2+10x+16$ \quad (b) $9x^2-12x+4$ \quad (c) $x^2+6x-9$.]
+\ans{%
+(a) No: $16=4^2$, but $2\cdot x\cdot 4=8x\ne 10x$. \ Product 16, sum 10: \ $\mathbf{(x+2)(x+8)}$.\\[3pt]
+(b) Yes: $(3x)^2-2\cdot 3x\cdot 2+2^2=\mathbf{(3x-2)^2}$.\\[3pt]
+(c) No: $-9$ is not a square. \ Product $-9$, sum 6: $9,-1$ (8); $-9,1$ ($-8$); $3,-3$ (0). \ \textbf{Prime}.}
+\say{From the room (not in the deck). Ninety seconds. The point of (a) and (c): a perfect square on the ends is not enough.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor: \ $16x^2-40xy+25y^2$. \cuttable]\label{ex:pstslide}
+\ans{%
+\[
+16x^2-40xy+25y^2=(4x)^2-2\cdot 4x\cdot 5y+(5y)^2=\mathbf{(4x-5y)^2}
+\]}
+\say{From the room, two minutes. Deck slide 28, which writes $25y^2=(-5y)^2$ and ``twice the product of $4x$ and $-5y$,'' then uses $A^2-2AB+B^2$ with $B=5y$. Either choice of $B$ works --- with $B=-5y$ it is $(A+B)^2=(4x+(-5y))^2$ --- but pick one. Take $B$ positive and let the formula carry the sign.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{12. The Sum and Difference of Two Cubes \pnote{never cut}}{11 min}
+
+\say{Write both cubes lines of the special-forms box now, and the ``does not factor further'' line (deck slide 36).}
+
+\begin{talkbox}{Same, Opposite, Always Positive}
+Point at the signs in each formula. ``The binomial has the
+\textbf{same} sign as the original. The middle of the trinomial has
+the \textbf{opposite} sign. The last term is \textbf{always
+positive}.'' Deck slide 36 labels the first two ``Same Signs'' and
+``Opposite Signs.'' And the middle term is $AB$ --- \emph{not}
+$2AB$. That is why the trinomial is not a perfect square and does
+not factor.
+\end{talkbox}
+
+\begin{example}[Multiply $(x+2)(x^2-2x+4)$.]
+\ans{%
+\[
+x^3-2x^2+4x+2x^2-4x+8=\mathbf{x^3+8}
+\]}
+\say{Fully narrated, one minute. Deck slide 37 factors $x^3+8$; multiplying it first is not in the deck. Strike out the pairs that cancel. ``This is why the formula looks so odd: it is built so that everything in the middle cancels. And it is how you check every answer in this segment.''}
+\end{example}
+
+\begin{example}[Factor: \ $x^3+27$.]
+\ans{%
+\[
+x^3+27=x^3+3^3=(x+3)(x^2-x\cdot 3+3^2)=\mathbf{(x+3)(x^2-3x+9)}
+\]}
+\say{Fully narrated. Deck slides 40--41 (garbled in the converted copies). $A=x$, $B=3$, then fill in the formula slot by slot. Wrong answers: $(x+3)^3$; $(x+3)(x^2+3x+9)$ (the opposite sign); $(x+3)(x^2-6x+9)$ (used $2AB$).}
+\end{example}
+
+\begin{example}[Factor: \ $1-y^3$.]
+\ans{%
+\[
+1-y^3=1^3-y^3=(1-y)(1^2+1\cdot y+y^2)=\mathbf{(1-y)(1+y+y^2)}
+\]}
+\say{Half speed. Deck slides 42--43. A difference, so minus in the binomial, plus in the middle. 1 is a perfect cube --- students skip right past it. (Deck slide 38 works $8y^3-27=(2y-3)(4y^2+6y+9)$ the same way.)}
+\end{example}
+
+\begin{example}[Factor: \ $125x^3+8$.]
+\ans{%
+\[
+125x^3+8=(5x)^3+2^3=(5x+2)\bigl[(5x)^2-(5x)(2)+2^2\bigr]=\mathbf{(5x+2)(25x^2-10x+4)}
+\]}
+\say{From the room. Deck slides 44--45. The slip: $5x^2$ in place of $(5x)^2=25x^2$. Write the brackets with $A$ and $B$ in parentheses first, then simplify.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor: \ $x^3y^3+64$. \cuttable]\label{ex:cubes4}
+\ans{%
+\[
+x^3y^3+64=(xy)^3+4^3=\mathbf{(xy+4)(x^2y^2-4xy+16)}
+\]}
+\say{From the room, two minutes. Deck slide 39. $A=xy$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{13. Pair Practice --- 6.4 \pnote{never cut the first half}}{9 min}
+
+\say{Pairs again, same routine: six minutes of work, then one on the board. This time look for a GCF that was never pulled out in (b), and for the wrong middle sign in (c). None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Factor: $49x^2-16$.\\
+        \ans{$(7x)^2-4^2=\mathbf{(7x+4)(7x-4)}$.}
+  \item Factor completely: $2x^3-50x$.\\
+        \ans{$2x(x^2-25)=\mathbf{2x(x+5)(x-5)}$.}
+  \item Factor: $x^3-64$.\\
+        \ans{$x^3-4^3=\mathbf{(x-4)(x^2+4x+16)}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Factor: $9x^2+30x+25$. \cuttable\\
+        \ans{$(3x)^2+2\cdot 3x\cdot 5+5^2=\mathbf{(3x+5)^2}$.}
+  \item Factor completely: $x^4-81$. \cuttable\\
+        \ans{$(x^2+9)(x^2-9)=\mathbf{(x^2+9)(x+3)(x-3)}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board -- it has the best wrong answers: $(x-4)^3$ (cubed the binomial), $(x-4)(x^2-4x+16)$ (wrong middle sign), $(x-4)(x^2+8x+16)$ (used $2AB$), and $(x-4)(x+4)$ (treated it as a difference of squares). Ask the room to match each to its slip, then multiply the right answer back to $x^3-64$. If time allows, also (b): $2x(x^2-25)$ is the stopped-early answer.}
+
+%---------------------------------------------------------------
+\segment{14. Close, and Homework}{5 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{Factoring is multiplying run backward} --- and every answer
+is checked by multiplying it forward. \; \textbf{To factor
+$ax^2+bx+c$}, pull out the GCF, then either try Firsts and Lasts
+until Outside $+$ Inside is $bx$ (right size, wrong sign: swap the
+signs), or find two numbers that multiply to $ac$ and add to $b$ and
+group. \; \textbf{Special forms}: $A^2-B^2$, $A^2\pm 2AB+B^2$, and
+$A^3\pm B^3$ each have a formula; $A^2+B^2$ is prime, and so is the
+trinomial in a cube factorization.
+\end{talkbox}
+
+\say{Say those three while pointing at the trial-and-error box and the special-forms box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``6.3 and 6.4, due \underline{\hspace{5em}}. Same rule as last time: check every factorization by multiplying it back, and write the check.'' (Fill in the due date from your calendar.)}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start 6.5.}
+
+\end{document}

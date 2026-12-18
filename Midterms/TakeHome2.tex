@@ -1,0 +1,294 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra (Blitzer)
+%  MIDTERM 2 RETAKE (TAKE-HOME) : Chapters 5-8              (110 pts)
+%
+%  * Same six pages, same skills, same point values as Midterm 2.
+%  * The former extra credit now counts toward the score. Problems
+%    total 100 + 12 = 112 points; the exam is scored out of 110 on
+%    purpose (graded by points lost).
+%  * Several problems change STRUCTURE, not just numbers, so a graded
+%    original can't be followed line by line:
+%        1     answer is a binomial of degree 4 (not a trinomial)
+%        4     last term divides to 1, not 0
+%        5(b)  GCF must be factored out first
+%        6(a)  must distribute before setting the equation to zero
+%        7     relationship stated from the LENGTH, not the width
+%        8     everything in the numerator cancels: answer has a 1 on top
+%        9     NO SOLUTION (the only candidate is an excluded value)
+%        10(a) leftover radical; (b) coefficient and subtraction
+%        11    radical must be isolated before squaring
+%        15    true/false answers moved
+%  * Coverage unchanged: 5.1-5.5, 5.7, 6.1-6.2, 6.6, 7.1-7.2, 7.6,
+%    8.2-8.3, 8.5; challenge problems add sci. notation (5.7), 6.4, 8.4.
+%
+%  CONTENTS                                                     pts
+%   Page 1   1  Subtract polynomials; classify (5.1)             10
+%            2  Multiply: FOIL, square of a binomial             10
+%   Page 2   3  Exponent rules, negative exponents               10
+%            4  Polynomial divided by a monomial (5.5)            7
+%   Page 3   5  Factoring (6.1-6.2)                              12
+%   Page 4   6  Solving by factoring (6.6)                       12
+%            7  Rectangle area problem (6.6)                     10
+%   Page 5   8  Rational expressions: domain, multiply            8
+%            9  Rational equation (7.6)                           6
+%   Page 6  10  Radicals (8.2-8.3)                                8
+%           11  Radical equation (8.5)                            7
+%           -- Challenge Problems (counted in the 110) --
+%           12  Scientific notation (5.7)                         2
+%           13  Difference of cubes (6.4)                         3
+%           14  Rationalize with a conjugate (8.4)                3
+%           15  True/false x4                                     4
+%
+%  THE TOGGLE
+%      \keyfalse  -> student copy (default)
+%      \keytrue   -> same six pages with answers in dark red
+%=====================================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\usepackage{newtxtext,newtxmath}}
+  {\usepackage{mathptmx}}
+
+\usepackage[letterpaper,top=0.75in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+
+%---------------------------- toggle ---------------------------------
+\newif\ifkey
+\keytrue       % <-- \keytrue prints the answer key
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- exam date ------------------------------
+\newcommand{\examdate}{Fall 2026}
+\newcommand{\examtime}{120 minutes}   % <-- time printed in the footer
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
+\chead{\ifnum\value{page}=1 \footnotesize\textbf{Calculator:}\ Scientific \ / \ Graphing \ / \ No\fi}
+\rhead{\footnotesize Page \thepage\ of 6}
+\lfoot{\footnotesize \textbf{\examdate}}
+\cfoot{\ifnum\value{page}=1 \footnotesize\textbf{Time Allowed:}\ \examtime\fi}
+\rfoot{\footnotesize Chapters 5--8}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+
+%---------------------------- commands -------------------------------
+\newcounter{prob}
+\newcommand{\prob}[2][10]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 \ifnum#1=1 pt\else pts\fi)}\par\nobreak}
+
+\newcommand{\sub}[3]{%
+  \par\vspace{3pt}\noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2\hfill(#3 pts)\par\nobreak}
+
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+\newcommand{\key}[1]{%
+  \ifkey
+    \par\nointerlineskip
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+    \nointerlineskip
+  \else
+    \par\nointerlineskip\vbox to 0pt{}\nointerlineskip
+  \fi}
+
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\smash{\color{solred}#2}\else\rule{#1}{0.4pt}\fi}}
+
+\newcommand{\choice}[1]{#1}
+\newcommand{\choicek}[1]{\ifkey\smash{\fcolorbox{solred}{white}{\textcolor{solred}{#1}}}\else #1\fi}
+
+\newcommand{\ynbox}[2]{%
+  \makebox[0.6in][c]{%
+    \ifkey\ifnum#1=1
+      \smash{\fcolorbox{solred}{white}{\textcolor{solred}{#2}}}%
+    \else #2\fi
+    \else #2\fi}}
+\newcommand{\truefalse}[1]{%
+  \def\tfarg{#1}\def\tftrue{true}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
+    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
+  \ignorespaces}
+
+\newcommand{\ki}{\hspace*{3.0em}}
+
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Midterm 2 Retake}\\[3pt]
+\end{center}
+
+\vspace{4pt}
+\noindent
+\textbf{Name:} \rule{2.6in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
+\textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/112}
+
+\vspace{6pt}
+{\small Show all work. Give exact answers in completely simplified form:
+no negative or zero exponents, every expression factored and reduced,
+every radical simplified. Word-problem answers need units. \textbf{Every problem and every lettered part is graded all-or-nothing: no partial credit.}}
+
+%=========================  PAGE 1  ==================================
+
+\prob[10]{Subtract the polynomials.}
+\sub{a}{$(5x^4-3x^2+4x-6)-(x^4-3x^2+4x+2)$}{7}
+\key{\ki Change every sign in the second: $5x^4-3x^2+4x-6-x^4+3x^2-4x-2=\mathbf{4x^4-8}$}
+\work{2.02}
+\hspace*{3.0em}Answer: \blk[1.6in]{$4x^4-8$}
+\sub{b}{Your answer to part (a) is a: \quad circle one \qquad and its degree is \blk[0.5in]{4}}{3}
+\vspace{5pt}
+\hspace*{3.0em}\choice{monomial} \qquad \choicek{binomial} \qquad \choice{trinomial} \qquad \choice{none of these}
+\vspace{4pt}
+
+\prob[10]{Multiply. Simplify completely.}
+\sub{a}{$(4x-3)(3x+5)$}{5}
+\key{\ki F $12x^2$, O $20x$, I $-9x$, L $-15$: \ $\mathbf{12x^2+11x-15}$}
+\work{2.00}
+\sub{b}{$(3x-5)^2$}{5}
+\key{\ki $(3x)^2-2(3x)(5)+5^2=\mathbf{9x^2-30x+25}$ \; (three terms, not $9x^2+25$)}
+\work{2.00}
+
+\newpage
+%=========================  PAGE 2  ==================================
+
+\prob[10]{Simplify. Write your answers with positive exponents only.}
+\sub{a}{$\dfrac{20x^5y^3}{-4x^2y^7}$}{5}
+\key{\ki $-5x^{5-2}y^{3-7}=-5x^3y^{-4}=\mathbf{-\dfrac{5x^3}{y^4}}$}
+\work{2.00}
+\sub{b}{$\dfrac{x^{-3}y^{2}}{x^{5}y^{-4}}$}{5}
+\key{\ki $x^{-3-5}y^{2-(-4)}=x^{-8}y^{6}=\mathbf{\dfrac{y^6}{x^8}}$}
+\work{2.00}
+
+\prob[7]{Divide: \quad $\dfrac{16x^6-24x^4+8x^2}{8x^2}$}
+\key{\ki Divide each term: $\dfrac{16x^6}{8x^2}-\dfrac{24x^4}{8x^2}+\dfrac{8x^2}{8x^2}=\mathbf{2x^4-3x^2+1}$ \; (the last term is 1, not 0)}
+\work{2.20}
+
+\newpage
+%=========================  PAGE 3  ==================================
+
+\prob[12]{Factor completely.}
+\sub{a}{$20x^5+35x^2$}{5}
+\key{\ki GCF $5x^2$: \ $\mathbf{5x^2(4x^3+7)}$}
+\work{2.50}
+\sub{b}{$2x^2+4x-70$}{7}
+\key{\ki GCF first: $2(x^2+2x-35)$. Product $-35$, sum $2$: $7$ and $-5$. \ $\mathbf{2(x+7)(x-5)}$}
+\work{2.50}
+
+\newpage
+%=========================  PAGE 4  ==================================
+
+\prob[12]{Solve each equation by factoring.}
+\sub{a}{$x(x+9)=-14$}{7}
+\key{\ki Distribute, then zero first: $x^2+9x+14=0$, \ $(x+2)(x+7)=0$. \quad $\mathbf{\{-7,\,-2\}}$}
+\work{2.20}
+\sub{b}{$5x^2-20x=0$}{5}
+\key{\ki $5x(x-4)=0$. \quad $\mathbf{\{0,\,4\}}$ \; (dividing by $x$ loses the 0)}
+\work{2.00}
+
+\prob[10]{The width of a rectangular patio is 5 feet less than its length.
+Its area is 104 square feet. Draw and label a picture, write an equation,
+and solve it algebraically. Find the length and the width. Include units.}
+\key{\ki Length $L$, width $L-5$: \ $L(L-5)=104$, \ $L^2-5L-104=0$, \ $(L-13)(L+8)=0$; reject $-8$.\\[2pt]
+\ki \textit{The length is 13 feet and the width is 8 feet.} \quad Check: $13\cdot8=104$ \checkmark}
+\work{2.80}
+
+\newpage
+%=========================  PAGE 5  ==================================
+
+\prob[8]{Rational expressions. Both parts use this product:}
+\vspace{2pt}
+\[
+  \frac{x-2}{(x+4)(x-4)}\cdot\frac{x-4}{x-2}
+\]
+\sub{a}{Find the domain of the product.}{4}
+\hspace*{3.0em}{\small\textit{Hint: find the domain \emph{before} you simplify. Once a factor
+cancels, it is easy to forget it was ever in a denominator.}}
+\key{\ki Each denominator factor $\ne0$: $x\ne-4$, $x\ne4$, $x\ne2$. \
+\textbf{All real numbers except $\mathbf{-4}$, $\mathbf{4}$, and $\mathbf{2}$}}
+\work{2.10}
+\sub{b}{Multiply and simplify.}{4}
+\key{\ki Cancel $(x-2)$ and $(x-4)$; a 1 is left on top: \ $\mathbf{\dfrac{1}{x+4}}$ \; (not $0$, and not $x+4$)}
+\work{2.10}
+
+\prob[6]{Solve. If there is no solution, so state. \quad $\dfrac{x}{x-3}=\dfrac{3}{x-3}+2$}
+\key{\ki $x\ne3$. Multiply \textbf{every} term by $(x-3)$: \ $x=3+2(x-3)$, \ $x=2x-3$, \ $x=3$.\\[2pt]
+\ki But $3$ is excluded, so \textbf{no solution}.}
+\work{2.40}
+
+\newpage
+%=========================  PAGE 6  ==================================
+
+\prob[8]{Simplify. Assume all variables are nonnegative.}
+\noindent
+\begin{minipage}[t]{0.5\linewidth}
+\sub{a}{$\sqrt{6y^3}\cdot\sqrt{3y^2}$}{4}
+\key{\ki $\sqrt{18y^5}=\sqrt{9y^4\cdot2y}=\mathbf{3y^2\sqrt{2y}}$}
+\work{1.0}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\sub{b}{$2\sqrt{50}-\sqrt{18}$}{4}
+\key{\ki $2(5\sqrt2)-3\sqrt2=10\sqrt2-3\sqrt2=\mathbf{7\sqrt2}$}
+\work{1.5}
+\end{minipage}
+
+\prob[7]{Solve. Check your answer. \quad $\sqrt{3x+1}-2=3$}
+\key{\ki Isolate first: $\sqrt{3x+1}=5$. Square: $3x+1=25$, $3x=24$: \ $\mathbf{x=8}$. \ Check: $\sqrt{25}-2=3$ \checkmark}
+\work{1.75}
+
+\vspace{2pt}
+\begin{center}
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\large\bfseries Challenge Problems} \quad {\small(12 points, counted in the 112)}\\[-2pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+
+\prob[2]{Write $0.0000365$ in scientific notation.}
+\vspace{6pt}\hspace*{3.0em}\blk[1.4in]{$3.65\times10^{-5}$}
+\vspace{4pt}
+
+\prob[3]{Factor completely using the difference of cubes: \quad $x^3-64$}
+\key{\ki $A^3-B^3=(A-B)(A^2+AB+B^2)$: \ $\mathbf{(x-4)(x^2+4x+16)}$}
+\work{0.55}
+
+\prob[3]{Rationalize the denominator and simplify: \quad $\dfrac{6}{3-\sqrt7}$}
+\key{\ki $\dfrac{6(3+\sqrt7)}{9-7}=3(3+\sqrt7)=\mathbf{9+3\sqrt7}$}
+\work{1.3}
+
+\prob[4]{Circle \textbf{True} or \textbf{False}. \; \textit{Double-check the negatives!}}
+\vspace{2pt}
+\hspace*{1.2em}(a)\; $(x-4)^2=x^2-8x+16$ \truefalse{true}\par
+\vspace{3pt}
+\hspace*{1.2em}(b)\; $4^{-2}$ is a negative number. \truefalse{false}\par
+\vspace{3pt}
+\hspace*{1.2em}(c)\; $x^2-25$ is prime. \truefalse{false}\par
+\vspace{3pt}
+\hspace*{1.2em}(d)\; $\sqrt{9\cdot16}=\sqrt9\cdot\sqrt{16}$ \truefalse{true}\par
+% (a) middle term -2(x)(4) = -8x is there. TRUE.  (b) 4^-2 = 1/16. FALSE.
+% (c) x^2-25 = (x+5)(x-5). FALSE.  (d) sqrt(144) = 12 = 3*4. TRUE.
+
+\end{document}

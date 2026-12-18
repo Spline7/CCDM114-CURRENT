@@ -1,0 +1,797 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Week 9, Day 1 Board Notes : Sections 5.1 and 5.2
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%  Same switch as every prior file this semester. The CONTENT is
+%  identical either way -- same segments, same examples, same colors.
+%  Only the page size, margins and font size change.
+%
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX (\begin{talkbox}{Title} ... \end{talkbox}) --
+%                 a rule you SAY and point at, but do NOT write out.
+%
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, THIS FILE IS THE WHOLE TWO-HOUR PERIOD, not one block of it.
+%  There is no review or quiz outside this file today. The pacing plan
+%  still runs on MINUTES INTO CLASS (+0:00 to +2:00) rather than the
+%  wall clock, and it includes a 10-minute BREAK between the two
+%  sections. Budget: 120 minutes with everything, 87 minutes with
+%  every blue item cut. Take the break when Part I ends, not at a
+%  fixed time -- if you skip Segment 4, the break simply comes
+%  10 minutes sooner.
+%
+%  Second, TWO SECTIONS, ONE PER HALF, AND A NEW CHAPTER. Chapter 5
+%  starts today. Part I (before the break) is 5.1, adding and
+%  subtracting; Part II (after the break) is 5.2, multiplying. They
+%  are taught side by side on purpose: the mistake students make in
+%  each one is the other section's rule.
+%
+%  Third, ONE SENTENCE carries the whole day:
+%       ADDING KEEPS THE EXPONENT; MULTIPLYING ADDS THE EXPONENTS.
+%  4x^2 + 6x^2 = 10x^2, never 10x^4. x^2 * x^3 = x^5, never x^6.
+%  Almost every wrong answer today is one of those two swapped. Say it
+%  in Segment 2, say it again in Segment 6, and point at it after that.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 5 and 10). With
+%  two hours there is room for the room to work, and those ten minutes
+%  are where you find out whether the sentence stuck. Circulate, then
+%  put one problem on the board. The second half of each practice set
+%  is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit two things:
+%    - 5.2, slides 20-23: the example slides call it the "powers to
+%      products rule." Slides 18-19 name it correctly -- the
+%      PRODUCTS-TO-POWERS rule: a product raised to a power. Same
+%      rule, name backwards. Fix it out loud once.
+%    - 5.2 has only ONE example for multiplying two polynomials
+%      (slide 38, a binomial times a binomial). Segment 9 adds a
+%      binomial times a trinomial, its vertical form, and a You-try.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or below it. The worked answers in this
+%  file are all correct as written.
+%
+%  NARRATION BUDGET is unchanged: narrate the first example of a
+%  segment, half-speed the second, take the third from the room.
+%
+%  FOUR BOARD BOXES today: the vocabulary, the add/subtract rule, the
+%  three exponent rules, and the two multiplication rules. The
+%  exponent-rule box should stay up for all of Part II. Budget about
+%  6 minutes of writing.
+%
+%  EXAMPLE NUMBERING picks up at 275. That assumes W7_D2 ended at
+%  Example 274 (the gold alloy) and that NO numbered examples were
+%  written in between -- i.e. Week 8 was review, a test, or off. If
+%  you wrote examples in Week 8, set \setcounter{exnum} to whatever
+%  you actually last wrote.
+%
+%  No TikZ, same as every day this semester. The graphs today
+%  (Segment 4) are tables of values; sketch the curves by hand.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- change to \tablettrue for the Galaxy Tab A9+ layout
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+
+%---------------------------- toggles -------------------------------
+% These two are INDEPENDENT. All four combinations compile.
+%
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%                                     (fine on the tablet, NOT for the camera)
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS EVER DELETED FROM THE PAGE. When a toggle is off, the
+% affected material is typeset in WHITE. It still occupies exactly the
+% same space, so the layout, the page breaks and -- the point of the
+% exercise -- the blank room under each Example heading are identical
+% in every version.
+%
+% CAVEAT: white text is invisible but it is still TEXT. Anyone who
+% selects-all in the PDF, or feeds it to a screen reader, gets the
+% answers back. The 5.1/5.2 homework is graded, so do not post the
+% \solutionstrue version.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue              % <-- \patterfalse blanks the instructor notes:
+                        %     every \say line, every green talkbox, the
+                        %     "(optional)" tags, and the whole front
+                        %     matter (pacing plan, cut list, colors key)
+
+% Extra line spacing inside a BLANKED answer, so the gap is sized for
+% handwriting rather than for 11pt type. 1.0 = exactly the typeset
+% height. Has no effect when \solutionstrue.
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- day label -----------------------------
+\newcommand{\daycode}{W9\_D1}            % <-- header
+\newcommand{\daytitle}{Week 9, Day 1:}   % <-- title line
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{\daycode}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Sections 5.1--5.2}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% Instructor patter. Hidden (white) but still spaced when \patterfalse.
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+% Short instructor aside inside a segment heading ("never cut" etc.).
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+% Worked answer. \solutionsfalse does NOT delete it -- it recolors it
+% white and opens the leading, leaving a correctly-sized blank.
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{274}         % <-- W7_D2 ended at Ex 274; none in Week 8
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries \daytitle} Polynomials, Added and Multiplied\\[3pt]
+  {\small Section 5.1 -- Adding and Subtracting Polynomials \;$\cdot$\; Section 5.2 -- Multiplying Polynomials}\\[3pt]
+  {\small\itshape Whole period: \textbf{120 min} with all optional content and a 10-minute break, \textbf{87 min} with every blue item cut.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing plan, colors key, cut list ----
+\ifpatter
+%
+\begin{defbox}{Pacing plan --- minutes into class, not the wall clock}
+\begin{tabular}{@{}rl@{}}
+\textbf{+0:00--0:08} & Vocabulary: terms, degree, standard form (Segment 1)\\
+\textbf{+0:08--0:18} & Adding polynomials (Segment 2)\\
+\textbf{+0:18--0:32} & Subtracting polynomials (Segment 3)\\
+\textbf{+0:32--0:42} & \textcolor{optblue}{Graphing degree-2 equations (Segment 4) --- optional}\\
+\textbf{+0:42--0:52} & Pair practice, 5.1 (Segment 5)\\
+\textbf{+0:52--1:02} & \textbf{BREAK}\\
+\textbf{+1:02--1:16} & The three exponent rules (Segment 6)\\
+\textbf{+1:16--1:23} & Multiplying monomials (Segment 7)\\
+\textbf{+1:23--1:30} & A monomial times a polynomial (Segment 8)\\
+\textbf{+1:30--1:45} & A polynomial times a polynomial (Segment 9)\\
+\textbf{+1:45--1:55} & Pair practice, 5.2 (Segment 10)\\
+\textbf{+1:55--2:00} & Close (Segment 11)\\
+\end{tabular}\\[4pt]
+\textbf{Hard checkpoints.} At \textbf{+0:32}, decide on Segment 4: if
+you are behind, skip it and go straight to practice --- everything
+after it moves 10 minutes earlier. \textbf{Do not shorten the break
+to catch up}; cut blue items instead. Part II must start by
+\textbf{+1:02}; never cut Segment 6 --- everything after it depends
+on that box. At \textbf{+1:30} you must be starting Segment 9; never
+cut, and the rest of Chapter 5 builds on it. If you are running
+long, cut the blue items in the order below until you fit.\\[4pt]
+\textbf{If you finish early,} give the minutes back as more pair
+practice from the homework; do not start 5.3.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in this file.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} Four today: vocabulary, add/subtract, the exponent rules, the multiplication rules.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.
+\end{defbox}
+
+\begin{talkbox}{What today actually is, in three sentences}
+Chapter 4 is finished; Chapter 5 is about \textbf{polynomials}, and
+today covers the first three operations on them: add, subtract,
+multiply. Each one is a single rule you have already used on
+numbers, applied to terms.\\[4pt]
+The single idea that makes it work: \textbf{adding keeps the
+exponent; multiplying adds the exponents.} $4x^2+6x^2=10x^2$, because
+you are counting how many $x^2$'s you have. $x^2\cdot x^3=x^5$,
+because you are counting how many $x$'s are multiplied together.\\[4pt]
+\textbf{Nothing here is new arithmetic.} Combining like terms,
+distributing, and signs. The skill is knowing which of the two rules
+you are in.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Segment 4} entirely} (10 min) --- graphing $y=x^2-1$ and $y=4-x^2$ from tables. Nothing later today uses it.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:vertmult}}} in Segment 9 (3 min) --- multiplying in vertical format.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:columns}}} in Segment 3 (3 min) --- subtracting in columns, with the missing $y^2$ term.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:vertical}}} in Segment 2 (2 min) --- the same addition, written vertically.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:negpower}}} in Segment 6 (2 min) --- $[(-5)^7]^3$, the power rule with a negative base.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:twovar}}} in Segment 7 (3 min) --- a two-variable monomial product.
+  \item \textcolor{optblue}{\textbf{Practice (c)--(d)}} in Segment 5 (5 min).
+  \item \textcolor{optblue}{\textbf{Practice (d)--(e)}} in Segment 10 (5 min).
+\end{enumerate}
+That is 33 minutes of slack: all eight cut, the class is 87 minutes.
+\textbf{Never cut} Segments 1--3 (5.1's vocabulary, adding,
+subtracting), Segments 6--9 (5.2's exponent rules and the three
+kinds of product), the first half of either practice set, or the
+break. Practice goes last on this list on purpose: in a two-hour
+class it is worth more than any single extra example.
+\end{defbox}
+
+\say{Opening line: ``New chapter. A polynomial is just a bunch of terms added together, and today we learn to add and subtract them before the break, and multiply them after. There is one sentence that keeps all three straight, and I am going to say it until you are sick of it: adding keeps the exponent, multiplying adds the exponents.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 5.1: adding and subtracting (52 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. The vocabulary of polynomials \pnote{never cut}}{8 min}
+
+\begin{defbox}{Polynomials}
+A \textbf{polynomial} is a single term, or a sum of terms, containing variables with \textbf{whole-number exponents}.\\[4pt]
+\textbf{Standard form:} terms written in \textbf{descending powers} of the variable, e.g.\ $5x^3-7x^2+2x-8$.\\[4pt]
+\textbf{Degree of a term} $ax^n$ ($a\neq 0$) is $n$. A nonzero constant has degree $0$; the constant $0$ has no degree.\\[2pt]
+\hspace*{1.5em}$5x^3-7x^2+2x-8$: \; degrees $3,\ 2,\ 1,\ 0$.\\[4pt]
+\textbf{Degree of a polynomial} = the degree of its highest-degree term.\\[4pt]
+\textbf{Monomial} = one term. \quad \textbf{Binomial} = two terms. \quad \textbf{Trinomial} = three terms.
+\end{defbox}
+
+\begin{talkbox}{Two different questions}
+\textbf{The name counts terms; the degree reads exponents.} They are
+separate questions with separate answers --- $8x^4-3x+6$ is a
+trinomial (three terms) of degree 4 (biggest exponent). Students
+mix them up and call it ``a degree-3 polynomial'' because it has
+three terms.\\[4pt]
+And the $x$ in $2x$ has an invisible exponent of $1$; the $-8$ has
+an invisible $x^0$. That is why their degrees are $1$ and $0$.
+\end{talkbox}
+
+\begin{example}[Is $3x^4-2x^3-5x+6$ in standard form? How many terms does it have, and what is its degree?]
+\ans{%
+Yes --- the exponents $4,3,1,0$ go down. \textbf{Four terms}; \textbf{degree 4}.\\[3pt]
+It has no special name: monomial, binomial and trinomial stop at three terms.}
+\say{Fully narrated, one minute. Underline each term and write its degree under it, exactly as in the box. The ``no special name'' line is worth saying -- a student will ask.}
+\end{example}
+
+\begin{example}[Identify the polynomial as a monomial, a binomial, or a trinomial, and give its degree: \ $7x^5-3x^3+8$.]
+\ans{Three terms, highest exponent 5: \; $7x^5-3x^3+8$ is a \textbf{trinomial of degree 5}.}
+\say{Half speed. Ask the two questions separately and out loud: ``How many terms?'' then ``Biggest exponent?''}
+\end{example}
+
+\begin{example}[(a) Write $6x-5+2x^3$ in standard form, then classify it and give its degree. \ (b) Classify $-17$ and give its degree.]
+\ans{%
+(a) $2x^3+6x-5$: a \textbf{trinomial of degree 3}.\\[3pt]
+(b) One term, no variable: a \textbf{monomial of degree 0}.}
+\say{From the room (not in the deck). Part (a) checks that standard form means reordering, not changing anything -- each term keeps its sign as it moves. Part (b) is the box's ``nonzero constant has degree 0'' line, made concrete.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Adding polynomials \pnote{never cut}}{10 min}
+
+\begin{defbox}{Adding and subtracting polynomials}
+\textbf{Like terms} contain exactly the same variables raised to exactly the same powers.\\[3pt]
+\textbf{To combine like terms,} add the coefficients and \textbf{keep the variable part}:\;
+$4x^2+6x^2=(4+6)x^2=10x^2$.\\[5pt]
+\textbf{To add:} remove the parentheses, then combine like terms.\\[3pt]
+\textbf{To subtract:} add the \textbf{opposite} of the polynomial being subtracted --- change the sign of \emph{every} term inside it, then add.
+\end{defbox}
+
+\begin{talkbox}{The sentence, first time}
+Point at $4x^2+6x^2=10x^2$ and say: ``\textbf{Adding keeps the
+exponent.} Four of something plus six of the same something is ten
+of that something. The something does not change.'' Then write the
+wrong answer $10x^4$ and cross it out. That is the single most
+common mistake in 5.1.
+\end{talkbox}
+
+\begin{example}[Add: \ $(-7x^3+6x^2-11x+13)+(19x^3-11x^2+7x-17)$.]\label{ex:add1}
+\ans{%
+Remove parentheses:
+\[
+-7x^3+6x^2-11x+13+19x^3-11x^2+7x-17
+\]
+Rearrange so like terms are adjacent:
+\[
+(-7x^3+19x^3)+(6x^2-11x^2)+(-11x+7x)+(13-17)
+\]
+Combine:\;
+$=\;\mathbf{12x^3-5x^2-4x-4}$.}
+\say{Fully narrated. Before rearranging, have the room mark the like terms -- box the $x^3$'s, circle the $x^2$'s, underline the $x$'s, nothing on the constants. Keep each term's sign attached to it when it moves: the $-11x$ travels as $-11x$, not as $11x$. Fast through the arithmetic.}
+\end{example}
+
+\begin{example}[Add the polynomials: \ $(-11x^3+7x^2-11x-5)+(16x^3-3x^2+3x-15)$.]
+\ans{%
+\[
+\begin{aligned}
+&= -11x^3+7x^2-11x-5+16x^3-3x^2+3x-15\\
+&= (-11x^3+16x^3)+(7x^2-3x^2)+(-11x+3x)+(-5-15)\\
+&= \mathbf{5x^3+4x^2-8x-20}
+\end{aligned}
+\]}
+\say{Half speed. Same three moves. If anyone wants to skip the rearranging line, let them -- but only after they have marked the like terms.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Add the same two polynomials using a vertical format. \cuttable]\label{ex:vertical}
+\ans{%
+Line up like terms in columns, then add each column:
+\[
+\begin{array}{rrrr}
+-11x^3 & +\;7x^2 & -\;11x & -\;5\\
+16x^3 & -\;3x^2 & +\;3x & -\;15\\ \hline
+5x^3 & +\;4x^2 & -\;8x & -\;20
+\end{array}
+\]
+Same answer.}
+\say{From the room, one minute. The only thing to say: each column is one kind of term. This is the format we will use for subtraction in a moment.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Subtracting polynomials \pnote{never cut}}{14 min}
+
+\begin{talkbox}{The minus sign hits every term}
+``A minus sign in front of parentheses is a $-1$ being distributed.
+It changes the sign of \textbf{every} term inside, not just the
+first one.'' Then the second trap, which is about English:
+\textbf{``subtract $A$ from $B$'' means $B-A$.} The thing after
+``from'' goes first. Same as ``subtract 3 from 10'' is $10-3$.
+\end{talkbox}
+
+\begin{example}[Subtract $3x^3-8x^2-5x+6$ from $10x^3-5x^2+7x-2$.]
+\ans{%
+``From'' goes first:
+\begin{align*}
+&(10x^3-5x^2+7x-2)-(3x^3-8x^2-5x+6)\\
+&= 10x^3-5x^2+7x-2-3x^3+8x^2+5x-6 \qquad\text{(add the opposite)}\\
+&= (10x^3-3x^3)+(-5x^2+8x^2)+(7x+5x)+(-2-6)\\
+&= \mathbf{7x^3+3x^2+12x-8}
+\end{align*}}
+\say{Fully narrated. Write the subtraction in the right order \emph{before} anything else and ask the room why that order. Then on the add-the-opposite line, change the four signs one at a time, out loud: ``minus three becomes minus three, minus minus eight becomes plus eight, minus minus five becomes plus five, minus plus six becomes minus six.'' Name the wrong answer: changing only the first sign gives $7x^3-13x^2+2x+4$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Use the method of subtracting in columns to find $(8y^3-10y^2-14y-2)-(5y^3-3y+6)$. \cuttable]\label{ex:columns}
+\ans{%
+Rewrite the second polynomial with every sign changed, and \textbf{leave a gap} where there is no $y^2$ term:
+\[
+\begin{array}{rrrr}
+8y^3 & -\;10y^2 & -\;14y & -\;2\\
+-5y^3 &  & +\;3y & -\;6\\ \hline
+3y^3 & -\;10y^2 & -\;11y & -\;8
+\end{array}
+\]
+$= \mathbf{3y^3-10y^2-11y-8}$.}
+\say{Half speed. Two points. Change the signs \emph{as you copy the bottom row} -- then the column work is plain addition. And the gap: $5y^3-3y+6$ has no $y^2$, so its $-3y$ must go under the $-14y$, not under the $-10y^2$. Misaligned columns are the whole failure mode of this format.}
+\end{example}
+\end{optional}
+
+\youtry{Subtract $4x^2-3x+5$ from $9x^2+x-2$.
+        \ans{$(9x^2+x-2)-(4x^2-3x+5)=9x^2+x-2-4x^2+3x-5=\mathbf{5x^2+4x-7}$.}}
+
+\say{The You-try is not in the deck. Give it two full minutes and walk the room: look for the order (``from'' first) and for the $+3x$.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{4. Graphing an equation of degree 2 \cuttable}{10 min}
+
+\begin{talkbox}{Bowls}
+``An equation like $y=x^2-1$ is defined by a degree-2 polynomial.
+Its graph is not a line -- it is a bowl, or an upside-down bowl,
+with a mirror-image quality: the left side matches the right. We
+graph it the same way we graphed lines: pick $x$'s, compute
+$y$'s, plot, connect.'' There is no
+figure in this file; sketch it on the board from the table.
+\end{talkbox}
+
+\begin{example}[Graph $y=x^2-1$. Make a table of values using the integers from $-3$ to $3$. \cuttable]\label{ex:graph}
+\ans{%
+\begin{tabular}{@{}rll@{}}
+\toprule
+$x$ & $y=x^2-1$ & $(x,y)$\\
+\midrule
+$-3$ & $(-3)^2-1=8$ & $(-3,8)$\\
+$-2$ & $(-2)^2-1=3$ & $(-2,3)$\\
+$-1$ & $(-1)^2-1=0$ & $(-1,0)$\\
+$0$ & $(0)^2-1=-1$ & $(0,-1)$\\
+$1$ & $(1)^2-1=0$ & $(1,0)$\\
+$2$ & $(2)^2-1=3$ & $(2,3)$\\
+$3$ & $(3)^2-1=8$ & $(3,8)$\\
+\bottomrule
+\end{tabular}\\[5pt]
+Plot the seven points and connect them with a \textbf{smooth curve} --- a U-shape, lowest point $(0,-1)$, symmetric about the $y$-axis.}
+\say{From the room, row by row. The one trap: $(-3)^2=9$, not $-9$ -- the parentheses are why the square is positive. Point at the matching $y$-values ($8,3,0$ on both sides) as the mirror. Tell them to connect with a curve, not with straight segments, and not to put a sharp point at the bottom.}
+\end{example}
+
+\youtry{Graph $y=4-x^2$ from a table, $x=-3$ to $3$. \cuttable
+        \\ \ans{$y$-values: $-5$, $0$, $3$, $4$, $3$, $0$, $-5$. Points $(-3,-5)$, $(-2,0)$, $(-1,3)$, $(0,4)$, $(1,3)$, $(2,0)$, $(3,-5)$. An \textbf{upside-down bowl}, highest point $(0,4)$.}}
+
+\say{Not in the deck. This is the ``inverted bowl'' the slide mentions. The trap is $4-(-3)^2=4-9=-5$: square first, then subtract. Ask the room what made this one open downward -- the minus in front of $x^2$.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Pair practice --- 5.1 \pnote{never cut the first half}}{10 min}
+
+\say{Pairs, about six minutes of work, then one problem on the board. Walk the room and look for exactly two things: exponents changing when terms are added, and signs left unchanged after a minus. None of these four is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Add: $(4x^2-6x+3)+(-2x^2+x-8)$.\\
+        \ans{$(4x^2-2x^2)+(-6x+x)+(3-8)=\mathbf{2x^2-5x-5}$.}
+  \item Subtract: $(7x^3-2x+5)-(3x^3+4x^2-2x-1)$.\\
+        \ans{$7x^3-2x+5-3x^3-4x^2+2x+1=\mathbf{4x^3-4x^2+6}$. \; The $x$-terms cancel.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Subtract $6y^2-2y+9$ from $2y^2+5y-1$. \cuttable\\
+        \ans{$(2y^2+5y-1)-(6y^2-2y+9)=\mathbf{-4y^2+7y-10}$.}
+  \item Classify your answer to (b) and give its degree. \cuttable\\
+        \ans{$4x^3-4x^2+6$ is a \textbf{trinomial of degree 3}.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board -- it has the best trap. The $x$-terms cancel, and students who did not change the sign of $-2x$ end up with $-4x$. Point out that a zero term is simply not written. If you cut (c)--(d), (d) is still worth asking out loud: the answer to (b) is a trinomial even though both inputs had four terms.}
+
+%=====================================================================
+\begin{center}\large\bfseries BREAK --- 10 minutes\end{center}
+\vspace{-2pt}\hrule
+\say{Leave the add/subtract box up through the break; you will point back at $4x^2+6x^2=10x^2$ in the first two minutes of Part II.}
+%=====================================================================
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 5.2: multiplying (53 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{6. The three exponent rules \pnote{never cut}}{14 min}
+
+\begin{defbox}{Three rules for exponents}
+\textbf{Product rule:} \quad $b^m\cdot b^n=b^{m+n}$\\
+\hspace*{1.5em}same base, multiplied: \textbf{add} the exponents.\\[4pt]
+\textbf{Power rule:} \quad $(b^m)^n=b^{mn}$\\
+\hspace*{1.5em}a power raised to a power: \textbf{multiply} the exponents.\\[4pt]
+\textbf{Products-to-powers rule:} \quad $(ab)^n=a^nb^n$\\
+\hspace*{1.5em}a product raised to a power: \textbf{every factor} gets the power.\\[6pt]
+Seeds: \; $x^3\cdot x^5=x^8$, \quad $2^3\cdot 2^2=2^5$, \quad $(x^2)^5=x^{10}$, \quad $(3^4)^2=3^8$.\\[3pt]
+\textbf{The base never changes.}
+\end{defbox}
+
+\begin{talkbox}{The sentence, second time --- and the base}
+Point back at $4x^2+6x^2=10x^2$, then at $x^3\cdot x^5=x^8$:
+``\textbf{Adding keeps the exponent; multiplying adds the
+exponents.} $x^3\cdot x^5$ is three $x$'s times five $x$'s --- eight
+$x$'s in a row.''\\[4pt]
+Then the base: $2^3\cdot 2^2$ is $2^5$, \textbf{not} $4^5$. You are
+counting twos; you never multiply the bases together. And keep the
+two rules apart: $x^2\cdot x^5$ adds to $x^7$, but $(x^2)^5$
+multiplies to $x^{10}$ --- five copies of $x^2$.
+\end{talkbox}
+
+\begin{example}[Add or multiply? Simplify each: \ (a) $x^3+x^3$ \quad (b) $x^3\cdot x^3$ \quad (c) $(x^3)^3$ \quad (d) $2x^3\cdot 3x^3$]
+\ans{%
+(a) $\mathbf{2x^3}$ \;(adding: keep the exponent) \qquad
+(b) $\mathbf{x^6}$ \;(product rule) \qquad
+(c) $\mathbf{x^9}$ \;(power rule) \qquad
+(d) $\mathbf{6x^6}$}
+\say{Quick-fire from the room, right after the talkbox (not in the deck). Read each one aloud and make the room say ``add'' or ``multiply'' \emph{before} anyone says an answer. (a) and (b) side by side are the whole day in one line. (d) is a preview of Segment 7: coefficients multiply, exponents add.}
+\end{example}
+
+\begin{example}[Multiply using the product rule: \ $2^2\cdot 2^4$.]
+\ans{$2^2\cdot 2^4=2^{2+4}=\mathbf{2^6}$, \; or $64$.}
+\say{Fully narrated, fast. Say it as a count: ``two twos times four twos is six twos.'' Either form of the answer is fine.}
+\end{example}
+
+\begin{example}[Multiply using the product rule: \ $y^4\cdot y^3\cdot y^2$.]
+\ans{$y^4\cdot y^3\cdot y^2=y^{4+3+2}=\mathbf{y^9}$.}
+\say{From the room. Three factors, same base -- the rule just keeps adding.}
+\end{example}
+
+\begin{example}[Simplify using the power rule: \ $(x^9)^{10}$.]
+\ans{$(x^9)^{10}=x^{9\cdot 10}=\mathbf{x^{90}}$.}
+\say{Narrated. Ask the room first: ``add or multiply?'' -- power of a power, so multiply. The wrong answer $x^{19}$ is the product rule used in the wrong place.}
+\end{example}
+
+\begin{optional}
+\begin{example}[{Simplify using the power rule: \ $[(-5)^7]^3$. \cuttable}]\label{ex:negpower}
+\ans{$[(-5)^7]^3=(-5)^{7\cdot 3}=\mathbf{(-5)^{21}}$.}
+\say{From the room. The base is $-5$, parentheses and all, and it stays $-5$. Leave the answer as a power -- nobody wants $(-5)^{21}$ written out.}
+\end{example}
+\end{optional}
+
+\begin{example}[Simplify using the products-to-powers rule: \ $(2x)^4$.]
+\ans{$(2x)^4=2^4x^4=\mathbf{16x^4}$.}
+\say{Narrated. The wrong answer is $2x^4$ -- the 2 is inside the parentheses, so it gets the power too. The deck calls this the ``powers to products rule'' on these slides; it is the \emph{products-to-powers} rule, as slides 18--19 say.}
+\end{example}
+
+\begin{example}[Simplify using the products-to-powers rule: \ $(-4y^2)^3$.]
+\ans{%
+\[
+\begin{aligned}
+(-4y^2)^3 &= (-4)^3(y^2)^3\\
+&= (-4)^3y^{2\cdot 3}\\
+&= \mathbf{-64y^6}
+\end{aligned}
+\]}
+\say{From the room. This one uses two rules: products-to-powers splits it, then the power rule handles $(y^2)^3$. Two traps: $(-4)^3$ is \emph{negative} (odd power), and $(y^2)^3$ is $y^6$, not $y^5$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. Multiplying monomials \pnote{never cut}}{7 min}
+
+\begin{defbox}{Multiplying polynomials}
+\textbf{Monomial $\times$ monomial:} multiply the coefficients; multiply the variables using the product rule (keep the base, add the exponents).\\[4pt]
+\textbf{Monomial $\times$ polynomial:} distribute --- multiply \textbf{each term} of the polynomial by the monomial.\\[4pt]
+\textbf{Polynomial $\times$ polynomial:} multiply \textbf{each term of one} by \textbf{each term of the other}, then combine like terms.
+\end{defbox}
+
+\say{Write the whole box now, all three lines; Segments 8 and 9 just point at the next line. As a seed, say $(3x^2)(5x^7)=(3\cdot 5)(x^2x^7)=15x^9$ out loud while you write the first line -- coefficients multiply, exponents add.}
+
+\begin{example}[Multiply: \ $(-5x^4)(4x^5)$.]
+\ans{$(-5x^4)(4x^5)=(-5\cdot 4)(x^4\cdot x^5)=\mathbf{-20x^9}$.}
+\say{Fully narrated. Physically regroup: numbers together, $x$'s together. Point at the sentence: the coefficients \emph{multiply} ($-5\cdot 4$), the exponents \emph{add} ($4+5$). Name the wrong answer $-20x^{20}$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply: \ $(6x^4y^2)(3x^7y)$. \cuttable]\label{ex:twovar}
+\ans{%
+\[
+\begin{aligned}
+(6x^4y^2)(3x^7y) &= 6\cdot 3\cdot x^4\cdot x^7\cdot y^2\cdot y^1\\
+&= 18x^{4+7}y^{2+1}\\
+&= \mathbf{18x^{11}y^3}
+\end{aligned}
+\]}
+\say{Half speed. Each variable is its own base -- $x$'s with $x$'s, $y$'s with $y$'s. Write the invisible exponent on $y$ as $y^1$ the first time; that is where $y^2$ comes from as a wrong answer.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{8. A monomial times a polynomial \pnote{never cut}}{7 min}
+
+\begin{example}[Multiply: \ $6x^3(3x^5-5x^2+7)$.]
+\ans{%
+\[
+\begin{aligned}
+6x^3(3x^5-5x^2+7) &= 6x^3\cdot 3x^5-6x^3\cdot 5x^2+6x^3\cdot 7\\
+&= \mathbf{18x^8-30x^5+42x^3}
+\end{aligned}
+\]}
+\say{Fully narrated. Draw the three distribution arrows from $6x^3$ to each term. Each arrow is a Segment~7 problem. The constant $7$ has no $x$, so $6x^3\cdot 7=42x^3$ keeps the $x^3$ as is -- a student will want to write $42x^4$.}
+\end{example}
+
+\begin{example}[Multiply: \ $6x^2(5x^3-2x+3)$.]
+\ans{%
+\[
+\begin{aligned}
+6x^2(5x^3-2x+3) &= 6x^2\cdot 5x^3-6x^2\cdot 2x+6x^2\cdot 3\\
+&= \mathbf{30x^5-12x^3+18x^2}
+\end{aligned}
+\]}
+\say{Half speed. Ask for each arrow separately. $6x^2\cdot 2x$: the $x$ is $x^1$, so $x^{2+1}=x^3$.}
+\end{example}
+
+\youtry{Multiply: $-3x^2(4x^2-5x+2)$.
+        \\ \ans{$-3x^2\cdot 4x^2$ $-\,3x^2(-5x)$ $-\,3x^2\cdot 2$ \;$=\mathbf{-12x^4+15x^3-6x^2}$.}}
+
+\say{Not in the deck. The negative monomial is the point: it flips every sign, exactly like the minus sign in Segment 3. $-3x^2\cdot(-5x)$ is \emph{plus} $15x^3$.}
+
+%---------------------------------------------------------------
+\segment{9. A polynomial times a polynomial \pnote{never cut}}{15 min}
+
+\begin{talkbox}{Every term meets every term}
+``If neither factor is a monomial, distribute \emph{twice}: every term
+in the first parentheses multiplies every term in the second. Two
+terms times two terms is four products; two times three is six.
+Count your products before you combine --- if you have too few, you
+skipped one.''
+\end{talkbox}
+
+\begin{example}[Multiply: \ $(5x+3)(2x-7)$.]
+\ans{%
+\[
+\begin{aligned}
+(5x+3)(2x-7) &= 5x(2x-7)+3(2x-7)\\
+&= 10x^2-35x+6x-21\\
+&= \mathbf{10x^2-29x-21}
+\end{aligned}
+\]}
+\say{Fully narrated. Draw all four arrows. Show the first line -- splitting it into two Segment~8 problems -- because it is the reason the method works. Then count: four products, then combine the two middle terms. Name the wrong answer $10x^2-21$, which multiplies only first-by-first and last-by-last.}
+\end{example}
+
+\begin{example}[Multiply: \ $(2x+1)(x^2-3x+4)$.]
+\ans{%
+\[
+\begin{aligned}
+(2x+1)(x^2-3x+4) &= 2x(x^2-3x+4)+1(x^2-3x+4)\\
+&= 2x^3-6x^2+8x+x^2-3x+4\\
+&= \mathbf{2x^3-5x^2+5x+4}
+\end{aligned}
+\]
+Six products before combining.}
+\say{Half speed (not in the deck -- the deck has only the binomial-times-binomial example). Before multiplying, ask: ``two terms times three terms -- how many products?'' Write \emph{six} in the margin and tick off each product as it goes down. Then line up like terms to combine.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply the same two polynomials in vertical format. \cuttable]\label{ex:vertmult}
+\ans{%
+Multiply the top row by $1$, then by $2x$ --- shifting one column left --- then add the columns:
+\[
+\begin{array}{rrrr}
+ & x^2 & -\;3x & +\;4\\
+ & & 2x & +\;1\\ \hline
+ & x^2 & -\;3x & +\;4\\
+2x^3 & -\;6x^2 & +\;8x & \\ \hline
+2x^3 & -\;5x^2 & +\;5x & +\;4
+\end{array}
+\]
+Same answer.}
+\say{From the room (not in the deck). It is long multiplication from grade school, with columns for $x^3$, $x^2$, $x$ and constants instead of hundreds, tens and ones. Students who lose track of products in the horizontal form often do better here -- tell them either format is fine.}
+\end{example}
+\end{optional}
+
+\youtry{Multiply: $(x-4)(x^2+4x+16)$.
+        \ans{$x^3+4x^2+16x-4x^2-16x-64=\mathbf{x^3-64}$. \; Six products; four of them cancel in pairs.}}
+
+\say{Not in the deck. Let it run two minutes. When students get $x^3-64$, they will assume they made a mistake -- check it with them and enjoy it. It is a preview of a special product they will see later in the chapter, but do not name it today.}
+
+%---------------------------------------------------------------
+\segment{10. Pair practice --- 5.2 \pnote{never cut the first half}}{10 min}
+
+\say{Pairs again, same routine: six minutes of work, then one on the board. This time look for exponents being multiplied in a product, and for missing products in (c). None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Simplify: $(-3x^4)^2$.\\
+        \ans{$(-3)^2(x^4)^2=\mathbf{9x^8}$.}
+  \item Multiply: $4x^3(2x^2-7x+1)$.\\
+        \ans{$\mathbf{8x^5-28x^4+4x^3}$.}
+  \item Multiply: $(2x-5)(3x+4)$.\\
+        \ans{$6x^2+8x-15x-20=\mathbf{6x^2-7x-20}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Multiply: $(x+3)(x^2-2x+5)$. \cuttable\\
+        \ans{$x^3-2x^2+5x+3x^2-6x+15=\mathbf{x^3+x^2-x+15}$.}
+  \item Simplify: $(-2y)^3\cdot y^2$. \cuttable\\
+        \ans{$-8y^3\cdot y^2=\mathbf{-8y^5}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (a) on the board -- it uses all three rules' ideas in one line, and the wrong answers ($-9x^8$, $9x^6$, $-3x^8$) each point at a different slip. If time allows, also (c), and ask the room to count products first.}
+
+%---------------------------------------------------------------
+\segment{11. Close, and homework}{5 min}
+
+\begin{talkbox}{The three sentences of today}
+\textbf{Adding keeps the exponent; multiplying adds the exponents} ---
+that one sentence settles most of today's mistakes. \; When you
+\textbf{subtract}, the minus sign changes \textbf{every} sign in the
+parentheses, and ``subtract $A$ from $B$'' is $B-A$. \; When you
+\textbf{multiply}, every term meets every term --- count the
+products before you combine.
+\end{talkbox}
+
+\say{Say those three while pointing at the add/subtract box, the exponent-rule box and the multiplication box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``5.1 and 5.2, due next class. One rule: on every subtraction problem, write the add-the-opposite line before you combine anything -- and on every multiplication problem, count your products before you combine.'' (Adjust the due date to your calendar.)}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start 5.3.}
+
+\end{document}

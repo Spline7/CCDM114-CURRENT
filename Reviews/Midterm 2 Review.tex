@@ -1,0 +1,1034 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra (Blitzer)
+%  MIDTERM 2 STUDY GUIDE  (Chapters 5-8)
+%
+%  ---------------------------------------------------------------
+%  THREE BUILDS FROM THIS ONE FILE  (same switches as Midterm 1)
+%  ---------------------------------------------------------------
+%      \solutionsfalse + \keeplayoutfalse   STUDENT COPY
+%          Answers omitted entirely; \workspace opens blank room to
+%          work each problem. Post this one.
+%
+%      \solutionstrue                        ANSWER KEY
+%          Answers in dark red, plus the departmental-final mapping
+%          (\finalmap) under each module heading. Your copy.
+%
+%      \solutionsfalse + \keeplayouttrue     DOCUMENT CAMERA COPY
+%          Answers typeset in WHITE so the page matches the key and
+%          the room to work the problem live is preserved. White text
+%          is still text; select-all recovers it -- including the
+%          final-exam mapping. Never post this build.
+%
+%  ---------------------------------------------------------------
+%  COVERAGE
+%  ---------------------------------------------------------------
+%    Chapter 5: 5.1-5.5 and 5.7 (5.6, long division, was skipped).
+%    Chapter 6: 6.1-6.6.
+%    Chapter 7: 7.1-7.3 and 7.6 (Quiz 7's sections). Nothing here
+%               needs 7.4-7.5 (LCDs with unlike denominators).
+%    Chapter 8: 8.1-8.5.
+%    Chapter 9 (quadratic formula, parabolas) is NOT on this guide.
+%
+%  ---------------------------------------------------------------
+%  ORGANIZATION
+%  ---------------------------------------------------------------
+%    PART I   (Modules 1-10)  -- returns on the departmental final
+%                                (Final Q12-Q14 and Q16-Q22:
+%                                 46 of 100 pts).
+%    PART II  (Modules 11-13) -- tool skills the final leans on
+%                                (feed Final Q14, Q19, Q20, Q23).
+%    PART III (Modules 14-15) -- midterm-only material.
+%
+%  All practice problems are new; none is copied from either
+%  version of the departmental exam, so the guide can be posted.
+%  Midterm 2 repeats several of these word for word -- they are
+%  tagged [SG] in the midterm file.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+
+%---------------------------- toggles -------------------------------
+\newif\ifsolutions
+\solutionstrue        % <-- \solutionstrue builds the ANSWER KEY
+
+% White-text behavior: answers invisible but the page layout identical
+% to the key. Only has any effect when \solutionsfalse.
+% Never post a \keeplayouttrue PDF.
+\newif\ifkeeplayout
+\keeplayoutfalse        % <-- \keeplayouttrue for the document camera
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{hidden}{HTML}{FFFFFF}
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Midterm 2 Study Guide\fi}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Chapters 5--8}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\answercolor}{solred}
+
+% Three-way \ans: printed, omitted, or whited-out-but-space-preserving.
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{3pt}%
+      \begingroup
+        \renewcommand{\answercolor}{hidden}%
+        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+        \color{hidden}\textbf{Answer.}~#1%
+      \endgroup
+      \par\vspace{3pt}%
+    \fi
+  \fi}
+
+% Blank work room. Suppressed when the whited-out answer already holds
+% the space open, so the two builds stay the same length.
+\newcommand{\workspace}[1]{%
+  \ifsolutions
+    \vspace{2pt}%
+  \else
+    \ifkeeplayout
+      \vspace{2pt}%
+    \else
+      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+% Departmental-final mapping and rubric. Key only (white on the
+% document-camera copy, absent from the student copy).
+\newcommand{\finalmap}[1]{%
+  \ifsolutions
+    \par\vspace{1pt}{\small\color{solred}\textbf{Departmental final:}~#1}\par\vspace{4pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{1pt}{\small\color{hidden}\textbf{Departmental final:}~#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{watchbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize watch out},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}\setcounter{exnum}{0}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+
+%------------------------ study guide macros -------------------------
+\newcommand{\weight}[1]{{\small\bfseries[#1]}}
+
+\newcommand{\module}[3]{%
+  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
+  {\large\bfseries #1}\hfill\weight{#3}%
+  \par\nobreak\vspace{1pt}{\small\itshape Textbook: #2}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
+
+\newcounter{probnum}
+\newenvironment{prob}[1][]{%
+  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
+  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
+
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
+  {\end{enumerate}}
+
+\newcommand{\parttitle}[2]{%
+  \par\vspace{16pt}\needspace{6\baselineskip}
+  \begin{center}\large\bfseries #1\end{center}
+  \vspace{-4pt}{\small\itshape\begin{center}#2\end{center}}
+  \vspace{-4pt}\hrule\vspace{4pt}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries Midterm 2 Study Guide \quad$\bullet$\quad Chapters 5--8}\\[3pt]
+  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{6pt}
+
+\begin{defbox}{How this guide is organized}
+\textbf{All three parts are on the midterm.}
+\begin{itemize}
+    \item Part I (Modules 1--10) comes back on the departmental final exam
+    \item Part II (Modules 11--13) covers tools the final leans on
+    \item Part III (Modules 14--15) is tested on this midterm only.
+\end{itemize}
+\finalmap{Part I is written to Questions 12--14 and 16--22 of the
+departmental final, which together are worth 46 of its 100 points.
+Together with Midterm 1's Part I (45 points), the two guides cover 91
+points of the final. Part II feeds Questions 14, 19, 20 and 23.}
+\end{defbox}
+
+\begin{defbox}{Four habits that are graded on every exam in this course}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact answers.} Write $3\sqrt2$, not $4.24$, unless a
+        decimal is asked for.
+  \item \textbf{Simplify completely.} No negative or zero exponents;
+        every polynomial factored all the way; every rational
+        expression reduced; every radical simplified.
+  \item \textbf{Units.} A word problem answer without units is not finished.
+  \item \textbf{Show all work.} Most of the points on each problem are
+        for the steps. Check factoring by multiplying back, and check
+        equation answers in the original equation.
+\end{enumerate}
+\end{defbox}
+
+%=====================================================================
+\parttitle{PART I}{Modules 1--10 \quad$\bullet$\quad this material returns on the departmental final}
+
+%---------------------------------------------------------------
+\module{MODULE 1 \quad Adding and Subtracting Polynomials}{Section 5.1}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 12 (3 pts): $+1$ distribute the negative, $+2$
+combine like terms. One point of three is the sign change alone.}
+
+\begin{defbox}{Like terms, and the minus sign}
+\textbf{Like terms} have the same variables raised to the same powers.
+Combine them by adding the coefficients; \textbf{the exponent does not
+change}: \ $4x^2+6x^2=10x^2$.\\[3pt]
+\textbf{To subtract,} change the sign of \textbf{every} term in the
+second parentheses (add the opposite), then combine.\\[3pt]
+``Subtract $A$ from $B$'' means $B-A$.\\[3pt]
+\textbf{Vocabulary.} Standard form: descending powers. The degree of a
+polynomial is its highest exponent. Monomial, binomial, trinomial: one,
+two, three terms.
+\end{defbox}
+
+\begin{example}[Subtract: \ $(6x^3-2x^2+5)-(2x^3+4x^2-3x+1)$.]
+\begin{align*}
+(6x^3-2x^2+5)-(2x^3+4x^2-3x+1)
+  &= 6x^3-2x^2+5-2x^3-4x^2+3x-1 && \text{every sign in the second one changes}\\
+  &= 4x^3-6x^2+3x+4 && \text{combine like terms}
+\end{align*}
+\end{example}
+
+\begin{prob}[Add or subtract.]
+\begin{parts}
+  \item $(5x^2-3x+8)+(-2x^2+7x-10)$
+  \item $(4x^3-5x^2+2)-(x^3-2x^2-6x)$
+  \item $(2y^3+6y^2-y)-(-3y^2+4y-9)$
+  \item Subtract $3x^2-4x+1$ from $7x^2+x-5$.
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $\boxed{3x^2+4x-2}$\\[3pt]
+(b) $4x^3-5x^2+2-x^3+2x^2+6x=\boxed{3x^3-3x^2+6x+2}$\\[3pt]
+(c) $2y^3+6y^2-y+3y^2-4y+9=\boxed{2y^3+9y^2-5y+9}$\\[3pt]
+(d) ``From'' goes first: $(7x^2+x-5)-(3x^2-4x+1)=7x^2+x-5-3x^2+4x-1=\boxed{4x^2+5x-6}$}
+\end{prob}
+
+\begin{prob}[Name each polynomial (monomial, binomial, trinomial, or none
+of these) and give its degree.]
+\begin{parts}
+  \item $8x^5-3x^2+1$ \qquad (b) $-7$ \qquad (c) $x^4-9x$ \qquad (d) $2x^3-x^2+4x-6$
+\end{parts}
+\workspace{0.6in}
+\ans{(a) trinomial, degree 5 \quad (b) monomial, degree 0 \quad
+(c) binomial, degree 4 \quad (d) four terms, so none of these; degree 3}
+\end{prob}
+
+\begin{watchbox}{The minus sign hits every term}
+$(4x^3-5x^2+2)-(x^3-2x^2-6x)$ is \emph{not} $4x^3-5x^2+2-x^3\nope{-2x^2-6x}$.
+The minus sign is a $-1$ multiplying the whole second polynomial. Write
+the add-the-opposite line every time; it is worth a point by itself.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 2 \quad Multiplying Polynomials: FOIL and Special Products}{Sections 5.2, 5.3}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 13 (6 pts). (a) a binomial times a binomial: $+1$
+FOIL, $+2$ combine like terms. (b) the square of a binomial: $+2$ FOIL,
+$+1$ combine like terms. Writing $(A-B)^2=A^2-B^2$ earns nothing on (b).}
+
+\begin{defbox}{Every term meets every term}
+\textbf{Monomial times polynomial:} distribute: \ $3x(2x^2-5)=6x^3-15x$.\\[3pt]
+\textbf{Binomial times binomial (FOIL):} First, Outside, Inside, Last,
+then combine the like terms (usually O and I).\\[3pt]
+\textbf{Bigger products:} every term of one times every term of the other.\\[3pt]
+\textbf{Special products:}
+\[ (A+B)(A-B)=A^2-B^2 \qquad (A+B)^2=A^2+2AB+B^2 \qquad (A-B)^2=A^2-2AB+B^2 \]
+In a sum-and-difference the middle terms \textbf{cancel}; in a square
+they \textbf{double}.
+\end{defbox}
+
+\begin{example}[Multiply: \ $(2x+5)(x-3)$ and $(3x-2)^2$.]
+\begin{align*}
+(2x+5)(x-3) &= 2x^2-6x+5x-15 = 2x^2-x-15\\
+(3x-2)^2 &= (3x)^2-2(3x)(2)+2^2 = 9x^2-12x+4
+\end{align*}
+\end{example}
+
+\begin{prob}[Multiply.]
+\begin{parts}
+  \item $3x^2(4x^2-2x+5)$
+  \item $(x+7)(x-2)$
+  \item $(3x-4)(2x+5)$
+  \item $(5x-1)(4x-3)$
+  \item $(x+2)(x^2-3x+4)$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) $\boxed{12x^4-6x^3+15x^2}$ \qquad
+(b) $x^2-2x+7x-14=\boxed{x^2+5x-14}$\\[3pt]
+(c) $6x^2+15x-8x-20=\boxed{6x^2+7x-20}$ \qquad
+(d) $20x^2-15x-4x+3=\boxed{20x^2-19x+3}$\\[3pt]
+(e) Six products: $x^3-3x^2+4x+2x^2-6x+8=\boxed{x^3-x^2-2x+8}$}
+\end{prob}
+
+\begin{prob}[Multiply using a special-product formula.]
+\begin{parts}
+  \item $(x+9)(x-9)$ \qquad (b) $(3x+2)^2$ \qquad (c) $(4x-3)^2$ \qquad (d) $(5y+2)(5y-2)$
+\end{parts}
+\workspace{1.4in}
+\ans{(a) $\boxed{x^2-81}$ \quad
+(b) $9x^2+2(3x)(2)+4=\boxed{9x^2+12x+4}$ \quad
+(c) $16x^2-2(4x)(3)+9=\boxed{16x^2-24x+9}$ \quad
+(d) $\boxed{25y^2-4}$}
+\end{prob}
+
+\begin{watchbox}{A square has three terms}
+$(x+5)^2$ is $(x+5)(x+5)=x^2+10x+25$, not $\nope{x^2+25}$. Check with
+numbers: $(3+5)^2=64$, but $3^2+5^2=34$. The missing 30 is the middle term.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 3 \quad Exponent Rules, Zero and Negative Exponents}{Sections 5.2, 5.5, 5.7}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 14 (6 pts), $+1$ for each correct term. (a) a
+product raised to a power. (b) a quotient with a negative coefficient
+whose answer has a variable in the denominator --- so the negative
+exponent rule is required.}
+
+\begin{defbox}{The rules}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+Product & $b^m\cdot b^n=b^{m+n}$ & Quotient & $\dfrac{b^m}{b^n}=b^{m-n}$\\
+Power & $(b^m)^n=b^{mn}$ & Zero exponent & $b^0=1$ \ ($b\ne0$)\\
+Products to powers & $(ab)^n=a^nb^n$ & Negative exponent & $b^{-n}=\dfrac{1}{b^n}$\\
+Quotients to powers & $\left(\dfrac ab\right)^n=\dfrac{a^n}{b^n}$ & & \\
+\end{tabular}\\[4pt]
+\textbf{Simplified} means: each base once, no parentheses, \textbf{no
+zero or negative exponents}. Coefficients are numbers: divide them,
+do not subtract them.
+\end{defbox}
+
+\begin{example}[Simplify: \ $\dfrac{18x^2y^5}{-6x^5y^2}$.]
+\[
+\frac{18x^2y^5}{-6x^5y^2}=\frac{18}{-6}\,x^{2-5}\,y^{5-2}=-3x^{-3}y^{3}=-\frac{3y^3}{x^3}
+\]
+Only the $x$ moves; the $-3$ and the $y^3$ stay on top.
+\end{example}
+
+\begin{prob}[Simplify. Write answers with positive exponents only.]
+\begin{parts}
+  \item $(4x^3y^5)^2$
+  \item $(-2a^4b)^3$
+  \item $(3x^2)^2\cdot x^5$
+  \item $\dfrac{20x^8y^3}{5x^2y}$
+  \item $\dfrac{14a^3b^2}{-7a^5b^6}$
+  \item $(7xy)^0+7x^0$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $\boxed{16x^6y^{10}}$ \qquad
+(b) $(-2)^3a^{12}b^3=\boxed{-8a^{12}b^3}$ \qquad
+(c) $9x^4\cdot x^5=\boxed{9x^9}$\\[3pt]
+(d) $\boxed{4x^6y^2}$ \qquad
+(e) $-2a^{-2}b^{-4}=\boxed{-\dfrac{2}{a^2b^4}}$ \qquad
+(f) $1+7(1)=\boxed{8}$}
+\end{prob}
+
+\begin{prob}[Write with positive exponents only, then simplify.]
+\begin{parts}
+  \item $4^{-2}$ \qquad (b) $\left(\tfrac23\right)^{-3}$ \qquad
+        (c) $x^{-5}\cdot x^2$ \qquad (d) $(3x^2)^{-2}$ \qquad
+        (e) $\dfrac{12x^{-3}y^4}{4x^2y^{-1}}$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $\boxed{\tfrac1{16}}$ \quad
+(b) $\left(\tfrac32\right)^3=\boxed{\tfrac{27}{8}}$ \quad
+(c) $x^{-3}=\boxed{\tfrac1{x^3}}$ \quad
+(d) $\dfrac{1}{(3x^2)^2}=\boxed{\dfrac1{9x^4}}$ \quad
+(e) $3x^{-5}y^{5}=\boxed{\dfrac{3y^5}{x^5}}$}
+\end{prob}
+
+\begin{watchbox}{A negative exponent moves; it does not make negative}
+$4^{-2}$ is $\tfrac1{16}$, a small \emph{positive} number --- not
+$\nope{-16}$ and not $\nope{-\tfrac1{16}}$. And keep the rules apart:
+$x^3\cdot x^4=x^7$ (add), but $(x^3)^4=x^{12}$ (multiply).
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 4 \quad Factoring Polynomials}{Sections 6.1--6.5}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 16 (7 pts). (a) a GCF that leaves a trinomial with
+leading coefficient 1: $+2$ factor out the GCF, $+2$ factor the
+trinomial. (b) a difference of two squares in two variables: 3 pts,
+no partial credit.}
+
+\begin{defbox}{A strategy for factoring}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{GCF first} (factor out its negative if the leading coefficient is negative).
+  \item \textbf{Count the terms.}\\
+        \emph{Two:} $A^2-B^2=(A+B)(A-B)$. \ $A^2+B^2$ is \textbf{prime}.
+        \ Cubes: $A^3\pm B^3=(A\pm B)(A^2\mp AB+B^2)$.\\
+        \emph{Three:} $x^2+bx+c$: two numbers with \textbf{product $c$} and \textbf{sum $b$}.
+        \ $ax^2+bx+c$: product $ac$, sum $b$, then group (or trial and error).
+        \ Perfect square: $A^2\pm2AB+B^2=(A\pm B)^2$.\\
+        \emph{Four:} grouping.
+  \item \textbf{Done?} Check every factor for more factoring.
+  \item \textbf{Check} by multiplying back.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Factor completely: \ $3x^3-6x^2-45x$.]
+\begin{align*}
+3x^3-6x^2-45x &= 3x(x^2-2x-15) && \text{GCF first}\\
+&= 3x(x-5)(x+3) && \text{product $-15$, sum $-2$: \ $-5$ and $3$}
+\end{align*}
+Check: $3x(x^2+3x-5x-15)=3x(x^2-2x-15)$ \checkmark
+\end{example}
+
+\begin{prob}[Factor completely.]
+\begin{parts}
+  \item $12x^4-18x^2$
+  \item $x^2+9x+20$
+  \item $x^2-4x-21$
+  \item $3x^2+10x-8$
+  \item $2x^3+14x^2+24x$
+  \item $5y^3-20y^2-60y$
+\end{parts}
+\workspace{2.6in}
+\ans{(a) $\boxed{6x^2(2x^2-3)}$ \qquad
+(b) $\boxed{(x+4)(x+5)}$ \qquad
+(c) $\boxed{(x-7)(x+3)}$\\[3pt]
+(d) $ac=-24$; $12$ and $-2$: $3x^2+12x-2x-8=3x(x+4)-2(x+4)=\boxed{(x+4)(3x-2)}$\\[3pt]
+(e) $2x(x^2+7x+12)=\boxed{2x(x+3)(x+4)}$ \qquad
+(f) $5y(y^2-4y-12)=\boxed{5y(y-6)(y+2)}$}
+\end{prob}
+
+\begin{prob}[Factor completely, or say it is prime.]
+\begin{parts}
+  \item $49x^2-25$ \qquad (b) $64a^2-9b^2$ \qquad (c) $3x^2-48$ \qquad (d) $x^2+36$
+  \item[(e)] $x^3+2x^2+5x+10$ \qquad (f) $x^2-10x+25$ \qquad (g) $x^3-8$
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $\boxed{(7x+5)(7x-5)}$ \quad
+(b) $\boxed{(8a+3b)(8a-3b)}$ \quad
+(c) $3(x^2-16)=\boxed{3(x+4)(x-4)}$ \quad
+(d) \textbf{prime}\\[3pt]
+(e) $x^2(x+2)+5(x+2)=\boxed{(x+2)(x^2+5)}$ \quad
+(f) $\boxed{(x-5)^2}$ \quad
+(g) $\boxed{(x-2)(x^2+2x+4)}$}
+\end{prob}
+
+\begin{watchbox}{Stopping early}
+$2x^2+14x+24=(2x+6)(x+4)$ multiplies back correctly, but $2x+6$ still
+has a factor of 2: the complete answer is $2(x+3)(x+4)$. Pull out the
+GCF \emph{first} and this never happens. And $x^2+36$ is prime ---
+$(x+6)^2$ has a $12x$ in it.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 5 \quad Solving Quadratic Equations by Factoring}{Section 6.6}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 17 (4 pts): $+2$ factoring, $+1$ each correct
+solution. The trinomial has a leading coefficient other than 1, so
+Module 4's $ac$ step is required.}
+
+\begin{defbox}{The five steps}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Standard form:} everything on one side, \textbf{0} on the other.
+  \item \textbf{Factor.}
+  \item Set \textbf{each factor} equal to 0. \quad (Zero-product principle: if $AB=0$, then $A=0$ or $B=0$.)
+  \item \textbf{Solve} each small equation.
+  \item \textbf{Check} in the original equation.
+\end{enumerate}
+\textbf{Never split a product that equals anything but 0. Never divide both sides by $x$.}
+\end{defbox}
+
+\begin{example}[Solve: \ $x^2+2x=24$.]
+\[
+x^2+2x-24=0\qquad (x+6)(x-4)=0\qquad x=-6\ \ \text{or}\ \ x=4\qquad\{-6,\,4\}
+\]
+Check: $36-12=24$ \checkmark \quad $16+8=24$ \checkmark
+\end{example}
+
+\begin{prob}[Solve each equation.]
+\begin{parts}
+  \item $x^2-3x-10=0$
+  \item $x^2+8x=-15$
+  \item $2x^2+7x-4=0$
+  \item $3x^2-5x-2=0$
+  \item $5x^2=20x$
+  \item $(x+3)(x-2)=14$
+  \item $x^2-49=0$
+\end{parts}
+\workspace{3.0in}
+\ans{(a) $(x-5)(x+2)=0$: $\boxed{\{-2,\,5\}}$ \qquad
+(b) $x^2+8x+15=0$, $(x+3)(x+5)=0$: $\boxed{\{-5,\,-3\}}$\\[3pt]
+(c) $ac=-8$; $8$ and $-1$: $2x(x+4)-1(x+4)=(x+4)(2x-1)=0$: $\boxed{\{-4,\,\tfrac12\}}$\\[3pt]
+(d) $ac=-6$; $-6$ and $1$: $3x(x-2)+1(x-2)=(x-2)(3x+1)=0$: $\boxed{\{-\tfrac13,\,2\}}$\\[3pt]
+(e) $5x^2-20x=0$, $5x(x-4)=0$: $\boxed{\{0,\,4\}}$ \; --- dividing by $x$ loses the 0.\\[3pt]
+(f) FOIL first: $x^2+x-6=14$, $x^2+x-20=0$, $(x+5)(x-4)=0$: $\boxed{\{-5,\,4\}}$\\[3pt]
+(g) $(x+7)(x-7)=0$: $\boxed{\{-7,\,7\}}$}
+\end{prob}
+
+\begin{watchbox}{Zero is the only number that splits}
+$(x+3)(x-2)=14$ does \emph{not} mean $x+3=14$ or $x-2=14$. Check
+$x=11$: $(14)(9)=126$. Multiply out, move the 14 over, and factor again.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 6 \quad Applications of Quadratic Equations}{Sections 6.6, 2.4}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 18 (6 pts), a rectangle with a given area: $+2$
+correct model ($+1$ for a labeled picture alone), $+2$ solving steps,
+$+2$ answer and units. Midterm 1's Module 11 built the picture; this is
+where it gets solved.}
+
+\begin{defbox}{Rectangle problems}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Draw and label} the rectangle with \textbf{one} variable.
+  \item \textbf{Model:} Area $=$ length $\times$ width.
+  \item Standard form, factor, solve. \textbf{Reject} a negative length.
+  \item Answer \textbf{both} dimensions, with units (feet for lengths, square feet for area).
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[A rectangle's length is 5 feet more than its width. Its
+area is 84 square feet. Find its dimensions.]
+Width $w$, length $w+5$.
+\[ w(w+5)=84\qquad w^2+5w-84=0\qquad (w+12)(w-7)=0 \]
+$w=-12$ (reject) or $w=7$. \ \textbf{The width is 7 feet and the length is 12 feet.} \ Check: $7\cdot12=84$ \checkmark
+\end{example}
+
+\begin{prob}[A rectangular garden is 4 meters longer than it is wide.
+Its area is 96 square meters. Find its dimensions.]
+\workspace{1.6in}
+\ans{$w(w+4)=96$, $w^2+4w-96=0$, $(w+12)(w-8)=0$; reject $-12$.
+\textbf{Width 8 m, length 12 m.}}
+\end{prob}
+
+\begin{prob}[The width of a rectangular patio is 3 yards less than its
+length. Its area is 40 square yards. Find its dimensions.]
+\workspace{1.6in}
+\ans{Length $L$, width $L-3$: $L(L-3)=40$, $L^2-3L-40=0$, $(L-8)(L+5)=0$;
+reject $-5$. \textbf{Length 8 yd, width 5 yd.}}
+\end{prob}
+
+\begin{prob}[A rectangle's length is twice its width, and its area is
+50 square feet. Find its dimensions.]
+\workspace{1.2in}
+\ans{$w(2w)=50$, $2w^2-50=0$, $2(w+5)(w-5)=0$; reject $-5$.
+\textbf{Width 5 ft, length 10 ft.}}
+\end{prob}
+
+\begin{prob}[A ball is thrown upward from a 48-foot rooftop. Its height
+after $t$ seconds is $h=-16t^2+32t+48$. When does it hit the ground?]
+\workspace{1.4in}
+\ans{Ground means $h=0$: $0=-16(t^2-2t-3)=-16(t-3)(t+1)$. Reject $t=-1$.
+\textbf{It hits the ground after 3 seconds.}}
+\end{prob}
+
+\begin{watchbox}{Answer the question that was asked}
+``$w=8$'' is not an answer to ``find its dimensions.'' Give the width
+\emph{and} the length, with units. And $w(w+4)=96$ is Module 5's trap
+again --- do not set $w=96$ or $w+4=96$.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 7 \quad Multiplying and Dividing Rational Expressions}{Sections 7.1, 7.2}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 19 (4 pts), a product of two rational expressions:
+$+1$ each correctly factored polynomial ($+2$ total), $+1$ canceling,
+$+1$ answer. Both versions have a difference of squares in one
+denominator and a trinomial in the other numerator.}
+
+\begin{defbox}{Factor, then cancel factors}
+\textbf{1.} Factor every numerator and denominator completely.\\[2pt]
+\textbf{2.} Cancel \textbf{factors} --- top of either with bottom of
+either. \textbf{Never terms:} $\dfrac{x+6}{6}$ does not simplify.\\[2pt]
+\textbf{3.} Multiply what is left.\\[3pt]
+\textbf{Opposites:} $\dfrac{a-b}{b-a}=-1$. \quad
+\textbf{Divide:} flip the \textbf{second} fraction, then multiply.
+\end{defbox}
+
+\begin{example}[Multiply: \ $\dfrac{x+4}{x^2-16}\cdot\dfrac{x^2-2x-8}{x+2}$.]
+\[
+\frac{x+4}{(x+4)(x-4)}\cdot\frac{(x-4)(x+2)}{x+2}=1
+\]
+Every factor cancels. The answer is 1, not 0.
+\end{example}
+
+\begin{prob}[Simplify.]
+\begin{parts}
+  \item $\dfrac{x^2-25}{x^2+3x-10}$ \qquad (b) $\dfrac{3x-12}{x^2-16}$ \qquad (c) $\dfrac{6-x}{x^2-36}$
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $\dfrac{(x+5)(x-5)}{(x+5)(x-2)}=\boxed{\dfrac{x-5}{x-2}}$ \quad
+(b) $\dfrac{3(x-4)}{(x+4)(x-4)}=\boxed{\dfrac{3}{x+4}}$ \quad
+(c) $\dfrac{-(x-6)}{(x+6)(x-6)}=\boxed{-\dfrac{1}{x+6}}$}
+\end{prob}
+
+\begin{prob}[Multiply or divide. Simplify your answer.]
+\begin{parts}
+  \item $\dfrac{x-5}{x^2-1}\cdot\dfrac{x^2+4x+3}{x-5}$
+  \item $\dfrac{y+4}{y^2-16}\cdot\dfrac{y^2-3y-4}{y+2}$
+  \item $\dfrac{x^2-9}{2x+6}\cdot\dfrac{4}{x-3}$
+  \item $\dfrac{x^2+2x-15}{x^2-4}\div\dfrac{x+5}{x+2}$
+  \item $\dfrac{5x-10}{x+3}\div\dfrac{x^2-4}{x^2+3x}$
+\end{parts}
+\workspace{2.8in}
+\ans{(a) $\dfrac{x-5}{(x+1)(x-1)}\cdot\dfrac{(x+1)(x+3)}{x-5}=\boxed{\dfrac{x+3}{x-1}}$\\[4pt]
+(b) $\dfrac{y+4}{(y+4)(y-4)}\cdot\dfrac{(y-4)(y+1)}{y+2}=\boxed{\dfrac{y+1}{y+2}}$\\[4pt]
+(c) $\dfrac{(x+3)(x-3)}{2(x+3)}\cdot\dfrac{4}{x-3}=\boxed{2}$\\[4pt]
+(d) $\dfrac{(x+5)(x-3)}{(x+2)(x-2)}\cdot\dfrac{x+2}{x+5}=\boxed{\dfrac{x-3}{x-2}}$\\[4pt]
+(e) $\dfrac{5(x-2)}{x+3}\cdot\dfrac{x(x+3)}{(x+2)(x-2)}=\boxed{\dfrac{5x}{x+2}}$}
+\end{prob}
+
+\begin{watchbox}{Factors, not terms}
+In $\dfrac{x^2-25}{x^2+3x-10}$ you may not cross out the $x^2$'s --- they
+are terms, glued on by plus and minus signs. Factor first; then only
+whole parentheses cancel. Test with $x=0$ when unsure: $\tfrac{-25}{-10}=\tfrac52$,
+and $\tfrac{x-5}{x-2}$ at 0 is also $\tfrac52$ \checkmark.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 8 \quad Solving Rational Equations}{Section 7.6}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 20 (3 pts), one fraction equals one fraction with
+binomial denominators: $+1$ cross multiply, $+1$ distribute, $+1$
+answer.}
+
+\begin{defbox}{Restrictions first}
+\textbf{1.} List the \textbf{restrictions}: every value that makes a denominator 0.\\[2pt]
+\textbf{2.} One fraction $=$ one fraction: \textbf{cross multiply}.
+Anything else: multiply \textbf{every term} on both sides by the LCD.\\[2pt]
+\textbf{3.} Solve. \textbf{Reject} any answer on the restriction list; check the rest.
+\end{defbox}
+
+\begin{example}[Solve: \ $\dfrac{5}{x+1}=\dfrac{3}{x-1}$.]
+Restrictions: $x\ne-1$, $x\ne1$.
+\[ 5(x-1)=3(x+1)\qquad 5x-5=3x+3\qquad 2x=8\qquad x=4 \]
+Check: $\tfrac55=1$ and $\tfrac33=1$ \checkmark \qquad $\{4\}$
+\end{example}
+
+\begin{prob}[Solve each equation. If there is no solution, so state.]
+\begin{parts}
+  \item $\dfrac{4}{x-2}=\dfrac{3}{x+1}$
+  \item $\dfrac{6}{x+3}=\dfrac{2}{x-1}$
+  \item $\dfrac{9}{y+4}=\dfrac{3}{2-y}$
+  \item $\dfrac{x}{3}-\dfrac{x}{5}=2$
+  \item $\dfrac{x}{x-2}=\dfrac{2}{x-2}+3$
+  \item $x+\dfrac{8}{x}=6$
+\end{parts}
+\workspace{3.0in}
+\ans{(a) $4(x+1)=3(x-2)$, $4x+4=3x-6$: $\boxed{x=-10}$. Check: $\tfrac{4}{-12}=\tfrac{3}{-9}$ \checkmark\\[3pt]
+(b) $6(x-1)=2(x+3)$, $4x=12$: $\boxed{x=3}$\\[3pt]
+(c) $9(2-y)=3(y+4)$, $18-9y=3y+12$, $6=12y$: $\boxed{y=\tfrac12}$\\[3pt]
+(d) LCD 15: $5x-3x=30$: $\boxed{x=15}$\\[3pt]
+(e) $x\ne2$. Multiply every term by $x-2$: $x=2+3(x-2)=3x-4$, so $x=2$ --- rejected. \ $\boxed{\varnothing}$\\[3pt]
+(f) $x\ne0$: $x^2+8=6x$, $x^2-6x+8=0$, $(x-2)(x-4)=0$: $\boxed{\{2,\,4\}}$}
+\end{prob}
+
+\begin{watchbox}{Every term, and the restriction list}
+In (e), the 3 on the right is a term too: it becomes $3(x-2)$. Skip it
+and you get $x=5$, which fails the check. Do it right and you get $x=2$,
+which divides by zero --- so the answer is the empty set, not $\{2\}$.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 9 \quad Roots; Multiplying and Dividing Radicals}{Sections 8.1, 8.2}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 21 (4 pts). (a) multiply two square roots with
+variables: $+1$ multiply, $+1$ simplify. (b) divide two square roots:
+$+1$ divide, $+1$ simplify. In both versions the answer has no radical
+left.}
+
+\begin{defbox}{Roots and the two rules}
+$\sqrt a$ is the \textbf{nonnegative} root: $\sqrt{25}=5$, \ $-\sqrt{25}=-5$, \
+$\sqrt{-25}$ is not a real number. \ $\sqrt[3]{-8}=-2$.\\[3pt]
+\textbf{Product rule:} $\sqrt a\cdot\sqrt b=\sqrt{ab}$. \qquad
+\textbf{Quotient rule:} $\dfrac{\sqrt a}{\sqrt b}=\sqrt{\dfrac ab}$. \qquad
+\textbf{Never for sums:} $\sqrt{a+b}\ne\sqrt a+\sqrt b$.\\[3pt]
+\textbf{Simplify:} pull out the largest perfect-square factor. Variables
+are nonnegative: $\sqrt{x^{2n}}=x^n$ (halve the exponent).\\[2pt]
+Squares: 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.
+\end{defbox}
+
+\begin{example}[Multiply and simplify: \ $\sqrt{6x^3}\cdot\sqrt{2x}$.]
+\[
+\sqrt{6x^3}\cdot\sqrt{2x}=\sqrt{12x^4}=\sqrt{4x^4\cdot3}=2x^2\sqrt3
+\]
+\end{example}
+
+\begin{prob}[Evaluate, or say it is not a real number.]
+\begin{parts}
+  \item $\sqrt{121}$ \qquad (b) $-\sqrt{64}$ \qquad (c) $\sqrt{-9}$ \qquad (d) $\sqrt[3]{-27}$ \qquad (e) $\sqrt{64+36}$
+\end{parts}
+\workspace{0.6in}
+\ans{(a) 11 \quad (b) $-8$ \quad (c) not a real number \quad (d) $-3$ \quad (e) $\sqrt{100}=10$ (not $8+6=14$)}
+\end{prob}
+
+\begin{prob}[Simplify.]
+\begin{parts}
+  \item $\sqrt{72}$ \qquad (b) $\sqrt{50x^3}$ \qquad (c) $\sqrt{45x^6y^5}$
+\end{parts}
+\workspace{1.0in}
+\ans{(a) $\sqrt{36\cdot2}=\boxed{6\sqrt2}$ \quad
+(b) $\sqrt{25x^2\cdot2x}=\boxed{5x\sqrt{2x}}$ \quad
+(c) $\sqrt{9x^6y^4\cdot5y}=\boxed{3x^3y^2\sqrt{5y}}$}
+\end{prob}
+
+\begin{prob}[Multiply or divide, then simplify.]
+\begin{parts}
+  \item $\sqrt{5x}\cdot\sqrt{5x^3}$ \qquad (b) $\sqrt{3y^5}\cdot\sqrt{12y}$ \qquad (c) $\sqrt6\cdot\sqrt{15}$
+  \item[(d)] $\dfrac{\sqrt{80x^5}}{\sqrt{5x}}$ \qquad (e) $\dfrac{\sqrt{72b^7}}{\sqrt{2b^3}}$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $\sqrt{25x^4}=\boxed{5x^2}$ \quad
+(b) $\sqrt{36y^6}=\boxed{6y^3}$ \quad
+(c) $\sqrt{90}=\boxed{3\sqrt{10}}$ \quad
+(d) $\sqrt{16x^4}=\boxed{4x^2}$ \quad
+(e) $\sqrt{36b^4}=\boxed{6b^2}$}
+\end{prob}
+
+\begin{watchbox}{Take the root of what you pull out}
+$\sqrt{60}=\sqrt{4\cdot15}=2\sqrt{15}$, not $\nope{4\sqrt{15}}$. Check by
+squaring: $(2\sqrt{15})^2=4\cdot15=60$ \checkmark. And multiply or divide
+\emph{first} when you can: $\sqrt{3y^5}$ and $\sqrt{12y}$ are messy alone,
+but their product is a perfect square.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 10 \quad Radical Equations}{Section 8.5}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 22 (3 pts): $+2$ square both sides, $+1$ answer.
+Both versions are a single square root already isolated and set equal
+to a number.}
+
+\begin{defbox}{Isolate, square, check}
+\textbf{1.} \textbf{Isolate} the radical. \quad
+\textbf{2.} \textbf{Square both sides} --- each \textbf{whole} side.\\[2pt]
+\textbf{3.} Solve. \quad
+\textbf{4.} \textbf{Check every answer in the original equation}; reject any that fail.\\[3pt]
+Shortcut: an isolated $\sqrt{\phantom{x}}$ equal to a \textbf{negative number} has \textbf{no solution}.
+\end{defbox}
+
+\begin{example}[Solve: \ $\sqrt{x-4}=6$.]
+\[ x-4=36\qquad x=40\qquad\text{Check: } \sqrt{36}=6\ \checkmark \qquad \{40\} \]
+\end{example}
+
+\begin{prob}[Solve each equation. Check every answer.]
+\begin{parts}
+  \item $\sqrt{x+3}=7$
+  \item $\sqrt{2x-1}=5$
+  \item $\sqrt{x+6}-2=3$
+  \item $3\sqrt x=12$
+  \item $\sqrt{x+5}+9=4$
+  \item $\sqrt{3x+1}=\sqrt{x+11}$
+  \item $\sqrt{x+2}=x-4$
+\end{parts}
+\workspace{2.8in}
+\ans{(a) $x+3=49$: $\boxed{x=46}$ \quad
+(b) $2x-1=25$: $\boxed{x=13}$ \quad
+(c) $\sqrt{x+6}=5$, $x+6=25$: $\boxed{x=19}$ \quad
+(d) $\sqrt x=4$: $\boxed{x=16}$\\[3pt]
+(e) $\sqrt{x+5}=-5$: a square root is never negative. $\boxed{\varnothing}$\\[3pt]
+(f) $3x+1=x+11$, $2x=10$: $\boxed{x=5}$. Check: $\sqrt{16}=\sqrt{16}$ \checkmark\\[3pt]
+(g) $x+2=x^2-8x+16$, $x^2-9x+14=0$, $(x-2)(x-7)=0$. Check 7: $\sqrt9=3$ \checkmark;
+check 2: $\sqrt4=2\ne-2$. \ $\boxed{\{7\}}$}
+\end{prob}
+
+\begin{watchbox}{Isolate before you square}
+$\sqrt{x+6}-2=3$ squared as it stands is a mess. Add the 2 first. And
+when the other side is a binomial, square the whole side:
+$(x-4)^2=x^2-8x+16$, not $\nope{x^2+16}$ --- that is Module 2 again.
+\end{watchbox}
+
+\newpage
+%=====================================================================
+\parttitle{PART II}{Modules 11--13 \quad$\bullet$\quad tools the final leans on}
+
+%---------------------------------------------------------------
+\module{MODULE 11 \quad Dividing by a Monomial; Polynomials in Several Variables}{Sections 5.4, 5.5}{Part II}
+\setcounter{probnum}{0}
+\finalmap{No question of its own. Question 14(b) is a monomial
+quotient, and the term-by-term habit here is what Questions 12 and 13
+grade.}
+
+\begin{defbox}{Two extensions of Modules 1--3}
+\textbf{Polynomial $\div$ monomial:} divide \textbf{each term} by the monomial: \
+$\dfrac{A+B}{D}=\dfrac AD+\dfrac BD$.\\[3pt]
+\textbf{Several variables:} the degree of a term is the \textbf{sum} of
+its exponents ($x^3y^4$ has degree 7). Like terms must match in
+\textbf{every} variable: $x^2y$ and $xy^2$ are \emph{not} like terms.
+\end{defbox}
+
+\begin{prob}[Divide.]
+\begin{parts}
+  \item $\dfrac{12x^5-8x^3+20x^2}{4x^2}$ \qquad (b) $\dfrac{15x^4y^3-10x^2y^2+5xy}{5xy}$
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $\boxed{3x^3-2x+5}$ \qquad (b) $\boxed{3x^3y^2-2xy+1}$ \; --- the last term is 1, not 0.}
+\end{prob}
+
+\begin{prob}[Polynomials in two variables.]
+\begin{parts}
+  \item Evaluate $x^2y-2xy^2+3$ for $x=2$ and $y=-1$.
+  \item Subtract: $(4x^2y-3xy+2y^2)-(x^2y+5xy-y^2)$.
+  \item Multiply: $(x+2y)(3x-y)$.
+  \item Give the degree of $5x^3y^4-2x^2y+7$.
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $4(-1)-2(2)(1)+3=\boxed{-5}$ \quad
+(b) $\boxed{3x^2y-8xy+3y^2}$ \quad
+(c) $3x^2-xy+6xy-2y^2=\boxed{3x^2+5xy-2y^2}$ \quad
+(d) $3+4=\boxed{7}$}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 12 \quad Excluded Values; Adding and Subtracting with the Same Denominator}{Sections 7.1, 7.3}{Part II}
+\setcounter{probnum}{0}
+\finalmap{The factoring-and-canceling of Question 19, and the
+restriction list behind Question 20.}
+
+\begin{defbox}{Two rules}
+\textbf{Excluded values:} set the \textbf{denominator} equal to 0 and
+solve. (A zero numerator is fine.)\\[3pt]
+\textbf{Same denominator:} keep it; combine the numerators --- put the
+second numerator in \textbf{parentheses} when subtracting --- then factor
+and simplify. \textbf{Opposite denominators} ($x-6$ and $6-x$): multiply
+one fraction by $\tfrac{-1}{-1}$ first.
+\end{defbox}
+
+\begin{prob}[Find all numbers for which each expression is undefined.]
+\begin{parts}
+  \item $\dfrac{x+2}{x^2-5x-14}$ \qquad (b) $\dfrac{x-6}{3x+9}$
+\end{parts}
+\workspace{0.9in}
+\ans{(a) $(x-7)(x+2)=0$: $\boxed{x=7,\ x=-2}$ \quad
+(b) $3x+9=0$: $\boxed{x=-3}$ only --- 6 zeroes the numerator, which is allowed.}
+\end{prob}
+
+\begin{prob}[Add or subtract. Simplify.]
+\begin{parts}
+  \item $\dfrac{x^2+2x}{x+5}+\dfrac{3x}{x+5}$ \qquad
+        (b) $\dfrac{x^2-2}{x-3}-\dfrac{x+4}{x-3}$ \qquad
+        (c) $\dfrac{x^2}{x-6}+\dfrac{36}{6-x}$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $\dfrac{x^2+5x}{x+5}=\dfrac{x(x+5)}{x+5}=\boxed{x}$\\[4pt]
+(b) $\dfrac{x^2-2-(x+4)}{x-3}=\dfrac{x^2-x-6}{x-3}=\dfrac{(x-3)(x+2)}{x-3}=\boxed{x+2}$\\[4pt]
+(c) $\dfrac{x^2}{x-6}-\dfrac{36}{x-6}=\dfrac{(x+6)(x-6)}{x-6}=\boxed{x+6}$}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 13 \quad Adding, Subtracting and Multiplying Radicals}{Section 8.3}{Part II}
+\setcounter{probnum}{0}
+\finalmap{Question 23 (Chapter 9, the quadratic formula) ends with a
+radical to simplify; combining like radicals is the same skill.}
+
+\begin{defbox}{Like radicals are like terms}
+$5\sqrt7+3\sqrt7=8\sqrt7$ --- the radicand does not change.
+\textbf{Simplify every radical first}, then combine.
+$\sqrt2+\sqrt3$ does not combine (and is not $\sqrt5$).\\[3pt]
+Multiply like polynomials; $\sqrt a\cdot\sqrt a=a$. \
+Conjugates: $(\sqrt a+b)(\sqrt a-b)=a-b^2$, no radical left.
+\end{defbox}
+
+\begin{prob}[Add or subtract, or say it does not combine.]
+\begin{parts}
+  \item $5\sqrt7+3\sqrt7$ \qquad (b) $\sqrt{50}+\sqrt{18}$ \qquad (c) $4\sqrt{12}-\sqrt{27}$ \qquad (d) $3\sqrt2+4\sqrt5$
+\end{parts}
+\workspace{1.0in}
+\ans{(a) $\boxed{8\sqrt7}$ \quad (b) $5\sqrt2+3\sqrt2=\boxed{8\sqrt2}$ \quad
+(c) $8\sqrt3-3\sqrt3=\boxed{5\sqrt3}$ \quad (d) does not combine}
+\end{prob}
+
+\begin{prob}[Multiply and simplify.]
+\begin{parts}
+  \item $\sqrt3(\sqrt6+2)$ \qquad (b) $(4+\sqrt2)(3-\sqrt2)$ \qquad (c) $(\sqrt7+2)(\sqrt7-2)$ \qquad (d) $(1+\sqrt5)^2$
+\end{parts}
+\workspace{1.4in}
+\ans{(a) $\sqrt{18}+2\sqrt3=\boxed{3\sqrt2+2\sqrt3}$ \quad
+(b) $12-4\sqrt2+3\sqrt2-2=\boxed{10-\sqrt2}$ \quad
+(c) $7-4=\boxed{3}$ \quad
+(d) $1+2\sqrt5+5=\boxed{6+2\sqrt5}$}
+\end{prob}
+
+\newpage
+%=====================================================================
+\parttitle{PART III}{Modules 14--15 \quad$\bullet$\quad tested on this midterm only}
+
+%---------------------------------------------------------------
+\module{MODULE 14 \quad Scientific Notation}{Section 5.7}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Scientific notation}
+$a\times10^n$ with $1\le a<10$. \ Positive $n$: a big number. Negative
+$n$: a number between 0 and 1 --- never a negative number.\\[3pt]
+\textbf{Computing:} multiply (or divide) the $a$'s, add (or subtract)
+the exponents, then fix $a$ if it is not between 1 and 10:
+$18\times10^6=1.8\times10^7$.
+\end{defbox}
+
+\begin{prob}[Convert.]
+\begin{parts}
+  \item $4.2\times10^5$ to decimal notation \qquad (b) $6.03\times10^{-4}$ to decimal notation
+  \item[(c)] $38{,}000{,}000$ to scientific notation \qquad (d) $0.0000059$ to scientific notation
+\end{parts}
+\workspace{0.9in}
+\ans{(a) 420{,}000 \quad (b) 0.000603 \quad (c) $3.8\times10^7$ \quad (d) $5.9\times10^{-6}$}
+\end{prob}
+
+\begin{prob}[Compute. Write the answer in scientific notation.]
+\begin{parts}
+  \item $(2\times10^4)(4.5\times10^3)$ \qquad (b) $\dfrac{6\times10^8}{3\times10^{-2}}$ \qquad (c) $(5\times10^{-3})(8\times10^6)$
+\end{parts}
+\workspace{1.0in}
+\ans{(a) $\boxed{9\times10^7}$ \quad (b) $2\times10^{8-(-2)}=\boxed{2\times10^{10}}$ \quad
+(c) $40\times10^3=\boxed{4\times10^4}$}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 15 \quad Rationalizing the Denominator}{Section 8.4}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{No radical in the denominator}
+\textbf{One term} $\sqrt a$: multiply top and bottom by $\sqrt a$ (simplify $\sqrt a$ first if you can).\\[3pt]
+\textbf{Two terms:} multiply top and bottom by the \textbf{conjugate}. \
+Reduce only a factor common to the \textbf{whole} numerator.
+\end{defbox}
+
+\begin{prob}[Rationalize the denominator and simplify.]
+\begin{parts}
+  \item $\dfrac{6}{\sqrt3}$ \qquad (b) $\dfrac{10}{\sqrt5}$ \qquad (c) $\dfrac{3}{\sqrt{12}}$ \qquad
+        (d) $\dfrac{4}{3+\sqrt5}$ \qquad (e) $\dfrac{6}{\sqrt7-\sqrt3}$
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $\dfrac{6\sqrt3}{3}=\boxed{2\sqrt3}$ \quad
+(b) $\dfrac{10\sqrt5}{5}=\boxed{2\sqrt5}$ \quad
+(c) $\dfrac{3}{2\sqrt3}\cdot\dfrac{\sqrt3}{\sqrt3}=\dfrac{3\sqrt3}{6}=\boxed{\dfrac{\sqrt3}{2}}$\\[4pt]
+(d) $\dfrac{4(3-\sqrt5)}{9-5}=\boxed{3-\sqrt5}$ \quad
+(e) $\dfrac{6(\sqrt7+\sqrt3)}{7-3}=\boxed{\dfrac{3(\sqrt7+\sqrt3)}{2}}$}
+\end{prob}
+
+%=====================================================================
+\newpage
+\begin{center}\large\bfseries ONE-PAGE REVIEW\end{center}
+\vspace{-2pt}\hrule\vspace{6pt}
+
+\begin{defbox}{Polynomials and exponents}
+Adding keeps the exponent; multiplying adds the exponents. \quad
+Subtract: change \emph{every} sign in the second polynomial.\\
+$(A+B)(A-B)=A^2-B^2$ \qquad $(A\pm B)^2=A^2\pm2AB+B^2$ \qquad
+$b^0=1$ \qquad $b^{-n}=\dfrac1{b^n}$ \qquad no negative exponents in an answer.
+\end{defbox}
+
+\begin{defbox}{Factoring and solving}
+GCF first $\to$ count terms $\to$ match a pattern $\to$ is every factor done? $\to$ check by multiplying.\\
+Solve: zero on one side $\to$ factor $\to$ each factor $=0$ $\to$ check.
+\ Rectangles: picture, one variable, $A=lw$, reject negatives, both dimensions with units.
+\end{defbox}
+
+\begin{defbox}{Rational expressions}
+Factor everything, cancel \textbf{factors} only. \ Divide: flip the second.\\
+Equations: restrictions first; cross multiply (one fraction $=$ one fraction) or multiply every term by the LCD; reject restricted answers.
+\end{defbox}
+
+\begin{defbox}{Radicals}
+$\sqrt a\sqrt b=\sqrt{ab}$, \ $\dfrac{\sqrt a}{\sqrt b}=\sqrt{\dfrac ab}$, never for sums.
+Pull out the largest perfect square. \ Equations: isolate, square the whole side, check.
+\end{defbox}
+
+\begin{watchbox}{The five errors that cost the most on this midterm}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Changing only the first sign when subtracting polynomials.
+  \item Writing $(x+5)^2$ as $x^2+25$.
+  \item Reading a negative exponent as a negative number: $4^{-2}\ne-16$.
+  \item Stopping a factorization early, or splitting a product that equals something other than 0.
+  \item Canceling terms instead of factors, or keeping a rejected answer.
+\end{enumerate}
+\end{watchbox}
+
+\vfill
+\begin{center}\small\itshape
+Work the problem before you look at the answer.\\
+Part I of this guide and Part I of the Midterm 1 guide together are most of the final.
+\end{center}
+
+\end{document}

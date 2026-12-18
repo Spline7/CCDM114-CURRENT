@@ -1,0 +1,1043 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Week 4, Day 1 Board Notes : Sections 2.3, 2.4 and 2.5, then a quiz
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%  Same switch as W1_D2, W2_D2, W3_D2 and W3_D2. The CONTENT is
+%  identical either way -- same segments, same examples, same colors.
+%  Only the page size, margins and font size change.
+%
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX (\begin{talkbox}{Title} ... \end{talkbox}) --
+%                 a rule you SAY and point at, but do NOT write out.
+%
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Three things, and the third one is the real one.
+%
+%  First, today opens with a DEBT again, and it is the same debt shape
+%  as last period: Segment 18 of W3_D2 -- the phone-plan application --
+%  was the thing the cut list said to drop, and it got dropped. It is
+%  Example 156 here, it runs five minutes, and it is worth paying back
+%  on the nose because part (b) of it is the only place in the course so
+%  far where a student has been handed an OUTPUT and asked to work
+%  backwards. That is the whole idea of Section 2.5, so it is not a
+%  leftover, it is a prologue. The numbering is deliberately unchanged:
+%  if Example 156 never got written on the board, calling it 156 again
+%  keeps the students' notes matching yours. If you DID somehow get to
+%  it last period, bump \setcounter{exnum} to 156 and relabel.
+%
+%  Second, there is a 20-minute quiz, and it is at the END. That is the
+%  schedule you have used all term and it works, but it has one failure
+%  mode and today is the day it can bite: if you run five minutes long,
+%  the five minutes come out of the quiz, not out of Section 2.5. Put a
+%  hard stop at 1:45 in your head now.
+%
+%  Third -- and this is the actual problem with today -- three textbook
+%  sections and ten objectives are budgeted into 100 minutes of content.
+%  That is the densest day of the term by a wide margin. It is only
+%  survivable because 2.3 introduces NO new property (it is Segment 17
+%  of last period with harder cleanup in front of it), and because 2.4
+%  and 2.5 are short sections. But it means you cannot teach today the
+%  way you taught last Tuesday. The narration budget is: narrate the
+%  first example of a segment, half-speed the second, and write the
+%  third in silence while the room calls out the steps. If you find
+%  yourself explaining a third example, you are behind.
+%
+%  TEN BOARD BOXES, and two of them are tables (the translation table in
+%  Segment 12 and the three-types table in Segment 6). Budget about 14
+%  minutes of writing across the period, which is more than usual. The
+%  green talkboxes are spoken over a worked example, 20-30 seconds.
+%
+%  EXAMPLE NUMBERING picks up at 156. See above.
+%
+%  No TikZ. The rectangle in Segment 15 gets sketched freehand on the
+%  board in four seconds; it does not need to be in the file.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- change to \tablettrue for the Galaxy Tab A9+ layout
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+
+%---------------------------- toggles -------------------------------
+% These two are INDEPENDENT. All four combinations compile.
+%
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%                                     (fine on the tablet, NOT for the camera)
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS EVER DELETED FROM THE PAGE. When a toggle is off, the
+% affected material is typeset in WHITE. It still occupies exactly the
+% same space, so the layout, the page breaks and -- the point of the
+% exercise -- the blank room under each Example heading are identical
+% in every version.
+%
+% CAVEAT, and today it matters MORE than usual: white text is invisible
+% but it is still TEXT. Anyone who selects-all in the PDF, or feeds it
+% to a screen reader, gets the answers back. THERE IS A QUIZ TODAY. Do
+% not post any version of this file to the LMS before 2:05, and do not
+% post the quiz key at all until the make-up window closes.
+\newif\ifsolutions
+\solutionsfalse          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\patterfalse             % <-- \patterfalse blanks the instructor notes:
+                        %     every \say line, every green talkbox, the
+                        %     "(optional)" tags, and the whole front
+                        %     matter (pacing plan, cut list, colors key)
+
+% Extra line spacing inside a BLANKED answer, so the gap is sized for
+% handwriting rather than for 11pt type. 1.0 = exactly the typeset
+% height. Has no effect when \solutionstrue.
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{W4\_D2}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Sections 2.3--2.5}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% Instructor patter. Hidden (white) but still spaced when \patterfalse.
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+% Short instructor aside inside a segment heading ("never cut" etc.).
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+% Worked answer. \solutionsfalse does NOT delete it -- it recolors it
+% white and opens the leading, leaving a correctly-sized blank.
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{155}         % <-- W3_D2 ended at Ex 155; Ex 156 was cut
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries Week 4, Day 1:} Solving Any Linear Equation, Formulas, Percents, and Word Problems\\[3pt]
+  {\small Section 2.3 -- Solving Linear Equations \quad$\bullet$\quad Section 2.4 -- Formulas and Percents \quad$\bullet$\quad Section 2.5 -- An Introduction to Problem Solving}\\[3pt]
+  {\small\itshape Class length 125 min $-$ 20 min quiz $-$ 5 min break $=$ \textbf{100 min of content}; content budgeted at 100}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing plan, colors key, diagnostic, cut list ----
+\ifpatter
+%
+\begin{defbox}{Pacing plan --- check the clock at these five moments}
+\begin{tabular}{@{}rl@{}}
+\textbf{0:00--0:05} & The debt from last period (Segment 1)\\
+\textbf{0:05--0:45} & Section 2.3 (Segments 2--7)\\
+\textbf{0:45--0:56} & Section 2.4, solving for a variable (Segment 8)\\
+\textbf{0:56--1:01} & Break\\
+\textbf{1:01--1:19} & Section 2.4, percents (Segments 9--11)\\
+\textbf{1:19--1:42} & Section 2.5 (Segments 12--15)\\
+\textbf{1:42--1:45} & Close (Segment 16)\\
+\textbf{1:45--2:05} & Quiz --- Sections 2.1 and 2.2\\
+\end{tabular}\\[4pt]
+\textbf{Hard checkpoints.} At \textbf{0:22} you must be finished with
+Segment 4; the fractions are the slowest thing in 2.3 and if they are
+still going at 0:25 you will lose 2.5. At \textbf{0:45} start Segment 8
+whether or not 2.3 is finished --- an unfinished 2.3 costs you nothing
+today, because Segments 3 and 4 are the only parts of it the homework
+leans on. \textbf{The break is inside Section 2.4, at 0:56, and you take
+it}; splitting the period 56/49 is worth more than keeping a section
+whole. If at \textbf{1:19} you have not started Segment 12, cut from the
+list below \emph{immediately and in bulk} --- do not shave, drop whole
+segments. \textbf{At 1:45 you stop talking mid-sentence and hand out the
+quiz.} The quiz is the one thing today that cannot absorb an overrun.
+\end{defbox}
+
+\begin{defbox}{Reading the colors and the boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in this file or in Section 2.6.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} Ten today, and two of them are tables.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.
+\end{defbox}
+
+\begin{talkbox}{What today actually is, in two sentences}
+Last period the verb changed from \emph{simplify} to \emph{solve}, and
+you gave them two properties and a four-step routine. Today you do not
+give them anything new at all: 2.3 is that same routine with messier
+cleanup in front of it, 2.4 is that same routine run on a formula
+instead of on numbers, and 2.5 is that same routine run on a sentence
+in English.\\[4pt]
+Say that at the top and mean it, because the danger today is entirely
+one of morale. Three section numbers on the board looks like three new
+things to learn, and it is one thing applied three ways. A room that
+believes it is learning three things at once stops trying somewhere
+around 1:20, which is exactly when Section 2.5 starts.\\[4pt]
+The structural risk is density. Last period the risk was that the
+material was too easy in isolation; today the risk is that there is
+simply too much of it, and the failure mode is the same either way ---
+you arrive at the last twenty minutes with the most valuable segment
+still ahead of you. \textbf{Segment 13 through Segment 15 are the payoff
+of the entire chapter.} Everything before them is technique. Protect
+them by cutting early and cutting whole segments.
+\end{talkbox}
+
+\begin{defbox}{Cut list, in the order you should cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Segment 11} entirely, Examples \ref{ex:pctdec} and \ref{ex:taxchange}} (6 min) --- percent increase and decrease. \emph{Say the one-sentence version anyway: the change is compared to the original amount, never to the new one.}
+  \item \textcolor{optblue}{\textbf{Segment 7} entirely, Example \ref{ex:seawater}} (4 min) --- the 2.3 application. Segment 15 has three better ones.
+  \item \textcolor{optblue}{\textbf{Segment 5} entirely, Example \ref{ex:decimal}} (5 min) --- clearing decimals. \emph{Say the one-sentence version: it is Segment 4 with a power of ten instead of an LCD.} This is a whole textbook objective, so cut it with your eyes open --- but it is the objective the homework leans on least.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:taxi}}} in Segment 15 (2 min) --- the taxi problem.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:frac2}}} in Segment 4 (3 min) --- the second LCD problem.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:consecodd}}} in Segment 14 (2 min) --- three consecutive odd integers.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:parens3}}} in Segment 3 (2 min) --- the third parentheses problem.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:formx}}} in Segment 8 (2 min) --- solving $\frac{x}{3} - 4y = 5$ for $x$. Only cut this if the first three formulas went cleanly.
+\end{enumerate}
+That is 26 minutes of slack, which sounds generous and is not, because
+today has three separate places where a room can stall. \textbf{Never
+cut Segment 3} (parentheses), \textbf{Segment 4} (fractions),
+\textbf{Segment 6} (no solution vs.\ all reals), \textbf{Segment 8}
+(solving for a variable), \textbf{Segment 10} (the percent formula),
+\textbf{Segment 13} (the five-step strategy), or the first example of
+\textbf{Segments 14 and 15}. Those are what 2.6, 2.7 and the unit test
+assume.
+\end{defbox}
+
+\say{Opening line: ``Three things. One: I owe you one problem from Thursday, we do it first, it takes five minutes. Two: there is a quiz at the end of today on 2.1 and 2.2 --- twenty minutes, four problems, nothing on it from today. Three: the board is going to say 2.3, 2.4 and 2.5 before you leave, and I want to tell you right now that this is not three new things. You learned two properties on Thursday and a four-step list. There are no more properties. Today is those same two properties in three different disguises, and by the end you will be able to answer a question in English, which is the whole point of the last eight days.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries PART 0 --- The debt from last period (5 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. The application we ran out of clock for \pnote{this is the debt}}{5 min}
+
+\begin{example}[Application.]\label{ex:phone} The monthly cost $C$, in dollars, of a phone plan that includes $x$ gigabytes of data is modeled by
+\[
+C = 12x + 35.
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Find the monthly cost of a plan with 4 gigabytes of data.
+  \item A customer's monthly cost is \$131. How many gigabytes does the plan include?
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $C = 12(4) + 35 = 48 + 35 = 83$. \; The plan costs \$83 per month.\\[6pt]
+\textbf{(b)}
+\begin{align*}
+131 &= 12x + 35\\
+96 &= 12x && \text{\small Subtract $35$ from both sides.}\\
+8 &= x && \text{\small Divide both sides by $12$.}
+\end{align*}
+The plan includes 8 gigabytes of data.}
+\say{Both parts on the board at once, then ask what is different about them and \emph{wait}. In (a) you are told the input and you evaluate --- that is Chapter 1 and they could have done it in week one. In (b) you are told the \emph{output} and you work backwards --- and until Thursday nobody in this room could do that. Say exactly that sentence out loud. It is the first question this course has asked that they could not have answered before Chapter 2, and hearing you say so is worth more than the arithmetic.}
+\end{example}
+
+\begin{talkbox}{Why this is a prologue and not a leftover}
+Part (b) is Section 2.5 in miniature, forty minutes early. Somebody
+handed you a real question, you turned it into an equation, you solved
+the equation, and you answered the question in a sentence. That is the
+five-step strategy you will board at \textbf{1:23}, and when you get
+there you can point back at this and say ``we already did one.''\\[4pt]
+So do not treat this as clearing a backlog. Treat it as the thing today
+is aiming at, shown once at the start so the room knows where it is
+going.
+\end{talkbox}
+
+\say{Then pivot in one sentence: ``To do that on any problem instead of just the easy ones, I need you to be able to solve \emph{any} linear equation, not just the tidy ones. That is 2.3, and it takes about forty minutes, and there is nothing new in it.''}
+
+%=====================================================================
+\begin{center}\large\bfseries PART I --- Section 2.3, Solving Linear Equations (40 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{2. The routine, unchanged}{3 min}
+
+\begin{defbox}{Solving a linear equation}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Simplify} the algebraic expression on each side --- distribute, combine like terms.
+  \item \textbf{Collect} all variable terms on one side and all constant terms on the other side.
+  \item \textbf{Isolate} the variable and solve.
+  \item \textbf{Check} the proposed solution in the \emph{original} equation.
+\end{enumerate}
+\end{defbox}
+
+\say{Write it, then say the only thing that matters about it: ``This is the same box you copied at the end of Thursday. Word for word. I am writing it again because it goes in the corner and stays there for the next three weeks, and because I want you to watch what Section 2.3 actually does to it.'' Then, pointing at step 1: ``All of 2.3 lives right here. Steps 2, 3 and 4 never change again. Everything new today is a new kind of mess inside step one.''}
+
+\begin{talkbox}{The sentence that makes today survivable}
+Section 2.3 has five objectives in the book and not one new property in
+it. Parentheses, fractions and decimals are three different messes, and
+the response to all three is the same: \textbf{clean the mess, then run
+the routine you already have.}\\[4pt]
+If the room believes that, today is long but easy. If they do not, they
+will try to memorise three separate procedures and they will fail the
+unit test. Say it now, and then say it again at the top of Segments 4
+and 5 --- not as a summary, as a promise you are keeping.
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{3. Parentheses on either side \pnote{never cut}}{8 min}
+
+\begin{example}[Solve and check $7x = 3(x + 8)$.]
+\ans{%
+\begin{align*}
+7x &= 3x + 24 && \text{\small Step 1: distributive property.}\\
+7x - 3x &= 3x + 24 - 3x && \text{\small Step 2: subtract $3x$.}\\
+4x &= 24\\
+x &= 6 && \text{\small Step 3: divide by $4$.}
+\end{align*}
+\textbf{Check:} $7(6) = 42$ \; and \; $3(6 + 8) = 3(14) = 42$. \; True. Solution set $\{6\}$.}
+\say{Fully narrated, and name the step number out loud as you write each line, pointing at the corner box. The only new thing on the board is the very first line. Ask the room what would have happened if they had subtracted $3$ from both sides at the start --- the answer is that $3$ is not a term, it is a factor glued to a parenthesis, and until you distribute there is nothing to move.}
+\end{example}
+
+\begin{example}[Solve and check $-7x + 25 + 3x = 16 - 2x - 3$.]
+\ans{%
+\begin{align*}
+-4x + 25 &= 13 - 2x && \text{\small Step 1: combine on each side.}\\
+-4x + 25 + 2x &= 13 - 2x + 2x && \text{\small Step 2: add $2x$.}\\
+-2x + 25 &= 13\\
+-2x &= -12 && \text{\small Subtract $25$.}\\
+x &= 6 && \text{\small Step 3: divide by $-2$.}
+\end{align*}
+\textbf{Check:} $-7(6) + 25 + 3(6) = -42 + 25 + 18 = 1$ \; and \; $16 - 2(6) - 3 = 16 - 12 - 3 = 1$. \; True. Solution set $\{6\}$.}
+\say{Half speed. Two things and then move: the smaller variable term here is $-2x$, so it is the one that travels, exactly as the choosing rule said last period. And the last line is divide by \emph{negative} two --- the sign belongs to the coefficient, which is the third time this week you have said that and will not be the last.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve and check $4(2x + 1) - 29 = 3(2x - 5)$. \cuttable]\label{ex:parens3}
+\ans{%
+\begin{align*}
+8x + 4 - 29 &= 6x - 15 && \text{\small Distribute on both sides.}\\
+8x - 25 &= 6x - 15 && \text{\small Combine.}\\
+2x - 25 &= -15 && \text{\small Subtract $6x$.}\\
+2x &= 10 && \text{\small Add $25$.}\\
+x &= 5
+\end{align*}
+\textbf{Check:} $4(11) - 29 = 15$ \; and \; $3(5) = 15$. \; True. Solution set $\{5\}$.}
+\say{No narration at all --- the room supplies each step while you write. Parentheses on \emph{both} sides is the only escalation, and it is not really one.}
+\end{example}
+\end{optional}
+
+\youtry{$5(x - 2) = 3x + 4 \;\Rightarrow\;$ \ans{$x = 7$} \qquad
+        $2(y + 3) - 5 = 4y - 1 \;\Rightarrow\;$ \ans{$y = 1$} \qquad
+        $6 - 3(n + 2) = n \;\Rightarrow\;$ \ans{$n = 0$}}
+
+%---------------------------------------------------------------
+\segment{4. Equations containing fractions \pnote{never cut --- and watch the clock}}{10 min}
+
+\begin{defbox}{Clearing an equation of fractions}
+Multiply \textbf{every term on both sides} by the \textbf{LCD} of all
+the fractions in the equation. Every denominator divides out, and what
+is left is an equation with no fractions in it at all.
+\[
+\text{This is part of \textbf{step 1}. It is cleanup, not a new step.}
+\]
+\end{defbox}
+
+\begin{talkbox}{The distinction that saves them}
+In Section 2.2 you multiplied both sides by a reciprocal to make one
+coefficient into $1$. Here you multiply both sides by an LCD to make
+\emph{every} denominator disappear at once. Same property, different
+target.\\[4pt]
+And say the warning, because it is where the points go: the LCD hits
+\textbf{every term}, including the terms that were never fractions to
+begin with. The student who multiplies the two fractions by $30$ and
+leaves the $7$ alone has changed the equation, and the answer will be
+wrong in a way that checking will catch and nothing else will.
+\end{talkbox}
+
+\begin{example}[Solve and check $\dfrac{2x - 1}{3} - \dfrac{x - 2}{5} = \dfrac{x}{2}$.]
+\ans{%
+The LCD of $3$, $5$ and $2$ is $30$.
+\begin{align*}
+30\left(\frac{2x-1}{3}\right) - 30\left(\frac{x-2}{5}\right) &= 30\left(\frac{x}{2}\right) && \text{\small Multiply every term by $30$.}\\
+10(2x - 1) - 6(x - 2) &= 15x && \text{\small Divide out the denominators.}\\
+20x - 10 - 6x + 12 &= 15x && \text{\small Distribute --- watch the $-6$.}\\
+14x + 2 &= 15x && \text{\small Combine like terms.}\\
+2 &= x && \text{\small Subtract $14x$.}
+\end{align*}
+\textbf{Check:} \; $\dfrac{2(2)-1}{3} - \dfrac{2-2}{5} = \dfrac{3}{3} - \dfrac{0}{5} = 1$ \quad and \quad $\dfrac{2}{2} = 1$. \; True. Solution set $\{2\}$.}
+\say{Fully narrated and slowly, and budget four of the ten minutes for this one problem. Two places to stop dead. First, the fraction bar is a grouping symbol, so the $10$ multiplies the \emph{whole} numerator --- write $10(2x-1)$ with the parentheses and do not let anyone write $10 \cdot 2x - 1$. Second, that $-6$ distributes across both terms, so the $+12$ is positive; put a box around it. Then point out that once line two is on the board the problem is Segment 3 again, and it is.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve $\dfrac{x}{4} = \dfrac{2x}{3} + \dfrac{5}{6}$. \cuttable]\label{ex:frac2}
+\ans{%
+The LCD of $4$, $3$ and $6$ is $12$.
+\begin{align*}
+12 \cdot \frac{x}{4} &= 12 \cdot \frac{2x}{3} + 12 \cdot \frac{5}{6}\\
+3x &= 8x + 10\\
+-5x &= 10 && \text{\small Subtract $8x$.}\\
+x &= -2 && \text{\small Divide by $-5$.}
+\end{align*}
+\textbf{Check:} $\dfrac{-2}{4} = -\dfrac{1}{2}$ \; and \; $\dfrac{2(-2)}{3} + \dfrac{5}{6} = -\dfrac{4}{3} + \dfrac{5}{6} = -\dfrac{8}{6} + \dfrac{5}{6} = -\dfrac{1}{2}$. \; True. Solution set $\{-2\}$.}
+\say{Half speed, and only if the clock allows. The one beat worth having: there are three terms and three separate multiplications, so write all three before you simplify any of them. Students who simplify as they go lose a term.}
+\end{example}
+\end{optional}
+
+\youtry{$\frac{x}{2} + 1 = \frac{x}{3} + 2 \;\Rightarrow\;$ \ans{$x = 6$} \qquad
+        $\frac{x+1}{4} = 3 \;\Rightarrow\;$ \ans{$x = 11$} \qquad
+        $\frac{3x}{4} - \frac{1}{2} = \frac{x}{4} \;\Rightarrow\;$ \ans{$x = 1$}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. Equations containing decimals \cuttable}{5 min}
+
+\begin{defbox}{Clearing an equation of decimals}
+Multiply every term on both sides by a \textbf{power of $10$}. The
+exponent on the $10$ is the \textbf{greatest number of decimal places}
+appearing in the equation.
+\end{defbox}
+
+\begin{example}[Solve $0.48x + 3 = 0.2(x - 6)$.]\label{ex:decimal}
+\ans{%
+\begin{align*}
+0.48x + 3 &= 0.2x - 1.2 && \text{\small Distribute first, then count places.}\\
+100(0.48x + 3) &= 100(0.2x - 1.2) && \text{\small Two decimal places, so multiply by $100$.}\\
+48x + 300 &= 20x - 120\\
+28x + 300 &= -120 && \text{\small Subtract $20x$.}\\
+28x &= -420 && \text{\small Subtract $300$.}\\
+x &= -15 && \text{\small Divide by $28$.}
+\end{align*}
+\textbf{Check:} $0.48(-15) + 3 = -7.2 + 3 = -4.2$ \; and \; $0.2(-21) = -4.2$. \; True. Solution set $\{-15\}$.}
+\say{Distribute \emph{before} you count decimal places --- the $1.2$ does not exist until you have, and if you count on the original you will pick $100$ for the wrong reason and get away with it, which is worse than getting it wrong. Then one closing sentence and stop: you are allowed to just divide by $0.48$ and friends instead, and nobody does, because the whole point is to never do arithmetic with decimals when integers are one multiplication away.}
+\end{example}
+
+\youtry{$0.6x - 1.2 = 0.3x \;\Rightarrow\;$ \ans{$x = 4$} \qquad
+        $0.25x + 1 = 0.5 \;\Rightarrow\;$ \ans{$x = -2$}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. No solution, one solution, all real numbers \pnote{never cut}}{10 min}
+
+\begin{defbox}{Three kinds of equation}
+\begin{tabular}{@{}p{0.31\linewidth}p{0.62\linewidth}@{}}
+\toprule
+\textbf{Identity} & True for \emph{every} real number. Solution set $\{x \mid x \text{ is a real number}\}$.\\
+\addlinespace[2pt]
+\textbf{Conditional} & True for at least one real number, but not all. Solution set is that number, e.g.\ $\{6\}$.\\
+\addlinespace[2pt]
+\textbf{Inconsistent} \newline (contradiction) & True for \emph{no} real number. Solution set $\emptyset$.\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{How to read the last line of the work}
+Solve as usual. Then look at what you ended up with, and there are
+exactly three possibilities.\\[4pt]
+$x = \text{a number}$ --- conditional, and that number is the answer.
+\quad A \textbf{false} numerical statement like $0 = 6$ --- the variable
+vanished and left a lie, so no number can work: $\emptyset$. \quad A
+\textbf{true} numerical statement like $6 = 6$ --- the variable vanished
+and left something that was always going to be true, so every number
+works.\\[4pt]
+The one to hammer: \textbf{when the variable disappears, that is
+information, not a mistake.} Half the room will assume they did the
+algebra wrong and start over. Tell them the disappearance \emph{is} the
+answer, and that they should keep going only long enough to see whether
+what is left is true or false.
+\end{talkbox}
+
+\begin{example}[Solve $2x = 2(x + 3)$.]
+\ans{%
+\begin{align*}
+2x &= 2x + 6 && \text{\small Distribute.}\\
+2x - 2x &= 2x + 6 - 2x && \text{\small Subtract $2x$.}\\
+0 &= 6 && \text{\small False.}
+\end{align*}
+The equation is inconsistent. There is no solution; the solution set is $\emptyset$.}
+\say{Fully narrated. Before you write the last line, ask the room what they expect to happen next and let somebody say ``the $x$'s cancelled.'' Then read $0 = 6$ out loud as an English sentence --- ``zero equals six'' --- and ask whether that is true. It is not, for any $x$, which is exactly why there is no $x$ that works. Write $\emptyset$ and name it: the empty set, a set with nothing in it, and \emph{not} the same as zero.}
+\end{example}
+
+\begin{example}[Solve $3(x - 1) + 9 = 8x + 6 - 5x$.]
+\ans{%
+\begin{align*}
+3x - 3 + 9 &= 3x + 6 && \text{\small Simplify each side.}\\
+3x + 6 &= 3x + 6\\
+6 &= 6 && \text{\small Subtract $3x$. True.}
+\end{align*}
+The equation is an identity. The solution set is $\{x \mid x \text{ is a real number}\}$.}
+\say{Half speed. Stop at line two and point: the two sides are now identical, character for character, so this equation was never a question --- it was a statement of a fact about arithmetic dressed up to look like a question. Every real number is a solution. Test one on the spot; let the room pick the number.}
+\end{example}
+
+\begin{example}[Solve $5 + 4x = 9x + 5$.]
+\ans{%
+\begin{align*}
+5 + 4x - 5 &= 9x + 5 - 5 && \text{\small Subtract $5$.}\\
+4x &= 9x\\
+4x - 4x &= 9x - 4x && \text{\small Subtract $4x$.}\\
+0 &= 5x\\
+0 &= x && \text{\small Divide by $5$.}
+\end{align*}
+This is a conditional equation; it is true only when $x = 0$. The solution set is $\{0\}$.}
+\say{No narration. This is the one that costs them points and it is the reason this segment is ten minutes instead of six: the answer is \textbf{zero}, and zero is a perfectly good solution. Put $\emptyset$ and $\{0\}$ side by side on the board and say the difference out loud --- ``no solutions'' versus ``one solution, which happens to be the number zero.'' Then leave both on the board until the end of the period.}
+\end{example}
+
+\youtry{$4(x + 2) = 4x + 5 \;\Rightarrow\;$ \ans{$\emptyset$, inconsistent} \qquad
+        $3 + 2x = 3(x + 1) - x \;\Rightarrow\;$ \ans{identity, all real numbers} \qquad
+        $7x - 3 = 4x - 3 \;\Rightarrow\;$ \ans{$\{0\}$, conditional}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{7. A 2.3 application \cuttable}{4 min}
+
+\begin{example}[Application.]\label{ex:seawater} The formula
+\[
+p = 15 + \frac{5d}{11}
+\]
+describes the pressure $p$ of sea water, in pounds per square foot, at a depth of $d$ feet below the surface. At what depth is the pressure 30 pounds per square foot?
+\ans{%
+\begin{align*}
+30 &= 15 + \frac{5d}{11} && \text{\small Substitute } p = 30.\\
+11(30) &= 11\left(15 + \frac{5d}{11}\right) && \text{\small Multiply both sides by the LCD, $11$.}\\
+330 &= 165 + 5d\\
+165 &= 5d && \text{\small Subtract $165$.}\\
+33 &= d && \text{\small Divide by $5$.}
+\end{align*}
+The pressure is 30 pounds per square foot at a depth of 33 feet.}
+\say{One beat: this is Segment 4 and Segment 1 stacked, and nothing else. Substitute what you know, clear the fraction, run the routine, answer in a sentence with units. Then stop --- do not get pulled into what the $15$ means physically, that is a forty-second question with a six-minute answer.}
+\end{example}
+\end{optional}
+
+%=====================================================================
+\begin{center}\large\bfseries PART II --- Section 2.4, Formulas and Percents (29 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{8. Solving a formula for a variable \pnote{never cut --- hardest idea of the day}}{11 min}
+
+\begin{defbox}{Solving a formula for a specified variable}
+A \textbf{formula} contains two or more letters. It is \textbf{solved
+for} a variable when that variable stands alone on one side and does not
+appear on the other.\\[4pt]
+To solve for a specified variable, \textbf{treat every other letter as
+though it were a number} and run the same routine: addition property to
+isolate the terms containing it, multiplication property to strip its
+coefficient.
+\end{defbox}
+
+\begin{talkbox}{Why this feels harder than it is, and what to say about it}
+Nothing here is new. The reason the room seizes up is that the answer
+is not a number, and for eight days ``solved'' has meant ``a number
+came out at the end.''\\[4pt]
+So change the definition out loud before you start: \textbf{solved means
+the letter you were asked about is alone.} $l = \frac{A}{w}$ is a
+finished answer, and it is finished for exactly the same reason $x = 6$
+is --- the letter is by itself on one side and nowhere on the other.
+Say that sentence twice. It is the whole segment.\\[4pt]
+The practical trick, if they want one: cover the other letters with your
+thumb and pretend they are $3$ and $7$. Whatever you would do to
+$3x + 7 = c$, do to $mx + b = y$.
+\end{talkbox}
+
+\begin{example}[Solve $A = lw$ for $l$.]
+\ans{%
+\begin{align*}
+A &= lw\\
+\frac{A}{w} &= \frac{lw}{w} && \text{\small Divide both sides by $w$.}\\
+\frac{A}{w} &= l
+\end{align*}}
+\say{Fully narrated and start here, because it is one move. Ask what is stuck to the $l$ --- $w$ is, by multiplication --- and what undoes multiplication. Then say the finishing line: ``$l$ is alone. That is the answer. There is no number coming.'' Somebody will ask what happened to the area formula; the answer is nothing, it is the same formula rearranged, the way $8 = m$ and $m = 8$ were the same sentence on Thursday.}
+\end{example}
+
+\begin{example}[Solve $P = 2l + 2w$ for $w$.]
+\ans{%
+\begin{align*}
+2l + 2w &= P\\
+2l + 2w - 2l &= P - 2l && \text{\small Subtract $2l$ from both sides.}\\
+2w &= P - 2l && \text{\small Simplify.}\\
+\frac{2w}{2} &= \frac{P - 2l}{2} && \text{\small Divide both sides by $2$.}\\
+w &= \frac{P - 2l}{2}
+\end{align*}}
+\say{Half speed. Two things. First, addition property before multiplication property --- same order as Segment 16 last period, and for the same reason. Second, and this is where the points go: the division by $2$ hits the \emph{entire} right side, so it is $\frac{P - 2l}{2}$ and not $\frac{P}{2} - 2l$. Write the wrong version next to the right one and cross it out. Do \emph{not} let anyone ``cancel'' the $2$s in $\frac{P-2l}{2}$ --- that is a Chapter 6 conversation and today the answer is simply that it is finished.}
+\end{example}
+
+\begin{example}[Solve $y = mx + b$ for $x$.]
+\ans{%
+\begin{align*}
+y - b &= mx + b - b && \text{\small Subtract $b$ from both sides.}\\
+y - b &= mx && \text{\small Simplify.}\\
+\frac{y - b}{m} &= x && \text{\small Divide both sides by $m$.}
+\end{align*}}
+\say{No narration --- margin words only, ``subtract $b$,'' ``divide by $m$.'' Then spend the saved thirty seconds on this: three letters and not one number in the entire problem, and it was still the same two moves. Mention, once, that they will see this exact formula again in Chapter 4 and will be glad they have already taken it apart.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve $\dfrac{x}{3} - 4y = 5$ for $x$. \cuttable]\label{ex:formx}
+\ans{%
+\begin{align*}
+3\left(\frac{x}{3} - 4y\right) &= 3(5) && \text{\small Clear the fraction first.}\\
+x - 12y &= 15\\
+x &= 15 + 12y && \text{\small Add $12y$ to both sides.}
+\end{align*}}
+\say{Worth keeping if Segment 4 went well, because it is the only place today where clearing a fraction and solving for a variable happen in the same problem. If Segment 4 was rough, cut it --- do not compound.}
+\end{example}
+\end{optional}
+
+\youtry{Solve $A = \frac{1}{2}bh$ for $h$: \ans{$h = \frac{2A}{b}$} \qquad
+        Solve $C = 2\pi r$ for $r$: \ans{$r = \frac{C}{2\pi}$} \qquad
+        Solve $T = D + pm$ for $m$: \ans{$m = \frac{T - D}{p}$}}
+
+\vspace{2pt}
+\begin{center}\rule{0.45\textwidth}{0.4pt}\\[2pt]\textbf{\small 5-MINUTE BREAK}\\[2pt]\rule{0.45\textwidth}{0.4pt}\end{center}
+
+\say{Take it here, at \textbf{0:56}, even though it splits Section 2.4 in half. Splitting the \emph{period} matters more than keeping the section whole, and solving for a variable belongs with the algebra in front of it, not with the percents behind it. Two sentences on the way out: ``Everything before the break was algebra. Everything after it is arithmetic you have done since sixth grade, plus one formula. The hard part of today is behind you.'' That is true, and they will come back believing it.}
+
+%---------------------------------------------------------------
+\segment{9. Percents, decimals, and back}{4 min}
+
+\begin{defbox}{Percent means per hundred}
+$45\% = \dfrac{45}{100} = 0.45$.\\[5pt]
+\textbf{Decimal $\rightarrow$ percent:} move the decimal point two places
+\textbf{right}, attach a percent sign.\\[3pt]
+\textbf{Percent $\rightarrow$ decimal:} move the decimal point two places
+\textbf{left}, drop the percent sign.
+\end{defbox}
+
+\begin{example}[Convert.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $0.47$ as a percent \hfill \ans{$47\%$}
+  \item $1.25$ as a percent \hfill \ans{$125\%$}
+  \item $63\%$ as a decimal \hfill \ans{$0.63$}
+  \item $150\%$ as a decimal \hfill \ans{$1.5$}
+\end{enumerate}
+\say{Take all four from the room in under ninety seconds; this is review and treating it as new is insulting. The only one to slow down on is (b): a percent over $100$ is a decimal bigger than $1$, and that is not an error, it just means ``more than the whole thing.'' Then the rule that matters for the next segment: \textbf{before a percent goes into an equation it becomes a decimal.} Every time. No exceptions today.}
+\end{example}
+
+\youtry{$0.08 = $ \ans{$8\%$} \qquad $0.4 = $ \ans{$40\%$} \qquad
+        $7\% = $ \ans{$0.07$} \qquad $2.5\% = $ \ans{$0.025$}}
+
+%---------------------------------------------------------------
+\segment{10. The percent formula \pnote{never cut}}{8 min}
+
+\begin{defbox}{The percent formula}
+\[
+A = P \cdot B
+\]
+\begin{tabular}{@{}rl@{}}
+$A$ & the amount, the number being compared to $B$\\
+$P$ & the percent, \textbf{written as a decimal}\\
+$B$ & the base, the number $A$ is compared \emph{to}\\
+\end{tabular}\\[5pt]
+It is one English sentence: \quad ``\;$A$ \; \textbf{is} \; $P$ percent \; \textbf{of} \; $B$.''
+\end{defbox}
+
+\begin{talkbox}{Three questions, one formula}
+There are only three percent problems in existence, and they are the
+same formula with a different letter missing. \textbf{``What is\ldots''}
+is missing $A$. \textbf{``\ldots what percent\ldots''} is missing $P$.
+\textbf{``\ldots of what number''} is missing $B$.\\[4pt]
+So do not teach three procedures. Teach one: write the sentence
+underneath the English, word above word --- \emph{is} sits over the
+equal sign and \emph{of} sits over the multiplication --- and then solve
+for whichever letter is blank. That lining-up is the entire technique
+and it is worth doing physically on the board with the words stacked
+above the symbols.\\[4pt]
+The word \textbf{``of''} is the one to point at. In this section it
+means multiply, and it means multiply in Section 2.5 too.
+\end{talkbox}
+
+\begin{example}[What is $9\%$ of $50$?]
+\ans{%
+\begin{align*}
+A &= 0.09 \cdot 50 && \text{\small $A$ is the unknown; $9\%$ becomes $0.09$.}\\
+A &= 4.5
+\end{align*}
+$4.5$ is $9\%$ of $50$.}
+\say{Fully narrated, and write the English words above the symbols: ``What'' over $A$, ``is'' over $=$, ``$9$ percent'' over $0.09$, ``of'' over the dot, ``$50$'' over $50$. It takes fifteen extra seconds and it is the thing they will copy.}
+\end{example}
+
+\begin{example}[$9$ is $60\%$ of what?]
+\ans{%
+\begin{align*}
+9 &= 0.60 \cdot B\\
+\frac{9}{0.60} &= \frac{0.60B}{0.60} && \text{\small Divide both sides by $0.60$.}\\
+15 &= B
+\end{align*}
+$9$ is $60\%$ of $15$.}
+\say{Half speed. This is the one they will get backwards, because the instinct is to multiply $9$ by $0.6$. Ask before solving: is the answer bigger or smaller than $9$? Bigger --- $9$ is only part of it. Getting that prediction on the board first makes the wrong answer visibly wrong.}
+\end{example}
+
+\begin{example}[$18$ is what percent of $50$?]
+\ans{%
+\begin{align*}
+18 &= P \cdot 50\\
+\frac{18}{50} &= \frac{50P}{50} && \text{\small Divide both sides by $50$.}\\
+0.36 &= P
+\end{align*}
+$P = 0.36 = 36\%$, so $18$ is $36\%$ of $50$.}
+\say{No narration. One thing only, and it is where the points go: the answer to a ``what percent'' question is \textbf{not} $0.36$. You solved for $P$, $P$ is a decimal by definition, and the question asked for a percent --- so the last line of the problem is converting back. Circle it.}
+\end{example}
+
+\youtry{What is $12\%$ of $8$? \ans{$0.96$} \qquad
+        $5$ is $25\%$ of what? \ans{$20$} \qquad
+        $3$ is what percent of $12$? \ans{$25\%$}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{11. Percent increase and decrease \cuttable}{6 min}
+
+\begin{defbox}{Percent change}
+\textbf{The change is what percent of the \emph{original} amount?}
+\[
+\text{change} = P \cdot (\text{original amount})
+\]
+Find the change by subtracting, then run the percent formula with the
+\textbf{original} amount as the base $B$.
+\end{defbox}
+
+\begin{example}[A television regularly sells for \$940. The sale price is \$611. Find the percent decrease.]\label{ex:pctdec}
+\ans{%
+\begin{align*}
+\text{decrease} &= 940 - 611 = 329\\
+329 &= P \cdot 940\\
+\frac{329}{940} &= P\\
+0.35 &= P
+\end{align*}
+The price decreased by $35\%$.}
+\say{Two beats. One: find the change first, on its own line, before touching the percent formula --- students who try to do it in one step divide the wrong pair of numbers. Two: the base is $940$, the \emph{original} price, not $611$. Say why in one sentence: a decrease is measured against what you started with.}
+\end{example}
+
+\begin{example}[You paid \$1200 in taxes. In year 1 taxes decrease by $20\%$; in year 2 they increase by $20\%$. What do you pay in year 2?]\label{ex:taxchange}
+\ans{%
+\begin{align*}
+\text{Year 1 decrease:} \quad & 0.20(1200) = 240, \quad \text{so you pay } 1200 - 240 = \$960.\\
+\text{Year 2 increase:} \quad & 0.20(960) = 192, \quad \text{so you pay } 960 + 192 = \$1152.
+\end{align*}
+Year 2 is \$1152, which is \emph{less} than the original \$1200. The overall change is
+\[
+1200 - 1152 = 48, \qquad 48 = P \cdot 1200, \qquad P = 0.04,
+\]
+an overall decrease of $4\%$.}
+\begin{talkbox}{Why the twenties do not cancel}
+Down $20\%$ then up $20\%$ does not come back to where you started, and
+this is the most useful thirty seconds in Section 2.4.\\[4pt]
+The reason is that the two percents are taken \emph{of different
+numbers}. The decrease was $20\%$ of $1200$; the increase was $20\%$ of
+$960$. Same percent, smaller base, smaller dollar amount --- so the
+climb back up is shorter than the fall.\\[4pt]
+Ask the room to guess the answer before you compute it. Most will say
+\$1200. Being wrong out loud is what makes this stick, and it is the one
+thing from today they will still remember in April.
+\end{talkbox}
+\end{example}
+\end{optional}
+
+%=====================================================================
+\begin{center}\large\bfseries PART III --- Section 2.5, An Introduction to Problem Solving (23 minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{12. Translating English into algebra}{6 min}
+
+\begin{defbox}{English phrases and algebraic expressions}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{English} & \textbf{Algebra}\\
+\midrule
+the sum of a number and $4$; $4$ more than a number & $x + 4$\\
+a number increased by $7$ & $x + 7$\\
+$5$ less than a number; a number decreased by $5$ & $x - 5$\\
+the difference between $2$ and a number; $2$ minus a number & $2 - x$\\
+six times a number; the product of $6$ and a number & $6x$\\
+twice a number & $2x$\\
+$25\%$ of a number & $0.25x$\\
+a number divided by $8$; the quotient of a number and $8$ & $\dfrac{x}{8}$\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{The two rows that cost points}
+Addition and multiplication do not care about order, so ``$4$ more than
+a number'' and ``the sum of a number and $4$'' are the same thing.
+\textbf{Subtraction and division do care.}\\[4pt]
+``$5$ less than a number'' is $x - 5$, \emph{not} $5 - x$ --- read it as
+``take a number and knock $5$ off it.'' And ``the difference between $2$
+and a number'' is $2 - x$, because the first number named is the one
+you start from. Two phrases, opposite answers, and the difference is one
+word.\\[4pt]
+Tell them to test any translation with a number they pick themselves.
+``$5$ less than $12$'' is obviously $7$, and only $x - 5$ gives $7$.
+That test takes four seconds and it never fails.
+\end{talkbox}
+
+\begin{example}[Translate into an algebraic expression. Let $x$ be the number.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Five more than a number \hfill \ans{$x + 5$}
+  \item A number decreased by five \hfill \ans{$x - 5$}
+  \item Five times a number \hfill \ans{$5x$}
+  \item A number divided by three \hfill \ans{$\dfrac{x}{3}$}
+  \item Three times the sum of $1$ and twice a number \hfill \ans{$3(1 + 2x)$}
+\end{enumerate}
+\say{Take (a) through (d) from the room at speed. Slow down only on (e), and take it apart backwards: ``twice a number'' is $2x$, ``the sum of $1$ and twice a number'' is $1 + 2x$, and ``three times'' that whole thing needs \textbf{parentheses} or you have written something else. The word ``sum'' is the signal that a parenthesis is coming; point at it in the sentence.}
+\end{example}
+
+\youtry{Seven less than a number: \ans{$x - 7$} \qquad
+        Twice the sum of a number and $4$: \ans{$2(x + 4)$} \qquad
+        $30\%$ of a number: \ans{$0.30x$}}
+
+%---------------------------------------------------------------
+\segment{13. The strategy \pnote{never cut}}{4 min}
+
+\begin{defbox}{Strategy for solving word problems}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Read} the problem until you can say in your own words what is given and what is asked. \textbf{Let $x$ represent one of the unknown quantities.}
+  \item Write expressions for \textbf{any other unknowns} in terms of $x$.
+  \item Write an \textbf{equation} in $x$ that models the conditions of the problem.
+  \item \textbf{Solve} the equation and \textbf{answer the question}.
+  \item \textbf{Check} the answer in the original \textbf{wording} of the problem --- not in the equation you wrote.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{Where the students actually lose these problems}
+Not in step 3, and not in step 4. They lose them in step 1 and step 4b.
+\\[4pt]
+\textbf{Step 1:} they start writing before they have decided what $x$ is.
+Insist on a written line that says ``\emph{let $x =$ the width of the
+field}'' --- in words, with units, on the paper --- before any equation
+exists. A problem with an undefined $x$ cannot be checked or graded, and
+it usually cannot be finished either.\\[4pt]
+\textbf{Step 4, second half:} they solve for $x$, write $x = 50$, and
+stop --- when the question asked for the \emph{length}, which is $2x$.
+Getting the right value of $x$ and answering the wrong question is the
+single most common way to lose a word problem on the unit test.\\[4pt]
+And step 5 is why the wording matters: checking $6x = 300$ only proves
+your arithmetic. Checking against the sentence ``the perimeter is 300
+yards'' proves you set up the right equation in the first place.
+\end{talkbox}
+
+\say{Board it, then say: ``Five steps, and steps 3 and 4 are the only ones that are algebra. Steps 1, 2 and 5 are reading. If word problems have always been hard for you, it is almost never the algebra --- and that means the fix is a habit, not a talent.'' Then leave the box up next to the four-step routine for the rest of the period.}
+
+%---------------------------------------------------------------
+\segment{14. Number and consecutive-integer problems}{6 min}
+
+\begin{example}[Four subtracted from six times a number is $68$. Find the number.]
+\ans{%
+Let $x =$ the number.
+\begin{align*}
+6x - 4 &= 68\\
+6x &= 72 && \text{\small Add $4$ to both sides.}\\
+x &= 12 && \text{\small Divide both sides by $6$.}
+\end{align*}
+The number is $12$. \quad \textbf{Check:} four subtracted from six times $12$ is $72 - 4 = 68$. \; True.}
+\say{Fully narrated, with all five steps labelled in the margin, because this is the easiest word problem in the section and that is exactly why it is the right one to be pedantic on. Write ``let $x =$ the number'' as a full line. Say the translation out loud phrase by phrase: ``six times a number'' is $6x$, ``four subtracted from'' it is $6x - 4$, and ``is'' is the equal sign. Point at the \emph{is}. It is the only word in the sentence that becomes a symbol instead of an operation.}
+\end{example}
+
+\begin{example}[Page numbers on facing pages of a book are consecutive integers. Two facing pages have $145$ as the sum of their page numbers. What are the page numbers?]
+\ans{%
+Let $x =$ the first page number. Then $x + 1 =$ the second page number.
+\begin{align*}
+x + (x + 1) &= 145\\
+2x + 1 &= 145 && \text{\small Combine like terms.}\\
+2x &= 144\\
+x &= 72
+\end{align*}
+The page numbers are $72$ and $73$. \quad \textbf{Check:} $72 + 73 = 145$, and they are facing pages. \; True.}
+\say{Half speed, and this is the first problem with a \emph{step 2}, so name it: one unknown got a letter and the other got an expression built from that letter. Ask why $x + 1$ and not $y$ --- because an equation with two letters in it is not something they can solve, and consecutive means exactly ``one more.'' Then the ending: $x = 72$ is not the answer, the answer is two numbers, and they have to go back and get the second one.}
+\end{example}
+
+\begin{optional}
+\begin{example}[The sum of three consecutive odd integers is $45$. Find the integers. \cuttable]\label{ex:consecodd}
+\ans{%
+Let $x =$ the first odd integer. Then $x + 2$ and $x + 4$ are the next two.
+\[
+x + (x + 2) + (x + 4) = 45 \;\Longrightarrow\; 3x + 6 = 45 \;\Longrightarrow\; 3x = 39 \;\Longrightarrow\; x = 13
+\]
+The integers are $13$, $15$ and $17$. \quad \textbf{Check:} $13 + 15 + 17 = 45$. \; True.}
+\say{No narration. The only thing worth saying is the thing everyone gets wrong: consecutive \emph{odd} integers go up by \textbf{two}, not by one --- and so do consecutive \emph{even} integers, which means the two setups are identical and only the starting number differs. Write $x$, $x+2$, $x+4$ once and let them argue about it for ten seconds.}
+\end{example}
+\end{optional}
+
+\youtry{The product of $5$ and a number is $135$: \ans{$5x = 135$, the number is $27$.} \qquad
+        The sum of two consecutive integers is $37$: \ans{$18$ and $19$.}}
+
+%---------------------------------------------------------------
+\segment{15. Geometry and percent word problems}{7 min}
+
+\begin{example}[A rectangular soccer field is twice as long as it is wide. If the perimeter is $300$ yards, what are its dimensions?]
+\ans{%
+Let $x =$ the width, in yards. Then $2x =$ the length.
+\begin{align*}
+2(2x) + 2(x) &= 300 && \text{\small $P = 2l + 2w$.}\\
+4x + 2x &= 300\\
+6x &= 300\\
+x &= 50
+\end{align*}
+The width is $50$ yards and the length is $2(50) = 100$ yards. \quad \textbf{Check:} $2(100) + 2(50) = 200 + 100 = 300$ yards. \; True.}
+\say{Fully narrated. Sketch the rectangle first --- four seconds, freehand --- and label $x$ and $2x$ on it before writing anything algebraic. Then the choice that decides the problem: let $x$ be the \emph{width}, the thing the other quantity is described in terms of. If they let $x$ be the length they get $\frac{x}{2}$ for the width and a fraction they did not need. Say that rule plainly: \textbf{$x$ goes on the quantity that everything else is compared to.} And finish by pointing at the question --- it said \emph{dimensions}, plural, so a single number is not an answer.}
+\end{example}
+
+\begin{example}[After a $40\%$ price reduction, an exercise machine sold for \$564. What was the price before the reduction?]
+\ans{%
+Let $x =$ the original price, in dollars.
+\begin{align*}
+x - 0.40x &= 564 && \text{\small original price minus the reduction.}\\
+0.60x &= 564 && \text{\small Combine like terms.}\\
+x &= \frac{564}{0.60} = 940
+\end{align*}
+The original price was \$940. \quad \textbf{Check:} $40\%$ of $940$ is $376$, and $940 - 376 = 564$. \; True.}
+\say{Half speed, and this is the best problem in the section, so protect the time for it. The line to dwell on is the second one: $x - 0.40x = 0.60x$ because $x$ is $1x$, and $1 - 0.40 = 0.60$. That is combining like terms, from Week 1, and it is the only step here anybody stumbles on. Then the sentence that ties the day together: ``forty percent off means you pay sixty percent, and \emph{that} is why you could not do this problem before today --- the sixty percent is attached to the unknown, so you had to solve for it.''}
+\end{example}
+
+\begin{optional}
+\begin{example}[A taxi charges \$2.00 to turn on the meter plus \$0.25 for each eighth of a mile. If you have \$10.00, how many eighths of a mile can you go? How many miles is that? \cuttable]\label{ex:taxi}
+\ans{%
+Let $x =$ the number of eighths of a mile traveled.
+\[
+2 + 0.25x = 10 \;\Longrightarrow\; 0.25x = 8 \;\Longrightarrow\; x = 32
+\]
+You can go $32$ eighths of a mile, which is $\frac{32}{8} = 4$ miles.}
+\say{No narration. Keep it only if you are on time, because its whole value is the last line: the equation answered a question about eighths and the human being asked a question about miles. Answering the question you were asked, in the units you were asked for, is step 4 and it is the last thing you will say about word problems today.}
+\end{example}
+\end{optional}
+
+\youtry{A field is six times as long as it is wide and the perimeter is $420$ feet. Find the dimensions.
+        \ans{$2w + 2(6w) = 420 \Rightarrow 14w = 420 \Rightarrow w = 30$ ft, $l = 180$ ft.}}
+
+%---------------------------------------------------------------
+\segment{16. Close, and what is on the quiz}{3 min}
+
+\begin{talkbox}{The four sentences of today}
+Parentheses, fractions and decimals are cleanup inside step one --- the
+routine after the cleanup is the one you already had. \; When the
+variable disappears, read what is left: a false statement means no
+solution, a true statement means every real number. \; Solving a formula
+for a letter is the same two properties, and ``solved'' means that
+letter is alone, not that a number came out. \; A word problem is: name
+the unknown in writing, build the equation, solve it, and then answer
+the question that was actually asked.
+\end{talkbox}
+
+\say{Say those four while pointing at the four places on the board where they already live --- the corner routine, the $\emptyset$ next to the $\{0\}$, the $l = \frac{A}{w}$, and the five-step box. Do not write them. Sixty seconds, hard stop, because the quiz is next and it starts on time.}
+
+\say{Homework, and be specific: ``2.3, 2.4 and 2.5, all three, due Tuesday. That is a lot of problems and they are not evenly hard --- the 2.3 set is long and mechanical, the 2.5 set is short and slow. Do 2.5 first, while today is fresh, and do it with the five-step box next to you. If you do it at midnight on Monday you will skip step one and step five and you will get half of them wrong for reasons that have nothing to do with algebra.''}
+
+\say{Preview in one sentence, no more: ``Tuesday is 2.6, ratio and proportion, which is one new idea and it is a fraction equation --- so it is Segment 4 of today wearing a hat.''}
+
+\vspace{4pt}
+\begin{center}\rule{0.6\textwidth}{0.4pt}\\[3pt]\textbf{20-MINUTE QUIZ --- Sections 2.1 and 2.2}\\[2pt]{\small\itshape 1:45 -- 2:05}\\[3pt]\rule{0.6\textwidth}{0.4pt}\end{center}
+
+\say{Hand out at \textbf{1:45} regardless of where you are. Say the scope out loud as you pass them out, because somebody will panic: ``2.1 and 2.2 only. Nothing from today is on this. No parentheses, no fractions, no word problems.'' Then the usual: pencil, no phones, work on the page, and if you finish early check by substituting rather than by re-solving --- which is the habit you have been selling them for two weeks and this is the moment it pays.}
+
+\say{If you are somehow \emph{ahead} at 1:40, do not start 2.6 and do not extend the close. Go back to Segment 6 and put three equations on the board --- one identity, one contradiction, one conditional, unlabelled --- and have the room sort them. It is the shortest high-value review available and it is the objective most likely to be shaky, because it is the only thing today that is genuinely a new idea rather than a new disguise.}
+
+\end{document}

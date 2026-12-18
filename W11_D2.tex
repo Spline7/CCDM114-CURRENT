@@ -1,0 +1,955 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Week 11, Day 2 Board Notes : Sections 6.5 and 6.6
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%  Same switch as every prior file this semester. The CONTENT is
+%  identical either way -- same segments, same examples, same colors.
+%  Only the page size, margins and font size change.
+%
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  THREE COLORS
+%  ------------
+%    DARK RED   = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE  = OPTIONAL content (\begin{optional} ... \end{optional}).
+%    DARK GREEN = TALKBOX (\begin{talkbox}{Title} ... \end{talkbox}) --
+%                 a rule you SAY and point at, but do NOT write out.
+%
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, THE LONG DAY AGAIN. This file is the whole period, 120
+%  minutes, same shape as W11_D1: the pacing plan runs on MINUTES
+%  INTO CLASS (+0:00 to +2:00), with a 10-minute BREAK between the
+%  two sections. Budget: 120 minutes with everything, 99 minutes with
+%  every blue item cut. Take the break when Part I ends, not at a
+%  fixed time.
+%
+%  Second, THE END OF FACTORING, AND ITS FIRST USE. 6.5 has no new
+%  formula. It is the answer to the question we kept deferring --
+%  "how do I know which method to use?" -- and it is a CHECKLIST, not
+%  a technique. 6.6 is the payoff: factoring is how you SOLVE a
+%  quadratic equation. That is a new verb. Before today every answer
+%  was an EXPRESSION; after the break every answer is a set of NUMBERS.
+%
+%  Third, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Every factoring problem asks the same four questions,
+%              in the same order: GCF? How many terms? Done? Check?"
+%    Part II: "Zero is the only number that does this. Get zero on one
+%              side, factor, then split."
+%  Say the Part I sentence in Segment 1 and point at the strategy box
+%  after that. Say the Part II sentence in Segment 8, again in
+%  Segment 11, and point at it after that.
+%  The most common wrong answer in Part I is STOPPING EARLY:
+%  4x^5 - 64x = 4x(x^2 + 4)(x^2 - 4), or 4x^2 - 16x - 48 =
+%  (2x - 12)(2x + 4). The runner-up is factoring a SUM of squares
+%  (x^2 + 4 = (x + 2)^2) -- still prime, same as W11_D1.
+%  The most common wrong answer in Part II is USING THE ZERO-PRODUCT
+%  PRINCIPLE WHEN THE RIGHT SIDE IS NOT ZERO: (x - 1)(x + 4) = 14, so
+%  x - 1 = 14 or x + 4 = 14. Runner-up: DIVIDING BY x, which turns
+%  x^2 = 4x into x = 4 and loses 0. Third: the sign slip at the end,
+%  x + 5 = 0 so x = 5.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 7 and 14),
+%  same routine as before. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit these:
+%    - Same conversion problem as the last two decks. In 6.5 the
+%      "Objective #n: Example" slides are embedded Word documents full
+%      of equation objects, and when the deck is converted to PDF they
+%      come out GARBLED or BLANK: slides 5-8 and 17-32. Slides 3-4 and
+%      10-16 (plain equation objects) convert correctly. The 6.6 deck
+%      is worse: the converter I used (LibreOffice) would not open it
+%      at all, so a student without PowerPoint may get nothing. Its
+%      embedded-Word slides are 7-8, 25-37 and 43-46; expect those to
+%      be the broken ones in any converted copy. Opened in PowerPoint
+%      itself, both decks should be fine. Every problem on those
+%      slides is an Example in this file, and its \say line names the
+%      slides.
+%    - 6.5, slides 3-4 (the strategy): never says what to do when
+%      nothing works, and never says a sum of two squares is prime.
+%      This file's strategy box adds both. Example \ref{ex:prime}.
+%    - 6.5, slides 5-8: "Common factoring" is the deck's name for
+%      "factor out the GCF." Same thing. The slides only NAME the
+%      method; this file also factors (a)-(c), and (d) in Segment 5.
+%    - 6.5, slides 12-14, 21-22 and 29-30 are the SAME problem three
+%      times (GCF, then a difference of squares, then another one).
+%      This file narrates slides 12-14, takes 21-22 from the room, and
+%      makes 29-30 blue (Example \ref{ex:fourthblue}).
+%    - 6.6, slide 40: the gymnast's variable is t, but the slide says
+%      the graph crosses y = 8 "when x = 0 and once when x = 0.5."
+%      Say t. Example \ref{ex:gymnast}.
+%    - 6.6, slides 39-42 use function notation s(t), which this
+%      course has not done yet. The talkbox in Segment 13 says how to
+%      read it.
+%    - 6.6, slides 17, 20, 24 and 42 show graphs. Optional to discuss;
+%      the talkbox in Segment 9 is the 25-second version.
+%    - 6.6, slides 31-34: x^2 = 10x - 25 has ONE solution. The deck's
+%      solution set is {5}, correctly; students write {5, 5}.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in
+%  this file are all correct as written.
+%
+%  NARRATION BUDGET is unchanged: narrate the first example of a
+%  segment, half-speed the second, take the third from the room.
+%
+%  THREE BOARD BOXES today: A Strategy for Factoring a Polynomial
+%  (Segment 2, written whole), The Zero-Product Principle (Segment 8),
+%  and Solving a Quadratic Equation by Factoring (Segment 9). The
+%  strategy box should stay up through the break -- Step 2 of the
+%  solving box says "Factor," and that means "use the strategy box."
+%  Budget about 5 minutes of writing.
+%
+%  EXAMPLE NUMBERING picks up at 432. W11_D1 ended at Example 431
+%  (x^3y^3 + 64). Blue examples are numbered whether or not you
+%  taught them, so this holds even if you cut items last time. If you
+%  wrote extra numbered examples since, set \setcounter{exnum} to
+%  whatever you actually last wrote. The \say lines refer back to
+%  W11_D1's Examples 400, 418, 419, 420 and 421 by number.
+%
+%  DAY CODE: this file assumes the class after W11_D1 is W11_D2. If
+%  your calendar differs, change \daycode and \daytitle.
+%
+%  No TikZ, same as every day this semester. The deck's graphs are
+%  pointed at, not drawn.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- change to \tablettrue for the Galaxy Tab A9+ layout
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+
+%---------------------------- toggles -------------------------------
+% These two are INDEPENDENT. All four combinations compile.
+%
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%                                     (fine on the tablet, NOT for the camera)
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS EVER DELETED FROM THE PAGE. When a toggle is off, the
+% affected material is typeset in WHITE. It still occupies exactly the
+% same space, so the layout, the page breaks and -- the point of the
+% exercise -- the blank room under each Example heading are identical
+% in every version.
+%
+% CAVEAT: white text is invisible but it is still TEXT. Anyone who
+% selects-all in the PDF, or feeds it to a screen reader, gets the
+% answers back. The 6.5/6.6 homework is graded, so do not post the
+% \solutionstrue version.
+\newif\ifsolutions
+\solutionstrue          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue              % <-- \patterfalse blanks the instructor notes:
+                        %     every \say line, every green talkbox, the
+                        %     "(optional)" tags, and the whole front
+                        %     matter (pacing plan, cut list, colors key)
+
+% Extra line spacing inside a BLANKED answer, so the gap is sized for
+% handwriting rather than for 11pt type. 1.0 = exactly the typeset
+% height. Has no effect when \solutionstrue.
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- day label -----------------------------
+\newcommand{\daycode}{W11\_D2}            % <-- header
+\newcommand{\daytitle}{Week 11, Day 2:}   % <-- title line
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{\daycode}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Sections 6.5 and 6.6}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% Instructor patter. Hidden (white) but still spaced when \patterfalse.
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+% Short instructor aside inside a segment heading ("never cut" etc.).
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+% Worked answer. \solutionsfalse does NOT delete it -- it recolors it
+% white and opens the leading, leaving a correctly-sized blank.
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{431}         % <-- W11_D1 ended at Ex 431
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+% Small factor-pair table (same as W10_D2 and W11_D1).
+\newcommand{\pairtable}[2]{%
+  \begin{tabular}[t]{@{}c@{\quad}c@{}}
+  \textbf{#1} & \textbf{sum}\\ \midrule
+  #2
+  \end{tabular}}
+
+% New today: the "set each factor equal to zero" line, two factors.
+%   \splitzero{x-9}{x+5}{9}{-5}
+% typesets   x-9=0 or x+5=0   =>   x=9 or x=-5
+\newcommand{\splitzero}[4]{%
+  #1=0\ \ \text{or}\ \ #2=0\qquad\Longrightarrow\qquad x=#3\ \ \text{or}\ \ x=#4}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries \daytitle} A General Factoring Strategy, and Solving Quadratic Equations by Factoring\\[3pt]
+  {\small Section 6.5 -- A General Factoring Strategy \;$\cdot$\; Section 6.6 -- Solving Quadratic Equations by Factoring}\\[3pt]
+  {\small\itshape Whole period: \textbf{120 min} with all optional content and a 10-minute break, \textbf{99 min} with every blue item cut.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing plan, colors key, cut list ----
+\ifpatter
+%
+\begin{defbox}{Pacing Plan --- Minutes into Class, Not the Wall Clock}
+\begin{tabular}{@{}rl@{}}
+\textbf{+0:00--0:04} & Which Method? (Segment 1)\\
+\textbf{+0:04--0:10} & The Strategy, and Naming the Method (Segment 2)\\
+\textbf{+0:10--0:20} & Two Terms (Segment 3)\\
+\textbf{+0:20--0:30} & Three Terms (Segment 4)\\
+\textbf{+0:30--0:36} & Four Terms (Segment 5)\\
+\textbf{+0:36--0:44} & Is It Done? Completely, or Prime (Segment 6)\\
+\textbf{+0:44--0:54} & Pair Practice, 6.5 (Segment 7)\\
+\textbf{+0:54--1:04} & \textbf{BREAK}\\
+\textbf{+1:04--1:10} & The Zero-Product Principle (Segment 8)\\
+\textbf{+1:10--1:19} & The Five Steps (Segment 9)\\
+\textbf{+1:19--1:26} & Never Divide by $x$ (Segment 10)\\
+\textbf{+1:26--1:34} & Factored, but Not Equal to Zero (Segment 11)\\
+\textbf{+1:34--1:39} & One Solution, and Special Forms (Segment 12)\\
+\textbf{+1:39--1:49} & Applications (Segment 13)\\
+\textbf{+1:49--1:57} & Pair Practice, 6.6 (Segment 14)\\
+\textbf{+1:57--2:00} & Close (Segment 15)\\
+\end{tabular}\\[4pt]
+\textbf{Hard checkpoints.} At \textbf{+0:20} you must be starting
+Segment 4. At \textbf{+0:36} you must be starting Segment 6 --- the
+``is it done?'' habit is what the pair practice tests.
+\textbf{Do not shorten the break to catch up}; cut blue items instead.
+Part II must start by \textbf{+1:04}. At \textbf{+1:26} you must be
+starting Segment 11; never cut it --- it is the most common wrong
+answer of the half. At \textbf{+1:39} you must be starting the
+applications (Segment 13). If you are running long, cut the blue
+items in the order below until you fit.\\[4pt]
+\textbf{If you finish early,} give the minutes back as more pair
+practice from the homework; do not start Chapter 7.
+\end{defbox}
+
+\begin{defbox}{Reading the Colors and the Boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in this file.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} Three today: the Strategy, the Zero-Product Principle, the Five Steps.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.
+\end{defbox}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{Part I has no new formula.} It is a checklist that tells you
+which of the last four classes' methods to use: GCF first, count the
+terms, match a pattern, then ask whether every factor is finished.\\[4pt]
+The idea that holds the day together: \textbf{factoring is not the
+goal by itself --- after the break you find out what it is for.}\\[4pt]
+\textbf{Part II is the zero-product principle.} If a product is
+zero, one of its factors is zero. So get zero on one side, factor,
+and split into small equations you already know how to solve.
+\end{talkbox}
+
+\begin{defbox}{Cut List, in the Order You Should Cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:fourthblue}}} in Segment 6 (2 min) --- $3x^4y-48y^5$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:psttwo}}} in Segment 4 (2 min) --- $12x^3+36x^2y+27xy^2$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:minusfour}}} in Segment 3 (2 min) --- $81-x^4$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:consec}}} in Segment 13 (3 min) --- consecutive integers.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:cubic}}} in Segment 10 (2 min) --- $2x^3-18x=0$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:onesol2}}} in Segment 12 (2 min) --- $4x^2+12x+9=0$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:notdone}}} in Segment 5 (2 min) --- $x^3-2x^2+3x-6$.
+  \item \textcolor{optblue}{\textbf{Practice (e)--(f)}} in Segment 7 (3 min).
+  \item \textcolor{optblue}{\textbf{Practice (d)--(e)}} in Segment 14 (3 min).
+\end{enumerate}
+That is 21 minutes of slack: all nine cut, the class is 99 minutes.
+\textbf{Never cut} Segments 1--6, Segments 8--13, the first half of
+either practice set, or the break. Practice goes last on this list
+on purpose.
+\end{defbox}
+
+\say{Opening line: ``For two weeks somebody has asked `how do I know which method to use?' and I have said: not today. Today. Before the break: one checklist that decides for you. After the break: what all this factoring is \emph{for}. Every factoring problem asks the same four questions, in the same order.''}
+%
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+\begin{center}\large\bfseries Part I --- Section 6.5: A General Factoring Strategy (54 Minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{1. Which Method? \pnote{never cut}}{4 min}
+
+\begin{talkbox}{Four Classes, One Question}
+``You now own five tools: the GCF (6.1), grouping (6.1),
+$x^2+bx+c$ (6.2), $ax^2+bx+c$ (6.3), and the special forms (6.4).
+Until today the section title told you which one to use. On a test,
+and in 6.6, nothing will. So today the question is not \emph{how} to
+factor --- you know how --- but \emph{which}, and \emph{when to
+stop}.''
+\end{talkbox}
+
+\begin{example}[Without factoring anything: what would you try first? \ (a) $x^2-49$ \quad (b) $6x^2+12x$ \quad (c) $x^2+8x+16$ \quad (d) $x^3+x^2+5x+5$]
+\ans{%
+(a) difference of two squares. \quad (b) GCF ($6x$). \quad (c) perfect square trinomial. \quad (d) grouping (four terms).}
+\say{From the room, one minute (not in the deck). The point is that students already answer correctly by instinct. Ask \emph{how} they knew; the answers --- ``it had a common factor,'' ``two terms with a minus,'' ``four terms'' --- are the strategy box. Write it next.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The Strategy, and Naming the Method \pnote{never cut}}{6 min}
+
+\begin{defbox}{A Strategy for Factoring a Polynomial}
+\textbf{1.} \ \textbf{GCF first.} \ (The \textbf{negative} of the GCF if the leading coefficient is negative.)\\[5pt]
+\textbf{2.} \ \textbf{Count the terms.}\\
+\hspace*{1.5em}\textbf{Two:} \ $A^2-B^2=(A+B)(A-B)$, \quad $A^3+B^3=(A+B)(A^2-AB+B^2)$, \quad $A^3-B^3=(A-B)(A^2+AB+B^2)$.\\
+\hspace*{3em}$A^2+B^2$ is \textbf{prime}.\\[2pt]
+\hspace*{1.5em}\textbf{Three:} \ perfect square trinomial? \ $A^2\pm 2AB+B^2=(A\pm B)^2$.\\
+\hspace*{3em}If not: \ leading coefficient 1 $\Rightarrow$ product $c$, sum $b$; \ otherwise trial and error or grouping.\\[2pt]
+\hspace*{1.5em}\textbf{Four:} \ grouping.\\[5pt]
+\textbf{3.} \ \textbf{Done?} \ Every factor with more than one term: can it be factored again?\\[5pt]
+\textbf{4.} \ \textbf{Check} by multiplying. \qquad If nothing works, the polynomial is \textbf{prime}.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3--4, plus two lines the deck leaves out: $A^2+B^2$ is prime, and ``if nothing works, prime.'' Every line of it is something from the last four classes, so it goes up fast. This box stays up through the break.}
+
+\begin{example}[Name the method; then factor. \ (a) $24y^2-36y$ \quad (b) $w^2-100$ \quad (c) $y^3+125$ \quad (d) $3xy-y+6x-2$]\label{ex:name}
+\ans{%
+(a) GCF: \ $\mathbf{12y(2y-3)}$. \quad
+(b) difference of squares: \ $\mathbf{(w+10)(w-10)}$.\\[3pt]
+(c) sum of cubes: \ $\mathbf{(y+5)(y^2-5y+25)}$.\\[3pt]
+(d) grouping --- Segment 5.}
+\say{Fully narrated for (a), the rest from the room. Deck slides 5--8 (garbled in the converted copies). The deck calls (a) ``common factoring'' --- same thing as ``GCF.'' The deck only names the methods; factor (a)--(c) because each takes ten seconds, and leave (d) for Segment 5. Point at the matching line of the box for each one.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Two Terms \pnote{never cut}}{10 min}
+
+\begin{example}[Factor completely: \ $24x^3-3$.]
+\ans{%
+\[
+\begin{aligned}
+24x^3-3&=3(8x^3-1) &&\text{Step 1: GCF}\\
+&=3\bigl[(2x)^3-1^3\bigr] &&\text{Step 2: difference of cubes}\\
+&=3(2x-1)\bigl[(2x)^2+(2x)(1)+1^2\bigr]\\
+&=\mathbf{3(2x-1)(4x^2+2x+1)} &&\text{Step 3: done}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 10--11. Say the step number out loud on every line and point at the box. The point: $24x^3-3$ is \emph{not} a difference of cubes (24 is not a cube). The GCF is what makes it one --- same move as W11\_D1's Example 418, $18x^3-2x$.}
+\end{example}
+
+\begin{example}[Factor completely: \ $4x^5-64x$.]
+\ans{%
+\[
+\begin{aligned}
+4x^5-64x&=4x(x^4-16) &&\text{GCF}\\
+&=4x(x^2+4)(x^2-4) &&\text{difference of squares}\\
+&=\mathbf{4x(x^2+4)(x+2)(x-2)} &&\text{$x^2-4$ again; $x^2+4$ prime}
+\end{aligned}
+\]}
+\say{Half speed. Deck slides 21--22 (garbled in the converted copies). \textbf{The most common wrong answer of Part I is the middle line}: $4x(x^2+4)(x^2-4)$, stopped early. Step 3 of the box is there for exactly this. Same shape as W11\_D1's Example 419, $81x^4-16$.}
+\end{example}
+
+\begin{example}[Factor completely: \ $2x^5+54x^2$.]
+\ans{%
+\[
+2x^5+54x^2=2x^2(x^3+27)=\mathbf{2x^2(x+3)(x^2-3x+9)}
+\]}
+\say{From the room. Deck slides 27--28. Sum of cubes, so: same sign, opposite sign, always positive. Watch for $2x(x^4+27x)$ --- a common factor but not the \emph{greatest} one.}
+\end{example}
+
+\youtry{Factor completely: $5x^2+45$.
+        \ans{$5(x^2+9)$, and $x^2+9$ is a sum of squares, so it is prime. \ $\mathbf{5(x^2+9)}$.}}
+
+\say{Not in the deck. One minute. Students will either stop and worry, or write $5(x+3)^2$ or $5(x+3)(x-3)$. Multiply both back: $5x^2+30x+45$ and $5x^2-45$. Neither is the original. ``Prime'' describes the $x^2+9$, not the whole answer --- $5x^2+45$ \emph{did} factor.}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $81-x^4$. \cuttable]\label{ex:minusfour}
+\ans{%
+\[
+81-x^4=(9+x^2)(9-x^2)=\mathbf{(9+x^2)(3+x)(3-x)}
+\]}
+\say{From the room, two minutes (not in the deck). The number comes first, so $A=9$, $B=x^2$. Only the minus factor factors again.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Three Terms \pnote{never cut}}{10 min}
+
+\begin{example}[Factor completely: \ $125x^2+50xy+5y^2$.]
+\ans{%
+\[
+\begin{aligned}
+125x^2+50xy+5y^2&=5(25x^2+10xy+y^2) &&\text{GCF}\\
+&=5\bigl[(5x)^2+2\cdot 5x\cdot y+y^2\bigr] &&\text{perfect square?}\\
+&=\mathbf{5(5x+y)^2} &&\text{yes}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 15--16. Before the GCF, this is not a perfect square trinomial (125 is not a square). After it, it is. Run W11\_D1's three checks out loud: $25x^2=(5x)^2$, $y^2$, $2\cdot 5x\cdot y=10xy$.}
+\end{example}
+
+\begin{example}[Factor completely: \ $4x^2-16x-48$.]
+\ans{%
+\[
+4x^2-16x-48=4(x^2-4x-12)=\mathbf{4(x-6)(x+2)}
+\]
+Product $-12$, sum $-4$: \ $-6$ and $2$.}
+\say{Half speed. Deck slides 19--20 (garbled in the converted copies). Skip the GCF and you are doing a 6.3 problem with $ac=-192$. Two wrong answers that multiply back correctly: $(4x-24)(x+2)$ and $(2x-12)(2x+4)$ --- both have a common factor inside a binomial, so they are not finished. W11\_D1's Example 420, $3x^2-75$, was the same trap.}
+\end{example}
+
+\begin{example}[Factor completely: \ $3x^3-30x^2+75x$.]
+\ans{%
+\[
+3x^3-30x^2+75x=3x(x^2-10x+25)=\mathbf{3x(x-5)^2}
+\]}
+\say{From the room. Deck slides 25--26. The perfect square check: $25=5^2$, $2\cdot x\cdot 5=10x$, minus sign.}
+\end{example}
+
+\youtry{Factor completely: $6x^2-11x-10$.
+        \ans{No GCF; not a perfect square ($-10$). \ $ac=-60$; sum $-11$: $-15$ and $4$. \ $3x(2x-5)+2(2x-5)=\mathbf{(2x-5)(3x+2)}$.}}
+
+\say{Not in the deck. Two minutes. The point is the \emph{order}: GCF? no. Perfect square? no. Then 6.3. Trial and error works too; the swapped-sign twin $(2x+5)(3x-2)$ gives $+11x$ --- W11\_D1's Example 400.}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $12x^3+36x^2y+27xy^2$. \cuttable]\label{ex:psttwo}
+\ans{%
+\[
+12x^3+36x^2y+27xy^2=3x(4x^2+12xy+9y^2)=\mathbf{3x(2x+3y)^2}
+\]}
+\say{From the room, two minutes. Deck slides 31--32. The GCF is $3x$, not 3: every term has an $x$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Four Terms \pnote{never cut}}{6 min}
+
+\begin{example}[Factor completely: \ $3xy-y+6x-2$.]
+\ans{%
+\[
+\begin{aligned}
+3xy-y+6x-2&=y(3x-1)+2(3x-1) &&\text{four terms: grouping}\\
+&=\mathbf{(3x-1)(y+2)} &&\text{done: both factors are degree 1}
+\end{aligned}
+\]
+Check: \ $3xy+6x-y-2$.}
+\say{Fully narrated. This is (d) from Example \ref{ex:name}, deck slides 7--8; the deck names the method but never factors it. The $-y$ group: factor out $y$ and the 1 stays behind, $y(3x-1)$ --- the lost 1 again. Ask: what if we group $3xy+6x$ and $-y-2$? Do it: $3x(y+2)-1(y+2)$. Same answer.}
+\end{example}
+
+\begin{example}[Factor completely: \ $x^3-4x^2-9x+36$.]
+\ans{%
+\[
+\begin{aligned}
+x^3-4x^2-9x+36&=x^2(x-4)-9(x-4) &&\text{grouping; $-9$, not $9$}\\
+&=(x-4)(x^2-9)\\
+&=\mathbf{(x-4)(x+3)(x-3)} &&\text{Step 3: $x^2-9$ factors again}
+\end{aligned}
+\]}
+\say{Half speed. Deck slides 23--24 (garbled in the converted copies). If you taught W11\_D1's Example 421 ($x^3+3x^2-9x-27$), this is its twin. Students stop at $(x-4)(x^2-9)$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $x^3-2x^2+3x-6$. \cuttable]\label{ex:notdone}
+\ans{%
+\[
+x^3-2x^2+3x-6=x^2(x-2)+3(x-2)=\mathbf{(x-2)(x^2+3)}
+\]}
+\say{From the room, two minutes (not in the deck). Contrast with the last one: here Step 3 says done. $x^2+3$ is a sum, and 3 is not a perfect square anyway.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Is It Done? Factoring Completely, and Prime \pnote{never cut}}{8 min}
+
+\begin{example}[Factor completely: \ $32x^4y-2y^5$.]
+\ans{%
+\[
+\begin{aligned}
+32x^4y-2y^5&=2y(16x^4-y^4) &&\text{GCF}\\
+&=2y\bigl[(4x^2)^2-(y^2)^2\bigr] &&\text{two terms}\\
+&=2y(4x^2+y^2)(4x^2-y^2) &&\text{difference of squares}\\
+&=2y(4x^2+y^2)\bigl[(2x)^2-y^2\bigr]\\
+&=\mathbf{2y(4x^2+y^2)(2x+y)(2x-y)} &&\text{again; $4x^2+y^2$ is prime}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 12--14. Four factors. Walk Step 3 out loud over each one: $2y$, one term, done. $4x^2+y^2$, a sum of squares, done. $2x+y$ and $2x-y$, degree 1, done. That walk is the habit to build.}
+\end{example}
+
+\begin{talkbox}{When Are You Done?}
+``Look at each factor that has more than one term. Two terms: is it a
+difference of squares, or a sum or difference of cubes? Three terms:
+is there a pair, or a perfect square? If every factor says no, you
+are done. A factor of degree 1, like $x+3$, is always done.''
+\end{talkbox}
+
+\begin{example}[Factor completely, or say it is prime. \ (a) $x^2+x+1$ \quad (b) $3x^2+12$ \quad (c) $x^2-8$]\label{ex:prime}
+\ans{%
+(a) \textbf{Prime}: product 1, sum 1 --- only $1,1$ and $-1,-1$, which add to $\pm 2$.\\[3pt]
+(b) $\mathbf{3(x^2+4)}$ --- not prime; the GCF came out, and only $x^2+4$ is prime.\\[3pt]
+(c) \textbf{Prime}: 8 is not a perfect square, and product $-8$, sum 0 has no answer.}
+\say{From the room (not in the deck). Ninety seconds. The deck's strategy (slides 3--4) never says what to do when nothing works; this is the line we added to the box. (b) is the trap: a polynomial with a GCF is never prime.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $3x^4y-48y^5$. \cuttable]\label{ex:fourthblue}
+\ans{%
+\[
+\begin{aligned}
+3x^4y-48y^5&=3y(x^4-16y^4)=3y(x^2+4y^2)(x^2-4y^2)\\
+&=\mathbf{3y(x^2+4y^2)(x+2y)(x-2y)}
+\end{aligned}
+\]}
+\say{From the room, two minutes. Deck slides 29--30, the third copy of the same problem in this deck.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Pair Practice --- 6.5 \pnote{never cut the first half}}{10 min}
+
+\say{Pairs, about six minutes of work, then one problem on the board. The rule for this set: \textbf{name the method out loud before writing anything}. Walk the room and look for exactly two things: a missing GCF, and an answer that stopped early. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Factor completely: $3x^3-12x$.\\
+        \ans{GCF, then difference of squares: \ $3x(x^2-4)=\mathbf{3x(x+2)(x-2)}$.}
+  \item Factor completely: $2x^2+7x-15$.\\
+        \ans{No GCF; $a\ne 1$. \ $ac=-30$; sum $7$: $10$ and $-3$. \ $2x(x+5)-3(x+5)=\mathbf{(x+5)(2x-3)}$.}
+  \item Factor completely: $x^3+2x^2-4x-8$.\\
+        \ans{Grouping: \ $x^2(x+2)-4(x+2)=(x+2)(x^2-4)=(x+2)(x+2)(x-2)=\mathbf{(x+2)^2(x-2)}$.}
+  \item Factor completely, or say it is prime: $16x^2+9$.\\
+        \ans{No GCF; a sum of squares. \ \textbf{Prime}.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=5]
+  \item Factor completely: $54x^3+2$. \cuttable\\
+        \ans{$2(27x^3+1)=\mathbf{2(3x+1)(9x^2-3x+1)}$.}
+  \item Factor completely: $2x^4-32$. \cuttable\\
+        \ans{$2(x^4-16)=2(x^2+4)(x^2-4)=\mathbf{2(x^2+4)(x+2)(x-2)}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board -- it has the best wrong answers: $(x+2)(x^2-4)$ (stopped early), $x^2(x+2)-4(x+2)$ (stopped earlier --- a sum, not a product), $(x+2)(x^2+4)$ (factored $+4$ out of the second group instead of $-4$), and $(x+2)(x-2)$ (lost a factor when writing the square). Ask the room to match each to its slip, then multiply the right answer back.}
+
+%=====================================================================
+\begin{center}\large\bfseries Break --- 10 Minutes\end{center}
+\vspace{-2pt}\hrule
+\say{Leave the strategy box up through the break; Step 2 of the solving box (Segment 9) is ``use the strategy box.''}
+%=====================================================================
+
+%=====================================================================
+\needspace{14\baselineskip}
+\begin{center}\large\bfseries Part II --- Section 6.6: Solving Quadratic Equations by Factoring (56 Minutes)\end{center}
+\vspace{-2pt}\hrule
+%=====================================================================
+
+\segment{8. The Zero-Product Principle \pnote{never cut}}{6 min}
+
+\begin{defbox}{The Zero-Product Principle}
+A \textbf{quadratic equation} in $x$ is one that can be written in \textbf{standard form} \ $ax^2+bx+c=0$, \ with $a\ne 0$.\\[5pt]
+\textbf{Zero-product principle:} \ If $AB=0$, then $A=0$ or $B=0$.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slide 4.}
+
+\begin{talkbox}{Zero Is the Only Number That Does This}
+``If $AB=6$, what is $A$? Could be 2, could be 3, could be
+$\tfrac12$ --- no way to know. If $AB=0$, one of them \emph{has} to
+be zero. Zero is the only number that lets you split a product. So
+every equation today gets zero on one side first.'' That is the
+sentence for the second half: \textbf{get zero on one side, factor,
+then split.}
+\end{talkbox}
+
+\begin{example}[Solve: \ $(x+5)(2x-1)=0$.]
+\ans{%
+\[
+x+5=0\ \ \text{or}\ \ 2x-1=0\qquad\Longrightarrow\qquad x=-5\ \ \text{or}\ \ x=\tfrac12
+\]
+Solution set: \ $\mathbf{\{-5,\ \tfrac12\}}$.\\[3pt]
+Check $-5$: \ $(0)(-11)=0$. \quad Check $\tfrac12$: \ $(\tfrac{11}{2})(0)=0$.}
+\say{Fully narrated. Deck slides 5--6. The equation is already factored and already zero --- this is the principle alone, before any factoring. New today: \textbf{the answer is numbers, not an expression}. Write it as a solution set with braces.}
+\end{example}
+
+\begin{example}[Solve: \ $(2x+1)(x-4)=0$.]
+\ans{%
+\[
+2x+1=0\ \ \text{or}\ \ x-4=0\qquad\Longrightarrow\qquad x=-\tfrac12\ \ \text{or}\ \ x=4
+\qquad \mathbf{\{-\tfrac12,\ 4\}}
+\]}
+\say{From the room. Deck slides 7--8 (garbled in the converted copies). Watch for $x=4$ from $x+4$-thinking and for $x=\tfrac12$ from $2x+1$: the sign flips when you move the number.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{9. The Five Steps \pnote{never cut}}{9 min}
+
+\begin{defbox}{Solving a Quadratic Equation by Factoring}
+\textbf{1.} \ \textbf{Standard form:} \ move every term to one side, so the other side is \textbf{0}.\\[3pt]
+\textbf{2.} \ \textbf{Factor} \ (use the strategy box).\\[3pt]
+\textbf{3.} \ Set \textbf{each factor} equal to zero. \quad \textbf{4.} \ \textbf{Solve} each equation.\\[3pt]
+\textbf{5.} \ \textbf{Check} each solution in the \textbf{original} equation.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slide 10. Point from Step 2 to the strategy box.}
+
+\begin{example}[Solve: \ $x^2-7x=8$.]
+\ans{%
+\[
+\begin{aligned}
+x^2-7x-8&=0 &&\text{Step 1: subtract 8}\\
+(x-8)(x+1)&=0 &&\text{Step 2: product $-8$, sum $-7$}
+\end{aligned}
+\]
+\[
+\splitzero{x-8}{x+1}{8}{-1}\qquad \mathbf{\{-1,\ 8\}}
+\]
+Check: \ $8^2-7(8)=64-56=8$ \checkmark \qquad $(-1)^2-7(-1)=1+7=8$ \checkmark}
+\say{Fully narrated. Deck slides 11--14. Say the step number on every line. The check goes into the \emph{original} equation, $x^2-7x=8$, not the factored one --- a mistake in Step 1 would survive a check in the factored form.}
+\end{example}
+
+\begin{example}[Solve: \ $x^2-4x=45$.]
+\ans{%
+\[
+x^2-4x-45=0\qquad (x-9)(x+5)=0
+\]
+\[
+\splitzero{x-9}{x+5}{9}{-5}\qquad \mathbf{\{-5,\ 9\}}
+\]
+Check: \ $81-36=45$ \checkmark \qquad $25+20=45$ \checkmark}
+\say{Half speed. Deck slides 15--17. Someone will write $x(x-4)=45$, so $x=45$ or $x-4=45$. Do not correct it yet --- Segment 11 is that mistake, and we will come back to this.}
+\end{example}
+
+\begin{example}[Solve: \ $x^2-6x+5=0$.]
+\ans{%
+$(x-1)(x-5)=0$, \ so $x=1$ or $x=5$. \qquad $\mathbf{\{1,\ 5\}}$}
+\say{From the room. Deck slides 25--26 (garbled in the converted copies). Already in standard form; Step 1 is free.}
+\end{example}
+
+\begin{talkbox}{The Deck's Graphs}
+Deck slides 17, 20 and 24 each show a parabola. ``The solutions of
+$x^2-4x-45=0$ are where the graph of $y=x^2-4x-45$ crosses the
+$x$-axis: at $-5$ and $9$. You will see that idea again later in the course. For
+now it is just a picture of the check.''
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{10. Never Divide by $x$ \pnote{never cut}}{7 min}
+
+\begin{example}[Solve: \ $x^2=4x$.]
+\ans{%
+\[
+x^2-4x=0\qquad x(x-4)=0
+\]
+\[
+\splitzero{x}{x-4}{0}{4}\qquad \mathbf{\{0,\ 4\}}
+\]
+Check: \ $0^2=4(0)$ \checkmark \qquad $4^2=4(4)$ \checkmark}
+\say{Fully narrated. Deck slides 18--20. Ask the room first: ``what is the fast way?'' Someone will divide both sides by $x$ and get $x=4$. Then check 0 in the original: $0=0$. It is a solution, and dividing threw it away. Deck slide 18 says it in bold: do not divide both sides by $x$. \textbf{Runner-up wrong answer of Part II.}}
+\end{example}
+
+\begin{talkbox}{Why Dividing by $x$ Loses a Solution}
+``Dividing by $x$ is only allowed when $x$ is not zero --- and $x=0$
+is one of the answers. Dividing both sides by a \emph{number}, like
+3, is fine. Dividing by anything with $x$ in it is not. Subtract
+instead, and factor.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $4x^2=2x$.]
+\ans{%
+\[
+4x^2-2x=0\qquad 2x(2x-1)=0
+\]
+\[
+2x=0\ \ \text{or}\ \ 2x-1=0\qquad\Longrightarrow\qquad x=0\ \ \text{or}\ \ x=\tfrac12\qquad \mathbf{\{0,\ \tfrac12\}}
+\]}
+\say{Half speed. Deck slides 27--30 (garbled in the converted copies). The factor $2x$ gives $x=0$, not $x=2$ --- divide 0 by 2.}
+\end{example}
+
+\begin{example}[Solve: \ $3x^2-27=0$.]
+\ans{%
+\[
+3(x^2-9)=0\qquad 3(x+3)(x-3)=0\qquad x=-3\ \text{or}\ x=3\qquad \mathbf{\{-3,\ 3\}}
+\]}
+\say{From the room (not in the deck). Three factors, but $3=0$ is never true, so the 3 gives no solution. This is the talkbox in reverse: you may divide both sides by 3 first, and get $x^2-9=0$. Same answer.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $2x^3-18x=0$. \cuttable]\label{ex:cubic}
+\ans{%
+\[
+2x(x^2-9)=0\qquad 2x(x+3)(x-3)=0\qquad \mathbf{\{-3,\ 0,\ 3\}}
+\]}
+\say{From the room, two minutes (not in the deck). Not quadratic, but the method does not care: a degree-3 equation, three factors with an $x$, three solutions. Dividing by $2x$ would lose the 0.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{11. Factored, but Not Equal to Zero \pnote{never cut}}{8 min}
+
+\begin{example}[Solve: \ $(x-1)(x+4)=14$.]
+\ans{%
+\[
+\begin{aligned}
+x^2+3x-4&=14 &&\text{FOIL first --- the right side is not 0}\\
+x^2+3x-18&=0 &&\text{Step 1: subtract 14}\\
+(x+6)(x-3)&=0 &&\text{Step 2}
+\end{aligned}
+\]
+\[
+\splitzero{x+6}{x-3}{-6}{3}\qquad \mathbf{\{-6,\ 3\}}
+\]
+Check: \ $(3-1)(3+4)=2\cdot 7=14$ \checkmark \qquad $(-6-1)(-6+4)=(-7)(-2)=14$ \checkmark}
+\say{Fully narrated. Deck slides 21--24. \textbf{The most common wrong answer of Part II}: $x-1=14$ or $x+4=14$, so $x=15$ or $x=10$. Check 15 out loud: $(14)(19)=266$. The zero-product principle needs a \emph{zero}; there is no ``14-product principle'' --- $2\cdot 7$, $1\cdot 14$, $(-7)(-2)$ all make 14. Say the sentence again: \textbf{get zero on one side, factor, then split.} Then go back to anyone who wrote $x(x-4)=45$ in Segment 9.}
+\end{example}
+
+\begin{example}[Solve: \ $(x-5)(x-2)=28$.]
+\ans{%
+\[
+x^2-7x+10=28\qquad x^2-7x-18=0\qquad (x-9)(x+2)=0\qquad \mathbf{\{-2,\ 9\}}
+\]
+Check: \ $(4)(7)=28$ \checkmark \qquad $(-7)(-4)=28$ \checkmark}
+\say{Half speed. Deck slides 35--37 (garbled in the converted copies). Note that FOILing and then re-factoring gives \emph{different} factors from the ones we started with. That is the point: the original factors were the wrong ones to split.}
+\end{example}
+
+\begin{example}[Solve: \ $x(x+3)=10$.]
+\ans{%
+$x^2+3x-10=0$, \ $(x+5)(x-2)=0$. \qquad $\mathbf{\{-5,\ 2\}}$}
+\say{From the room (not in the deck). The wrong answer here is $x=10$ or $x=7$. Have someone check 10: $10\cdot 13=130$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{12. One Solution, and Special Forms \pnote{never cut}}{5 min}
+
+\begin{example}[Solve: \ $x^2=10x-25$.]
+\ans{%
+\[
+x^2-10x+25=0\qquad (x-5)^2=0\qquad x-5=0\qquad x=5\qquad \mathbf{\{5\}}
+\]}
+\say{Fully narrated. Deck slides 31--34 (garbled in the converted copies). A perfect square trinomial: both factors are the same, so set one equal to zero (the deck says exactly this on slide 33). The solution set is $\{5\}$, \emph{not} $\{5,5\}$ --- a set lists each number once.}
+\end{example}
+
+\begin{example}[Solve: \ $9x^2=16$.]
+\ans{%
+\[
+9x^2-16=0\qquad (3x+4)(3x-4)=0\qquad x=-\tfrac43\ \text{or}\ x=\tfrac43\qquad \mathbf{\{-\tfrac43,\ \tfrac43\}}
+\]}
+\say{From the room (not in the deck). Difference of squares after Step 1. Students who write $x=\tfrac43$ only have taken a square root and forgotten the negative --- the factoring method does not let you forget it.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $4x^2+12x+9=0$. \cuttable]\label{ex:onesol2}
+\ans{%
+$(2x+3)^2=0$, \ $2x+3=0$, \ $x=-\tfrac32$. \qquad $\mathbf{\{-\tfrac32\}}$}
+\say{From the room, two minutes (not in the deck). One solution again; this time a fraction.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{13. Applications \pnote{never cut}}{10 min}
+
+\begin{talkbox}{Reading $s(t)$}
+``The deck writes $s(t)=-16t^2+8t+8$. Read $s(t)$ as `the height at
+time $t$.' It is \emph{not} $s$ times $t$. If the question says the
+height is 8, replace $s(t)$ with 8.'' Function notation comes later in the course;
+this is all you need of it today.
+\end{talkbox}
+
+\begin{example}[A gymnast dismounts the uneven parallel bars. Her feet's height in feet, $t$ seconds after dismounting, is $s(t)=-16t^2+8t+8$. When is she 8 feet above the ground?]\label{ex:gymnast}
+\ans{%
+\[
+\begin{aligned}
+8&=-16t^2+8t+8 &&\text{replace $s(t)$ with 8}\\
+0&=-16t^2+8t &&\text{subtract 8; zero is on the left, which is fine}\\
+0&=-8t(2t-1) &&\text{GCF: $-8t$ (leading coefficient negative)}
+\end{aligned}
+\]
+$-8t=0$ or $2t-1=0$, \ so $t=0$ or $t=\tfrac12$. \quad \textbf{At 0 seconds (the dismount) and at $\tfrac12$ second.}}
+\say{Fully narrated. Deck slides 39--42. Interpret both answers out loud: $t=0$ is the moment she leaves the bar --- 8 feet up, where she started. Slide 40 says the graph crosses height 8 ``when $x=0$ and $x=0.5$''; the variable is $t$, so say $t$. Slide 42 marks both points on the graph.}
+\end{example}
+
+\begin{example}[Same gymnast. When do her feet hit the ground?]
+\ans{%
+\[
+0=-16t^2+8t+8=-8(2t^2-t-1)=-8(2t+1)(t-1)\qquad t=-\tfrac12\ \text{or}\ t=1
+\]
+Reject $t=-\tfrac12$: time after the dismount is not negative. \quad \textbf{After 1 second.} \ Check: $-16+8+8=0$.}
+\say{Half speed (not in the deck; the deck's graph on slide 39 shows it). ``On the ground'' means height 0. This is the first time an equation gives an answer the \emph{situation} throws out. Say the word: reject.}
+\end{example}
+
+\begin{example}[The length of a rectangular sign is 3 feet more than its width. Its area is 54 square feet. Find its length and width.]
+\ans{%
+Let $x=$ the width; then $x+3=$ the length. \ Area $=$ length $\cdot$ width:
+\[
+54=(x+3)x\qquad 54=x^2+3x\qquad 0=x^2+3x-54\qquad 0=(x+9)(x-6)
+\]
+$x=-9$ (reject: a width is not negative) \ or \ $x=6$. \quad \textbf{Width 6 ft, length 9 ft.} \ Check: $6\cdot 9=54$.}
+\say{From the room. Deck slides 43--46 (garbled in the converted copies). Two warnings: $(x+3)x=54$ is Segment 11 again --- do not split it; and the question asks for \emph{both} dimensions, so ``$x=6$'' is not the answer.}
+\end{example}
+
+\begin{optional}
+\begin{example}[The product of two consecutive integers is 72. Find the integers. \cuttable]\label{ex:consec}
+\ans{%
+Let $x$ and $x+1$ be the integers. \ $x(x+1)=72$, \ $x^2+x-72=0$, \ $(x+9)(x-8)=0$.\\[3pt]
+$x=8$: \ \textbf{8 and 9}. \qquad $x=-9$: \ \textbf{$-9$ and $-8$}. \qquad Both work: $(-9)(-8)=72$.}
+\say{From the room, three minutes (not in the deck). The contrast with the sign: here the negative answer is \emph{not} rejected, because integers can be negative. Reject only when the situation says so --- never automatically.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{14. Pair Practice --- 6.6 \pnote{never cut the first half}}{8 min}
+
+\say{Pairs again, same routine: five minutes of work, then one on the board. Look for an equation split before it equals zero, and for a missing 0 in (b). None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Solve: $x^2+2x=15$.\\
+        \ans{$x^2+2x-15=0$, \ $(x+5)(x-3)=0$. \ $\mathbf{\{-5,\ 3\}}$.}
+  \item Solve: $3x^2=12x$.\\
+        \ans{$3x^2-12x=0$, \ $3x(x-4)=0$. \ $\mathbf{\{0,\ 4\}}$.}
+  \item Solve: $(x+2)(x-3)=6$.\\
+        \ans{$x^2-x-6=6$, \ $x^2-x-12=0$, \ $(x-4)(x+3)=0$. \ $\mathbf{\{-3,\ 4\}}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Solve: $2x^2+5x-3=0$. \cuttable\\
+        \ans{$(2x-1)(x+3)=0$. \ $\mathbf{\{-3,\ \tfrac12\}}$.}
+  \item A rectangle's length is 2 feet more than its width, and its area is 48 square feet. Find its dimensions. \cuttable\\
+        \ans{$x(x+2)=48$, \ $x^2+2x-48=0$, \ $(x+8)(x-6)=0$; reject $-8$. \ \textbf{Width 6 ft, length 8 ft.}}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board -- it has the best wrong answers: $x+2=6$ or $x-3=6$, giving $\{4,9\}$ (split before zero --- and 4 is right \emph{by accident}, which is why only a check of 9 catches it: $(11)(6)=66$); $\{-2,3\}$ (solved $x^2-x-6=0$, forgot the 6); $\{-4,3\}$ (sign slip at the end); and stopping at $(x-4)(x+3)=0$ (factored, never solved). Ask the room to match each to its slip, then check both right answers in the original.}
+
+%---------------------------------------------------------------
+\segment{15. Close, and Homework}{3 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{To factor anything}: GCF first, count the terms, match a
+pattern, and ask of every factor ``is it done?'' --- if nothing
+works, it is prime. \; \textbf{To solve by factoring}: get zero on
+one side, factor, set each factor equal to zero, solve, and check in
+the original. \; \textbf{Two never-dos}: never split a product that
+equals anything but zero, and never divide by $x$.
+\end{talkbox}
+
+\say{Say those three while pointing at the strategy box and the five-steps box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``6.5 and 6.6, due \underline{\hspace{5em}}. For 6.5, write the method's name next to each problem before you factor. For 6.6, check every solution in the original equation, and write the check.'' (Fill in the due date from your calendar.)}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start Chapter 7.}
+
+\end{document}

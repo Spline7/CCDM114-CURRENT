@@ -1,0 +1,1163 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra (Blitzer)
+%  MIDTERM 1 STUDY GUIDE  (Chapters 1-4)
+%
+%  ---------------------------------------------------------------
+%  THREE BUILDS FROM THIS ONE FILE
+%  ---------------------------------------------------------------
+%      \solutionsfalse + \keeplayoutfalse   STUDENT COPY
+%          Answers omitted entirely; \workspace opens blank room to
+%          work each problem. Grids and number lines print blank.
+%          Post this one.
+%
+%      \solutionstrue                        ANSWER KEY
+%          Answers in dark red, graphs drawn on the grids, and the
+%          departmental-final mapping (\finalmap) printed under each
+%          module heading. Your copy.
+%
+%      \solutionsfalse + \keeplayouttrue     DOCUMENT CAMERA COPY
+%          Answers typeset in WHITE so the page matches the key and
+%          the room to work the problem live is preserved. Grids and
+%          number lines print blank at the same size as in the key.
+%          White text is still text; select-all recovers it --
+%          including the final-exam mapping. Never post this build.
+%
+%  ---------------------------------------------------------------
+%  ORGANIZATION
+%  ---------------------------------------------------------------
+%    PART I   (Modules 1-8)   -- returns on the departmental final
+%                                (Final Q1-Q11 and Q15: 45 of 100 pts).
+%    PART II  (Modules 9-11)  -- tool skills needed later
+%                                (feed Final Q12, Q13, Q18, Q19).
+%    PART III (Modules 12-13) -- midterm-only material.
+%
+%  All practice problems are new; none is copied from the
+%  departmental exam, so the guide can be posted safely.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+\usepackage{tikz}
+
+%---------------------------- toggles -------------------------------
+\newif\ifsolutions
+\solutionstrue         % <-- \solutionstrue builds the ANSWER KEY
+
+% White-text behavior: answers invisible but the page layout identical
+% to the key. Only has any effect when \solutionsfalse.
+% Never post a \keeplayouttrue PDF.
+\newif\ifkeeplayout
+\keeplayoutfalse        % <-- \keeplayouttrue for the document camera
+
+\newif\ifpatter
+\pattertrue             % <-- \patterfalse hides instructor notes
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{hidden}{HTML}{FFFFFF}
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Midterm 1 Study Guide\fi}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Chapters 1--4}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+\newcommand{\answercolor}{solred}
+
+% Three-way \ans: printed, omitted, or whited-out-but-space-preserving.
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{3pt}%
+      \begingroup
+        \renewcommand{\answercolor}{hidden}%
+        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+        \color{hidden}\textbf{Answer.}~#1%
+      \endgroup
+      \par\vspace{3pt}%
+    \fi
+  \fi}
+
+% Blank work room. Suppressed when the whited-out answer already holds
+% the space open, so the two builds stay the same length.
+\newcommand{\workspace}[1]{%
+  \ifsolutions
+    \vspace{2pt}%
+  \else
+    \ifkeeplayout
+      \vspace{2pt}%
+    \else
+      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+% Departmental-final mapping and rubric. Key only (white on the
+% document-camera copy, absent from the student copy). The final is
+% a reused departmental exam, so its question numbers and rubric stay
+% off the posted guide. To show students, drop the \ifsolutions test.
+\newcommand{\finalmap}[1]{%
+  \ifsolutions
+    \par\vspace{1pt}{\small\color{solred}\textbf{Departmental final:}~#1}\par\vspace{4pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{1pt}{\small\color{hidden}\textbf{Departmental final:}~#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{watchbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize watch out},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}\setcounter{exnum}{0}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+
+%------------------------ graphing macros ----------------------------
+% Every grid and number line has a fixed bounding box, so the drawn
+% answer (key only) never changes the page layout between builds.
+\tikzset{
+  ansline/.style={color=solred, line width=1.3pt},
+  ansdash/.style={color=solred, line width=1.3pt, dash pattern=on 5pt off 3pt},
+  ansfill/.style={fill=solred, fill opacity=0.15, draw=none},
+}
+
+% \coordgrid{answer drawing}: -10..10 grid, like the departmental exam.
+\newcommand{\coordgrid}[1]{%
+  \par\vspace{3pt}%
+  \begin{center}
+  \begin{tikzpicture}[x=0.27cm,y=0.27cm]
+    \useasboundingbox (-12,-12) rectangle (12,12);
+    \draw[black!30, line width=0.3pt] (-10,-10) grid (10,10);
+    \draw[thick,<->,>=stealth] (-11,0) -- (11,0) node[right,font=\scriptsize]{$x$};
+    \draw[thick,<->,>=stealth] (0,-11) -- (0,11) node[above,font=\scriptsize]{$y$};
+    \foreach \v in {-10,-5,5,10}{%
+      \node[font=\tiny,below=1pt] at (\v,0) {$\v$};
+      \node[font=\tiny,left=1pt] at (0,\v) {$\v$};}
+    \ifsolutions
+      \begin{scope}\clip (-10.4,-10.4) rectangle (10.4,10.4); #1 \end{scope}
+    \fi
+  \end{tikzpicture}
+  \end{center}\vspace{1pt}}
+
+% labeled answer point: \apt{x}{y}{node placement}
+\newcommand{\apt}[3]{%
+  \fill[solred] (#1,#2) circle (2.6pt)
+    node[#3,font=\scriptsize,text=solred,fill=white,inner sep=1pt]{$(#1,\,#2)$};}
+
+% \numline{answer drawing}: -10..10, like the departmental exam.
+\newcommand{\numline}[1]{%
+  \par\vspace{2pt}%
+  \begin{center}
+  \begin{tikzpicture}[x=0.5cm]
+    \useasboundingbox (-11,-0.65) rectangle (11,0.45);
+    \draw[<->,>=stealth] (-10.8,0) -- (10.8,0);
+    \foreach \i in {-10,...,10}{%
+      \draw (\i,0.12) -- (\i,-0.12) node[below,font=\tiny]{$\i$};}
+    \ifsolutions #1\fi
+  \end{tikzpicture}
+  \end{center}\vspace{1pt}}
+
+\newcommand{\shaderight}[1]{\draw[solred,line width=2.4pt,-stealth] (#1,0) -- (10.75,0);}
+\newcommand{\shadeleft}[1]{\draw[solred,line width=2.4pt,-stealth] (#1,0) -- (-10.75,0);}
+\newcommand{\opendot}[1]{\draw[solred,line width=1.2pt,fill=white] (#1,0) circle (4.2pt);}
+\newcommand{\closeddot}[1]{\fill[solred] (#1,0) circle (4.2pt);}
+
+%------------------------ study guide macros -------------------------
+\newcommand{\weight}[1]{{\small\bfseries[#1]}}
+
+\newcommand{\module}[3]{%
+  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
+  {\large\bfseries #1}\hfill\weight{#3}%
+  \par\nobreak\vspace{1pt}{\small\itshape Textbook: #2}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
+
+\newcounter{probnum}
+\newenvironment{prob}[1][]{%
+  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
+  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
+
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
+  {\end{enumerate}}
+
+\newcommand{\parttitle}[2]{%
+  \par\vspace{16pt}\needspace{6\baselineskip}
+  \begin{center}\large\bfseries #1\end{center}
+  \vspace{-4pt}{\small\itshape\begin{center}#2\end{center}}
+  \vspace{-4pt}\hrule\vspace{4pt}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries Midterm 1 Study Guide \quad$\bullet$\quad Chapters 1--4}\\[3pt]
+  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{6pt}
+
+\begin{defbox}{How this guide is organized}
+\textbf{All three parts are on the midterm.}
+\begin{itemize}
+    \item Part I (Modules 1--8) comes back on the departmental final exam
+    \item Part II (Modules 9--11) covers tools you will need later in the course
+    \item Part III (Modules 12--13) is tested on this midterm only.
+\end{itemize}
+\finalmap{Part I is written to Questions 1--11 and 15 of the
+departmental final, which together are worth 45 of its 100 points.
+Part II feeds Questions 12, 13, 18, and 19.}
+\end{defbox}
+
+\begin{defbox}{Four habits that are graded on every exam in this course}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact answers.} Write $\tfrac{16}{5}$, not $3.2$ or
+        $3.\overline{3}$, unless a decimal is asked for.
+  \item \textbf{Simplify completely.} Reduce fractions; combine every
+        pair of like terms.
+  \item \textbf{Units.} A word problem answer without units is not finished.
+  \item \textbf{Show all work.} Most of the points on each problem are
+        for the steps, not the final line. A correct answer with no
+        work can earn one point out of three.
+\end{enumerate}
+\end{defbox}
+
+%=====================================================================
+\parttitle{PART I}{Modules 1--8 \quad$\bullet$\quad this material returns on the departmental final}
+
+%---------------------------------------------------------------
+\module{MODULE 1 \quad Order of Operations and Absolute Value}{Sections 1.1, 1.3, 1.8}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 1 (3 pts): $+1$ parentheses and exponents, $+1$
+multiplication/division left to right, $+1$ final answer. Also
+Question 15 (3 pts): substitute into a height model, $+1$ substitute,
+$+1$ answer, $+1$ units.}
+
+\begin{defbox}{The order, and the step everyone gets wrong}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Grouping symbols} --- parentheses, brackets, and
+        absolute value bars. Innermost first.
+  \item \textbf{Exponents.}
+  \item \textbf{Multiplication and division, as one step, left to right.}
+  \item \textbf{Addition and subtraction, as one step, left to right.}
+\end{enumerate}
+Absolute value bars group exactly like parentheses: simplify inside,
+then take the distance from zero. $|-5| = 5$ and $|3-11| = |-8| = 8$.\\[4pt]
+An exponent applies only to what it touches:
+$-3^2 = -9$, but $(-3)^2 = 9$.
+\end{defbox}
+
+\begin{example}[Simplify $\;|-8| + 36 \div (7-4)\cdot 2^2$.]
+\begin{align*}
+|-8| + 36 \div (7-4)\cdot 2^2
+  &= 8 + 36 \div 3 \cdot 4 && \text{grouping symbols, then the exponent}\\
+  &= 8 + 12 \cdot 4        && \text{divide first: it comes first, reading left to right}\\
+  &= 8 + 48 = 56
+\end{align*}
+Multiplying first gives $8 + 36 \div 12 = 11$, which is wrong.
+\end{example}
+
+\begin{prob}[Simplify each expression.]
+\begin{parts}
+  \item $|-6| + 40 \div (9-4)\cdot 2^2$
+  \item $|-9| - 24 \div (10-6)\cdot 3^2$
+  \item $20 - 3\big[\,4 + 2(5-8)\,\big]$
+  \item $-5^2 - (-5)^2$
+  \item $\dfrac{5^2 - 3\cdot 7}{|2-6|}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $6 + 40\div 5\cdot 4 = 6 + 8\cdot 4 = 6 + 32 = \boxed{38}$\\[3pt]
+(b) $9 - 24\div 4\cdot 9 = 9 - 6\cdot 9 = 9 - 54 = \boxed{-45}$\\[3pt]
+(c) Innermost first: $5-8 = -3$, so the bracket is $4 + 2(-3) = -2$.
+Then $20 - 3(-2) = 20 + 6 = \boxed{26}$. \; (Doing $20-3=17$ first is
+the classic error.)\\[3pt]
+(d) $-25 - 25 = \boxed{-50}$ \; --- the first square touches only the 5.\\[3pt]
+(e) Numerator and denominator are each grouped:
+$\dfrac{25-21}{4} = \dfrac{4}{4} = \boxed{1}$}
+\end{prob}
+
+\begin{prob}[Evaluate each expression for the given value.]
+\begin{parts}
+  \item $x^2 - 4x + 7$ \; for $x = -3$
+  \item $2(a-2)^2 - a$ \; for $a = -1$
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $(-3)^2 - 4(-3) + 7 = 9 + 12 + 7 = \boxed{28}$\\[3pt]
+(b) $2(-1-2)^2 - (-1) = 2(-3)^2 + 1 = 2(9) + 1 = \boxed{19}$\\[3pt]
+Put every substituted negative in parentheses.}
+\end{prob}
+
+\begin{prob}[The height $h$, in feet, of a ball $t$ seconds after it is
+thrown is modeled by $h = -16t^2 + 96t + 40$.]
+\begin{parts}
+  \item Find the height of the ball after 3 seconds. Include units.
+  \item Find the height of the ball after 5 seconds. Include units.
+\end{parts}
+\workspace{1.4in}
+\ans{(a) $h = -16(3)^2 + 96(3) + 40 = -16(9) + 288 + 40 = -144 + 328
+= \boxed{184 \text{ feet}}$\\[3pt]
+(b) $h = -16(5)^2 + 96(5) + 40 = -400 + 480 + 40 = \boxed{120 \text{ feet}}$\\[3pt]
+Square $t$ first: $-16(3)^2$ is $-16\cdot 9$, not $(-48)^2$.}
+\end{prob}
+
+\begin{watchbox}{Multiplication does not outrank division}
+$36 \div 3 \cdot 4$ is $12\cdot 4 = 48$, not $36 \div 12 = 3$. The
+``MD'' in PEMDAS is one step done left to right. Whichever of the two
+you meet first, you do first. This one habit decides the whole problem.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 2 \quad Translating Words into Equations}{Sections 1.1, 2.5}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 2 (3 pts): $+2$ correct equation, $+1$ answer.
+Two thirds of the credit is the equation, so drill the translation,
+not the solving.}
+
+\begin{defbox}{The dictionary}
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Words} & \textbf{Symbol}\\
+\midrule
+sum, more than, increased by, added to & $+$\\
+difference, less than, decreased by, subtracted from & $-$\\
+product, times, twice, of (with fractions/percents) & $\cdot$\\
+quotient, divided by, ratio & $\div$\\
+is, was, equals, gives, the result is & $=$\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\textbf{``Less than'' and ``subtracted from'' reverse the order.}
+``Seven less than $x$'' is $x - 7$.\\[3pt]
+\textbf{``The sum of \dots'' or ``the difference of \dots'' followed by
+an operation needs parentheses.} ``Six times the sum of a number and 2''
+is $6(x+2)$.\\[3pt]
+\textbf{Write the equation on its own line before you solve it.}
+\end{defbox}
+
+\begin{prob}[Translate each sentence into an algebraic equation and solve.]
+\begin{parts}
+  \item Seven less than the product of four and a number is fifty-three.
+  \item The quotient of a number and 3, increased by 8, is 20.
+  \item Twice a number, decreased by 5, is the same as the number increased by 9.
+  \item Six times the sum of a number and 2 is 48.
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $4x - 7 = 53 \Rightarrow 4x = 60 \Rightarrow \boxed{x = 15}$\\[3pt]
+(b) $\dfrac{x}{3} + 8 = 20 \Rightarrow \dfrac{x}{3} = 12 \Rightarrow \boxed{x = 36}$\\[3pt]
+(c) $2x - 5 = x + 9 \Rightarrow \boxed{x = 14}$\\[3pt]
+(d) $6(x+2) = 48 \Rightarrow x + 2 = 8 \Rightarrow \boxed{x = 6}$ \;
+--- without parentheses, $6x + 2 = 48$ gives the wrong number.}
+\end{prob}
+
+\begin{prob}[A 60-inch board is cut into two pieces. One piece is 12
+inches longer than the other. Find the length of each piece.]
+\workspace{1.2in}
+\ans{Let $x$ be the shorter piece; the longer is $x + 12$.
+\[ x + (x + 12) = 60 \Rightarrow 2x = 48 \Rightarrow x = 24 \]
+\textbf{The pieces are 24 inches and 36 inches.}}
+\end{prob}
+
+\begin{prob}[The sum of three consecutive integers is 87. Find the integers.]
+\workspace{1.0in}
+\ans{$x + (x+1) + (x+2) = 87 \Rightarrow 3x + 3 = 87 \Rightarrow x = 28$.
+\textbf{The integers are 28, 29, and 30.}}
+\end{prob}
+
+\begin{watchbox}{``Less than'' is backwards on purpose}
+``Nine less than five times a number'' means start with $5x$ and take 9
+away: $5x - 9$. Writing $\nope{9 - 5x}$ is the single most common
+translation error, and it costs the equation --- which is most of the
+problem.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 3 \quad Solving Linear Equations}{Sections 2.1--2.3}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Questions 3 and 4 (3 pts each). Q3: $+1$ distribute,
+$+1$ combine like terms, $+1$ answer. Q4: $+1$ clear fractions,
+$+1$ combine like terms, $+1$ answer. Both forms appear every semester.}
+
+\begin{defbox}{The procedure, in order}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Simplify each side:} distribute, then combine like terms.
+        If there are fractions, \textbf{first multiply every term on
+        both sides by the LCD}.
+  \item \textbf{Collect} variable terms on one side, constants on the other.
+  \item \textbf{Divide} by the coefficient of the variable.
+  \item \textbf{Check} by substituting into the \emph{original} equation.
+\end{enumerate}
+If the variables disappear and you get a \textbf{false} statement
+($10 = 3$), there is \textbf{no solution}. A \textbf{true} statement
+($-2 = -2$) means \textbf{all real numbers} are solutions.\\[3pt]
+Write the distributed line and the combined line. Each one earns credit.
+\end{defbox}
+
+\begin{prob}[Solve each equation. Check your answer.]
+\begin{parts}
+  \item $4(x + 2) - 7x = 2(5 - x)$
+  \item $6(x - 1) - 2x = -3(x + 9)$
+  \item $5 - (2x - 3) = 4x - 10$
+  \item $3(x - 2) + 4 = 3x - 2$
+  \item $2(x + 5) = 2x + 3$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) $4x + 8 - 7x = 10 - 2x \Rightarrow -3x + 8 = 10 - 2x
+\Rightarrow -x = 2 \Rightarrow \boxed{x = -2}$\\[3pt]
+(b) $6x - 6 - 2x = -3x - 27 \Rightarrow 4x - 6 = -3x - 27
+\Rightarrow 7x = -21 \Rightarrow \boxed{x = -3}$\\[3pt]
+(c) The minus sign hits both terms: $5 - 2x + 3 = 4x - 10
+\Rightarrow 8 - 2x = 4x - 10 \Rightarrow 18 = 6x \Rightarrow \boxed{x = 3}$\\[3pt]
+(d) $3x - 2 = 3x - 2$, a true statement. \textbf{All real numbers.}\\[3pt]
+(e) $2x + 10 = 2x + 3 \Rightarrow 10 = 3$, false. \textbf{No solution.}}
+\end{prob}
+
+\begin{prob}[Solve each equation. Clear the fractions first.]
+\begin{parts}
+  \item $\dfrac{1}{6}x - \dfrac{1}{3} = \dfrac{1}{4}x + \dfrac{1}{2}$
+  \item $\dfrac{x}{5} - 2 = \dfrac{x}{3} + 2$
+  \item $\dfrac{2x - 1}{3} = \dfrac{x + 4}{4}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) LCD 12: $\;2x - 4 = 3x + 6 \Rightarrow \boxed{x = -10}$\\[3pt]
+(b) LCD 15: $\;3x - 30 = 5x + 30 \Rightarrow -60 = 2x \Rightarrow \boxed{x = -30}$\\[3pt]
+(c) LCD 12: $\;4(2x-1) = 3(x+4) \Rightarrow 8x - 4 = 3x + 12
+\Rightarrow 5x = 16 \Rightarrow \boxed{x = \tfrac{16}{5}}$ \; --- leave
+it as an exact fraction.}
+\end{prob}
+
+\begin{watchbox}{The LCD multiplies every term, including the whole numbers}
+In (b), multiplying by 15 turns $\dfrac{x}{5} - 2$ into $3x - 30$, not
+$\nope{3x - 2}$. Every term on both sides gets multiplied --- the ones
+without a fraction bar most of all, because those are the ones people
+skip.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 4 \quad Linear Inequalities and the Number Line}{Section 2.7}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 5 (4 pts): $+1$ distribute, $+1$ answer with correct
+inequality symbol, $+1$ solid vs.\ open dot, $+1$ shading. Half the
+credit is the graph, and the department's key uses open/solid dots.}
+
+\begin{defbox}{One rule that differs from equations, and how to graph}
+Solve exactly as you would an equation, with one exception:
+\textbf{multiplying or dividing both sides by a negative number
+reverses the inequality symbol.}\\[4pt]
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{Symbol} & \textbf{Dot} & \textbf{Shade} & \textbf{Interval}\\
+\midrule
+$x > a$    & open circle at $a$ & right & $(a, \infty)$\\
+$x \geq a$ & solid dot at $a$   & right & $[a, \infty)$\\
+$x < a$    & open circle at $a$ & left  & $(-\infty, a)$\\
+$x \leq a$ & solid dot at $a$   & left  & $(-\infty, a]$\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\textbf{Get $x$ on the left before graphing.} $-4 < x$ means $x > -4$:
+shade right. With $x$ on the left, the symbol points the way you shade.
+\end{defbox}
+
+\needspace{20\baselineskip}
+\begin{prob}[Solve each inequality and graph the solution on the number line.]
+\begin{parts}
+  \item $-8x < -4(x - 5)$
+        \numline{\shaderight{-5}\opendot{-5}}
+  \item $-2(x - 4) \leq 14$
+        \numline{\shaderight{-3}\closeddot{-3}}
+  \item $3x + 5 > 5x - 7$
+        \numline{\shadeleft{6}\opendot{6}}
+  \item $4(x + 1) \geq 6x - 2$
+        \numline{\shadeleft{3}\closeddot{3}}
+\end{parts}
+\workspace{1.4in}
+\ans{(a) $-8x < -4x + 20 \Rightarrow -4x < 20 \Rightarrow \boxed{x > -5}$
+\; (flip: divided by $-4$). $(-5,\infty)$; open circle at $-5$, shade right.\\[3pt]
+(b) $-2x + 8 \leq 14 \Rightarrow -2x \leq 6 \Rightarrow \boxed{x \geq -3}$
+\; (flip). $[-3,\infty)$; solid dot at $-3$, shade right.\\[3pt]
+(c) $-2x > -12 \Rightarrow \boxed{x < 6}$ \; (flip). $(-\infty, 6)$;
+open circle at 6, shade left.\\[3pt]
+(d) $4x + 4 \geq 6x - 2 \Rightarrow -2x \geq -6 \Rightarrow \boxed{x \leq 3}$
+\; (flip). $(-\infty, 3]$; solid dot at 3, shade left.}
+\end{prob}
+
+\begin{watchbox}{Flip for a negative multiplier --- and only then}
+$2x > -6$ gives $x > -3$ with \textbf{no} flip: you divided by a
+positive 2. A negative number on the other side does not trigger the
+flip, and neither does subtracting. Ask one question at the division
+step: \emph{is the number I am dividing by negative?}
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 5 \quad Slope-Intercept Form and Graphing Lines}{Sections 3.1--3.4}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 6 (6 pts): rewrite $Ax + By = C$ in slope-intercept
+form (2), state slope (1), $y$-intercept \emph{as a point} (1), graph and
+label two points (2). Question 8 (4 pts): (a) write $y = mx + b$ from
+$m$ and $(0,b)$, no partial credit; (b) increasing or decreasing, $+1$
+answer, $+1$ explanation.}
+
+\begin{defbox}{From standard form to a graph}
+\textbf{Rewrite $Ax + By = C$ as $y = mx + b$:} move the $x$-term to the
+right side, then \textbf{divide every term by the coefficient of $y$}.\\[3pt]
+\textbf{Read it off:} the slope is $m$; the $y$-intercept is the
+\textbf{point} $(0, b)$.\\[3pt]
+\textbf{Graph:} plot $(0,b)$, then use $m = \dfrac{\text{rise}}{\text{run}}$
+to reach a second point. Or find both intercepts: set $x = 0$, then
+$y = 0$. \textbf{Label at least two points} with their coordinates.\\[3pt]
+\textbf{Increasing or decreasing:} $m > 0$ increasing (rises left to
+right), $m < 0$ decreasing, $m = 0$ horizontal. The explanation must
+mention the slope.
+\end{defbox}
+
+\begin{example}[Given $2x + 5y = 10$: write it in slope-intercept form,
+state the slope and $y$-intercept, and find a second point.]
+\begin{align*}
+5y &= -2x + 10 && \text{subtract } 2x \text{ from both sides}\\
+y  &= -\tfrac{2}{5}x + 2 && \text{divide \emph{every} term by 5}
+\end{align*}
+Slope $m = -\tfrac25$; $y$-intercept $(0, 2)$. From $(0,2)$, go down 2
+and right 5 to reach $(5, 0)$ --- which is also the $x$-intercept.
+The line is decreasing because $m < 0$.
+\end{example}
+
+\begin{prob}[Given the linear equation $5x + 2y = 10$:]
+\begin{parts}
+  \item Rewrite the equation in slope-intercept form.
+  \item State the slope.
+  \item State the $y$-intercept in point $(0, b)$ form.
+  \item Graph the line and label at least two points.
+\end{parts}
+\workspace{0.9in}
+\coordgrid{\draw[ansline] (-2,10) -- (6,-10); \apt{0}{5}{right=2pt}\apt{2}{0}{above right=1pt}}
+\ans{(a) $2y = -5x + 10 \Rightarrow \boxed{y = -\tfrac52 x + 5}$ \quad
+(b) $m = -\tfrac52$ \quad (c) $(0, 5)$ \quad
+(d) Line through $(0,5)$ and $(2,0)$.}
+\end{prob}
+
+\begin{prob}[Given the linear equation $3x - 4y = 12$:]
+\begin{parts}
+  \item Rewrite the equation in slope-intercept form.
+  \item State the slope.
+  \item State the $y$-intercept in point $(0, b)$ form.
+  \item Graph the line and label at least two points.
+\end{parts}
+\workspace{0.9in}
+\coordgrid{\draw[ansline] (-10,-10.5) -- (10,4.5); \apt{0}{-3}{left=2pt}\apt{4}{0}{above left=1pt}}
+\ans{(a) $-4y = -3x + 12 \Rightarrow \boxed{y = \tfrac34 x - 3}$ \;
+--- dividing by $-4$ changes the sign of \emph{both} terms.\\
+(b) $m = \tfrac34$ \quad (c) $(0, -3)$ \quad
+(d) Line through $(0,-3)$ and $(4,0)$.}
+\end{prob}
+
+\begin{prob}[Write the equation of each line in slope-intercept form.
+Then state whether the line is increasing, decreasing, or neither, and explain.]
+\begin{parts}
+  \item Slope $m = -3$ and $y$-intercept $(0, 6)$
+  \item Slope $m = \tfrac23$ and $y$-intercept $(0, -4)$
+  \item Slope $m = 0$ and $y$-intercept $(0, 5)$
+\end{parts}
+\workspace{1.3in}
+\ans{(a) $\boxed{y = -3x + 6}$. Decreasing, because the slope is negative ($m = -3 < 0$).\\[3pt]
+(b) $\boxed{y = \tfrac23 x - 4}$. Increasing, because the slope is positive ($m = \tfrac23 > 0$).\\[3pt]
+(c) $\boxed{y = 5}$. Neither --- the slope is 0, so the line is horizontal.}
+\end{prob}
+
+\begin{prob}[Graph $y = -2$ and $x = 3$ on the same axes. Which one has
+an undefined slope?]
+\coordgrid{\draw[ansline] (-10,-2) -- (10,-2); \draw[ansline] (3,-10) -- (3,10);
+  \node[font=\scriptsize,text=solred,fill=white,inner sep=1pt] at (-6,-3.2) {$y=-2$};
+  \node[font=\scriptsize,text=solred,fill=white,inner sep=1pt] at (5,7) {$x=3$};}
+\ans{$y = -2$ is horizontal (slope 0). $x = 3$ is vertical, and its
+slope is \textbf{undefined}.}
+\end{prob}
+
+\begin{watchbox}{The $y$-intercept is a point}
+When a question asks for the $y$-intercept ``in point $(0,b)$ form,''
+the answer $\nope{4}$ is incomplete. Write $(0, 4)$. And when you
+divide by the $y$-coefficient, divide \emph{every} term:
+$3y = -4x + 12$ becomes $y = -\tfrac43 x + 4$, not $\nope{y = -4x + 4}$.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 6 \quad Slope from Two Points and Point-Slope Form}{Sections 3.3, 3.5}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 7 (3 pts): slope from two points, $+1$ correct
+formula, $+2$ answer. Question 9 (3 pts): $y = mx + b$ from a slope and
+a point, $+1$ correct formula, $+2$ answer. Writing the formula is a
+free point on each.}
+
+\begin{defbox}{Two formulas --- write them down every time}
+\[ m = \frac{y_2 - y_1}{x_2 - x_1} \qquad\qquad y - y_1 = m(x - x_1) \]
+Label the points $(x_1, y_1)$ and $(x_2, y_2)$ \textbf{before}
+substituting, and subtract in the same order on top and bottom.\\[3pt]
+For a line through a point with a given slope: substitute into
+point-slope form, distribute, and \textbf{solve for $y$} to finish in
+slope-intercept form.\\[3pt]
+Horizontal line: $m = 0$. Vertical line: $m$ is \textbf{undefined}
+(division by zero).
+\end{defbox}
+
+\begin{prob}[Find the slope of the line through each pair of points.]
+\begin{parts}
+  \item $(-3,\,2)$ and $(1,\,10)$
+  \item $(-4,\,5)$ and $(2,\,-1)$
+  \item $(-5,\,-1)$ and $(3,\,5)$
+  \item $(2,\,7)$ and $(6,\,7)$
+  \item $(3,\,-2)$ and $(3,\,5)$
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $\dfrac{10-2}{1-(-3)} = \dfrac{8}{4} = \boxed{2}$ \qquad
+(b) $\dfrac{-1-5}{2-(-4)} = \dfrac{-6}{6} = \boxed{-1}$ \qquad
+(c) $\dfrac{5-(-1)}{3-(-5)} = \dfrac{6}{8} = \boxed{\tfrac34}$\\[4pt]
+(d) $\dfrac{7-7}{6-2} = \dfrac{0}{4} = \boxed{0}$ (horizontal) \qquad
+(e) $\dfrac{5-(-2)}{3-3} = \dfrac{7}{0}$: \boxed{\text{undefined}} (vertical)}
+\end{prob}
+
+\begin{prob}[Write the equation of each line in slope-intercept form.]
+\begin{parts}
+  \item Slope $m = 4$, passing through $(2,\,5)$
+  \item Slope $m = -3$, passing through $(-1,\,6)$
+  \item Slope $m = \tfrac12$, passing through $(4,\,-1)$
+  \item Passing through $(2,\,1)$ and $(4,\,7)$
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $y - 5 = 4(x - 2) \Rightarrow y - 5 = 4x - 8 \Rightarrow \boxed{y = 4x - 3}$\\[3pt]
+(b) $y - 6 = -3(x - (-1)) = -3(x + 1) \Rightarrow y - 6 = -3x - 3
+\Rightarrow \boxed{y = -3x + 3}$\\[3pt]
+(c) $y - (-1) = \tfrac12(x - 4) \Rightarrow y + 1 = \tfrac12 x - 2
+\Rightarrow \boxed{y = \tfrac12 x - 3}$\\[3pt]
+(d) First $m = \dfrac{7-1}{4-2} = 3$. Then $y - 1 = 3(x - 2)
+\Rightarrow \boxed{y = 3x - 5}$. \; Check with the other point:
+$3(4) - 5 = 7$ \checkmark}
+\end{prob}
+
+\begin{watchbox}{A negative coordinate means subtracting a negative}
+Through $(-1, 6)$: $x - x_1$ is $x - (-1) = x + 1$, not $\nope{x - 1}$.
+Write the formula with the parentheses first, then simplify. Check
+your final equation by plugging the given point back in --- it takes
+ten seconds.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 7 \quad Solving Systems of Linear Equations}{Sections 4.1--4.3}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 10 (4 pts), ``algebraically or graphically'': $+2$
+method, $+1$ each correct coordinate. Students who find $x$ and stop
+lose a point.}
+
+\begin{defbox}{Three methods and three outcomes}
+\textbf{Graphing} --- the solution is where the lines cross. Good for a
+check; slow and imprecise for anything else.\\
+\textbf{Substitution} --- best when a variable already has coefficient
+1 or $-1$ ($x - y = 3$, $y = 2x + 1$). Solve for it, substitute into the
+\emph{other} equation.\\
+\textbf{Addition (elimination)} --- multiply one or both equations so a
+variable has opposite coefficients, then add.\\[4pt]
+\textbf{One solution:} an ordered pair $(x, y)$. Find \textbf{both}
+values and check in \textbf{both} equations.\\
+\textbf{No solution:} variables cancel, false statement ($2 = 8$);
+parallel lines.\\
+\textbf{Infinitely many:} variables cancel, true statement ($0 = 0$);
+same line.
+\end{defbox}
+
+\begin{prob}[Solve each system algebraically. State whether it has one
+solution, no solution, or infinitely many.]
+\begin{parts}
+  \item $2x - y = 4$ \; and \; $5x - 3y = 9$
+  \item $3x + 2y = 19$ \; and \; $x - y = 3$
+  \item $4x + 3y = 7$ \; and \; $2x - 5y = -3$
+  \item $5x + 2y = 1$ \; and \; $3x - 4y = 11$
+  \item $x + 2y = 4$ \; and \; $3x + 6y = 12$
+  \item $y = 2x + 1$ \; and \; $-4x + 2y = 8$
+\end{parts}
+\workspace{3.0in}
+\ans{(a) Substitution: $y = 2x - 4$, so $5x - 3(2x - 4) = 9
+\Rightarrow -x + 12 = 9 \Rightarrow x = 3$, $y = 2$. \;\boxed{(3,\,2)}\\[3pt]
+(b) Substitution: $x = y + 3$, so $3(y+3) + 2y = 19 \Rightarrow 5y = 10
+\Rightarrow y = 2$, $x = 5$. \;\boxed{(5,\,2)}\\[3pt]
+(c) Multiply the second by $-2$: $-4x + 10y = 6$. Add to the first:
+$13y = 13 \Rightarrow y = 1$; then $4x + 3 = 7 \Rightarrow x = 1$. \;\boxed{(1,\,1)}\\[3pt]
+(d) Multiply the first by 2: $10x + 4y = 2$. Add to the second:
+$13x = 13 \Rightarrow x = 1$; then $5 + 2y = 1 \Rightarrow y = -2$. \;\boxed{(1,\,-2)}\\[3pt]
+(e) Multiply the first by $-3$ and add: $0 = 0$. \textbf{Infinitely
+many solutions} (dependent --- the same line).\\[3pt]
+(f) $-4x + 2(2x + 1) = 8 \Rightarrow 2 = 8$, false. \textbf{No
+solution} (inconsistent --- parallel lines).}
+\end{prob}
+
+\begin{prob}[Solve by graphing: \; $y = x + 1$ \; and \; $y = -2x + 7$.
+Then check your answer algebraically.]
+\coordgrid{\draw[ansline] (-10,-9) -- (10,11); \draw[ansline] (-2,11) -- (9,-11);
+  \apt{2}{3}{right=4pt}}
+\ans{The lines cross at $\boxed{(2,\,3)}$. Check: $3 = 2 + 1$ \checkmark
+and $3 = -2(2) + 7$ \checkmark}
+\end{prob}
+
+\begin{watchbox}{The answer is a point}
+$x = 3$ is half an answer. Substitute back to get $y$, then write
+$(3, 2)$. And when you multiply an equation to set up elimination,
+multiply \emph{every} term, including the one on the right side.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 8 \quad Problem Solving with Systems}{Section 4.4}{Part I}
+\setcounter{probnum}{0}
+\finalmap{Question 11 (6 pts), a fives-and-tens bill problem: $+1$ each
+correct equation, $+2$ solving steps, $+1$ each solution \emph{with
+units}. A correct answer stated without units loses 2 of 6.}
+
+\begin{defbox}{The two equations: count them, then value them}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Define the variables in words.} ``Let $f$ = the number
+        of \$5 bills.''
+  \item \textbf{Counting equation:} how many items in all.
+  \item \textbf{Value equation:} (value of one item) $\times$ (how many),
+        added up, equals the total value.
+  \item Solve the system, then \textbf{answer in a sentence with units.}
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Maria has 21 bills, all fives and tens, worth \$150.
+How many of each bill does she have?]
+Let $f$ = the number of \$5 bills and $t$ = the number of \$10 bills.
+\[ f + t = 21 \qquad\qquad 5f + 10t = 150 \]
+From the first, $f = 21 - t$. Substitute:
+$5(21 - t) + 10t = 150 \Rightarrow 105 + 5t = 150 \Rightarrow t = 9$,
+so $f = 12$. \; Check: $12(5) + 9(10) = 60 + 90 = 150$ \checkmark\\[3pt]
+\textbf{Maria has twelve \$5 bills and nine \$10 bills.}
+\end{example}
+
+\begin{prob}[Devon has 20 bills in his wallet, all fives and twenties,
+worth \$235. Write a system of equations and solve. How many of each
+bill does he have? Include units.]
+\workspace{1.8in}
+\ans{Let $f$ = number of \$5 bills, $w$ = number of \$20 bills.
+\[ f + w = 20 \qquad 5f + 20w = 235 \]
+$5(20 - w) + 20w = 235 \Rightarrow 100 + 15w = 235 \Rightarrow w = 9$,
+$f = 11$. \textbf{Devon has eleven \$5 bills and nine \$20 bills.}}
+\end{prob}
+
+\begin{prob}[A cashier has 30 coins, all dimes and quarters, worth
+\$5.40. How many of each coin are there?]
+\workspace{1.8in}
+\ans{Let $d$ = dimes, $q$ = quarters.
+\[ d + q = 30 \qquad 0.10d + 0.25q = 5.40 \;\;(\text{or, in cents, } 10d + 25q = 540) \]
+$10(30 - q) + 25q = 540 \Rightarrow 300 + 15q = 540 \Rightarrow q = 16$,
+$d = 14$. \textbf{There are 14 dimes and 16 quarters.}}
+\end{prob}
+
+\begin{prob}[A school play sold 250 tickets and collected \$1,550.
+Student tickets cost \$4 and adult tickets cost \$9. How many of each
+were sold?]
+\workspace{1.8in}
+\ans{Let $s$ = student tickets, $a$ = adult tickets.
+\[ s + a = 250 \qquad 4s + 9a = 1550 \]
+$4(250 - a) + 9a = 1550 \Rightarrow 1000 + 5a = 1550 \Rightarrow a = 110$,
+$s = 140$. \textbf{The play sold 140 student tickets and 110 adult tickets.}}
+\end{prob}
+
+\begin{watchbox}{The total value goes with the value equation}
+$\nope{f + t = 150}$ adds up bills and calls it dollars. The number of
+bills goes in one equation and the dollar amount in the other --- and
+the dollar equation multiplies each count by what it is worth.
+\end{watchbox}
+
+\newpage
+%=====================================================================
+\parttitle{PART II}{Modules 9--11 \quad$\bullet$\quad tools you will need later in the course}
+
+%---------------------------------------------------------------
+\module{MODULE 9 \quad Signed Numbers and Fractions}{Sections 1.2, 1.5--1.7}{Part II}
+\setcounter{probnum}{0}
+\finalmap{No question of its own, but every question depends on it;
+Q4 (fractions) and Q14b (a negative quotient) most directly.}
+
+\begin{defbox}{The rules}
+\textbf{Adding:} same signs --- add and keep the sign. Different signs
+--- subtract the absolute values and keep the sign of the larger.\\
+\textbf{Subtracting:} add the opposite. $a - (-b) = a + b$.\\
+\textbf{Multiplying and dividing:} an even number of negative factors
+gives a positive result; an odd number gives a negative result.\\
+\textbf{Zero:} $0 \div 5 = 0$, but $5 \div 0$ is \textbf{undefined}.\\[4pt]
+\textbf{Fractions:} add or subtract with a common denominator; multiply
+straight across; divide by multiplying by the reciprocal. Simplify at
+the end.
+\end{defbox}
+
+\begin{prob}[Compute.]
+\begin{parts}
+  \item $-8 + (-5)$ \qquad (b) $-6 - (-14)$ \qquad (c) $(-4)(-3)(-2)$
+        \qquad (d) $-36 \div 9$ \qquad (e) $\dfrac{0}{-5}$ and $\dfrac{-5}{0}$
+\end{parts}
+\workspace{1.0in}
+\ans{(a) $-13$ \quad (b) $-6 + 14 = 8$ \quad (c) three negatives: $-24$
+\quad (d) $-4$ \quad (e) $0$; undefined}
+\end{prob}
+
+\begin{prob}[Compute and simplify.]
+\begin{parts}
+  \item $\dfrac23 + \dfrac56$ \qquad (b) $\dfrac78 - \dfrac13$ \qquad
+        (c) $\dfrac49 \cdot \dfrac{15}{8}$ \qquad (d) $-\dfrac35 \div \dfrac{9}{10}$
+\end{parts}
+\workspace{1.3in}
+\ans{(a) $\dfrac46 + \dfrac56 = \dfrac96 = \dfrac32$ \quad
+(b) $\dfrac{21}{24} - \dfrac{8}{24} = \dfrac{13}{24}$ \quad
+(c) $\dfrac{60}{72} = \dfrac56$ \quad
+(d) $-\dfrac35 \cdot \dfrac{10}{9} = -\dfrac{30}{45} = -\dfrac23$}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 10 \quad Simplifying Algebraic Expressions}{Section 1.4}{Part II}
+\setcounter{probnum}{0}
+\finalmap{This is exactly Question 12 (3 pts, subtracting polynomials:
+$+1$ distribute the negative, $+2$ combine like terms) and the
+combining step of Question 13.}
+
+\begin{defbox}{Distribute, then combine}
+\textbf{Distributive property:} $a(b + c) = ab + ac$.\\
+\textbf{A minus sign in front of parentheses changes the sign of every
+term inside:} $-(2x - 7) = -2x + 7$.\\[3pt]
+\textbf{Like terms} have the same variable raised to the same power.
+Combine them by adding the coefficients; the exponent does not change.
+$3x^2 + 5x^2 = 8x^2$, but $3x^2 + 5x$ does not combine.
+\end{defbox}
+
+\begin{prob}[Simplify each expression.]
+\begin{parts}
+  \item $7x + 3 - 2x - 9$
+  \item $4(3y - 5) - 2(y - 6)$
+  \item $5(2a + 1) - (6a - 7)$
+  \item $(6x^2 - 3x + 4) - (2x^2 + 5x - 1)$
+  \item $3x^2 + 5x - x^2 + 4x$
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $\boxed{5x - 6}$\\[3pt]
+(b) $12y - 20 - 2y + 12 = \boxed{10y - 8}$ \; ($-2 \cdot -6 = +12$)\\[3pt]
+(c) $10a + 5 - 6a + 7 = \boxed{4a + 12}$\\[3pt]
+(d) $6x^2 - 3x + 4 - 2x^2 - 5x + 1 = \boxed{4x^2 - 8x + 5}$\\[3pt]
+(e) $\boxed{2x^2 + 9x}$}
+\end{prob}
+
+\begin{watchbox}{$x^2$ and $x$ are different kinds of term}
+$3x^2 + 5x$ is already simplified; $\nope{8x^3}$ and $\nope{8x^2}$ are
+both wrong. Before combining, sort the terms by power --- and after a
+subtraction, check that the sign of \emph{every} term inside the second
+parentheses has changed, not just the first.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 11 \quad Formulas and Geometry Problems}{Sections 2.4, 2.6}{Part II}
+\setcounter{probnum}{0}
+\finalmap{Question 18 (6 pts), a rectangle-dimensions problem: $+2$
+correct model ($+1$ for a labeled picture alone), $+2$ solving steps,
+$+2$ answer and units. The solving uses Chapter 6 factoring, but the
+picture and the model are built here.}
+
+\begin{defbox}{Two skills}
+\textbf{Solving a formula for a letter:} same steps as any equation;
+the other letters ride along as if they were numbers.\\[4pt]
+\textbf{Geometry word problems:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Draw the picture and label it} with one variable.
+  \item Write the formula: $P = 2l + 2w$ (perimeter), $A = lw$ (area).
+  \item Substitute, solve, and answer with units --- feet for lengths,
+        \textbf{square} feet for area.
+\end{enumerate}
+\end{defbox}
+
+\begin{prob}[Solve each formula for the indicated variable.]
+\begin{parts}
+  \item $P = 2l + 2w$ \; for $w$
+  \item $A = \tfrac12 bh$ \; for $b$
+  \item $y = mx + b$ \; for $m$
+  \item $3x + 5y = 15$ \; for $y$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $\boxed{w = \dfrac{P - 2l}{2}}$ \quad
+(b) $\boxed{b = \dfrac{2A}{h}}$ \quad
+(c) $\boxed{m = \dfrac{y - b}{x}}$\\[4pt]
+(d) $5y = -3x + 15 \Rightarrow \boxed{y = -\tfrac35 x + 3}$ \; --- this
+is the Module 5 skill.}
+\end{prob}
+
+\begin{prob}[The length of a rectangle is 5 feet more than twice its
+width. The perimeter is 70 feet. Draw and label a picture, then find
+the dimensions.]
+\workspace{1.8in}
+\ans{Width $w$, length $2w + 5$.
+\[ 2(2w + 5) + 2w = 70 \Rightarrow 6w + 10 = 70 \Rightarrow w = 10 \]
+\textbf{The width is 10 feet and the length is 25 feet.}
+Check: $2(25) + 2(10) = 70$ \checkmark}
+\end{prob}
+
+\begin{prob}[A rectangular garden is 4 yards longer than it is wide, and
+its area is 60 square yards. Draw and label a picture and write an
+equation for the area in terms of the width $w$. Then check that a
+width of 6 yards works. (You will learn to solve this kind of
+equation later in the course. For now, the setup is the skill.)]
+\workspace{1.4in}
+\ans{Width $w$, length $w + 4$: \; $\boxed{w(w + 4) = 60}$.
+Check: $6(6 + 4) = 60$ \checkmark. \textbf{The garden is 6 yards wide
+and 10 yards long.}}
+\end{prob}
+
+\newpage
+%=====================================================================
+\parttitle{PART III}{Modules 12--13 \quad$\bullet$\quad tested on this midterm only}
+
+%---------------------------------------------------------------
+\module{MODULE 12 \quad The Real Numbers and Percents}{Sections 1.3, 2.4}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Number sets and the percent formula}
+\textbf{Natural} $\{1, 2, 3, \dots\}$ $\subset$ \textbf{Whole}
+$\{0, 1, 2, \dots\}$ $\subset$ \textbf{Integers}
+$\{\dots, -2, -1, 0, 1, 2, \dots\}$ $\subset$ \textbf{Rational}
+(any fraction of integers: terminating or repeating decimals).
+\textbf{Irrational} numbers ($\sqrt2$, $\pi$) do not terminate or
+repeat. Together these are the \textbf{real} numbers.\\[4pt]
+\textbf{Percent formula:} $A = PB$ --- the Amount is $P$ percent of the
+Base. Change the percent to a decimal first.
+\end{defbox}
+
+\begin{prob}[Consider the set
+$\left\{-7,\ -\tfrac34,\ 0,\ \sqrt2,\ 0.6,\ \sqrt{16},\ \pi\right\}$.
+List the numbers that are (a) natural, (b) whole, (c) integers,
+(d) rational, (e) irrational.]
+\workspace{1.2in}
+\ans{(a) $\sqrt{16}$ (it equals 4) \quad (b) $0,\ \sqrt{16}$ \quad
+(c) $-7,\ 0,\ \sqrt{16}$ \quad (d) $-7,\ -\tfrac34,\ 0,\ 0.6,\ \sqrt{16}$
+\quad (e) $\sqrt2,\ \pi$}
+\end{prob}
+
+\begin{prob}[Insert $<$ or $>$ to make a true statement.]
+\begin{parts}
+  \item $-7 \;\square\; -2$ \qquad (b) $|-4| \;\square\; 3$ \qquad
+        (c) $-\tfrac12 \;\square\; -0.6$ \qquad (d) $0 \;\square\; -|-3|$
+\end{parts}
+\workspace{0.8in}
+\ans{(a) $<$ \quad (b) $4 > 3$ \quad (c) $-0.5 > -0.6$ \quad (d) $0 > -3$}
+\end{prob}
+
+\begin{prob}[Solve each percent problem.]
+\begin{parts}
+  \item What is 15\% of 80?
+  \item 18 is what percent of 72?
+  \item 24 is 40\% of what number?
+  \item A \$65 jacket is on sale for 20\% off. What is the sale price?
+  \item A price rises from \$40 to \$50. What is the percent increase?
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $0.15(80) = 12$ \quad (b) $18 = P(72) \Rightarrow P = 0.25 = 25\%$
+\quad (c) $24 = 0.40B \Rightarrow B = 60$\\[3pt]
+(d) Discount $0.20(65) = 13$, so the sale price is \$52. \quad
+(e) Increase of \$10 on a base of \$40: $\tfrac{10}{40} = 25\%$.
+The base is the \emph{original} amount.}
+\end{prob}
+
+%---------------------------------------------------------------
+\module{MODULE 13 \quad Linear Inequalities in Two Variables}{Sections 3.6, 4.5}{Part III}
+\setcounter{probnum}{0}
+
+\begin{defbox}{Line, test point, shade}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Graph the boundary line as if the symbol were $=$.
+        \textbf{Solid} for $\leq$ or $\geq$; \textbf{dashed} for $<$ or $>$.
+  \item Pick a test point not on the line --- $(0,0)$ if you can.
+  \item If the test point makes the inequality true, shade its side;
+        if false, shade the other side.
+\end{enumerate}
+\textbf{A system of inequalities:} graph each one; the solution set is
+the region where the shadings \textbf{overlap}.
+\end{defbox}
+
+\begin{prob}[Graph each inequality.]
+\begin{parts}
+  \item $y > 2x - 3$
+        \coordgrid{\fill[ansfill] (-3.7,-10.4) -- (6.7,10.4) -- (-10.4,10.4) -- (-10.4,-10.4) -- cycle;
+                   \draw[ansdash] (-3.7,-10.4) -- (6.7,10.4);}
+  \item $x + y \leq 4$
+        \coordgrid{\fill[ansfill] (-6.4,10.4) -- (10.4,-6.4) -- (10.4,-10.4) -- (-10.4,-10.4) -- (-10.4,10.4) -- cycle;
+                   \draw[ansline] (-6.4,10.4) -- (10.4,-6.4);}
+\end{parts}
+\ans{(a) Dashed line through $(0,-3)$ with slope 2. Test $(0,0)$:
+$0 > -3$ is true, so shade the side containing the origin (above the line).\\[3pt]
+(b) Rewrite as $y \leq -x + 4$. Solid line through $(0,4)$ and $(4,0)$.
+Test $(0,0)$: $0 \leq 4$ is true, so shade below the line.}
+\end{prob}
+
+\begin{prob}[Graph the solution set of the system \; $x + y \leq 4$ \;
+and \; $y > x - 2$.]
+\coordgrid{\fill[ansfill] (3,1) -- (-6.4,10.4) -- (-10.4,10.4) -- (-10.4,-10.4) -- (-8.4,-10.4) -- cycle;
+           \draw[ansline] (-6.4,10.4) -- (10.4,-6.4);
+           \draw[ansdash] (-8.4,-10.4) -- (10.4,8.4);
+           \draw[solred,line width=1.1pt,fill=white] (3,1) circle (2.6pt);
+           \node[right=3pt,font=\scriptsize,text=solred,fill=white,inner sep=1pt] at (3,1) {$(3,\,1)$};}
+\ans{Solid line $y = -x + 4$, shade below; dashed line $y = x - 2$,
+shade above. The solution is the overlap, the wedge to the left of
+$(3, 1)$. The corner $(3,1)$ itself is \textbf{not} a solution: it lies
+on the dashed line.}
+\end{prob}
+
+%=====================================================================
+\newpage
+\begin{center}\large\bfseries ONE-PAGE REVIEW\end{center}
+\vspace{-2pt}\hrule\vspace{6pt}
+
+\begin{defbox}{Order of operations}
+Grouping (parentheses, brackets, $|\;|$) $\;\to\;$ exponents $\;\to\;$
+\textbf{multiply/divide left to right} $\;\to\;$ add/subtract left to right.
+\quad $-3^2 = -9$, \; $(-3)^2 = 9$.
+\end{defbox}
+
+\begin{defbox}{Equations and inequalities in one variable}
+Clear fractions (LCD times \emph{every} term) $\to$ distribute $\to$
+combine $\to$ collect $\to$ divide $\to$ check.\\
+Inequalities: \textbf{flip only when multiplying or dividing by a negative.}
+\quad Open circle for $<,>$; solid dot for $\leq,\geq$; with $x$ on the
+left, shade the way the symbol points.
+\end{defbox}
+
+\begin{defbox}{Lines}
+\[ m = \frac{y_2 - y_1}{x_2 - x_1} \qquad y = mx + b \qquad
+   y - y_1 = m(x - x_1) \qquad y\text{-intercept } (0, b) \]
+$Ax + By = C$: subtract $Ax$, divide \emph{every} term by $B$.
+\quad $m > 0$ increasing, $m < 0$ decreasing, $m = 0$ horizontal,
+vertical line: undefined.
+\end{defbox}
+
+\begin{defbox}{Systems}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Outcome} & \textbf{What you see}\\
+\midrule
+One solution & an ordered pair $(x, y)$ --- find both, check in both\\
+No solution & variables cancel, false statement; parallel lines\\
+Infinitely many & variables cancel, true statement; same line\\
+\bottomrule
+\end{tabular}\normalsize\\[4pt]
+\textbf{Word problems:} define variables in words $\to$ counting
+equation $\to$ value equation $\to$ solve $\to$ sentence with units.
+\end{defbox}
+
+\begin{watchbox}{The five errors that cost the most on this midterm}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Multiplying before dividing: $36 \div 3 \cdot 4$ is 48, not 3.
+  \item Translating ``nine less than $5x$'' as $9 - 5x$.
+  \item Flipping the inequality at the wrong time --- or using the wrong
+        dot on the graph.
+  \item Giving the $y$-intercept as a number instead of the point
+        $(0, b)$, or dividing only one term by the $y$-coefficient.
+  \item Stopping a system after finding one variable, or answering a
+        word problem without units.
+\end{enumerate}
+\end{watchbox}
+
+\vfill
+\begin{center}\small\itshape
+Work the problem before you look at the answer.\\
+Part I is the part you will still need in December.
+\end{center}
+
+\end{document}

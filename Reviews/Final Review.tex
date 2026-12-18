@@ -1,0 +1,1483 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra (Blitzer)
+%  FINAL EXAM STUDY GUIDE  (cumulative, organized by concept)
+%
+%  ---------------------------------------------------------------
+%  THREE BUILDS FROM THIS ONE FILE  (same switches as the midterms)
+%  ---------------------------------------------------------------
+%      \solutionsfalse + \keeplayoutfalse   STUDENT COPY
+%          Answers omitted entirely; \workspace opens blank room to
+%          work each problem. Grids and number lines print blank.
+%          Post this one.
+%
+%      \solutionstrue                        ANSWER KEY
+%          Answers in dark red, graphs drawn on the grids, and the
+%          instructor mapping (\finalmap) under each module heading
+%          when \showmaptrue. Your copy.
+%
+%      \solutionsfalse + \keeplayouttrue     DOCUMENT CAMERA COPY
+%          Answers typeset in WHITE so the page matches the key.
+%          CHANGE FROM THE MIDTERM FILES: \finalmap is NOT typeset in
+%          white here. Its space is reserved with an empty box, so
+%          select-all on this build no longer recovers the mapping.
+%          The white answers are still recoverable; never post it.
+%
+%  ---------------------------------------------------------------
+%  DESIGN NOTES
+%  ---------------------------------------------------------------
+%    * Student-facing text is organized by concept only. There are
+%      no Parts, no weights, no textbook section numbers, and no
+%      statement of what is or is not on the final. Nothing in the
+%      student copy claims the guide is complete or incomplete.
+%    * Section numbers and the exam mapping live ONLY inside
+%      \finalmap, which prints on the key alone. Set \showmapfalse
+%      to drop it from the key too (e.g. before sharing the key).
+%    * Do not distribute this .tex source: the mapping is in it.
+%    * All practice problems are new. Every one was checked against
+%      both versions of the departmental exam; none repeats an exam
+%      item's numbers.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- \tablettrue for the tablet, \tabletfalse for Letter
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[makeroom]{cancel}
+\usepackage{tikz}
+
+%---------------------------- toggles -------------------------------
+\newif\ifsolutions
+\solutionstrue         % <-- \solutionstrue builds the ANSWER KEY
+
+% White-text behavior: answers invisible but the page layout identical
+% to the key. Only has any effect when \solutionsfalse.
+% Never post a \keeplayouttrue PDF.
+\newif\ifkeeplayout
+\keeplayoutfalse        % <-- \keeplayouttrue for the document camera
+
+% Instructor mapping (exam questions, rubric, textbook sections).
+% Printed on the answer key only. \showmapfalse removes it everywhere.
+\newif\ifshowmap
+\showmaptrue
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{hidden}{HTML}{FFFFFF}
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else Final Exam Study Guide\fi}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Cumulative Review}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\answercolor}{solred}
+
+% Three-way \ans: printed, omitted, or whited-out-but-space-preserving.
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{3pt}%
+      \begingroup
+        \renewcommand{\answercolor}{hidden}%
+        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+        \color{hidden}\textbf{Answer.}~#1%
+      \endgroup
+      \par\vspace{3pt}%
+    \fi
+  \fi}
+
+% Blank work room. Suppressed when the whited-out answer already holds
+% the space open, so the two builds stay the same length.
+\newcommand{\workspace}[1]{%
+  \ifsolutions
+    \vspace{2pt}%
+  \else
+    \ifkeeplayout
+      \vspace{2pt}%
+    \else
+      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+% Instructor mapping. Key: printed in red. Document camera: the box is
+% measured and only its height is kept -- no text reaches the PDF.
+% Student copy: nothing.
+\newcommand{\finalmap}[1]{%
+  \ifshowmap
+    \ifsolutions
+      \par\vspace{1pt}{\small\color{solred}\textbf{Instructor:}~#1}\par\vspace{4pt}%
+    \else
+      \ifkeeplayout
+        \par\vspace{1pt}%
+        \setbox0=\vbox{\small\textbf{Instructor:}~#1}%
+        \vspace*{\dimexpr\ht0+\dp0\relax}%
+        \par\vspace{4pt}%
+      \fi
+    \fi
+  \fi}
+
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{watchbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize watch out},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}\setcounter{exnum}{0}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+
+%------------------------ graphing macros ----------------------------
+% Every grid and number line has a fixed bounding box, so the drawn
+% answer (key only) never changes the page layout between builds.
+\tikzset{
+  ansline/.style={color=solred, line width=1.3pt},
+  ansdash/.style={color=solred, line width=1.3pt, dash pattern=on 5pt off 3pt},
+}
+
+% \coordgrid{answer drawing}: -10..10 grid.
+\newcommand{\coordgrid}[1]{%
+  \par\vspace{3pt}%
+  \begin{center}
+  \begin{tikzpicture}[x=0.27cm,y=0.27cm]
+    \useasboundingbox (-12,-12) rectangle (12,12);
+    \draw[black!30, line width=0.3pt, step=1] (-10,-10) grid (10,10);
+    \draw[thick,<->,>=stealth] (-11,0) -- (11,0) node[right,font=\scriptsize]{$x$};
+    \draw[thick,<->,>=stealth] (0,-11) -- (0,11) node[above,font=\scriptsize]{$y$};
+    \foreach \v in {-10,-5,5,10}{%
+      \node[font=\tiny,below=1pt] at (\v,0) {$\v$};
+      \node[font=\tiny,left=1pt] at (0,\v) {$\v$};}
+    \ifsolutions
+      \begin{scope}\clip (-10.4,-10.4) rectangle (10.4,10.4); #1 \end{scope}
+    \fi
+  \end{tikzpicture}
+  \end{center}\vspace{1pt}}
+
+% labeled answer point: \apt{x}{y}{node placement}
+\newcommand{\apt}[3]{%
+  \fill[solred] (#1,#2) circle (2.6pt)
+    node[#3,font=\scriptsize,text=solred,fill=white,inner sep=1pt]{$(#1,\,#2)$};}
+
+% \numline{answer drawing}: -10..10.
+\newcommand{\numline}[1]{%
+  \par\vspace{2pt}%
+  \begin{center}
+  \begin{tikzpicture}[x=0.5cm]
+    \useasboundingbox (-11,-0.65) rectangle (11,0.45);
+    \draw[<->,>=stealth] (-10.8,0) -- (10.8,0);
+    \foreach \i in {-10,...,10}{%
+      \draw (\i,0.12) -- (\i,-0.12) node[below,font=\tiny]{$\i$};}
+    \ifsolutions #1\fi
+  \end{tikzpicture}
+  \end{center}\vspace{1pt}}
+
+\newcommand{\shaderight}[1]{\draw[solred,line width=2.4pt,-stealth] (#1,0) -- (10.75,0);}
+\newcommand{\shadeleft}[1]{\draw[solred,line width=2.4pt,-stealth] (#1,0) -- (-10.75,0);}
+\newcommand{\opendot}[1]{\draw[solred,line width=1.2pt,fill=white] (#1,0) circle (4.2pt);}
+\newcommand{\closeddot}[1]{\fill[solred] (#1,0) circle (4.2pt);}
+
+%------------------------ study guide macros -------------------------
+% Module heading: concept title only -- no part label, no weight,
+% no textbook sections (those go in \finalmap).
+\newcommand{\module}[1]{%
+  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
+  {\large\bfseries #1}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
+
+\newcounter{probnum}
+\newenvironment{prob}[1][]{%
+  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
+  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
+
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
+  {\end{enumerate}}
+
+% Concept-group divider (a theme, not a part of the exam).
+\newcommand{\theme}[2]{%
+  \par\vspace{16pt}\needspace{6\baselineskip}
+  \begin{center}\large\bfseries #1\end{center}
+  \vspace{-4pt}{\small\itshape\begin{center}#2\end{center}}
+  \vspace{-4pt}\hrule\vspace{4pt}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries Final Exam Study Guide \quad$\bullet$\quad Cumulative Review}\\[3pt]
+  {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{6pt}
+
+\begin{defbox}{How to use this guide}
+This guide is organized by \textbf{idea}, not by chapter. Each module
+has the key facts in a box, a worked example, practice problems, and a
+``watch out'' box with the mistake that costs the most points.
+Later modules use earlier ones, so work them in order, and work each
+problem completely before checking an answer.
+\finalmap{Student copy carries no coverage statement. The key below maps
+each module to Final Versions 1 and 2 (same question numbers on both)
+and gives the midterm-guide rubric where one exists. Q1--Q22 were
+mapped on the two midterm guides; Q23--Q24 (Ch.~9) are new here.}
+\end{defbox}
+
+\begin{defbox}{Four habits that are graded on every exam in this course}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact answers.} Write $\tfrac{-3+\sqrt{29}}{2}$ or
+        $\tfrac{8}{7}$, not a rounded decimal, unless a decimal is asked for.
+  \item \textbf{Simplify completely.} Reduce fractions, combine like
+        terms, no negative exponents, factor all the way, simplify
+        every radical.
+  \item \textbf{Units.} A word problem answer without units is not finished.
+  \item \textbf{Show all work.} Most of the credit on a problem is for
+        the steps. A correct final line with no work earns very little.
+\end{enumerate}
+\end{defbox}
+
+%=====================================================================
+\theme{NUMBERS, EXPRESSIONS, AND EQUATIONS}{simplify, translate, solve}
+
+%---------------------------------------------------------------
+\module{MODULE 1 \quad Order of Operations and Evaluating Expressions}
+\setcounter{probnum}{0}
+\finalmap{Sections 1.2, 1.3, 1.5--1.8. Q1 (3 pts): $+1$ parentheses and
+exponents, $+1$ multiplication/division left to right, $+1$ answer.
+Q15 (3 pts): evaluate a height model, $+1$ substitute, $+1$ answer,
+$+1$ units. Signed numbers and fractions support Q4 and Q14b.}
+
+\begin{defbox}{The order, and the step everyone gets wrong}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Grouping symbols} --- parentheses, brackets, absolute
+        value bars. Innermost first.
+  \item \textbf{Exponents.}
+  \item \textbf{Multiplication and division, as one step, left to right.}
+  \item \textbf{Addition and subtraction, as one step, left to right.}
+\end{enumerate}
+Absolute value bars group like parentheses: $|3-10|=|-7|=7$.
+An exponent applies only to what it touches: $-4^2=-16$, but $(-4)^2=16$.\\[3pt]
+\textbf{Evaluating:} replace each variable with its value \textbf{in
+parentheses}, then follow the order above.\\[3pt]
+\textbf{Signs:} subtracting is adding the opposite. An odd number of
+negative factors gives a negative product. $0\div5=0$; $5\div0$ is undefined.
+\end{defbox}
+
+\begin{example}[Simplify $\;|-4| + 30 \div (9-3)\cdot 2^2$.]
+\begin{align*}
+|-4| + 30 \div (9-3)\cdot 2^2
+  &= 4 + 30 \div 6 \cdot 4 && \text{grouping symbols, then the exponent}\\
+  &= 4 + 5 \cdot 4         && \text{divide first: it comes first, left to right}\\
+  &= 4 + 20 = 24
+\end{align*}
+Multiplying first gives $4 + 30\div 24$, which is wrong.
+\end{example}
+
+\begin{prob}[Simplify each expression.]
+\begin{parts}
+  \item $|-3| + 48 \div (10-4)\cdot 2^2$
+  \item $|9| - 18 \div (5-2)\cdot 3^2$
+  \item $12 - 2\big[\,3 + 4(1-3)\,\big]$
+  \item $-4^2 + (-4)^2$
+  \item $\dfrac{6^2 - 4\cdot 5}{|3-7|}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $3 + 48\div 6\cdot 4 = 3 + 8\cdot 4 = \boxed{35}$\\[3pt]
+(b) $9 - 18\div 3\cdot 9 = 9 - 6\cdot 9 = 9 - 54 = \boxed{-45}$\\[3pt]
+(c) $1-3=-2$, so the bracket is $3+4(-2)=-5$; then $12-2(-5)=\boxed{22}$.\\[3pt]
+(d) $-16+16=\boxed{0}$\\[3pt]
+(e) $\dfrac{36-20}{4}=\boxed{4}$}
+\end{prob}
+
+\begin{prob}[Compute.]
+\begin{parts}
+  \item $-7-(-12)$ \qquad (b) $(-2)(-3)(-5)$ \qquad
+        (c) $\dfrac34-\dfrac56$ \qquad (d) $-\dfrac49\div\dfrac{8}{15}$
+        \qquad (e) $\dfrac{0}{-3}$ and $\dfrac{-3}{0}$
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $-7+12=5$ \quad (b) $-30$ \quad
+(c) $\tfrac{9}{12}-\tfrac{10}{12}=-\tfrac1{12}$ \quad
+(d) $-\tfrac49\cdot\tfrac{15}{8}=-\tfrac{60}{72}=-\tfrac56$ \quad
+(e) $0$; undefined}
+\end{prob}
+
+\begin{prob}[Evaluate each expression for the given value.]
+\begin{parts}
+  \item $x^2 - 5x + 2$ \; for $x = -2$
+  \item $-3(a+1)^2 + a$ \; for $a = -3$
+\end{parts}
+\workspace{1.1in}
+\ans{(a) $(-2)^2-5(-2)+2=4+10+2=\boxed{16}$\\[3pt]
+(b) $-3(-2)^2+(-3)=-12-3=\boxed{-15}$}
+\end{prob}
+
+\begin{prob}[The height $h$, in feet, of a ball $t$ seconds after it is
+thrown is modeled by $h = -16t^2 + 80t + 30$. Find the height after
+(a) 2 seconds, (b) 4 seconds, (c) 5 seconds. Include units.]
+\workspace{1.5in}
+\ans{(a) $-16(4)+160+30=\boxed{126\text{ feet}}$ \quad
+(b) $-16(16)+320+30=-256+350=\boxed{94\text{ feet}}$ \quad
+(c) $-400+400+30=\boxed{30\text{ feet}}$\\[3pt]
+Square $t$ first: $-16(4)^2$ is $-16\cdot16$, not $(-64)^2$.}
+\end{prob}
+
+\begin{watchbox}{Multiplication does not outrank division}
+$30\div 6\cdot 4$ is $5\cdot4=20$, not $30\div24$. ``MD'' is one step,
+left to right: whichever comes first, do first.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 2 \quad Translating Words into Equations}
+\setcounter{probnum}{0}
+\finalmap{Sections 1.1, 2.5. Q2 (3 pts): $+2$ correct equation, $+1$ answer.}
+
+\begin{defbox}{The dictionary}
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Words} & \textbf{Symbol}\\
+\midrule
+sum, more than, increased by, added to & $+$\\
+difference, less than, decreased by, subtracted from & $-$\\
+product, times, twice, of (with fractions/percents) & $\cdot$\\
+quotient, divided by, ratio & $\div$\\
+is, was, equals, gives, the result is & $=$\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+\textbf{``Less than'' and ``subtracted from'' reverse the order:}
+``four less than $x$'' is $x-4$.
+\textbf{``The sum of'' or ``the difference of'' after an operation needs
+parentheses:} ``four times the difference of a number and 3'' is $4(x-3)$.\\[3pt]
+\textbf{Write the equation on its own line before you solve it.}
+\end{defbox}
+
+\begin{prob}[Translate each sentence into an algebraic equation and solve.]
+\begin{parts}
+  \item Six less than the product of seven and a number is fifty.
+  \item Eleven less than three times a number is the number increased by nine.
+  \item The quotient of a number and 4, decreased by 2, is 5.
+  \item Four times the difference of a number and 3 is 36.
+  \item Three more than twice a number is the same as the number decreased by 4.
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $7x-6=50\Rightarrow 7x=56\Rightarrow\boxed{x=8}$\\[3pt]
+(b) $3x-11=x+9\Rightarrow 2x=20\Rightarrow\boxed{x=10}$\\[3pt]
+(c) $\dfrac x4-2=5\Rightarrow\dfrac x4=7\Rightarrow\boxed{x=28}$\\[3pt]
+(d) $4(x-3)=36\Rightarrow x-3=9\Rightarrow\boxed{x=12}$\\[3pt]
+(e) $2x+3=x-4\Rightarrow\boxed{x=-7}$}
+\end{prob}
+
+\begin{prob}[The sum of three consecutive odd integers is 75. Find the integers.]
+\workspace{1.0in}
+\ans{$x+(x+2)+(x+4)=75\Rightarrow 3x+6=75\Rightarrow x=23$.
+\textbf{The integers are 23, 25, and 27.}}
+\end{prob}
+
+\begin{watchbox}{``Less than'' is backwards on purpose}
+``Six less than $7x$'' means start with $7x$ and take 6 away: $7x-6$.
+Writing $\nope{6-7x}$ is the most common translation error, and it costs
+the equation --- the part of the problem worth the most.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 3 \quad Solving Linear Equations}
+\setcounter{probnum}{0}
+\finalmap{Sections 2.1--2.3. Q3 (3 pts): $+1$ distribute, $+1$ combine,
+$+1$ answer. Q4 (3 pts): $+1$ clear fractions, $+1$ combine, $+1$ answer.}
+
+\begin{defbox}{The procedure, in order}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Clear fractions:} multiply \textbf{every term on both
+        sides} by the LCD.
+  \item \textbf{Simplify each side:} distribute, then combine like terms.
+  \item \textbf{Collect} variable terms on one side, constants on the other.
+  \item \textbf{Divide} by the coefficient of the variable.
+  \item \textbf{Check} in the \emph{original} equation.
+\end{enumerate}
+Variables disappear with a \textbf{false} statement ($-3=5$): \textbf{no
+solution}. With a \textbf{true} statement ($2=2$): \textbf{all real numbers}.
+\end{defbox}
+
+\begin{prob}[Solve each equation. Check your answer.]
+\begin{parts}
+  \item $5(x + 2) - 3x = 2(8 - x)$
+  \item $2(x - 6) + 5x = 3(x + 4)$
+  \item $8 - (3x + 2) = 2(x - 7)$
+  \item $4(x - 1) + 6 = 4x + 2$
+  \item $3(2x - 1) = 6x + 5$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) $5x+10-3x=16-2x\Rightarrow 2x+10=16-2x\Rightarrow 4x=6\Rightarrow\boxed{x=\tfrac32}$\\[3pt]
+(b) $7x-12=3x+12\Rightarrow 4x=24\Rightarrow\boxed{x=6}$\\[3pt]
+(c) The minus sign hits both terms: $8-3x-2=2x-14\Rightarrow 6-3x=2x-14\Rightarrow 20=5x\Rightarrow\boxed{x=4}$\\[3pt]
+(d) $4x+2=4x+2$, true. \textbf{All real numbers.}\\[3pt]
+(e) $6x-3=6x+5\Rightarrow -3=5$, false. \textbf{No solution.}}
+\end{prob}
+
+\begin{prob}[Solve each equation. Clear the fractions first.]
+\begin{parts}
+  \item $\dfrac13x - \dfrac16 = \dfrac12x + \dfrac13$
+  \item $\dfrac25x + \dfrac12 = \dfrac1{10}x - 1$
+  \item $\dfrac x4 - 3 = \dfrac x6 + 1$
+  \item $\dfrac{x+2}{3} = \dfrac{x-1}{2}$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) LCD 6: $2x-1=3x+2\Rightarrow\boxed{x=-3}$\\[3pt]
+(b) LCD 10: $4x+5=x-10\Rightarrow 3x=-15\Rightarrow\boxed{x=-5}$\\[3pt]
+(c) LCD 12: $3x-36=2x+12\Rightarrow\boxed{x=48}$\\[3pt]
+(d) LCD 6: $2(x+2)=3(x-1)\Rightarrow 2x+4=3x-3\Rightarrow\boxed{x=7}$}
+\end{prob}
+
+\begin{watchbox}{The LCD multiplies every term}
+In (c), multiplying by 12 turns $\dfrac x4-3$ into $3x-36$, not
+$\nope{3x-3}$. The terms without a fraction bar are the ones people skip.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 4 \quad Linear Inequalities and the Number Line}
+\setcounter{probnum}{0}
+\finalmap{Section 2.7. Q5 (4 pts): $+1$ distribute, $+1$ answer with the
+correct symbol, $+1$ open vs.\ solid dot, $+1$ shading.}
+
+\begin{defbox}{One rule that differs from equations, and how to graph}
+Solve as you would an equation, with one exception:
+\textbf{multiplying or dividing both sides by a negative number
+reverses the inequality symbol.}\\[4pt]
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{Symbol} & \textbf{Dot} & \textbf{Shade} & \textbf{Interval}\\
+\midrule
+$x > a$    & open circle at $a$ & right & $(a, \infty)$\\
+$x \geq a$ & solid dot at $a$   & right & $[a, \infty)$\\
+$x < a$    & open circle at $a$ & left  & $(-\infty, a)$\\
+$x \leq a$ & solid dot at $a$   & left  & $(-\infty, a]$\\
+\bottomrule
+\end{tabular}\normalsize
+\end{center}
+With $x$ on the left, the symbol points the way you shade.
+\end{defbox}
+
+\needspace{22\baselineskip}
+\begin{prob}[Solve each inequality and graph the solution on the number line.]
+\begin{parts}
+  \item $-2(x - 3) \leq 16$
+        \numline{\shaderight{-5}\closeddot{-5}}
+  \item $-6x < -3(x + 4)$
+        \numline{\shaderight{4}\opendot{4}}
+  \item $4x - 3 > 6x + 5$
+        \numline{\shadeleft{-4}\opendot{-4}}
+  \item $5(x - 2) \geq 7x - 4$
+        \numline{\shadeleft{-3}\closeddot{-3}}
+  \item $3x - 4 > -10$
+        \numline{\shaderight{-2}\opendot{-2}}
+\end{parts}
+\workspace{1.4in}
+\ans{(a) $-2x+6\le16\Rightarrow -2x\le10\Rightarrow\boxed{x\ge-5}$ (flip). $[-5,\infty)$; solid dot, shade right.\\[3pt]
+(b) $-6x<-3x-12\Rightarrow -3x<-12\Rightarrow\boxed{x>4}$ (flip). $(4,\infty)$; open circle, shade right.\\[3pt]
+(c) $-2x>8\Rightarrow\boxed{x<-4}$ (flip). $(-\infty,-4)$; open circle, shade left.\\[3pt]
+(d) $5x-10\ge7x-4\Rightarrow -2x\ge6\Rightarrow\boxed{x\le-3}$ (flip). $(-\infty,-3]$; solid dot, shade left.\\[3pt]
+(e) $3x>-6\Rightarrow\boxed{x>-2}$ --- \textbf{no flip}: you divided by a positive 3. Open circle, shade right.}
+\end{prob}
+
+\begin{watchbox}{Flip for a negative multiplier --- and only then}
+In (e) the $-6$ on the right does not trigger a flip, and neither does
+subtracting. Ask one question at the division step: \emph{is the number
+I am dividing by negative?}
+\end{watchbox}
+
+%=====================================================================
+\theme{LINES AND SYSTEMS}{graph, write, intersect}
+
+%---------------------------------------------------------------
+\module{MODULE 5 \quad Graphing a Line from Its Equation}
+\setcounter{probnum}{0}
+\finalmap{Sections 3.1--3.4. Q6 (6 pts): slope-intercept form (2),
+slope (1), $y$-intercept as a point (1), graph with two labeled points (2).}
+
+\begin{defbox}{From $Ax+By=C$ to a graph}
+\textbf{Rewrite as $y=mx+b$:} move the $x$-term to the right, then
+\textbf{divide every term by the coefficient of $y$}.\\[3pt]
+\textbf{Read it off:} slope $m$; $y$-intercept is the \textbf{point} $(0,b)$.\\[3pt]
+\textbf{Graph:} plot $(0,b)$, use $m=\dfrac{\text{rise}}{\text{run}}$ to
+reach a second point, draw the line, and \textbf{label at least two
+points} with their coordinates.\\[3pt]
+$y=k$ is horizontal (slope 0). \ $x=k$ is vertical (slope undefined).
+\end{defbox}
+
+\begin{example}[Given $2x + 5y = -10$: write it in slope-intercept form,
+state the slope and $y$-intercept, and find a second point.]
+\begin{align*}
+5y &= -2x - 10 && \text{subtract } 2x\\
+y  &= -\tfrac25x - 2 && \text{divide \emph{every} term by 5}
+\end{align*}
+Slope $-\tfrac25$; $y$-intercept $(0,-2)$. From $(0,-2)$ go down 2 and
+right 5 to reach $(5,-4)$.
+\end{example}
+
+\begin{prob}[Given the linear equation $3x + 2y = 8$:]
+\begin{parts}
+  \item Rewrite the equation in slope-intercept form.
+  \item State the slope.
+  \item State the $y$-intercept in point $(0, b)$ form.
+  \item Graph the line and label at least two points.
+\end{parts}
+\workspace{0.9in}
+\coordgrid{\draw[ansline] (-4,10) -- (9.333,-10); \apt{0}{4}{right=3pt}\apt{2}{1}{right=3pt}}
+\ans{(a) $2y=-3x+8\Rightarrow\boxed{y=-\tfrac32x+4}$ \quad (b) $-\tfrac32$ \quad
+(c) $(0,4)$ \quad (d) Line through $(0,4)$ and $(2,1)$; also $(4,-2)$.}
+\end{prob}
+
+\begin{prob}[Given the linear equation $x - 2y = 6$:]
+\begin{parts}
+  \item Rewrite the equation in slope-intercept form.
+  \item State the slope.
+  \item State the $y$-intercept in point $(0, b)$ form.
+  \item Graph the line and label at least two points.
+\end{parts}
+\workspace{0.9in}
+\coordgrid{\draw[ansline] (-10,-8) -- (10,2); \apt{0}{-3}{below right=1pt}\apt{6}{0}{above left=1pt}}
+\ans{(a) $-2y=-x+6\Rightarrow\boxed{y=\tfrac12x-3}$ --- dividing by $-2$
+changes the sign of \emph{both} terms. \quad (b) $\tfrac12$ \quad
+(c) $(0,-3)$ \quad (d) Line through $(0,-3)$ and $(6,0)$.}
+\end{prob}
+
+\begin{prob}[Given the linear equation $5x + 4y = -8$:]
+\begin{parts}
+  \item Rewrite the equation in slope-intercept form.
+  \item State the slope.
+  \item State the $y$-intercept in point $(0, b)$ form.
+  \item Graph the line and label at least two points.
+\end{parts}
+\workspace{0.9in}
+\coordgrid{\draw[ansline] (-9.6,10) -- (6.4,-10); \apt{0}{-2}{right=3pt}\apt{-4}{3}{left=3pt}}
+\ans{(a) $4y=-5x-8\Rightarrow\boxed{y=-\tfrac54x-2}$ \quad (b) $-\tfrac54$ \quad
+(c) $(0,-2)$ \quad (d) Line through $(0,-2)$ and $(-4,3)$; also $(4,-7)$.}
+\end{prob}
+
+\begin{prob}[Graph $y = 3$ and $x = -4$ on the same axes. Which has an
+undefined slope?]
+\coordgrid{\draw[ansline] (-10,3) -- (10,3); \draw[ansline] (-4,-10) -- (-4,10);
+  \node[font=\scriptsize,text=solred,fill=white,inner sep=1pt] at (6,4.2) {$y=3$};
+  \node[font=\scriptsize,text=solred,fill=white,inner sep=1pt] at (-6.3,-6) {$x=-4$};}
+\ans{$y=3$ is horizontal (slope 0). $x=-4$ is vertical: slope \textbf{undefined}.}
+\end{prob}
+
+\begin{watchbox}{The $y$-intercept is a point}
+``In point $(0,b)$ form'' means $(0,4)$, not $\nope{4}$. And divide
+\emph{every} term: $2y=-3x+8$ becomes $y=-\tfrac32x+4$, not $\nope{y=-3x+4}$.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 6 \quad Writing the Equation of a Line}
+\setcounter{probnum}{0}
+\finalmap{Sections 3.3--3.5. Q7 (3 pts): slope from two points, $+1$
+formula, $+2$ answer. Q8 (4 pts): (a) $y=mx+b$ from $m$ and $(0,b)$, no
+partial credit; (b) increasing/decreasing, $+1$ answer, $+1$ explanation.
+Q9 (3 pts): point-slope, $+1$ formula, $+2$ answer.}
+
+\begin{defbox}{Two formulas --- write them down every time}
+\[ m = \frac{y_2 - y_1}{x_2 - x_1} \qquad\qquad y - y_1 = m(x - x_1) \]
+Label $(x_1,y_1)$ and $(x_2,y_2)$ \textbf{before} substituting; subtract
+in the same order top and bottom.\\[3pt]
+Given a slope and the $y$-intercept $(0,b)$: write $y=mx+b$ directly.\\
+Given a slope and any other point: point-slope form, distribute, solve for $y$.\\[3pt]
+\textbf{Increasing} if $m>0$, \textbf{decreasing} if $m<0$, horizontal if
+$m=0$. The explanation must mention the slope.
+\end{defbox}
+
+\begin{prob}[Find the slope of the line through each pair of points.]
+\begin{parts}
+  \item $(-3,\,5)$ and $(1,\,-3)$
+  \item $(-4,\,-2)$ and $(2,\,1)$
+  \item $(2,\,-6)$ and $(5,\,3)$
+  \item $(-3,\,6)$ and $(5,\,6)$
+  \item $(-2,\,1)$ and $(-2,\,7)$
+\end{parts}
+\workspace{1.8in}
+\ans{(a) $\dfrac{-3-5}{1-(-3)}=\dfrac{-8}{4}=\boxed{-2}$ \qquad
+(b) $\dfrac{1-(-2)}{2-(-4)}=\dfrac36=\boxed{\tfrac12}$ \qquad
+(c) $\dfrac{3-(-6)}{5-2}=\dfrac93=\boxed{3}$\\[4pt]
+(d) $\dfrac{0}{8}=\boxed{0}$ (horizontal) \qquad
+(e) $\dfrac{6}{0}$: \boxed{\text{undefined}} (vertical)}
+\end{prob}
+
+\begin{prob}[Write each line in slope-intercept form. Then say whether it
+is increasing, decreasing, or neither, and explain.]
+\begin{parts}
+  \item Slope $m=-4$, $y$-intercept $(0,\,2)$
+  \item Slope $m=\tfrac35$, $y$-intercept $(0,\,-1)$
+  \item Slope $m=0$, $y$-intercept $(0,\,-3)$
+\end{parts}
+\workspace{1.3in}
+\ans{(a) $\boxed{y=-4x+2}$. Decreasing, because the slope is negative.\\[3pt]
+(b) $\boxed{y=\tfrac35x-1}$. Increasing, because the slope is positive.\\[3pt]
+(c) $\boxed{y=-3}$. Neither: slope 0, a horizontal line.}
+\end{prob}
+
+\begin{prob}[Write the equation of each line in slope-intercept form.]
+\begin{parts}
+  \item Slope $m=3$, through $(2,\,4)$
+  \item Slope $m=4$, through $(5,\,-1)$
+  \item Slope $m=-2$, through $(-3,\,5)$
+  \item Slope $m=\tfrac23$, through $(6,\,1)$
+  \item Through $(1,\,-2)$ and $(3,\,6)$
+\end{parts}
+\workspace{2.2in}
+\ans{(a) $y-4=3(x-2)\Rightarrow y-4=3x-6\Rightarrow\boxed{y=3x-2}$\\[3pt]
+(b) $y+1=4(x-5)\Rightarrow y+1=4x-20\Rightarrow\boxed{y=4x-21}$\\[3pt]
+(c) $y-5=-2(x+3)\Rightarrow y-5=-2x-6\Rightarrow\boxed{y=-2x-1}$\\[3pt]
+(d) $y-1=\tfrac23(x-6)\Rightarrow y-1=\tfrac23x-4\Rightarrow\boxed{y=\tfrac23x-3}$\\[3pt]
+(e) $m=\tfrac{6-(-2)}{3-1}=4$; $y+2=4(x-1)\Rightarrow\boxed{y=4x-6}$. Check: $4(3)-6=6$ \checkmark}
+\end{prob}
+
+\begin{watchbox}{Subtracting a negative coordinate}
+Through $(-3,5)$: $x-x_1$ is $x-(-3)=x+3$, not $\nope{x-3}$. Plug the
+given point into your final equation --- ten seconds, and it catches
+almost every error.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 7 \quad Solving Systems of Linear Equations}
+\setcounter{probnum}{0}
+\finalmap{Sections 4.1--4.3. Q10 (4 pts), ``algebraically or
+graphically'': $+2$ method, $+1$ each coordinate. Both versions have a
+variable with coefficient $\pm1$ (substitution-friendly).}
+
+\begin{defbox}{Three methods and three outcomes}
+\textbf{Substitution} --- best when a variable has coefficient 1 or $-1$.
+Solve for it; substitute into the \emph{other} equation.\\
+\textbf{Addition (elimination)} --- multiply so one variable has opposite
+coefficients, then add.\\
+\textbf{Graphing} --- the solution is where the lines cross.\\[4pt]
+\textbf{One solution:} an ordered pair. Find \textbf{both} values; check in \textbf{both} equations.\\
+\textbf{No solution:} variables cancel, false statement; parallel lines.\\
+\textbf{Infinitely many:} variables cancel, true statement; same line.
+\end{defbox}
+
+\begin{prob}[Solve each system. State whether it has one solution, no
+solution, or infinitely many.]
+\begin{parts}
+  \item $3x + 2y = 18$ \; and \; $x - y = 1$
+  \item $2x - y = 5$ \; and \; $6x - 4y = 18$
+  \item $3x + 4y = 10$ \; and \; $5x - 2y = 8$
+  \item $2x + 3y = -1$ \; and \; $3x - 5y = 27$
+  \item $2x - 4y = 6$ \; and \; $x - 2y = 3$
+  \item $y = 3x - 2$ \; and \; $6x - 2y = 10$
+\end{parts}
+\workspace{3.0in}
+\ans{(a) $x=y+1$: $3(y+1)+2y=18\Rightarrow 5y=15\Rightarrow y=3$, $x=4$. \;\boxed{(4,\,3)}\\[3pt]
+(b) $y=2x-5$: $6x-4(2x-5)=18\Rightarrow -2x+20=18\Rightarrow x=1$, $y=-3$. \;\boxed{(1,\,-3)}\\[3pt]
+(c) Second $\times2$: $10x-4y=16$. Add: $13x=26$, $x=2$; $6+4y=10$, $y=1$. \;\boxed{(2,\,1)}\\[3pt]
+(d) First $\times3$: $6x+9y=-3$; second $\times(-2)$: $-6x+10y=-54$. Add: $19y=-57$, $y=-3$; $2x-9=-1$, $x=4$. \;\boxed{(4,\,-3)}\\[3pt]
+(e) First $\div2$ is the second equation: $0=0$. \textbf{Infinitely many} (same line).\\[3pt]
+(f) $6x-2(3x-2)=10\Rightarrow 4=10$, false. \textbf{No solution} (parallel).}
+\end{prob}
+
+\begin{prob}[Solve by graphing: \; $y = x - 1$ \; and \; $y = -x + 5$.
+Check your answer algebraically.]
+\coordgrid{\draw[ansline] (-10,-11) -- (10,9); \draw[ansline] (-6,11) -- (10,-5);
+  \apt{3}{2}{right=5pt}}
+\ans{The lines cross at $\boxed{(3,\,2)}$. Check: $2=3-1$ \checkmark \; $2=-3+5$ \checkmark}
+\end{prob}
+
+\begin{watchbox}{The answer is a point}
+$x=4$ is half an answer. Substitute back for $y$ and write $(4,3)$.
+When you multiply an equation, multiply \emph{every} term, including the
+right side.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 8 \quad Word Problems with Two Unknowns}
+\setcounter{probnum}{0}
+\finalmap{Section 4.4. Q11 (6 pts), fives and tens: $+1$ each equation,
+$+2$ solving, $+1$ each answer with units.}
+
+\begin{defbox}{Count them, then value them}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Define the variables in words}: ``Let $f$ = the number of \$5 bills.''
+  \item \textbf{Counting equation:} how many items in all.
+  \item \textbf{Value equation:} (value of one) $\times$ (how many), added, equals the total value.
+  \item Solve, check, and \textbf{answer in a sentence with units.}
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Jamal has 22 bills, all fives and tens, worth \$160.
+How many of each does he have?]
+Let $f$ = number of \$5 bills, $t$ = number of \$10 bills.
+\[ f + t = 22 \qquad\qquad 5f + 10t = 160 \]
+$f=22-t$: \ $5(22-t)+10t=160\Rightarrow 110+5t=160\Rightarrow t=10$, $f=12$.
+Check: $60+100=160$ \checkmark\\[3pt]
+\textbf{Jamal has twelve \$5 bills and ten \$10 bills.}
+\end{example}
+
+\begin{prob}[Keisha has 25 bills, all fives and tens, worth \$185. How
+many of each bill does she have? Include units.]
+\workspace{1.8in}
+\ans{$f+t=25$, \ $5f+10t=185$. \ $5(25-t)+10t=185\Rightarrow 125+5t=185\Rightarrow t=12$, $f=13$.
+\textbf{Keisha has thirteen \$5 bills and twelve \$10 bills.} Check: $65+120=185$ \checkmark}
+\end{prob}
+
+\begin{prob}[A cash drawer holds 18 bills, all fives and twenties, worth
+\$195. How many of each?]
+\workspace{1.8in}
+\ans{$f+w=18$, \ $5f+20w=195$. \ $5(18-w)+20w=195\Rightarrow 90+15w=195\Rightarrow w=7$, $f=11$.
+\textbf{Eleven \$5 bills and seven \$20 bills.}}
+\end{prob}
+
+\begin{prob}[A jar holds 40 coins, all nickels and quarters, worth \$5.20.
+How many of each coin?]
+\workspace{1.8in}
+\ans{$n+q=40$, \ $5n+25q=520$ (cents). \ $5(40-q)+25q=520\Rightarrow 200+20q=520\Rightarrow q=16$, $n=24$.
+\textbf{24 nickels and 16 quarters.}}
+\end{prob}
+
+\begin{prob}[A concert sold 300 tickets for \$2{,}620. Child tickets cost
+\$5 and adult tickets cost \$12. How many of each were sold?]
+\workspace{1.8in}
+\ans{$c+a=300$, \ $5c+12a=2620$. \ $5(300-a)+12a=2620\Rightarrow 1500+7a=2620\Rightarrow a=160$, $c=140$.
+\textbf{140 child tickets and 160 adult tickets.}}
+\end{prob}
+
+\begin{watchbox}{The dollar total goes with the value equation}
+$\nope{f+t=185}$ adds up bills and calls it dollars. The count goes in
+one equation, the money in the other --- and ``12'' is not finished
+until it says ``twelve \$10 bills.''
+\end{watchbox}
+
+%=====================================================================
+\theme{POLYNOMIALS, EXPONENTS, AND FACTORING}{combine, multiply, take apart}
+
+%---------------------------------------------------------------
+\module{MODULE 9 \quad Adding, Subtracting, and Multiplying Polynomials}
+\setcounter{probnum}{0}
+\finalmap{Sections 5.1--5.3. Q12 (3 pts): $+1$ distribute the negative,
+$+2$ combine. Q13 (6 pts): (a) $+1$ FOIL, $+2$ combine; (b) square of a
+binomial, $+2$ FOIL, $+1$ combine.}
+
+\begin{defbox}{Like terms, signs, and every-term-meets-every-term}
+\textbf{Like terms:} same variable, same power. Add coefficients; the
+exponent does not change. $3x^2+5x$ does not combine.\\[3pt]
+\textbf{Subtracting:} change the sign of \textbf{every} term in the
+second parentheses, then combine. ``Subtract $A$ from $B$'' means $B-A$.\\[3pt]
+\textbf{Multiplying:} every term of one times every term of the other.
+Binomials: FOIL, then combine the middle terms.
+\[ (A+B)^2=A^2+2AB+B^2 \qquad (A-B)^2=A^2-2AB+B^2 \qquad (A+B)(A-B)=A^2-B^2 \]
+\end{defbox}
+
+\begin{example}[Multiply: \ $(2x+5)(x-3)$ and $(3x-2)^2$.]
+\begin{align*}
+(2x+5)(x-3) &= 2x^2-6x+5x-15 = 2x^2-x-15\\
+(3x-2)^2 &= (3x-2)(3x-2) = 9x^2-6x-6x+4 = 9x^2-12x+4
+\end{align*}
+\end{example}
+
+\begin{prob}[Add or subtract.]
+\begin{parts}
+  \item $(5y^3 - y^2 + 4) - (-3y^2 + 2y - 7)$
+  \item $(6x^3 + 2x^2 - 5) - (2x^3 - 4x^2 + 3x)$
+  \item $(x^2 - 7x + 3) + (4x^2 + 2x - 8)$
+  \item Subtract $2a^2 - 5a + 3$ from $6a^2 + a - 1$.
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $5y^3-y^2+4+3y^2-2y+7=\boxed{5y^3+2y^2-2y+11}$\\[3pt]
+(b) $6x^3+2x^2-5-2x^3+4x^2-3x=\boxed{4x^3+6x^2-3x-5}$\\[3pt]
+(c) $\boxed{5x^2-5x-5}$\\[3pt]
+(d) $(6a^2+a-1)-(2a^2-5a+3)=6a^2+a-1-2a^2+5a-3=\boxed{4a^2+6a-4}$}
+\end{prob}
+
+\begin{prob}[Multiply and simplify.]
+\begin{parts}
+  \item $2x(3x^2 - 4x + 1)$
+  \item $(2x + 3)(4x - 5)$
+  \item $(5x - 2)(x + 6)$
+  \item $(3x - 4)(2x - 7)$
+  \item $(x - 3)(x^2 + 2x - 5)$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) $\boxed{6x^3-8x^2+2x}$ \qquad
+(b) $8x^2-10x+12x-15=\boxed{8x^2+2x-15}$\\[3pt]
+(c) $5x^2+30x-2x-12=\boxed{5x^2+28x-12}$ \qquad
+(d) $6x^2-21x-8x+28=\boxed{6x^2-29x+28}$\\[3pt]
+(e) $x^3+2x^2-5x-3x^2-6x+15=\boxed{x^3-x^2-11x+15}$}
+\end{prob}
+
+\begin{prob}[Multiply and simplify.]
+\begin{parts}
+  \item $(3x + 5)^2$ \qquad (b) $(2x - 7)^2$ \qquad (c) $(6x + 1)^2$
+        \qquad (d) $(x + 8)(x - 8)$ \qquad (e) $(3x - 5)(3x + 5)$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $9x^2+15x+15x+25=\boxed{9x^2+30x+25}$ \quad
+(b) $\boxed{4x^2-28x+49}$ \quad
+(c) $\boxed{36x^2+12x+1}$ \quad
+(d) $\boxed{x^2-64}$ \quad
+(e) $\boxed{9x^2-25}$}
+\end{prob}
+
+\begin{watchbox}{A square has three terms}
+$(2x-7)^2$ is $(2x-7)(2x-7)=4x^2-28x+49$, not $\nope{4x^2-49}$ or
+$\nope{4x^2+49}$. When in doubt, write the binomial twice and FOIL.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 10 \quad Exponent Rules}
+\setcounter{probnum}{0}
+\finalmap{Sections 5.2, 5.5, 5.7. Q14 (6 pts), $+1$ per correct term:
+(a) a product to a power; (b) a quotient with a negative coefficient and
+a variable left in the denominator.}
+
+\begin{defbox}{The rules}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+Product & $b^m\cdot b^n=b^{m+n}$ & Quotient & $\dfrac{b^m}{b^n}=b^{m-n}$\\
+Power & $(b^m)^n=b^{mn}$ & Zero exponent & $b^0=1$ \ ($b\ne0$)\\
+Products to powers & $(ab)^n=a^nb^n$ & Negative exponent & $b^{-n}=\dfrac{1}{b^n}$\\
+\end{tabular}\\[4pt]
+\textbf{Simplified:} each base once, \textbf{no zero or negative
+exponents}. The coefficient gets raised to the power too. Coefficients
+in a quotient are \textbf{divided}, not subtracted.
+\end{defbox}
+
+\begin{example}[Simplify: \ $\dfrac{-10a^2b^6}{15a^5b^2}$.]
+\[
+\frac{-10}{15}\,a^{2-5}\,b^{6-2}=-\frac23a^{-3}b^4=-\frac{2b^4}{3a^3}
+\]
+Only $a$ moves to the bottom; the sign and $b^4$ stay where they are.
+\end{example}
+
+\begin{prob}[Simplify. Write answers with positive exponents only.]
+\begin{parts}
+  \item $(3x^4y^2)^3$
+  \item $(-2m^3n^5)^4$
+  \item $(4a^3b)^2$
+  \item $(2x^2)^3\cdot x^4$
+  \item $\dfrac{15a^6b^2}{-5a^2b^7}$
+  \item $\dfrac{-6x^2y^5}{24x^7y}$
+  \item $\dfrac{18p^4q}{6pq^3}$
+  \item $(5x)^0 + 5x^0$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) $\boxed{27x^{12}y^6}$ \quad
+(b) $\boxed{16m^{12}n^{20}}$ (even power: positive) \quad
+(c) $\boxed{16a^6b^2}$ \quad
+(d) $8x^6\cdot x^4=\boxed{8x^{10}}$\\[3pt]
+(e) $-3a^4b^{-5}=\boxed{-\dfrac{3a^4}{b^5}}$ \quad
+(f) $-\tfrac14x^{-5}y^4=\boxed{-\dfrac{y^4}{4x^5}}$ \quad
+(g) $\boxed{\dfrac{3p^3}{q^2}}$ \quad
+(h) $1+5=\boxed{6}$}
+\end{prob}
+
+\begin{prob}[Write with positive exponents only, then simplify.]
+\begin{parts}
+  \item $3^{-2}$ \qquad (b) $\left(\tfrac25\right)^{-2}$ \qquad
+        (c) $x^{-7}\cdot x^3$ \qquad (d) $(2x^3)^{-2}$ \qquad
+        (e) $\dfrac{10x^{-2}y^3}{2x^3y^{-2}}$
+\end{parts}
+\workspace{1.5in}
+\ans{(a) $\boxed{\tfrac19}$ \quad (b) $\boxed{\tfrac{25}{4}}$ \quad
+(c) $\boxed{\tfrac1{x^4}}$ \quad (d) $\boxed{\dfrac1{4x^6}}$ \quad
+(e) $5x^{-5}y^5=\boxed{\dfrac{5y^5}{x^5}}$}
+\end{prob}
+
+\begin{watchbox}{A negative exponent moves; it does not make negative}
+$3^{-2}=\tfrac19$, not $\nope{-9}$. And $(3x^4)^3=27x^{12}$: the 3 gets
+cubed too, and the exponents multiply ($\nope{x^7}$ is the product rule,
+the wrong one here).
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 11 \quad Factoring Polynomials}
+\setcounter{probnum}{0}
+\finalmap{Sections 6.1--6.5. Q16 (7 pts): (a) GCF leaving a leading-1
+trinomial, $+2$ GCF, $+2$ trinomial; (b) difference of squares in two
+variables, 3 pts, no partial credit.}
+
+\begin{defbox}{A strategy for factoring}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{GCF first.}
+  \item \textbf{Count the terms.}\\
+        \emph{Two:} $A^2-B^2=(A+B)(A-B)$. \ $A^2+B^2$ is \textbf{prime}.\\
+        \emph{Three:} $x^2+bx+c$: two numbers with \textbf{product $c$}
+        and \textbf{sum $b$}. \ $ax^2+bx+c$: product $ac$, sum $b$, then group.
+        \ Perfect square: $A^2\pm2AB+B^2=(A\pm B)^2$.\\
+        \emph{Four:} grouping.
+  \item \textbf{Check every factor} for more factoring, then multiply back.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Factor completely: \ $3x^3 - 6x^2 - 45x$.]
+\begin{align*}
+3x^3-6x^2-45x &= 3x(x^2-2x-15) && \text{GCF first}\\
+&= 3x(x-5)(x+3) && \text{product $-15$, sum $-2$}
+\end{align*}
+\end{example}
+
+\begin{prob}[Factor completely.]
+\begin{parts}
+  \item $3x^3+21x^2+30x$
+  \item $2y^3-10y^2-28y$
+  \item $4m^3-36m^2+56m$
+  \item $x^2+11x+24$
+  \item $x^2-2x-35$
+  \item $15x^4-10x^2$
+  \item $2x^2+11x+12$
+\end{parts}
+\workspace{2.6in}
+\ans{(a) $3x(x^2+7x+10)=\boxed{3x(x+2)(x+5)}$ \quad
+(b) $2y(y^2-5y-14)=\boxed{2y(y-7)(y+2)}$\\[3pt]
+(c) $4m(m^2-9m+14)=\boxed{4m(m-2)(m-7)}$ \quad
+(d) $\boxed{(x+3)(x+8)}$ \quad
+(e) $\boxed{(x-7)(x+5)}$\\[3pt]
+(f) $\boxed{5x^2(3x^2-2)}$ \quad
+(g) $ac=24$; 8 and 3: $2x(x+4)+3(x+4)=\boxed{(x+4)(2x+3)}$}
+\end{prob}
+
+\begin{prob}[Factor completely, or say it is prime.]
+\begin{parts}
+  \item $36x^2-49y^2$ \qquad (b) $81m^2-16n^2$ \qquad (c) $25a^2-1$ \qquad (d) $2x^2-72$
+  \item[(e)] $x^2+49$ \qquad (f) $x^3+3x^2+4x+12$ \qquad (g) $x^2+14x+49$
+\end{parts}
+\workspace{2.0in}
+\ans{(a) $\boxed{(6x+7y)(6x-7y)}$ \quad (b) $\boxed{(9m+4n)(9m-4n)}$ \quad
+(c) $\boxed{(5a+1)(5a-1)}$\\[3pt]
+(d) $2(x^2-36)=\boxed{2(x+6)(x-6)}$\\[3pt]
+(e) \textbf{prime} \quad
+(f) $x^2(x+3)+4(x+3)=\boxed{(x+3)(x^2+4)}$ \quad
+(g) $\boxed{(x+7)^2}$}
+\end{prob}
+
+\begin{watchbox}{Stopping early}
+$3x^3+21x^2+30x=(3x^2+6x)(x+5)$ multiplies back, but $3x^2+6x$ still
+factors. Take the GCF \emph{first} and this never happens. And
+$36x^2-49y^2$ needs both letters in both factors: $(6x+7y)(6x-7y)$.
+\end{watchbox}
+
+%=====================================================================
+\theme{QUADRATIC EQUATIONS}{factor, apply, use the formula, graph}
+
+%---------------------------------------------------------------
+\module{MODULE 12 \quad Solving Quadratic Equations by Factoring}
+\setcounter{probnum}{0}
+\finalmap{Section 6.6. Q17 (4 pts): $+2$ factoring, $+1$ each solution.
+Leading coefficient $\ne1$ on both versions, so the $ac$ step is required.}
+
+\begin{defbox}{The five steps}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Standard form:} everything on one side, \textbf{0} on the other.
+  \item \textbf{Factor.}
+  \item Set \textbf{each factor} equal to 0 (zero-product principle).
+  \item \textbf{Solve} each small equation.
+  \item \textbf{Check} in the original equation.
+\end{enumerate}
+\textbf{Never split a product that equals anything but 0. Never divide both sides by $x$.}
+\end{defbox}
+
+\begin{example}[Solve: \ $3x^2+7x-6=0$.]
+$ac=-18$; the numbers are 9 and $-2$.
+\[
+3x^2+9x-2x-6=3x(x+3)-2(x+3)=(x+3)(3x-2)=0 \qquad x=-3\ \ \text{or}\ \ x=\tfrac23
+\]
+\end{example}
+
+\begin{prob}[Solve each equation.]
+\begin{parts}
+  \item $x^2-x-12=0$
+  \item $x^2+10x=-21$
+  \item $2x^2+9x-5=0$
+  \item $5x^2-7x-6=0$
+  \item $4x^2=12x$
+  \item $(x+4)(x-1)=6$
+  \item $x^2-64=0$
+\end{parts}
+\workspace{3.0in}
+\ans{(a) $(x-4)(x+3)=0$: $\boxed{\{-3,\,4\}}$ \qquad
+(b) $x^2+10x+21=0$, $(x+3)(x+7)=0$: $\boxed{\{-7,\,-3\}}$\\[3pt]
+(c) $ac=-10$; 10 and $-1$: $2x(x+5)-1(x+5)=(x+5)(2x-1)=0$: $\boxed{\{-5,\,\tfrac12\}}$\\[3pt]
+(d) $ac=-30$; $-10$ and 3: $5x(x-2)+3(x-2)=(x-2)(5x+3)=0$: $\boxed{\{-\tfrac35,\,2\}}$\\[3pt]
+(e) $4x^2-12x=0$, $4x(x-3)=0$: $\boxed{\{0,\,3\}}$ --- dividing by $x$ loses the 0.\\[3pt]
+(f) $x^2+3x-4=6$, $x^2+3x-10=0$, $(x+5)(x-2)=0$: $\boxed{\{-5,\,2\}}$\\[3pt]
+(g) $(x+8)(x-8)=0$: $\boxed{\{-8,\,8\}}$}
+\end{prob}
+
+\begin{watchbox}{Zero is the only number that splits}
+$(x+4)(x-1)=6$ does \emph{not} mean $x+4=6$ or $x-1=6$. Check $x=2$:
+$(6)(1)=6$ happens to work, but $x=7$ gives $(11)(6)=66$. Multiply out,
+move the 6, and factor again.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 13 \quad Applications: Rectangles and Falling Objects}
+\setcounter{probnum}{0}
+\finalmap{Sections 2.4, 6.6. Q18 (6 pts), rectangle with given area:
+$+2$ model ($+1$ for a labeled picture alone), $+2$ solving, $+2$ answer
+and units. V1 phrases it ``length more than width,'' V2 ``width less
+than length''; both phrasings are drilled below.}
+
+\begin{defbox}{Rectangle problems}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Draw and label} the rectangle with \textbf{one} variable.
+        Let the variable be whichever side the other is described from.
+  \item \textbf{Model:} Area $=$ length $\times$ width.
+  \item Standard form, factor, solve. \textbf{Reject} a negative length.
+  \item Give \textbf{both} dimensions, with units.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[A rectangle's length is 4 feet more than its width. Its
+area is 77 square feet. Find its dimensions.]
+Width $w$, length $w+4$.
+\[ w(w+4)=77\qquad w^2+4w-77=0\qquad (w+11)(w-7)=0 \]
+$w=-11$ (reject) or $w=7$. \ \textbf{The width is 7 feet and the length
+is 11 feet.} Check: $7\cdot11=77$ \checkmark
+\end{example}
+
+\begin{prob}[A rectangular room is 6 meters longer than it is wide. Its
+area is 112 square meters. Find its dimensions.]
+\workspace{1.6in}
+\ans{$w(w+6)=112$, $w^2+6w-112=0$, $(w+14)(w-8)=0$; reject $-14$.
+\textbf{Width 8 m, length 14 m.}}
+\end{prob}
+
+\begin{prob}[The width of a rectangular deck is 5 yards less than its
+length. Its area is 84 square yards. Find its dimensions.]
+\workspace{1.6in}
+\ans{Length $L$, width $L-5$: $L(L-5)=84$, $L^2-5L-84=0$, $(L-12)(L+7)=0$;
+reject $-7$. \textbf{Length 12 yd, width 7 yd.}}
+\end{prob}
+
+\begin{prob}[A rectangle's length is 2 feet more than twice its width.
+Its area is 60 square feet. Find its dimensions.]
+\workspace{1.6in}
+\ans{$w(2w+2)=60$, $2w^2+2w-60=0$, $2(w+6)(w-5)=0$; reject $-6$.
+\textbf{Width 5 ft, length 12 ft.}}
+\end{prob}
+
+\begin{prob}[A ball is thrown upward from a 64-foot ledge. Its height
+after $t$ seconds is $h=-16t^2+48t+64$. When does it hit the ground?]
+\workspace{1.4in}
+\ans{$0=-16(t^2-3t-4)=-16(t-4)(t+1)$. Reject $t=-1$.
+\textbf{It hits the ground after 4 seconds.}}
+\end{prob}
+
+\begin{watchbox}{Answer the question that was asked}
+``$w=8$'' does not answer ``find its dimensions.'' Give the width
+\emph{and} the length, with units --- feet for sides, square feet for area.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 14 \quad The Quadratic Formula}
+\setcounter{probnum}{0}
+\finalmap{Section 9.2 (with 8.2--8.3 radical simplification). Q23
+(3 pts): V1 $a=1$, irrational roots; V2 $a\ne1$, irrational roots.
+Neither radicand simplifies, but the habit of checking is drilled here.}
+
+\begin{defbox}{When factoring will not work}
+For $ax^2+bx+c=0$ (\textbf{standard form first}):
+\[ x=\frac{-b\pm\sqrt{b^2-4ac}}{2a} \]
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Write $a$, $b$, $c$ \textbf{with their signs}.
+  \item Compute $b^2-4ac$ by itself first. Put negatives in parentheses: $(-6)^2=36$.
+  \item Simplify the radical. If \textbf{every} term on top shares a factor
+        with the bottom, reduce; otherwise leave it.
+\end{enumerate}
+$b^2-4ac<0$: \textbf{no real solutions.} \ A perfect square under the
+radical means the equation could have been factored --- a good check.
+\end{defbox}
+
+\begin{example}[Solve: \ $x^2+4x-1=0$.]
+$a=1$, $b=4$, $c=-1$. \ $b^2-4ac=16-4(1)(-1)=20$.
+\[ x=\frac{-4\pm\sqrt{20}}{2}=\frac{-4\pm2\sqrt5}{2}=\frac{2(-2\pm\sqrt5)}{2}=-2\pm\sqrt5 \]
+\end{example}
+
+\begin{prob}[Use the quadratic formula to solve each equation.]
+\begin{parts}
+  \item $x^2+3x-5=0$
+  \item $2x^2+7x-2=0$
+  \item $x^2-6x+4=0$
+  \item $3x^2-2x-4=0$
+  \item $5x^2+x-1=0$
+  \item $x^2=4x+3$
+  \item $x^2+2x-15=0$
+  \item $x^2+2x+5=0$
+\end{parts}
+\workspace{3.2in}
+\ans{(a) $b^2-4ac=9+20=29$: \ $\boxed{x=\dfrac{-3\pm\sqrt{29}}{2}}$\\[4pt]
+(b) $49+16=65$: \ $\boxed{x=\dfrac{-7\pm\sqrt{65}}{4}}$\\[4pt]
+(c) $36-16=20$: \ $\dfrac{6\pm2\sqrt5}{2}=\boxed{3\pm\sqrt5}$\\[4pt]
+(d) $4+48=52$: \ $\dfrac{2\pm2\sqrt{13}}{6}=\boxed{\dfrac{1\pm\sqrt{13}}{3}}$\\[4pt]
+(e) $1+20=21$: \ $\boxed{x=\dfrac{-1\pm\sqrt{21}}{10}}$\\[4pt]
+(f) Standard form first: $x^2-4x-3=0$; $16+12=28$: \ $\dfrac{4\pm2\sqrt7}{2}=\boxed{2\pm\sqrt7}$\\[4pt]
+(g) $4+60=64$: \ $\dfrac{-2\pm8}{2}$, so $\boxed{\{-5,\,3\}}$ --- a perfect square; it factors as $(x+5)(x-3)$.\\[4pt]
+(h) $4-20=-16<0$: \ \textbf{no real solutions.}}
+\end{prob}
+
+\begin{watchbox}{The fraction bar is under everything}
+$\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$ divides the $-b$ too. In (c),
+$\dfrac{6\pm2\sqrt5}{2}=3\pm\sqrt5$, not $\nope{6\pm\sqrt5}$. And in (a),
+$-4ac=-4(1)(-5)=+20$: two negatives make the radicand \emph{larger}.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 15 \quad Graphing Parabolas}
+\setcounter{probnum}{0}
+\finalmap{Section 9.4. Q24 (6 pts): vertex (1), $y$-intercept (1),
+$x$-intercepts (2), sketch with vertex and intercepts labeled (2). Both
+versions open upward with integer intercepts.}
+
+\begin{defbox}{Four facts, then the sketch}
+For $y=ax^2+bx+c$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Opens} up if $a>0$, down if $a<0$.
+  \item \textbf{Vertex:} $x=-\dfrac{b}{2a}$; substitute that $x$ to get $y$.
+        Write it as a point.
+  \item \textbf{$y$-intercept:} set $x=0$: the point $(0,c)$.
+  \item \textbf{$x$-intercepts:} set $y=0$ and solve (factor, or the formula).
+        Write them as points $(x,0)$.
+\end{enumerate}
+Plot and \textbf{label} all of them, then draw a smooth U through them,
+symmetric about the vertical line through the vertex.
+\end{defbox}
+
+\begin{example}[Find the vertex and intercepts of $y=x^2-4x-5$.]
+Opens up ($a=1>0$). Vertex: $x=-\tfrac{-4}{2(1)}=2$, $y=4-8-5=-9$: \ $(2,-9)$.\\
+$y$-intercept: $(0,-5)$. \ $x$-intercepts: $0=(x-5)(x+1)$: \ $(-1,0)$ and $(5,0)$.
+\end{example}
+
+\begin{prob}[For $y=x^2+2x-8$: find the vertex, the $y$-intercept, and the
+$x$-intercepts. Then sketch the graph and label those points.]
+\workspace{0.9in}
+\coordgrid{\draw[ansline,domain=-5.5:3.5,samples=80,smooth] plot (\x,{\x*\x+2*\x-8});
+  \apt{-1}{-9}{left=3pt}\apt{0}{-8}{right=4pt}\apt{-4}{0}{above left=1pt}\apt{2}{0}{above right=1pt}}
+\ans{Vertex: $x=-\tfrac{2}{2}=-1$, $y=1-2-8=-9$: $\boxed{(-1,-9)}$. \
+$y$-intercept $\boxed{(0,-8)}$. \ $(x+4)(x-2)=0$: $\boxed{(-4,0),\ (2,0)}$.}
+\end{prob}
+
+\begin{prob}[For $y=x^2-8x+7$: find the vertex, the $y$-intercept, and the
+$x$-intercepts. Then sketch the graph and label those points.]
+\workspace{0.9in}
+\coordgrid{\draw[ansline,domain=-0.6:8.6,samples=80,smooth] plot (\x,{\x*\x-8*\x+7});
+  \apt{4}{-9}{right=4pt}\apt{0}{7}{left=3pt}\apt{1}{0}{above left=1pt}\apt{7}{0}{above right=1pt}}
+\ans{Vertex: $x=-\tfrac{-8}{2}=4$, $y=16-32+7=-9$: $\boxed{(4,-9)}$. \
+$y$-intercept $\boxed{(0,7)}$. \ $(x-1)(x-7)=0$: $\boxed{(1,0),\ (7,0)}$.}
+\end{prob}
+
+\begin{prob}[For $y=-x^2+4x+5$: which way does it open? Find the vertex
+and the intercepts, and sketch.]
+\workspace{0.9in}
+\coordgrid{\draw[ansline,domain=-2.6:6.6,samples=80,smooth] plot (\x,{-\x*\x+4*\x+5});
+  \apt{2}{9}{right=4pt}\apt{0}{5}{left=3pt}\apt{-1}{0}{below left=1pt}\apt{5}{0}{below right=1pt}}
+\ans{Opens \textbf{down} ($a=-1$). Vertex: $x=-\tfrac{4}{2(-1)}=2$,
+$y=-4+8+5=9$: $\boxed{(2,9)}$. \ $y$-intercept $\boxed{(0,5)}$. \
+$0=-(x^2-4x-5)=-(x-5)(x+1)$: $\boxed{(-1,0),\ (5,0)}$.}
+\end{prob}
+
+\begin{prob}[For $y=x^2-9$: find the vertex and the intercepts.]
+\workspace{0.8in}
+\ans{$b=0$, so the vertex is $\boxed{(0,-9)}$, which is also the
+$y$-intercept. \ $x^2=9$: $\boxed{(-3,0),\ (3,0)}$.}
+\end{prob}
+
+\begin{watchbox}{Points, not numbers}
+``Vertex: 2'' is half an answer; the vertex is $(2,-9)$. The
+$x$-intercepts are $(-1,0)$ and $(5,0)$, and the $y$-intercept is
+$(0,-5)$ --- watch the order of the coordinates. And
+$x=-\tfrac{b}{2a}$ with $b=-4$ is $+2$, not $\nope{-2}$.
+\end{watchbox}
+
+%=====================================================================
+\theme{RATIONAL EXPRESSIONS AND RADICALS}{factor and cancel, root and square}
+
+%---------------------------------------------------------------
+\module{MODULE 16 \quad Rational Expressions and Equations}
+\setcounter{probnum}{0}
+\finalmap{Sections 7.1, 7.2, 7.6. Q19 (4 pts): $+1$ each factored
+polynomial (2), $+1$ cancel, $+1$ answer --- difference of squares in
+one denominator, trinomial in the other numerator. Q20 (3 pts): one
+fraction $=$ one fraction, $+1$ cross multiply, $+1$ distribute, $+1$ answer.}
+
+\begin{defbox}{Factor, then cancel factors}
+\textbf{Simplify, multiply, divide:} factor every numerator and
+denominator completely, cancel \textbf{factors} (never terms), multiply
+what is left. To divide, flip the \textbf{second} fraction first.
+\ $\dfrac{a-b}{b-a}=-1$.\\[4pt]
+\textbf{Equations:} list the \textbf{restrictions} (values that make a
+denominator 0). One fraction $=$ one fraction: \textbf{cross multiply}.
+Otherwise multiply \textbf{every term} by the LCD. Reject any answer
+on the restriction list.
+\end{defbox}
+
+\begin{example}[Multiply: \ $\dfrac{x+4}{x^2-16}\cdot\dfrac{x^2-2x-8}{x+2}$.]
+\[
+\frac{x+4}{(x+4)(x-4)}\cdot\frac{(x-4)(x+2)}{x+2}=1
+\]
+Every factor cancels. The answer is 1, not 0.
+\end{example}
+
+\begin{prob}[Simplify.]
+\begin{parts}
+  \item $\dfrac{x^2-9}{x^2+x-6}$ \qquad (b) $\dfrac{4x+20}{x^2-25}$ \qquad (c) $\dfrac{7-x}{x^2-49}$
+\end{parts}
+\workspace{1.2in}
+\ans{(a) $\dfrac{(x+3)(x-3)}{(x+3)(x-2)}=\boxed{\dfrac{x-3}{x-2}}$ \quad
+(b) $\dfrac{4(x+5)}{(x+5)(x-5)}=\boxed{\dfrac{4}{x-5}}$ \quad
+(c) $\dfrac{-(x-7)}{(x+7)(x-7)}=\boxed{-\dfrac1{x+7}}$}
+\end{prob}
+
+\begin{prob}[Multiply or divide. Simplify your answer.]
+\begin{parts}
+  \item $\dfrac{x+5}{x^2-25}\cdot\dfrac{x^2-3x-10}{x+3}$
+  \item $\dfrac{x-6}{x^2-36}\cdot\dfrac{x^2+8x+12}{x-1}$
+  \item $\dfrac{y^2-16}{3y+12}\cdot\dfrac{6}{y-4}$
+  \item $\dfrac{x^2+x-12}{x^2-16}\div\dfrac{x-3}{x+1}$
+\end{parts}
+\workspace{2.4in}
+\ans{(a) $\dfrac{x+5}{(x+5)(x-5)}\cdot\dfrac{(x-5)(x+2)}{x+3}=\boxed{\dfrac{x+2}{x+3}}$\\[4pt]
+(b) $\dfrac{x-6}{(x+6)(x-6)}\cdot\dfrac{(x+6)(x+2)}{x-1}=\boxed{\dfrac{x+2}{x-1}}$\\[4pt]
+(c) $\dfrac{(y+4)(y-4)}{3(y+4)}\cdot\dfrac{6}{y-4}=\boxed{2}$\\[4pt]
+(d) $\dfrac{(x+4)(x-3)}{(x+4)(x-4)}\cdot\dfrac{x+1}{x-3}=\boxed{\dfrac{x+1}{x-4}}$}
+\end{prob}
+
+\begin{prob}[Solve each equation. If there is no solution, so state.]
+\begin{parts}
+  \item $\dfrac{5}{x-3}=\dfrac{3}{x+1}$
+  \item $\dfrac{4}{x-6}=\dfrac{2}{x-5}$
+  \item $\dfrac{12}{y+4}=\dfrac{3}{2-y}$
+  \item $\dfrac x2-\dfrac x5=3$
+  \item $\dfrac{x}{x-3}=\dfrac{3}{x-3}+4$
+  \item $x-\dfrac{12}{x}=1$
+\end{parts}
+\workspace{3.0in}
+\ans{(a) $5(x+1)=3(x-3)$, $5x+5=3x-9$: $\boxed{x=-7}$. Check: $\tfrac5{-10}=\tfrac3{-6}$ \checkmark\\[3pt]
+(b) $4(x-5)=2(x-6)$, $4x-20=2x-12$: $\boxed{x=4}$\\[3pt]
+(c) $12(2-y)=3(y+4)$, $24-12y=3y+12$, $12=15y$: $\boxed{y=\tfrac45}$\\[3pt]
+(d) LCD 10: $5x-2x=30$: $\boxed{x=10}$\\[3pt]
+(e) $x\ne3$. $x=3+4(x-3)=4x-9$, so $x=3$ --- rejected. $\boxed{\varnothing}$\\[3pt]
+(f) $x\ne0$: $x^2-12=x$, $(x-4)(x+3)=0$: $\boxed{\{-3,\,4\}}$}
+\end{prob}
+
+\begin{watchbox}{Factors, not terms}
+In $\dfrac{x^2-9}{x^2+x-6}$ the $x^2$'s may not be crossed out: they are
+terms. Factor first; only whole parentheses cancel. When you cross
+multiply, keep the parentheses: $12(2-y)$, not $\nope{24-y}$.
+\end{watchbox}
+
+%---------------------------------------------------------------
+\module{MODULE 17 \quad Radicals and Radical Equations}
+\setcounter{probnum}{0}
+\finalmap{Sections 8.1, 8.2, 8.5. Q21 (4 pts): (a) multiply two roots,
+$+1$ multiply, $+1$ simplify; (b) divide two roots, $+1$ divide, $+1$
+simplify --- no radical left in either answer. Q22 (3 pts): $+2$ square
+both sides, $+1$ answer; isolated root equal to a number.}
+
+\begin{defbox}{Roots, the two rules, and equations}
+$\sqrt a$ is the \textbf{nonnegative} root: $\sqrt{81}=9$, $-\sqrt{81}=-9$,
+$\sqrt{-81}$ is not real. \ $\sqrt[3]{-64}=-4$.\\[3pt]
+$\sqrt a\cdot\sqrt b=\sqrt{ab}$ \qquad $\dfrac{\sqrt a}{\sqrt b}=\sqrt{\dfrac ab}$
+\qquad never for sums: $\sqrt{a+b}\ne\sqrt a+\sqrt b$.\\[3pt]
+\textbf{Simplify:} pull out the largest perfect-square factor;
+$\sqrt{x^{2n}}=x^n$ (halve the exponent). Multiply or divide \emph{first}.\\[3pt]
+\textbf{Equations:} isolate the radical, square \textbf{both whole sides},
+solve, and \textbf{check every answer} in the original.
+\end{defbox}
+
+\begin{example}[Simplify $\sqrt{6x^3}\cdot\sqrt{2x}$, then solve $\sqrt{x-4}=6$.]
+\[
+\sqrt{6x^3}\cdot\sqrt{2x}=\sqrt{12x^4}=\sqrt{4x^4\cdot3}=2x^2\sqrt3
+\qquad\qquad
+x-4=36,\ \ x=40.\ \ \text{Check: }\sqrt{36}=6\ \checkmark
+\]
+\end{example}
+
+\begin{prob}[Evaluate, or say it is not a real number.]
+\begin{parts}
+  \item $\sqrt{144}$ \qquad (b) $-\sqrt{81}$ \qquad (c) $\sqrt{-16}$ \qquad (d) $\sqrt[3]{-64}$ \qquad (e) $\sqrt{9+16}$
+\end{parts}
+\workspace{0.6in}
+\ans{(a) 12 \quad (b) $-9$ \quad (c) not a real number \quad (d) $-4$ \quad (e) $\sqrt{25}=5$ (not $3+4=7$)}
+\end{prob}
+
+\begin{prob}[Simplify. Assume all variables are nonnegative.]
+\begin{parts}
+  \item $\sqrt{48}$ \qquad (b) $\sqrt{75x^3}$ \qquad (c) $\sqrt{28x^4y^7}$
+\end{parts}
+\workspace{1.0in}
+\ans{(a) $\sqrt{16\cdot3}=\boxed{4\sqrt3}$ \quad
+(b) $\sqrt{25x^2\cdot3x}=\boxed{5x\sqrt{3x}}$ \quad
+(c) $\sqrt{4x^4y^6\cdot7y}=\boxed{2x^2y^3\sqrt{7y}}$}
+\end{prob}
+
+\begin{prob}[Multiply or divide, then simplify. Assume all variables are nonnegative.]
+\begin{parts}
+  \item $\sqrt{3x}\cdot\sqrt{12x^3}$ \qquad (b) $\sqrt{5y^5}\cdot\sqrt{20y}$ \qquad (c) $\sqrt{10}\cdot\sqrt{15}$
+  \item[(d)] $\dfrac{\sqrt{98a^7}}{\sqrt{2a}}$ \qquad (e) $\dfrac{\sqrt{80b^9}}{\sqrt{5b^3}}$ \qquad (f) $\sqrt{6x}\cdot\sqrt{8x^2}$
+\end{parts}
+\workspace{1.6in}
+\ans{(a) $\sqrt{36x^4}=\boxed{6x^2}$ \quad
+(b) $\sqrt{100y^6}=\boxed{10y^3}$ \quad
+(c) $\sqrt{150}=\boxed{5\sqrt6}$\\[3pt]
+(d) $\sqrt{49a^6}=\boxed{7a^3}$ \quad
+(e) $\sqrt{16b^6}=\boxed{4b^3}$ \quad
+(f) $\sqrt{48x^3}=\boxed{4x\sqrt{3x}}$}
+\end{prob}
+
+\begin{prob}[Solve each equation. Check every answer.]
+\begin{parts}
+  \item $\sqrt{x+4}=6$
+  \item $\sqrt{3x-2}=4$
+  \item $\sqrt{x-1}+3=7$
+  \item $2\sqrt x=10$
+  \item $\sqrt{2x+1}+6=2$
+  \item $\sqrt{5x-4}=\sqrt{x+8}$
+  \item $\sqrt{x+10}=x-2$
+\end{parts}
+\workspace{2.8in}
+\ans{(a) $x+4=36$: $\boxed{x=32}$ \quad
+(b) $3x-2=16$: $\boxed{x=6}$ \quad
+(c) $\sqrt{x-1}=4$, $x-1=16$: $\boxed{x=17}$ \quad
+(d) $\sqrt x=5$: $\boxed{x=25}$\\[3pt]
+(e) $\sqrt{2x+1}=-4$: a square root is never negative. $\boxed{\varnothing}$\\[3pt]
+(f) $5x-4=x+8$, $4x=12$: $\boxed{x=3}$. Check: $\sqrt{11}=\sqrt{11}$ \checkmark\\[3pt]
+(g) $x+10=x^2-4x+4$, $x^2-5x-6=0$, $(x-6)(x+1)=0$. Check 6: $\sqrt{16}=4$ \checkmark;
+check $-1$: $\sqrt9=3\ne-3$. \ $\boxed{\{6\}}$}
+\end{prob}
+
+\begin{watchbox}{Take the root of what you pull out}
+$\sqrt{48}=\sqrt{16\cdot3}=4\sqrt3$, not $\nope{16\sqrt3}$. Square to
+check: $(4\sqrt3)^2=48$ \checkmark. And isolate before you square:
+in (c), add the 3 \emph{first}.
+\end{watchbox}
+
+%=====================================================================
+\newpage
+\begin{center}\large\bfseries ONE-PAGE REVIEW\end{center}
+\vspace{-2pt}\hrule\vspace{6pt}
+
+\begin{defbox}{Expressions and one-variable equations}
+Grouping $\to$ exponents $\to$ \textbf{multiply/divide left to right}
+$\to$ add/subtract left to right. \ $-4^2=-16$, $(-4)^2=16$.\\
+Equations: LCD times \emph{every} term $\to$ distribute $\to$ combine
+$\to$ collect $\to$ divide $\to$ check.\\
+Inequalities: \textbf{flip only when multiplying or dividing by a
+negative}. Open circle for $<,>$; solid dot for $\le,\ge$.
+\end{defbox}
+
+\begin{defbox}{Lines and systems}
+\[ m=\frac{y_2-y_1}{x_2-x_1}\qquad y=mx+b\qquad y-y_1=m(x-x_1)\qquad y\text{-intercept }(0,b) \]
+$Ax+By=C$: subtract $Ax$, divide \emph{every} term by $B$. \ $m>0$
+increasing, $m<0$ decreasing.\\
+Systems: the answer is a point $(x,y)$; false statement $=$ no solution,
+true statement $=$ infinitely many. Word problems: count equation,
+value equation, sentence with units.
+\end{defbox}
+
+\begin{defbox}{Polynomials, exponents, factoring}
+Subtract: change \emph{every} sign in the second polynomial. \
+$(A\pm B)^2=A^2\pm2AB+B^2$. \ $(ab)^n=a^nb^n$, $b^{-n}=\tfrac1{b^n}$,
+no negative exponents in an answer.\\
+Factor: GCF first $\to$ count terms $\to$ pattern $\to$ factor every
+factor $\to$ multiply back.
+\end{defbox}
+
+\begin{defbox}{Quadratics}
+Factoring: $0$ on one side, factor, each factor $=0$. \ Rectangles:
+picture, one variable, $A=lw$, reject negatives, both sides with units.\\
+Formula: $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$, standard form first,
+simplify the radical, reduce only if every term shares the factor.\\
+Parabola: opens up if $a>0$; vertex $x=-\tfrac b{2a}$; $y$-intercept
+$(0,c)$; $x$-intercepts from $y=0$. Label every point.
+\end{defbox}
+
+\begin{defbox}{Rational expressions and radicals}
+Factor everything, cancel \textbf{factors} only; divide by flipping the
+second. Equations: restrictions first, cross multiply, reject restricted answers.\\
+$\sqrt a\sqrt b=\sqrt{ab}$, $\tfrac{\sqrt a}{\sqrt b}=\sqrt{\tfrac ab}$,
+never for sums. Radical equations: isolate, square, \textbf{check}.
+\end{defbox}
+
+\begin{watchbox}{The errors that cost the most}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Multiplying before dividing; translating ``six less than $7x$'' as $6-7x$.
+  \item Flipping an inequality at the wrong time, or using the wrong dot.
+  \item Giving an intercept or a vertex as a number instead of a point.
+  \item Stopping a system or a rectangle problem halfway, or leaving off units.
+  \item Changing only the first sign when subtracting; writing $(a+b)^2$ as $a^2+b^2$.
+  \item Stopping a factorization early; canceling terms instead of factors.
+  \item Dividing only part of the numerator by $2a$ in the quadratic formula.
+\end{enumerate}
+\end{watchbox}
+
+\vfill
+\begin{center}\small\itshape
+Work the problem before you look at the answer.
+\end{center}
+
+\end{document}

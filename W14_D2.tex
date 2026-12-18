@@ -1,0 +1,1266 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Week 14, Day 1 Board Notes : Sections 9.1, 9.3 and 9.5
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%  Same switch as every prior file this semester. The CONTENT is
+%  identical either way -- same segments, same examples, same colors.
+%  Only the page size, margins and font size change.
+%
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  FOUR COLORS TODAY (same as W13_D2)
+%  ----------------------------------
+%    DARK RED    = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE   = OPTIONAL in-class content
+%                  (\begin{optional} ... \end{optional}).
+%    DARK GREEN  = TALKBOX (\begin{talkbox}{Title} ... \end{talkbox}) --
+%                  a rule you SAY and point at, but do NOT write out.
+%    DARK PURPLE = VIDEO EXTRAS (Part III, after the close). Not timed,
+%                  not part of the class. Problems to work on separate
+%                  Canvas recordings. \videofalse drops Part III
+%                  entirely; since it comes after the last timed page,
+%                  nothing earlier in the file moves.
+%
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Six things.
+%
+%  First, EVERY SECTION GETS ITS OWN PAGE, same as W13_D2. Section 9.1,
+%  Section 9.3 and Section 9.5 each start on a fresh page, and so does
+%  each section's set of video extras in Part III (V1, V2, V3). The
+%  front matter is on its own page(s) before 9.1 (and vanishes with
+%  \patterfalse).
+%
+%  Second, THE PERIOD IS 120 MINUTES, not 125. Same shape as W13_D2:
+%  the whole period with a 5-minute BREAK. The pacing plan runs on
+%  MINUTES INTO CLASS (+0:00 to +2:00). Budget: 120 minutes with every
+%  blue item, 99 minutes with every blue item cut. Take the break when
+%  Part I ends, not at a fixed time. Part III (purple) is outside the
+%  budget.
+%    Part I  = Sections 9.1 and 9.3: SOLVING quadratic equations.
+%    Part II = Section 9.5: GRAPHING quadratic equations.
+%  Sections 9.2 (completing the square) and 9.4 (complex numbers) are
+%  skipped. That is what makes three sections fit: the quadratic
+%  formula is stated, not derived, and a negative under the radical is
+%  simply "no real solution."
+%
+%  Third, THE BREAK SPLITS SOLVING FROM GRAPHING. Part I finds the x
+%  that makes ax^2 + bx + c = 0. Part II draws every point of
+%  y = ax^2 + bx + c -- and its x-intercepts are exactly Part I's
+%  equation with y = 0. Say that at the start of Segment 8; it is the
+%  reason 9.5 comes after 9.1 and 9.3.
+%
+%  Fourth, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Square alone? Take plus-or-minus the root. Otherwise:
+%              standard form, the formula, and reduce only factors."
+%    Part II: "a says which way it opens; x = -b/(2a) finds the turn;
+%              y = 0 finds where it crosses, x = 0 where it starts."
+%  Say the Part I sentence in Segment 1, again in Segment 4, and point
+%  at the boxes after that. Say the Part II sentence in Segment 8 and
+%  again in Segment 10.
+%  The most common wrong answer in Part I is DROPPING THE PLUS-OR-MINUS:
+%  x^2 = 36 "so x = 6", or (x-5)^2 = 36 "so x = 11".
+%  Runner-up: SIGN ERRORS IN THE FORMULA -- reading a, b, c before the
+%  equation is in standard form, writing -b as -4 when b = -4, or
+%  computing b^2 - 4ac = 16 - 12 when c is negative.
+%  Third: REDUCING A TERM INSTEAD OF A FACTOR -- the same slip as
+%  W13_D2: (-4 +- 2 sqrt14)/4 "= -1 +- 2 sqrt14".
+%  The most common wrong answer in Part II is THE VERTEX WITHOUT ITS
+%  MINUS: x = b/(2a). For y = x^2 + 2x - 8 that gives (1, -5) instead
+%  of (-1, -9). Runner-up: INTERCEPTS WITH THE WRONG SIGN -- reading
+%  (x+4)(x-2) as x-intercepts 4 and -2. Third: ANSWERING WITH THE WRONG
+%  COORDINATE in a max/min problem -- "the maximum height is 200 feet"
+%  when 200 is the horizontal distance and 205 is the height.
+%
+%  Fifth, GRAPHS. 9.5 needs graph paper, so this file draws grids with
+%  LaTeX's built-in picture environment (via pict2e) -- still no TikZ.
+%  The grid and axes are always printed. The parabola, its points and
+%  its axis of symmetry are an ANSWER: dark red with \solutionstrue,
+%  white with \solutionsfalse, so the document-camera copy gets a blank
+%  grid to draw on. Each parabola is one \qbezier, which is an exact
+%  parabola, not an approximation.
+%
+%  Sixth, THE DECKS. All three opened in LibreOffice. As before, the
+%  lecture slides convert correctly and the "Objective #n: Example"
+%  slides are the problem: their problem TEXT is fine, but many of
+%  their EQUATIONS come out as overlapping, unreadable glyphs:
+%      9.1 slides 10-20 (every Objective #1 slide), 28-29 (the
+%          square-root lines) and 36-37 (the two points);
+%      9.3 slides 11-16 (problem lines and the a, b, c lines), 22-23
+%          and 26-28 (the model);
+%      9.5 slides 7-8, 18-21, 27-28, 37-40 and 48-52 (the equation in
+%          the problem line and most first steps).
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 9.1, slide 3: the property is stated for d POSITIVE. x^2 = 0 has
+%      one solution, and x^2 = -9 has no real solution. Talkbox in
+%      Segment 1. (No complex numbers: 9.4 is skipped.)
+%    - 9.1, slide 25: a^2 = 25 -> "a = 5", silently dropping -5. Right
+%      answer, skipped step. Slide 29 does it properly ("Reject
+%      -45.8"). This file writes the +- and then rejects.
+%    - 9.1, slide 35: sqrt40 ~ 6.32 and it stops. sqrt40 = 2 sqrt10.
+%      This file finishes it. Say it -- 8.2 was two days ago.
+%    - 9.3, slides 3-4: "derived using completing the square." That is
+%      9.2, which we skip. Do not promise the derivation.
+%    - 9.3, slides 11-14: 8x^2 + 2x - 1 = 0 factors, (4x-1)(2x+1).
+%      The formula is still fine; say so (Segment 4's talkbox).
+%    - 9.3, slide 19: the 4x^2 - 7 = 0 example ends "x^2 = +- sqrt7/2".
+%      It should be x = +- sqrt7/2. Typo; point it out.
+%    - 9.3, slide 28: "~ 23 or 116". The first root is NEGATIVE,
+%      about -23.5; the minus is lost in the converted copy.
+%    - 9.5, slide 15: "the y-intercepts is -8." Typo; harmless.
+%    - 9.5, slides 3-4: slide 3 says "quadratic equation y = ...",
+%      slide 4 says "quadratic function f(x) = ...". Same parabola;
+%      f(x) and y are interchangeable today.
+%    - 9.5, slide 52: "x ~ -2 or x ~ 402" and the -2 just disappears.
+%      Say why: a negative distance is behind the archer.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line. The worked answers in this file are all
+%  correct as written, and every solution of every equation has been
+%  checked.
+%
+%  NARRATION BUDGET is unchanged: narrate the first example of a
+%  segment, half-speed the second, take the third from the room.
+%
+%  THREE BOARD BOXES today: The Square Root Property (Segment 1), The
+%  Quadratic Formula (Segment 4), and Graphing a Parabola (Segment 8).
+%  Erase the Square Root Property box at the break. LEAVE the Quadratic
+%  Formula box up through Part II -- x-intercepts in Segments 8 and 10
+%  and the archer in Segment 11 all need it. Budget about 5 minutes of
+%  writing.
+%
+%  EXAMPLE NUMBERING. W13_D2 started at Example 578 and ended at
+%  Example 641 (its last purple video example; 64 examples counting
+%  Part III). If you dropped W13_D2's Part III (last number 624), or
+%  have taught other days since, set \setcounter{exnum} below to the
+%  last number you actually wrote. The \say lines refer back to
+%  W13_D2's Example 599 (12(sqrt7 - sqrt3)/4) and Example 606
+%  (x = 6 + sqrt(2x+3)), to W13_D1's Example 537 (sqrt(36+64)), and
+%  to W11_D2's Example 453, by number; those numbers do not move.
+%
+%  DAY CODE: this file assumes it is W14_D1. If your calendar differs,
+%  change \daycode and \daytitle.
+%
+%  No TikZ, same as every day this semester.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- change to \tablettrue for the Galaxy Tab A9+ layout
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{cancel}
+\usepackage{pict2e}    % <-- picture-environment graphs. Not TikZ.
+
+%---------------------------- toggles -------------------------------
+% These are INDEPENDENT. All four combinations compile.
+%
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%                                     (fine on the tablet, NOT for the camera)
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS EVER DELETED FROM THE PAGE (except the front matter, which
+% \patterfalse removes, and Part III, which \videofalse removes). When a
+% toggle is off, the affected material is typeset in WHITE. It still
+% occupies exactly the same space, so the layout, the page breaks and
+% the blank room under each Example heading are identical. The graph
+% grids are the one exception that stays visible: only the parabola
+% drawn on them goes white.
+%
+% CAVEAT: white text is invisible but it is still TEXT. Anyone who
+% selects-all in the PDF, or feeds it to a screen reader, gets the
+% answers back. The 9.1, 9.3 and 9.5 homework is graded, so do not post
+% the \solutionstrue version.
+\newif\ifsolutions
+\solutionstrue           % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\pattertrue              % <-- \patterfalse blanks the instructor notes:
+                         %     every \say line, every green talkbox, the
+                         %     "(optional)" and "(video)" tags, and the
+                         %     whole front matter (pacing plan, cut list,
+                         %     colors key)
+
+\newif\ifvideo
+\videotrue               % <-- \videofalse drops Part III entirely
+
+% Extra line spacing inside a BLANKED answer, so the gap is sized for
+% handwriting rather than for 11pt type. 1.0 = exactly the typeset
+% height. Has no effect when \solutionstrue.
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- day label -----------------------------
+\newcommand{\daycode}{W14\_D1}            % <-- header
+\newcommand{\daytitle}{Week 14, Day 1:}   % <-- title line
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{vidpurple}{HTML}{5B2A86}
+\definecolor{hidden}{HTML}{FFFFFF}
+\definecolor{gridgray}{HTML}{C4C4C4}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{\daycode}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Sections 9.1, 9.3 and 9.5}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+% Keep a segment heading off the bottom of a page: start a new page
+% only if less than #1 of the page is left. It measures the page
+% directly. (\needspace -- and any "stretchy glue" version of it --
+% misfires in these notes: the pages have no other stretch, so TeX
+% prefers to break at a segment heading even with 75% of the page
+% empty. That is what pushed 9.3 and Segment 6 a page ahead.)
+\makeatletter
+\newcommand{\keepnext}[1]{\par\penalty\z@
+  \begingroup
+    \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+    \ifdim\pagegoal<\maxdimen
+      \ifdim\dimen@ii<#1\relax \newpage\fi
+    \fi
+  \endgroup}
+\makeatother
+\newcommand{\segment}[2]{%
+  \keepnext{9\baselineskip}\vspace{16pt}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% Every section starts on its own page with a banner.
+% #1 = banner text (e.g. "Section 9.3 -- The Quadratic Formula"), #2 = minutes.
+\newcommand{\sectionpage}[2]{%
+  \clearpage
+  \begin{center}{\large\bfseries #1}\\[2pt]{\small\itshape #2}\end{center}
+  \vspace{-4pt}\hrule height 0.8pt\vspace{4pt}%
+}
+
+% Smaller banner for a Part heading that sits on the same page as a
+% section banner.
+\newcommand{\partline}[1]{%
+  \begin{center}\normalsize\bfseries #1\end{center}\vspace{-8pt}}
+
+% Instructor patter. Hidden (white) but still spaced when \patterfalse.
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+% Short instructor aside inside a segment heading ("never cut" etc.).
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+% Worked answer. \solutionsfalse does NOT delete it -- it recolors it
+% white and opens the leading, leaving a correctly-sized blank.
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% Video extras (Part III). Purple text, purple answers.
+\newenvironment{videoextra}{%
+  \par\begingroup\color{vidpurple}\renewcommand{\answercolor}{vidpurple}}%
+  {\par\endgroup}
+
+\newcommand{\vidtag}{\ifpatter\textnormal{\small\textcolor{vidpurple}{(video)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{641}         % <-- W13_D2 ended at Ex 641. CHANGE THIS
+                                %     if you have written examples since,
+                                %     or if you dropped W13_D2's Part III
+                                %     (then it is 624).
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+% Short display fraction, used everywhere today.
+\newcommand{\df}[2]{\dfrac{#1}{#2}}
+
+% "Fails the check" mark, the opposite of \checkmark.
+\newcommand{\fails}{\text{\ \ \textbf{false}}}
+
+%---------------------------- graph grids ---------------------------
+% \parabolagrid{xmin}{xmax}{ymin}{ymax}{label at y = 1}{drawing}
+%   Integers only for the four bounds. One grid square = one unit
+%   across. Up, one square = 1 unless #5 says otherwise (Segment 10's
+%   second graph uses 2). The grid, the axes and the tick labels are
+%   always printed; #6 -- the parabola, its points and its axis of
+%   symmetry -- is wrapped in \ans, so it turns white with
+%   \solutionsfalse and you draw on a blank grid.
+\newcommand{\parabolagrid}[6]{%
+  \begingroup
+  \setlength{\unitlength}{0.30cm}%
+  \edef\pgW{\the\numexpr#2-(#1)\relax}%      grid width
+  \edef\pgH{\the\numexpr#4-(#3)\relax}%      grid height
+  \edef\pgNX{\the\numexpr#2-(#1)+1\relax}%   vertical lines
+  \edef\pgNY{\the\numexpr#4-(#3)+1\relax}%   horizontal lines
+  \begin{picture}(\pgW,\pgH)(#1,#3)
+    \color{gridgray}\linethickness{0.25pt}%
+    \multiput(#1,#3)(1,0){\pgNX}{\line(0,1){\pgH}}%
+    \multiput(#1,#3)(0,1){\pgNY}{\line(1,0){\pgW}}%
+    \color{black}\linethickness{0.7pt}%
+    \put(#1,0){\vector(1,0){\pgW}}%
+    \put(0,#3){\vector(0,1){\pgH}}%
+    \put(#2,0){\makebox(0,0)[l]{\,\scriptsize$x$}}%
+    \put(0,#4){\makebox(0,0)[b]{\scriptsize$y$\rule[-3pt]{0pt}{0pt}}}%
+    \put(1,-0.25){\makebox(0,0)[t]{\tiny 1}}%
+    \put(-0.25,1){\makebox(0,0)[r]{\tiny #5}}%
+    \ans{\linethickness{1pt}#6}%
+  \end{picture}%
+  \endgroup}
+
+% A plotted point, and a dashed vertical axis of symmetry.
+\newcommand{\gpt}[2]{\put(#1,#2){\circle*{0.45}}}
+% \gaxis{x}{ymin}{number of half-unit dashes = 2*(ymax-ymin)/2}
+\newcommand{\gaxis}[3]{{\linethickness{0.4pt}\multiput(#1,#2)(0,1){#3}{\line(0,1){0.5}}}}
+
+% Answer on the left, grid on the right.
+\newcommand{\withgrid}[2]{%
+  \par\noindent
+  \begin{minipage}[c]{0.56\linewidth}#1\end{minipage}\hfill
+  \begin{minipage}[c]{0.40\linewidth}\centering #2\end{minipage}\par}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries \daytitle} Square Roots, the Quadratic Formula, Parabolas\\[3pt]
+  {\small Section 9.1 -- The Square Root Property \;$\cdot$\; Section 9.3 -- The Quadratic Formula\\
+   Section 9.5 -- Graphs of Quadratic Equations}\\[3pt]
+  {\small\itshape Whole period: \textbf{120 min} with all optional content and a 5-minute break, \textbf{99 min} with every blue item cut. Part III (purple) is not timed.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing plan, colors key, cut list ----
+\ifpatter
+%
+\begin{defbox}{Pacing Plan --- Minutes into Class, Not the Wall Clock}
+\begin{tabular}{@{}rl@{}}
+\multicolumn{2}{@{}l}{\textit{Part I --- Section 9.1 (its own page)}}\\
+\textbf{+0:00--0:08} & $x^2=d$ (Segment 1)\\
+\textbf{+0:08--0:17} & A Squared Binomial Equals a Number (Segment 2)\\
+\textbf{+0:17--0:27} & Pythagorean Theorem and the Distance Formula (Segment 3)\\
+\multicolumn{2}{@{}l}{\textit{Part I --- Section 9.3 (its own page)}}\\
+\textbf{+0:27--0:35} & The Quadratic Formula: Rational Answers (Segment 4)\\
+\textbf{+0:35--0:44} & Radical Answers; Reduce Factors (Segment 5)\\
+\textbf{+0:44--0:52} & Choosing the Method; a Model (Segment 6)\\
+\textbf{+0:52--1:00} & Pair Practice, 9.1 and 9.3 (Segment 7)\\
+\textbf{+1:00--1:05} & \textbf{BREAK}\\
+\multicolumn{2}{@{}l}{\textit{Part II --- Section 9.5 (its own page)}}\\
+\textbf{+1:05--1:14} & Which Way It Opens; Intercepts (Segment 8)\\
+\textbf{+1:14--1:22} & The Vertex (Segment 9)\\
+\textbf{+1:22--1:35} & Graphing the Whole Parabola (Segment 10)\\
+\textbf{+1:35--1:45} & Maximum and Minimum (Segment 11)\\
+\textbf{+1:45--1:57} & Pair Practice, 9.5 (Segment 12)\\
+\textbf{+1:57--2:00} & Close (Segment 13)\\
+\end{tabular}\\[4pt]
+\textbf{Hard checkpoints.} At \textbf{+0:17} you must be starting
+Segment 3. At \textbf{+0:27} you must be starting Segment 4 --- the
+formula needs a full half hour before the break.
+\textbf{Do not shorten the break to catch up}; cut blue items instead.
+Part II must start by \textbf{+1:05}. At \textbf{+1:22} you must be
+starting Segment 10. Never cut Segment 10 --- it is the only place the
+pieces become a picture, and the board work is slow: budget the full
+13 minutes. At \textbf{+1:45} you must be starting Segment 12. If you
+are running long, cut the blue items in the order below until you fit.\\[4pt]
+\textbf{If you finish early,} give the minutes back as more pair
+practice, or take a purple problem from Part III. Do not start review
+--- the next two days are review.
+\end{defbox}
+
+\begin{defbox}{Reading the Colors and the Boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.
+On a grid, the parabola is an answer too.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in this file.\\[2pt]
+\textcolor{vidpurple}{\textbf{Dark purple is video only.}} Part III, after the close, one
+page per section. Not timed; nothing in class depends on it.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} Three today: The Square Root Property,
+The Quadratic Formula, and Graphing a Parabola.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.
+\end{defbox}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{When a square stands alone}, undo it with a square root --- and
+there are two square roots, so there are two answers.\\[4pt]
+\textbf{When it does not}, put the equation in standard form and use the
+quadratic formula, which solves every quadratic equation, factorable or
+not.\\[4pt]
+\textbf{The graph of} $y=ax^2+bx+c$ is a parabola: $a$ says which way it
+opens, $x=-\tfrac{b}{2a}$ finds the vertex, and the $x$-intercepts are the
+solutions from the first half.
+\end{talkbox}
+
+\begin{defbox}{Cut List, in the Order You Should Cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:ball}}} in Segment 11 (2 min) --- the thrown ball.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:irrgraph}}} in Segment 10 (3 min) --- intercepts that are not integers.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:nocross}}} in Segment 8 (2 min) --- a parabola that misses the $x$-axis.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:ladder}}} in Segment 3 (2 min) --- the ladder.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:onesol}}} in Segment 1 (2 min) --- $9x^2-2=0$ and $3x^2=0$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:isolatesq}}} in Segment 2 (2 min) --- $(x+6)^2-18=0$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:formopt}}} in Segment 5 (2 min) --- $3x^2-2x-2=0$ and $x^2+x+1=0$.
+  \item \textcolor{optblue}{\textbf{Practice (e)--(f)}} in Segment 7 (3 min).
+  \item \textcolor{optblue}{\textbf{Practice (e)--(f)}} in Segment 12 (3 min).
+\end{enumerate}
+That is 21 minutes of slack: all nine cut, the class is 99 minutes.
+\textbf{Never cut} Segments 1--6, Segments 8--11, the first half of
+either practice set, or the break. Practice goes last on this list
+on purpose. Anything you cut is a good candidate for the videos, along
+with Part III --- or for the first review day.
+\end{defbox}
+
+\say{Opening line: ``Last week you learned to undo a square root by squaring. Today you go the other way --- undo a square with a square root --- and you get a formula that solves \emph{every} quadratic equation, including the ones that never factor. After the break we draw the graph of a quadratic, and you will see that the equations from the first half are asking where that graph crosses the $x$-axis. This is the last new material of the semester.''}
+%
+\clearpage
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+%  SECTION 9.1 -- its own page
+%=====================================================================
+\ifpatter\else\vspace{4pt}\fi
+\begin{center}\large\bfseries Part I --- Section 9.1: The Square Root Property (27 Minutes)\end{center}
+\vspace{-2pt}\hrule height 0.8pt
+%=====================================================================
+
+\segment{1. $x^2=d$ \pnote{never cut}}{8 min}
+
+\begin{defbox}{The Square Root Property}
+If $u^2=d$ and $d>0$, then \ $u=\sqrt d$ \ or \ $u=-\sqrt d$. \quad Short form: \ $u=\pm\sqrt d$. \ \textbf{Two solutions.}\\[3pt]
+\hspace*{1.5em}\textbf{Isolate the square first.} \ $d=0$: one solution, $u=0$. \ $d<0$: \textbf{no real solution}.\\[3pt]
+\hspace*{1.5em}Simplify every radical; rationalize every denominator.\\[5pt]
+\textbf{Pythagorean Theorem:} \ legs $a$, $b$, hypotenuse $c$ (across from the right angle): \ $a^2+b^2=c^2$. \ A length is never negative.\\[5pt]
+\textbf{Distance Formula:} \ $d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$. \quad Square, add, \textbf{then} take the root --- never split it.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3, 22 and 32, condensed, plus the ``isolate first'' and ``$d\le0$'' lines, which are not on any slide. Erase this box at the break. \textbf{Say the Part I sentence: square alone? take plus-or-minus the root; otherwise, standard form, the formula, and reduce only factors.} The second half of it waits for 9.3; say it anyway.}
+
+\begin{example}[Solve: \ (a) $x^2=64$ \quad (b) $x^2=36$]
+\ans{%
+(a) $x=\sqrt{64}$ \ or \ $x=-\sqrt{64}$, \ so $x=8$ or $x=-8$: \ $\mathbf{\{\pm8\}}$ \qquad
+(b) $x=\pm\sqrt{36}=\pm6$: \ $\mathbf{\{\pm6\}}$}
+\say{Fully narrated. (a) is deck slides 4--5; (b) is slides 10--11 (garbled in the converted copies). Write the long form ``or'' once, then the $\pm$. Both answers check: $8^2=64$ and $(-8)^2=64$. \textbf{Most common wrong answer of Part I}: $x=8$ alone.}
+\end{example}
+
+\begin{talkbox}{The Promise from Last Time}
+``Last week, solving radical equations, I said $x^2=4$ has two solutions,
+2 and $-2$, and that the $\pm$ notation was Chapter 9. This is it. The
+$\sqrt{\phantom{x}}$ \emph{symbol} still means only the positive root ---
+$\sqrt{64}$ is 8, never $-8$. The $\pm$ is \emph{you} saying: there are
+two numbers whose square is 64, and I want both.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $4x^2-49=0$.]
+\ans{%
+\[
+\begin{aligned}
+4x^2&=49 &&\text{isolate the square: add 49}\\
+x^2&=\tfrac{49}{4} &&\text{divide by 4}\\
+x&=\pm\sqrt{\tfrac{49}{4}}=\pm\tfrac{7}{2} &&\text{square root property}
+\end{aligned}
+\]
+Check $\tfrac72$: $4\cdot\tfrac{49}{4}-49=0$ \checkmark \ (and $-\tfrac72$ squares to the same thing) \qquad $\mathbf{\{\pm\tfrac72\}}$}
+\say{Half speed. Deck slides 6--7. Same order as isolating a radical last week: get the square alone, \emph{then} undo it. $\sqrt{\tfrac{49}{4}}=\tfrac{\sqrt{49}}{\sqrt4}$ is the quotient rule from 8.2. The deck writes $\pm3.5$; fractions are fine.}
+\end{example}
+
+\begin{example}[Solve: \ (a) $5x^2=15$ \quad (b) $2x^2-7=0$]
+\ans{%
+(a) $x^2=3$, \ $\mathbf{x=\pm\sqrt3}$ \qquad
+(b) $x^2=\tfrac72$, \ $x=\pm\sqrt{\tfrac72}=\pm\df{\sqrt7}{\sqrt2}\cdot\df{\sqrt2}{\sqrt2}=\mathbf{\pm\df{\sqrt{14}}{2}}$}
+\say{From the room. (a) is deck slides 12--13; (b) is slides 14--16 (all garbled in the converted copies). (b) is 8.4 two days ago: no radical left in a denominator.}
+\end{example}
+
+\begin{talkbox}{When the Number Is Zero or Negative}
+``The deck states the property for a \emph{positive} $d$. If $x^2=0$, there
+is only one answer, 0 --- plus zero and minus zero are the same number. If
+$x^2=-9$, no real number works: every real number squared is zero or
+positive. Write \emph{no real solution}. That is the same reason
+$\sqrt{x}=-1$ had no solution last week.''
+\end{talkbox}
+
+\begin{example}[Solve: \ (a) $x^2=50$ \quad (b) $3x^2+12=0$]
+\ans{%
+(a) $x=\pm\sqrt{50}=\mathbf{\pm5\sqrt2}$ \qquad
+(b) $3x^2=-12$, \ $x^2=-4$: \ \textbf{no real solution}}
+\say{From the room (not in the deck). (a): simplify the radical. (b): isolate first, then look at the sign --- exactly the shortcut from last week's Segment 10.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ (a) $9x^2-2=0$ \quad (b) $3x^2=0$ \cuttable]\label{ex:onesol}
+\ans{%
+(a) $x^2=\tfrac29$, \ $x=\pm\df{\sqrt2}{3}$ \qquad (b) $x^2=0$, \ $\mathbf{x=0}$ --- one solution}
+\say{From the room, two minutes (not in the deck). (a): $\sqrt9=3$, so no rationalizing is needed. (b) is the $d=0$ line of the box.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{2. A Squared Binomial Equals a Number \pnote{never cut}}{9 min}
+
+\begin{example}[Solve: \ $(x-5)^2=36$.]
+\ans{%
+\[
+\begin{aligned}
+x-5&=\sqrt{36}\ \ \text{or}\ \ x-5=-\sqrt{36} &&u=x-5\\
+x-5&=6\ \ \text{or}\ \ x-5=-6\\
+x&=11\ \ \text{or}\ \ x=-1 &&\text{add 5 to both}
+\end{aligned}
+\]
+Check 11: $(6)^2=36$ \checkmark \qquad Check $-1$: $(-6)^2=36$ \checkmark \qquad $\mathbf{\{-1,11\}}$}
+\say{Fully narrated. Deck slides 8--9. The $u$ in the box is the whole $x-5$. Write the two equations separately the first time. \textbf{Most common wrong answer, again}: $\{11\}$. You \emph{can} FOIL instead --- $x^2-10x+25=36$, then $x^2-10x-11=0=(x-11)(x+1)$ --- same answer, more work.}
+\end{example}
+
+\begin{example}[Solve: \ $(x-3)^2=25$.]
+\ans{%
+$x-3=\pm5$, \ so $x=3+5=8$ or $x=3-5=-2$. \qquad $\mathbf{\{-2,8\}}$}
+\say{Half speed. Deck slides 17--18 (garbled in the converted copies).}
+\end{example}
+
+\begin{talkbox}{$2\pm\sqrt7$ Is Two Numbers, and It Is Finished}
+``When the right side is not a perfect square, you cannot do the last
+addition. $2+\sqrt7$ is \emph{not} $2\sqrt7$ --- that is adding unlike
+terms, the radicals-are-like-terms rule from W13\_D2. $2\pm\sqrt7$ is
+shorthand for two exact numbers, about $4.65$ and $-0.65$.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $(x-2)^2=7$.]
+\ans{%
+$x-2=\pm\sqrt7$, \ $\mathbf{x=2\pm\sqrt7}$. \qquad $\{2+\sqrt7,\ 2-\sqrt7\}$}
+\say{Half speed. Deck slides 19--20 (garbled in the converted copies). Point at the talkbox.}
+\end{example}
+
+\begin{example}[Solve: \ $(2x+1)^2=9$.]
+\ans{%
+$2x+1=3$ \ or \ $2x+1=-3$; \ $2x=2$ or $2x=-4$; \ $\mathbf{x=1}$ or $\mathbf{x=-2}$. \quad Check: $3^2=9$ \checkmark, \ $(-3)^2=9$ \checkmark}
+\say{From the room (not in the deck). Two linear equations to finish; do not let them divide only one of them by 2.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $(x+6)^2-18=0$. \cuttable]\label{ex:isolatesq}
+\ans{%
+$(x+6)^2=18$, \ $x+6=\pm\sqrt{18}=\pm3\sqrt2$, \ $\mathbf{x=-6\pm3\sqrt2}$}
+\say{From the room, two minutes (not in the deck). Isolate the square first, simplify the radical, and $-6\pm3\sqrt2$ does not combine.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Pythagorean Theorem and the Distance Formula \pnote{never cut}}{10 min}
+
+\begin{example}[A right triangle has a leg of 12 ft and a hypotenuse of 13 ft. Find the other leg, $a$.]
+\ans{%
+$a^2+12^2=13^2$, \ $a^2+144=169$, \ $a^2=25$, \ $a=\pm5$. \ Reject $-5$ (a length). \quad \textbf{5 feet.}}
+\say{Fully narrated. Deck slides 24--25. Sketch the triangle and label $c$ first --- the hypotenuse is across from the right angle. \textbf{Slide 25 writes $a=5$ and silently drops $-5$}; write the $\pm$ and reject out loud, the way slide 29 does.}
+\end{example}
+
+\begin{example}[A rectangle is 20 inches high and its diagonal is 50 inches. Find its width in simplified radical form, then to the nearest tenth.]
+\ans{%
+$w^2+20^2=50^2$, \ $w^2+400=2500$, \ $w^2=2100$, \ $w=\pm\sqrt{2100}=\pm\sqrt{100\cdot21}=\pm10\sqrt{21}$.\\
+Reject the negative. \ \textbf{$10\sqrt{21}$ inches, about 45.8 inches.}}
+\say{Half speed. Deck slides 26--29 (28--29 garbled in the converted copies). The diagonal cuts the rectangle into two right triangles; the diagonal is the hypotenuse.}
+\end{example}
+
+\begin{talkbox}{The Distance Formula Is the Pythagorean Theorem}
+``Plot two points and draw the right triangle under them. The horizontal
+leg is $x_2-x_1$, the vertical leg is $y_2-y_1$, the slanted side is the
+distance. $a^2+b^2=c^2$, solved for $c$, \emph{is} the formula. And the
+root goes over the whole sum: $\sqrt{144+25}$ is $\sqrt{169}=13$, not
+$12+5=17$ --- W13\_D1's Example 537 again.''
+\end{talkbox}
+
+\begin{example}[Find the distance between $(5,8)$ and $(-7,3)$.]
+\ans{%
+\[
+d=\sqrt{(-7-5)^2+(3-8)^2}=\sqrt{(-12)^2+(-5)^2}=\sqrt{144+25}=\sqrt{169}=\mathbf{13}
+\]}
+\say{Narrated. Deck slides 33--34. Label $(x_1,y_1)$ and $(x_2,y_2)$ before substituting. The differences are negative and it does not matter --- they get squared. Either point can be ``first.''}
+\end{example}
+
+\begin{example}[Find the distance between $(-4,-1)$ and $(2,-3)$.]
+\ans{%
+$\sqrt{(2-(-4))^2+(-3-(-1))^2}=\sqrt{6^2+(-2)^2}=\sqrt{40}=\mathbf{2\sqrt{10}\approx6.32}$}
+\say{Half speed. Deck slide 35. \textbf{The slide stops at $\sqrt{40}\approx6.32$}; finish it, $\sqrt{4\cdot10}=2\sqrt{10}$. Subtracting a negative is where this one goes wrong.}
+\end{example}
+
+\begin{example}[Find the distance between $(-4,9)$ and $(1,-3)$.]
+\ans{%
+$\sqrt{(1+4)^2+(-3-9)^2}=\sqrt{25+144}=\sqrt{169}=\mathbf{13}$}
+\say{From the room. Deck slides 36--37 (the points are garbled in the converted copies).}
+\end{example}
+
+\begin{optional}
+\begin{example}[A 10-foot ladder leans against a wall with its base 4 feet out. How high up the wall does it reach? \cuttable]\label{ex:ladder}
+\ans{%
+$h^2+4^2=10^2$, \ $h^2=84$, \ $h=\sqrt{84}=\mathbf{2\sqrt{21}\approx9.2}$ \textbf{feet}}
+\say{From the room, two minutes (not in the deck). The ladder is the hypotenuse.}
+\end{example}
+\end{optional}
+
+%=====================================================================
+%  SECTION 9.3 -- its own page
+%=====================================================================
+\sectionpage{Part I --- Section 9.3: The Quadratic Formula}{Segments 4--7, 33 minutes}
+
+\segment{4. The Quadratic Formula: Rational Answers \pnote{never cut}}{8 min}
+
+\begin{defbox}{The Quadratic Formula}
+\textbf{First} write the equation in \textbf{standard form} \ $ax^2+bx+c=0$, \ then read $a$, $b$, $c$ \textbf{with their signs}.\\[5pt]
+\hspace*{1.5em}\(\displaystyle x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\) \qquad Work out $b^2-4ac$ first. \ Negative: \textbf{no real solution}.\\[5pt]
+\textbf{Finish:} simplify the radical, then reduce only a factor common to \textbf{every} term of the numerator and the denominator.\\[5pt]
+\textbf{Choosing:} \ no $x$-term, or $(\text{binomial})^2=d$ $\to$ square root property; \ factors easily $\to$ factor; \ otherwise $\to$ formula.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 4 and 19--21, condensed. The ``with their signs'' and ``every term'' phrases are not on any slide, and they are the runner-up and third most common wrong answers of the half. Leave this box up through Part II. \textbf{Say the Part I sentence again.} The formula comes from completing the square, Section 9.2; we skip that, so do not promise a derivation.}
+
+\begin{example}[Solve with the quadratic formula: \ $x^2+8x+15=0$.]
+\ans{%
+$a=1$, \ $b=8$, \ $c=15$. \quad $b^2-4ac=64-60=4$.
+\[
+x=\frac{-8\pm\sqrt4}{2(1)}=\frac{-8\pm2}{2}\qquad x=\frac{-6}{2}=-3\quad\text{or}\quad x=\frac{-10}{2}=-5\qquad\mathbf{\{-5,-3\}}
+\]}
+\say{Fully narrated. Deck slides 5--7. Write $a$, $b$, $c$ in a row above the equation every time today. Compute $b^2-4ac$ on the side and drop it in. Split the $\pm$ into two fractions only when the radical is gone.}
+\end{example}
+
+\begin{talkbox}{It Factors --- and the Formula Does Not Care}
+``$x^2+8x+15=(x+3)(x+5)$, so you could have factored it in ten seconds.
+The formula works on \emph{every} quadratic, factorable or not. When
+$b^2-4ac$ is a perfect square, the equation factors; when it is not, the
+formula is the only tool you have.''
+\end{talkbox}
+
+\begin{example}[Solve with the quadratic formula: \ $8x^2+2x-1=0$.]
+\ans{%
+$a=8$, \ $b=2$, \ $c=-1$. \quad $b^2-4ac=4-4(8)(-1)=4+32=36$.\\
+$x=\df{-2\pm6}{16}$: \ $\df{4}{16}=\df14$ \ or \ $\df{-8}{16}=-\df12$. \qquad $\mathbf{\{-\tfrac12,\tfrac14\}}$}
+\say{Half speed. Deck slides 11--14 (garbled in the converted copies). $c$ is $-1$, so $-4ac$ is \emph{plus} 32. It factors, $(4x-1)(2x+1)$; the deck uses the formula anyway, and that is fine.}
+\end{example}
+
+\begin{example}[Solve with the quadratic formula: \ $2x^2-7x+3=0$.]
+\ans{%
+$a=2$, \ $b=-7$, \ $c=3$. \quad $b^2-4ac=(-7)^2-24=49-24=25$.\\
+$x=\df{-(-7)\pm5}{4}=\df{7\pm5}{4}$: \ $\mathbf{3}$ \ or \ $\mathbf{\tfrac12}$.}
+\say{From the room (not in the deck). \textbf{Runner-up wrong answer of Part I}: $b=-7$ makes $-b=+7$, and $(-7)^2=+49$. Parentheses around every negative you substitute.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Radical Answers; Reduce Factors \pnote{never cut}}{9 min}
+
+\begin{example}[Solve with the quadratic formula: \ $2x^2=-4x+5$.]
+\ans{%
+\[
+\begin{aligned}
+2x^2+4x-5&=0 &&\text{standard form first: } a=2,\ b=4,\ c=-5\\
+x&=\frac{-4\pm\sqrt{16-4(2)(-5)}}{2(2)}=\frac{-4\pm\sqrt{56}}{4} &&16+40=56\\
+&=\frac{-4\pm2\sqrt{14}}{4} &&\sqrt{56}=\sqrt{4\cdot14}=2\sqrt{14}\\
+&=\frac{2(-2\pm\sqrt{14})}{4}=\mathbf{\frac{-2\pm\sqrt{14}}{2}} &&\text{factor 2 out of the whole numerator}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 8--10. Reading $c=5$ from the original equation is the runner-up wrong answer: everything on one side first. \textbf{Third most common wrong answer of Part I}: $-1\pm2\sqrt{14}$ (the 4 divided only the first term) or $\tfrac{-4\pm\sqrt{14}}{2}$ (the 2 divided only the radical term).}
+\end{example}
+
+\begin{talkbox}{Reduce Factors, Not Terms --- Third Week Running}
+``It is $\df{12(\sqrt7-\sqrt3)}{4}$ from W13\_D2's Example 599 again. Factor
+the largest number you can out of \emph{every} term upstairs, then cancel
+it against the bottom. If no number divides every term and the
+denominator, the answer is finished.''
+\end{talkbox}
+
+\begin{example}[Solve with the quadratic formula: \ $x^2=6x-4$.]
+\ans{%
+$x^2-6x+4=0$: \ $a=1$, $b=-6$, $c=4$. \ $b^2-4ac=36-16=20$.\\
+$x=\df{6\pm\sqrt{20}}{2}=\df{6\pm2\sqrt5}{2}=\df{2(3\pm\sqrt5)}{2}=\mathbf{3\pm\sqrt5}$}
+\say{Half speed. Deck slides 15--17 (15--16 garbled in the converted copies). Standard form first again. Here the 2 divides everything.}
+\end{example}
+
+\begin{talkbox}{A Negative Under the Radical}
+``$x^2+2x+5=0$: $b^2-4ac=4-20=-16$. The square root of a negative is not
+a real number, so there is \emph{no real solution} --- stop. Section 9.4
+gives those answers a name; we are not covering it. This is the formula's
+version of $x^2=-4$.''
+\end{talkbox}
+
+\begin{example}[Solve with the quadratic formula: \ $x^2+4x-1=0$.]
+\ans{%
+$b^2-4ac=16+4=20$. \quad $x=\df{-4\pm2\sqrt5}{2}=\mathbf{-2\pm\sqrt5}$}
+\say{From the room (not in the deck).}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ (a) $3x^2-2x-2=0$ \quad (b) $x^2+x+1=0$ \cuttable]\label{ex:formopt}
+\ans{%
+(a) $b^2-4ac=4+24=28$; \ $x=\df{2\pm2\sqrt7}{6}=\df{2(1\pm\sqrt7)}{6}=\mathbf{\df{1\pm\sqrt7}{3}}$ \qquad
+(b) $1-4=-3$: \ \textbf{no real solution}}
+\say{From the room, two minutes (not in the deck). (a): the 2 cancels into the 6, leaving a 3 underneath --- not 1.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Choosing the Method; a Model \pnote{never cut}}{8 min}
+
+\begin{example}[Name the most efficient method, then solve.]
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $3x^2+5x-2=0$ \quad \ans{Factor: $(3x-1)(x+2)=0$, \ $\mathbf{x=\tfrac13}$ or $\mathbf{x=-2}$.}
+  \item $4x^2-7=0$ \quad \ans{No $x$-term: square root property. $x^2=\tfrac74$, \ $\mathbf{x=\pm\tfrac{\sqrt7}{2}}$.}
+  \item $(x+4)^2=5$ \quad \ans{Squared binomial: square root property. $x+4=\pm\sqrt5$, \ $\mathbf{x=-4\pm\sqrt5}$.}
+  \item $x^2-2x-6=0$ \quad \ans{Does not factor: formula. $b^2-4ac=4+24=28$, \ $x=\tfrac{2\pm2\sqrt7}{2}=\mathbf{1\pm\sqrt7}$.}
+\end{enumerate}
+\say{Half speed --- the room names the method, you write the work. This is the deck's table, slides 19--21. \textbf{Slide 19 ends (b) with ``$x^2=\pm\sqrt7/2$''}; it is $x$, not $x^2$. Deck slides 22--23 (garbled) ask for the method on $ax^2+c=0$: square root property, which is (b).}
+\end{example}
+
+\begin{talkbox}{Never Divide by $x$}
+``$3x^2=12x$ has no constant term, and it is tempting to divide by $x$ and
+get $x=4$. That throws away $x=0$ --- W11\_D2's Example 453. Bring
+everything to one side and factor out the GCF.''
+\end{talkbox}
+
+\begin{example}[Name the method, then solve: \ (a) $3x^2=12x$ \quad (b) $x^2+6x=-2$]
+\ans{%
+(a) Factor: $3x(x-4)=0$, \ $\mathbf{x=0}$ or $\mathbf{x=4}$ \qquad
+(b) Formula: $x^2+6x+2=0$, \ $36-8=28$, \ $x=\tfrac{-6\pm2\sqrt7}{2}=\mathbf{-3\pm\sqrt7}$}
+\say{From the room (not in the deck).}
+\end{example}
+
+\begin{example}[The percentage $p$ of the U.S.\ population that was foreign-born $x$ years after 1920 is modeled by $p=0.004x^2-0.37x+14.1$. In which year will 25\% be foreign-born?]
+\ans{%
+$25=0.004x^2-0.37x+14.1$, \ so \ $0.004x^2-0.37x-10.9=0$. \ $a=0.004$, $b=-0.37$, $c=-10.9$.\\
+$b^2-4ac=0.1369+0.1744=0.3113$. \quad $x=\df{0.37\pm\sqrt{0.3113}}{0.008}\approx116$ \ or \ $\approx-23.5$.\\
+Reject the negative. \ $1920+116=$ \textbf{the year 2036.}}
+\say{Narrated, calculator out. Deck slides 26--29 (26--28 garbled). Subtract 25 first --- standard form. The decimals do not change a single step. \textbf{Slide 28 reads ``$\approx 23$ or 116'' in the converted copy}; the first root is negative. Answer the question asked: a year, not $x$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. Pair Practice --- 9.1 and 9.3 \pnote{never cut the first half}}{8 min}
+
+\say{Pairs, about five minutes of work, then one problem on the board. The rule for this set: \textbf{write $a$, $b$, $c$ in a row before you touch the formula}. Walk the room and look for exactly two things: a missing $\pm$, and a number canceled into only one term. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Solve: $(x+3)^2=20$.\\
+        \ans{$x+3=\pm2\sqrt5$, \ $\mathbf{x=-3\pm2\sqrt5}$.}
+  \item Solve with the formula: $x^2-4x-3=0$.\\
+        \ans{$b^2-4ac=16+12=28$, \ $x=\tfrac{4\pm2\sqrt7}{2}=\mathbf{2\pm\sqrt7}$.}
+  \item Find the distance between $(1,2)$ and $(4,6)$.\\
+        \ans{$\sqrt{3^2+4^2}=\sqrt{25}=\mathbf{5}$.}
+  \item Solve by the fastest method: $2x^2-18=0$.\\
+        \ans{$x^2=9$, \ $\mathbf{x=\pm3}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=5]
+  \item Solve with the formula: $3x^2+4x-1=0$. \cuttable\\
+        \ans{$16+12=28$, \ $x=\tfrac{-4\pm2\sqrt7}{6}=\mathbf{\tfrac{-2\pm\sqrt7}{3}}$.}
+  \item A right triangle has legs 3 and 6. Find the hypotenuse. \cuttable\\
+        \ans{$c^2=45$, \ $c=\mathbf{3\sqrt5\approx6.7}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board --- it has the best wrong answers: $-2\pm\sqrt7$ (used $-b=-4$); $3$ and $1$ (computed $16-12=4$, missing that $c$ is negative); $2\pm2\sqrt7$ (the 2 divided only the first term). Ask the room to match each to its slip. Then check on a calculator: $2+\sqrt7\approx4.646$, and $4.646^2-4(4.646)-3\approx0$ \checkmark.}
+
+%=====================================================================
+\begin{center}\large\bfseries Break --- 5 Minutes\end{center}
+\vspace{-2pt}\hrule
+\say{Erase the Square Root Property box during the break. Leave the Quadratic Formula box up --- Segments 8, 10 and 11 use it. Section 9.5 starts on the next page.}
+%=====================================================================
+
+%=====================================================================
+%  SECTION 9.5 -- its own page
+%=====================================================================
+\sectionpage{Part II --- Section 9.5: Graphs of Quadratic Equations}{Segments 8--13, 55 minutes}
+
+\segment{8. Which Way It Opens; Intercepts \pnote{never cut}}{9 min}
+
+\begin{defbox}{Graphing a Parabola \ $y=ax^2+bx+c$}
+\textbf{1.} \ $a>0$: opens \textbf{up} (vertex is a minimum). \ $a<0$: opens \textbf{down} (vertex is a maximum).\\[3pt]
+\textbf{2.} \ \textbf{Vertex:} \ $x=\df{-b}{2a}$; \ find $y$ by substituting that $x$. \ The axis of symmetry is the vertical line through it.\\[3pt]
+\textbf{3.} \ \textbf{$x$-intercepts:} set $y=0$ and solve (factor or formula). \ There may be none.\\[3pt]
+\textbf{4.} \ \textbf{$y$-intercept:} set $x=0$: \ the point $(0,c)$.\\[3pt]
+\textbf{5.} \ Plot, add the \textbf{mirror point} of the $y$-intercept, connect with a \textbf{smooth} curve --- a bowl, not a V.\\[5pt]
+\textbf{Max/min value} $=$ the $y$-coordinate of the vertex. \ It occurs at $x=-\tfrac{b}{2a}$.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 6, 10, 14, 23, 31 and 42, condensed, in the deck's own order. The mirror point is not in the deck. \textbf{Say the Part II sentence: $a$ says which way it opens; $x=-b/(2a)$ finds the turn; $y=0$ finds where it crosses, $x=0$ where it starts.} Then the bridge: ``Step 3 is the whole first half of today.''}
+
+\begin{example}[For $y=x^2-6x+8$: \ (a) does it open up or down? \ (b) find the $x$-intercepts \ (c) find the $y$-intercept]
+\ans{%
+(a) $a=1>0$: \textbf{opens up}.\\
+(b) $0=x^2-6x+8=(x-4)(x-2)$: \ $x=4$ or $x=2$. \ \textbf{$x$-intercepts 2 and 4}: the points $(2,0)$ and $(4,0)$.\\
+(c) $y=0^2-6(0)+8=8$: \ \textbf{$y$-intercept 8}, the point $(0,8)$.}
+\say{Fully narrated. Deck slides 7--8 and 18--21 (all garbled in the converted copies). An intercept is a \emph{point}; say both coordinates the first time. The $y$-intercept is always $c$ --- the free one.}
+\end{example}
+
+\begin{talkbox}{Which Zero Goes Where}
+``$x$-intercepts live on the $x$-axis, where every point has $y=0$. So to
+find them, you set $y$ to zero. To find the $y$-intercept, set $x$ to
+zero. And the factor $(x-4)$ gives the intercept $+4$: it is the number
+that makes the factor zero.''
+\end{talkbox}
+
+\begin{example}[Same three questions for $y=x^2+2x-8$.]
+\ans{%
+Opens \textbf{up}. \quad $0=(x+4)(x-2)$: \ \textbf{$x$-intercepts $-4$ and 2}. \quad $y=-8$: \ \textbf{$y$-intercept $-8$}.}
+\say{Half speed. Deck slides 11--17. \textbf{Runner-up wrong answer of Part II}: intercepts 4 and $-2$, read straight off the factors.}
+\end{example}
+
+\begin{example}[Same three questions for $y=-x^2+4$.]
+\ans{%
+$a=-1<0$: \textbf{opens down}. \quad $0=-x^2+4$, \ $x^2=4$, \ \textbf{$x=\pm2$}. \quad \textbf{$y$-intercept 4}.}
+\say{From the room (not in the deck). No $x$-term, so the $x$-intercepts are the square root property from Segment 1. The coefficient of $x^2$ is $-1$, not 1.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Same three questions for $y=x^2+2x+5$. \cuttable]\label{ex:nocross}
+\ans{%
+Opens \textbf{up}. \quad $b^2-4ac=4-20=-16$: \textbf{no $x$-intercepts}. \quad \textbf{$y$-intercept 5}.}
+\say{From the room, two minutes (not in the deck). It is Segment 5's talkbox equation. No real solution means the bowl sits entirely above the $x$-axis. (Vertex $(-1,4)$, if anyone asks.)}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{9. The Vertex \pnote{never cut}}{8 min}
+
+\begin{example}[Find the vertex of $y=x^2+2x-8$.]
+\ans{%
+\[
+x=\frac{-b}{2a}=\frac{-2}{2(1)}=-1\qquad y=(-1)^2+2(-1)-8=1-2-8=-9\qquad\text{vertex }\mathbf{(-1,-9)}
+\]}
+\say{Fully narrated. Deck slides 24--26. Two steps: the formula gives only $x$; substitute for $y$. Since it opens up, $-9$ is the lowest $y$ on the graph. \textbf{Most common wrong answer of Part II}: $x=\tfrac{b}{2a}=1$, giving $(1,-5)$. Check with the intercepts from Segment 8: $-4$ and 2 are equally far from $-1$.}
+\end{example}
+
+\begin{talkbox}{The Vertex Is Halfway Between the $x$-Intercepts}
+``A parabola is symmetric, so the vertex sits exactly midway between the
+$x$-intercepts: halfway from $-4$ to 2 is $-1$. That is a free check on
+$-\tfrac{b}{2a}$ whenever the intercepts exist.''
+\end{talkbox}
+
+\begin{example}[Find the vertex of $y=x^2-6x+8$.]
+\ans{%
+$x=\df{-(-6)}{2(1)}=3$, \ $y=9-18+8=-1$: \ \textbf{vertex $(3,-1)$}. \quad Halfway between 2 and 4 \checkmark}
+\say{Half speed. Deck slides 27--28 (garbled in the converted copies). $b=-6$, so $-b=+6$.}
+\end{example}
+
+\begin{talkbox}{Square First, Then Multiply by $a$}
+``In $y=-2x^2-8x+10$ at $x=-2$: $(-2)^2=4$, then $-2\cdot4=-8$. Not
+$(-2\cdot-2)^2=16$, and not $-(-2)^2\cdot\ldots$ dropped. Exponents before
+multiplication --- order of operations from the first week.''
+\end{talkbox}
+
+\begin{example}[Find the vertex of $y=-2x^2-8x+10$.]
+\ans{%
+$x=\df{-(-8)}{2(-2)}=\df{8}{-4}=-2$, \ $y=-2(4)-8(-2)+10=-8+16+10=18$: \ \textbf{vertex $(-2,18)$}, a maximum.}
+\say{Half speed. Deck slide 33. Point at the talkbox.}
+\end{example}
+
+\begin{example}[Find the vertex of $y=2x^2-4x+1$.]
+\ans{%
+$x=\df{4}{4}=1$, \ $y=2-4+1=-1$: \ \textbf{vertex $(1,-1)$}.}
+\say{From the room (not in the deck).}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{10. Graphing the Whole Parabola \pnote{never cut}}{13 min}
+
+\say{Draw a grid on the board before the first example (or use the document camera). \textbf{Say the Part II sentence again.} The order is the box's order every time: direction, vertex, $x$-intercepts, $y$-intercept, mirror point, curve.}
+
+\begin{example}[Graph $y=x^2+2x-8$.]
+\withgrid{%
+\ans{%
+\textbf{Up} ($a=1$).\\
+Vertex $(-1,-9)$ (Segment 9).\\
+$x$-intercepts $(-4,0)$, $(2,0)$.\\
+$y$-intercept $(0,-8)$.\\
+Mirror point: $(0,-8)$ is 1 right of the axis $x=-1$, so $(-2,-8)$ is 1 left.}}
+{\parabolagrid{-6}{4}{-10}{8}{1}{%
+  \gaxis{-1}{-10}{18}%
+  \qbezier(-5,7)(-1,-25)(3,7)%
+  \gpt{-1}{-9}\gpt{-4}{0}\gpt{2}{0}\gpt{0}{-8}\gpt{-2}{-8}%
+  \put(-1.5,-9.4){\makebox(0,0)[r]{\tiny$(-1,-9)$}}}}
+\say{Fully narrated. Deck slide 30 --- everything from Segments 8 and 9, assembled. Plot the vertex first and draw the axis of symmetry dashed. Then curve through the points; round at the bottom, never a point.}
+\end{example}
+
+\begin{example}[Graph $y=-2x^2-8x+10$.]
+\withgrid{%
+\ans{%
+\textbf{Down} ($a=-2$).\\
+Vertex $(-2,18)$.\\
+$0=-2(x^2+4x-5)=-2(x+5)(x-1)$: \ $(-5,0)$, $(1,0)$.\\
+$y$-intercept $(0,10)$; mirror point $(-4,10)$.\\
+\emph{Grid: each square up is 2.}}}
+{\parabolagrid{-7}{3}{-8}{10}{2}{%
+  \gaxis{-2}{-8}{18}%
+  \qbezier(-6,-7)(-2,25)(2,-7)%
+  \gpt{-2}{9}\gpt{-5}{0}\gpt{1}{0}\gpt{0}{5}\gpt{-4}{5}%
+  \put(-2.5,9.4){\makebox(0,0)[r]{\tiny$(-2,18)$}}}}
+\say{Half speed. Deck slides 32--36. Factor the $-2$ out first (GCF), then the trinomial. The $y$-values run to 18, so count by 2's up the axis --- say the scale out loud.}
+\end{example}
+
+\begin{talkbox}{A Bowl, Not a V}
+``Three points close together near the vertex and you will want to draw a
+V. A parabola is round at the bottom and gets steeper as it goes out ---
+and it keeps going: put arrows on both ends. Both sides match across the
+dashed line; if your two halves look different, a point is wrong.''
+\end{talkbox}
+
+\begin{example}[Graph $y=x^2+6x+5$.]
+\withgrid{%
+\ans{%
+\textbf{Up}. \ Vertex: $x=\df{-6}{2}=-3$, $y=9-18+5=-4$: $(-3,-4)$.\\
+$0=(x+5)(x+1)$: \ $(-5,0)$, $(-1,0)$.\\
+$y$-intercept $(0,5)$; mirror point $(-6,5)$.}}
+{\parabolagrid{-8}{2}{-6}{13}{1}{%
+  \gaxis{-3}{-6}{19}%
+  \qbezier(-7,12)(-3,-20)(1,12)%
+  \gpt{-3}{-4}\gpt{-5}{0}\gpt{-1}{0}\gpt{0}{5}\gpt{-6}{5}%
+  \put(-3.5,-4.4){\makebox(0,0)[r]{\tiny$(-3,-4)$}}}}
+\say{From the room. Deck slides 37--40 (garbled in the converted copies).}
+\end{example}
+
+\begin{optional}
+\begin{example}[Graph $y=x^2-4x+1$. \cuttable]\label{ex:irrgraph}
+\withgrid{%
+\ans{%
+\textbf{Up}. \ Vertex $(2,-3)$.\\
+$b^2-4ac=16-4=12$: \ $x=\df{4\pm2\sqrt3}{2}=2\pm\sqrt3\approx3.7,\ 0.3$.\\
+$y$-intercept $(0,1)$; mirror point $(4,1)$.}}
+{\parabolagrid{-2}{6}{-4}{7}{1}{%
+  \gaxis{2}{-4}{11}%
+  \qbezier(-1,6)(2,-12)(5,6)%
+  \gpt{2}{-3}\gpt{0.27}{0}\gpt{3.73}{0}\gpt{0}{1}\gpt{4}{1}%
+  \put(2.4,-3.3){\makebox(0,0)[l]{\tiny$(2,-3)$}}}}
+\say{From the room, three minutes (not in the deck). The formula from 9.3 finds intercepts that do not factor; plot them from the decimals.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{11. Maximum and Minimum \pnote{never cut}}{10 min}
+
+\begin{example}[You have 200 feet of fencing to enclose a rectangle along a river; the river side needs no fence. Find the dimensions that maximize the area, and the maximum area.]
+\ans{%
+\[
+\begin{aligned}
+2x+y&=200\ \Rightarrow\ y=200-2x &&\text{two sides $x$, one side $y$}\\
+A(x)&=x(200-2x)=-2x^2+200x &&a=-2<0:\ \text{a maximum}\\
+x&=\frac{-200}{2(-2)}=50 &&\text{vertex}
+\end{aligned}
+\]
+$y=200-2(50)=100$. \ \textbf{50 ft by 100 ft; maximum area $50\cdot100=5000$ square feet.}}
+\say{Fully narrated. Deck slides 43--47. Draw the picture first, with the river. The area formula is a downward parabola, and its vertex is the best rectangle. Check: $A(50)=-2(2500)+10000=5000$ \checkmark.}
+\end{example}
+
+\begin{talkbox}{Which Coordinate Answers the Question?}
+``The vertex has two numbers, and the question wants one of them. `How
+far' or `how wide' or `when' --- that is $x$. `How high,' `how much,'
+`what is the maximum value' --- that is $y$. Read the question again
+before you write the answer.''
+\end{talkbox}
+
+\begin{example}[An archer's arrow follows $y=-0.005x^2+2x+5$, where $y$ is the height in feet and $x$ the horizontal distance in feet. (a) What is the maximum height, and how far from release does it occur? (b) How far does the arrow travel before it hits the ground? (Nearest foot.)]
+\ans{%
+(a) $x=\df{-2}{2(-0.005)}=\df{-2}{-0.01}=200$; \ $y=-0.005(40{,}000)+400+5=205$.\\
+\hspace*{1.4em}\textbf{Maximum height 205 feet, 200 feet from release.}\\[2pt]
+(b) $0=-0.005x^2+2x+5$: \ $b^2-4ac=4+0.1=4.1$, \ $x=\df{-2\pm\sqrt{4.1}}{-0.01}\approx-2$ \ or \ $\approx402$.\\
+\hspace*{1.4em}Reject $-2$ (behind the archer). \ \textbf{About 402 feet.}}
+\say{Half speed, calculator out. Deck slides 48--52 (garbled in the converted copies). Point at the talkbox: (a) asks for both numbers. \textbf{Third most common wrong answer of Part II}: ``maximum height 200.'' (b) is $x$-intercepts --- the formula from 9.3. Slide 52 drops the $-2$ without saying why.}
+\end{example}
+
+\begin{example}[Find the minimum value of $f(x)=x^2-6x+13$, and where it occurs.]
+\ans{%
+$x=\df{6}{2}=3$, \ $f(3)=9-18+13=4$. \quad \textbf{Minimum value 4, at $x=3$.}}
+\say{From the room (not in the deck). ``Minimum value'' means the $y$; ``where'' means the $x$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[A ball thrown upward has height $h=-16t^2+64t+5$ feet after $t$ seconds. When does it reach its maximum height, and what is that height? \cuttable]\label{ex:ball}
+\ans{%
+$t=\df{-64}{2(-16)}=2$ seconds; \ $h=-64+128+5=\mathbf{69}$ \textbf{feet}.}
+\say{From the room, two minutes (not in the deck). Same vertex formula with $t$ in place of $x$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{12. Pair Practice --- 9.5 \pnote{never cut the first half}}{12 min}
+
+\say{Pairs again, same routine: eight minutes of work, then one on the board. The rule for this set: \textbf{find the vertex before anything else, and check it is halfway between the $x$-intercepts}. Look for a missing minus in $-\tfrac{b}{2a}$, and for intercepts read off the factors with the wrong sign. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Graph $y=x^2-4x+3$.\\
+        \withgrid{%
+        \ans{Up. \ Vertex $(2,-1)$.\\ $(x-1)(x-3)$: \ $(1,0)$, $(3,0)$.\\ $y$-intercept $(0,3)$; mirror $(4,3)$.}}
+        {\parabolagrid{-2}{6}{-2}{9}{1}{%
+          \gaxis{2}{-2}{11}%
+          \qbezier(-1,8)(2,-10)(5,8)%
+          \gpt{2}{-1}\gpt{1}{0}\gpt{3}{0}\gpt{0}{3}\gpt{4}{3}}}
+  \item Find the vertex of $y=-x^2+6x-5$. Is it a maximum or a minimum?\\
+        \ans{$x=\tfrac{-6}{-2}=3$, \ $y=-9+18-5=4$: \ $\mathbf{(3,4)}$, \textbf{a maximum} ($a<0$).}
+  \item Find the intercepts of $y=x^2-9$.\\
+        \ans{$x$-intercepts $\mathbf{\pm3}$; \ $y$-intercept $\mathbf{-9}$.}
+  \item Find the maximum or minimum value of $f(x)=-2x^2+8x+1$.\\
+        \ans{$a<0$: maximum. \ $x=\tfrac{-8}{-4}=2$, \ $f(2)=-8+16+1=9$. \ \textbf{Maximum value 9, at $x=2$.}}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=5]
+  \item Vertex and intercepts of $y=x^2+4x+7$. \cuttable\\
+        \ans{Vertex $(-2,3)$; \ $16-28<0$: \textbf{no $x$-intercepts}; \ $y$-intercept 7.}
+  \item Two numbers add to 20. What is the largest their product can be? \cuttable\\
+        \ans{$P=x(20-x)=-x^2+20x$, \ $x=10$: \ \textbf{10 and 10, product 100}.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (a) on the board --- it has the best wrong answers: vertex $(-2,15)$ (used $x=\tfrac{b}{2a}$); $x$-intercepts $-1$ and $-3$ (signs read off the factors); a V drawn through the five points. Ask the room to match each to its slip. Then check the vertex against the intercepts: 2 is halfway between 1 and 3 \checkmark.}
+
+%---------------------------------------------------------------
+\segment{13. Close, and Homework}{3 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{When a square stands alone}, take plus-or-minus its square
+root. \; \textbf{Otherwise}, standard form and the quadratic formula ---
+and reduce only common factors. \; \textbf{The graph of a quadratic} is a
+parabola: $a$ gives its direction, $x=-\tfrac{b}{2a}$ its vertex, and
+$y=0$ its $x$-intercepts --- the solutions from the first half.
+\end{talkbox}
+
+\say{Say those three while pointing at the Quadratic Formula box and the Graphing a Parabola box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``9.1, 9.3 and 9.5, due \underline{\hspace{5em}}. On every quadratic equation, write $a$, $b$ and $c$ before using the formula, and keep the $\pm$. On every graph, label the vertex and all intercepts.'' (Fill in the due date from your calendar.) Tell them the next two class days are review for the final, and to bring questions. If you record the Part III videos, tell them where they are on Canvas --- one per section.}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start review.}
+
+%=====================================================================
+%  PART III -- VIDEO EXTRAS (purple). Not timed. \videofalse drops it.
+%  One page per section = one recording per section.
+%=====================================================================
+\ifvideo
+\begin{videoextra}
+
+%---------------------------------------------------------------------
+\sectionpage{Part III --- Video V1: Section 9.1, The Square Root Property}{Not timed --- about 12 minutes of recording}
+
+\say{Six problems, none in the deck. Point to make out loud in every problem: \emph{isolate the square, then plus-or-minus} --- and simplify every radical.}
+
+\segment{V1. Section 9.1 --- More Square Roots and Distances \vidtag}{video}
+
+\begin{example}[Solve: \ $7x^2=35$. \vidtag]
+\ans{%
+$x^2=5$, \ $\mathbf{x=\pm\sqrt5}$}
+\say{Video (not in the deck).}
+\end{example}
+
+\begin{example}[Solve: \ $(x+7)^2=16$. \vidtag]
+\ans{%
+$x+7=\pm4$: \ $x=-3$ or $x=-11$. \qquad $\mathbf{\{-11,-3\}}$}
+\say{Video (not in the deck). Two integer answers; check both.}
+\end{example}
+
+\begin{example}[Solve: \ $(x-4)^2=18$. \vidtag]
+\ans{%
+$x-4=\pm\sqrt{18}=\pm3\sqrt2$, \ $\mathbf{x=4\pm3\sqrt2}$}
+\say{Video (not in the deck). Simplify the radical; the answer does not combine.}
+\end{example}
+
+\newpage
+
+\begin{example}[Solve: \ $3x^2-1=0$. \vidtag]
+\ans{%
+$x^2=\tfrac13$, \ $x=\pm\df{1}{\sqrt3}\cdot\df{\sqrt3}{\sqrt3}=\mathbf{\pm\df{\sqrt3}{3}}$}
+\say{Video (not in the deck). Rationalize, as in 8.4.}
+\end{example}
+
+\begin{example}[A right triangle has legs 5 and 7. Find the hypotenuse, exactly and to the nearest tenth. \vidtag]
+\ans{%
+$c^2=25+49=74$, \ $c=\mathbf{\sqrt{74}\approx8.6}$}
+\say{Video (not in the deck). $\sqrt{74}$ does not simplify: $74=2\cdot37$.}
+\end{example}
+
+\begin{example}[Find the distance between $(2,1)$ and $(6,-3)$. \vidtag]
+\ans{%
+$\sqrt{4^2+(-4)^2}=\sqrt{32}=\mathbf{4\sqrt2\approx5.66}$}
+\say{Video (not in the deck). $\sqrt{16+16}$ is not $4+4$.}
+\end{example}
+
+%---------------------------------------------------------------------
+\sectionpage{Part III --- Video V2: Section 9.3, The Quadratic Formula}{Not timed --- about 10 minutes of recording}
+
+\say{Five problems, none in the deck. Point to make out loud in every problem: \emph{standard form, $a$, $b$, $c$ with signs, $b^2-4ac$ first.}}
+
+\segment{V2. Section 9.3 --- More Quadratic Formula \vidtag}{video}
+
+\begin{example}[Solve with the formula: \ $x^2+5x+6=0$. \vidtag]
+\ans{%
+$25-24=1$, \ $x=\df{-5\pm1}{2}$: \ $\mathbf{-2}$ or $\mathbf{-3}$.}
+\say{Video (not in the deck). It factors, $(x+2)(x+3)$; the formula agrees.}
+\end{example}
+
+\begin{example}[Solve with the formula: \ $2x^2-3x-5=0$. \vidtag]
+\ans{%
+$9+40=49$, \ $x=\df{3\pm7}{4}$: \ $\mathbf{\tfrac52}$ or $\mathbf{-1}$.}
+\say{Video (not in the deck). $c=-5$ makes $-4ac$ positive.}
+\end{example}
+
+\begin{example}[Solve with the formula: \ $x^2-2x-4=0$. \vidtag]
+\ans{%
+$4+16=20$, \ $x=\df{2\pm2\sqrt5}{2}=\mathbf{1\pm\sqrt5}$}
+\say{Video (not in the deck).}
+\end{example}
+
+\begin{example}[Solve with the formula: \ $3x^2=6x-1$. \vidtag]
+\ans{%
+$3x^2-6x+1=0$, \ $36-12=24$, \ $x=\df{6\pm2\sqrt6}{6}=\df{2(3\pm\sqrt6)}{6}=\mathbf{\df{3\pm\sqrt6}{3}}$}
+\say{Video (not in the deck). Standard form first. The 2 cancels; the 3 underneath stays.}
+\end{example}
+
+\begin{example}[Name the fastest method, then solve: \ (a) $5x^2=20$ \quad (b) $x^2-x-12=0$ \quad (c) $x^2+3x+4=0$ \vidtag]
+\ans{%
+(a) Square root: $x=\mathbf{\pm2}$ \qquad (b) Factor: $(x-4)(x+3)$, \ $\mathbf{4}$, $\mathbf{-3}$ \qquad (c) Formula: $9-16<0$, \ \textbf{no real solution}}
+\say{Video (not in the deck).}
+\end{example}
+
+%---------------------------------------------------------------------
+\sectionpage{Part III --- Video V3: Section 9.5, Graphs of Quadratic Equations}{Not timed --- about 15 minutes of recording}
+
+\say{Six problems, none in the deck. Point to make out loud in every problem: \emph{direction, vertex, intercepts, mirror point} --- and which coordinate the question wants.}
+
+\segment{V3. Section 9.5 --- More Parabolas \vidtag}{video}
+
+\begin{example}[Graph $y=-x^2+2x+3$. \vidtag]
+\withgrid{%
+\ans{%
+\textbf{Down}. \ Vertex: $x=\df{-2}{-2}=1$, $y=-1+2+3=4$: $(1,4)$.\\
+$0=-(x^2-2x-3)=-(x-3)(x+1)$: \ $(-1,0)$, $(3,0)$.\\
+$y$-intercept $(0,3)$; mirror $(2,3)$.}}
+{\parabolagrid{-3}{5}{-6}{5}{1}{%
+  \gaxis{1}{-6}{11}%
+  \qbezier(-2,-5)(1,13)(4,-5)%
+  \gpt{1}{4}\gpt{-1}{0}\gpt{3}{0}\gpt{0}{3}\gpt{2}{3}}}
+\say{Video (not in the deck). Factor out $-1$ to find the intercepts.}
+\end{example}
+
+\begin{example}[Find the vertex of $y=3x^2-12x+7$, and the minimum value. \vidtag]
+\ans{%
+$x=\df{12}{6}=2$, \ $y=12-24+7=-5$: \ vertex $(2,-5)$, \ \textbf{minimum value $-5$}.}
+\say{Video (not in the deck).}
+\end{example}
+
+\begin{example}[Find the intercepts of $y=x^2-2x-15$. \vidtag]
+\ans{%
+$(x-5)(x+3)$: \ \textbf{$x$-intercepts 5 and $-3$}; \ \textbf{$y$-intercept $-15$}.}
+\say{Video (not in the deck). Signs: $(x-5)$ gives $+5$.}
+\end{example}
+
+\newpage
+
+\begin{example}[Find the vertex and intercepts of $y=x^2-2x-1$. \vidtag]
+\ans{%
+Vertex $(1,-2)$. \ $4+4=8$: \ $x=\df{2\pm2\sqrt2}{2}=1\pm\sqrt2\approx2.41,\ -0.41$. \ $y$-intercept $-1$.}
+\say{Video (not in the deck). The vertex's $x$, 1, is halfway between $1-\sqrt2$ and $1+\sqrt2$ --- exactly.}
+\end{example}
+
+\begin{example}[You have 100 feet of fencing for a rectangle, all four sides fenced. What dimensions give the largest area? \vidtag]
+\ans{%
+$2x+2y=100$, \ $y=50-x$, \ $A=x(50-x)=-x^2+50x$, \ $x=25$. \quad \textbf{25 ft by 25 ft, area 625 sq ft.}}
+\say{Video (not in the deck). Compare the river problem: no river, so four sides, and the best rectangle is a square.}
+\end{example}
+
+\begin{example}[A ball's height is $h=-16t^2+32t+6$ feet after $t$ seconds. What is its maximum height? \vidtag]
+\ans{%
+$t=\df{-32}{-32}=1$, \ $h=-16+32+6=\mathbf{22}$ \textbf{feet}.}
+\say{Video (not in the deck). The question wants the height, the $y$, not the time.}
+\end{example}
+
+\end{videoextra}
+\fi
+
+\end{document}

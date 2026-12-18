@@ -1,0 +1,315 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra (Blitzer)
+%  MIDTERM 2 : Chapters 5-8                   (100 pts + 12 extra credit)
+%
+%  * Six pages = three sheets printed double-sided.
+%  * Same skeleton as Midterm 1: \key toggle, zero-height answer
+%    overlay, \work{} spacing in inches, same header/footer.
+%  * Problems run in textbook order. [Q#] = repeats a quiz problem;
+%    [SG] = taken word for word from the Midterm 2 Study Guide.
+%    Both are on purpose: 34 of the 100 points are repeats.
+%  * No problem is copied from either version of the departmental
+%    final. Main exam: 5.1-5.5, 5.7 (negative exponents), 6.1-6.2,
+%    6.6, 7.1-7.2, 7.6, 8.2-8.3, 8.5. Extra credit adds scientific
+%    notation (5.7), 6.4 and 8.4. Nothing needs 5.6, 7.3-7.5 or Ch. 9.
+%
+%  CONTENTS                                                     pts
+%  --------
+%   Page 1   1  Subtract polynomials; classify (5.1)             10
+%            2  Multiply: FOIL (a) [SG], square of a binomial
+%               (5.2, 5.3)                                       10
+%   Page 2   3  Exponent rules, negative exponents               10
+%            4  Polynomial divided by a monomial (5.5) [SG]       7
+%   Page 3   5  Factoring (6.1-6.2)  (a) [Q6]                    12
+%   Page 4   6  Solving by factoring (6.6)  (a) [SG]             12
+%            7  Rectangle area problem (6.6)                     10
+%   Page 5   8  Rational expressions (7.1-7.2): domain,
+%               multiply                                          8
+%            9  Rational equation (7.6) [SG]                      6
+%   Page 6  10  Radicals (8.2-8.3)  (a) [SG]                      8
+%           11  Radical equation (8.5)                            7
+%           EC1 Scientific notation (5.7)                        +2
+%           EC2 Difference of cubes (6.4)                        +3
+%           EC3 Rationalize with a conjugate (8.4)               +3
+%           EC4 True/false x4                                    +4
+%
+%  Repeats: 2a 5 + 4 7 + 5a 5 + 6a 7 + 9 6 + 10a 4 = 34 points.
+%
+%  THE TOGGLE
+%  ----------
+%      \keyfalse  -> student copy
+%      \keytrue   -> same six pages with answers in dark red
+%
+%  IF IT RUNS LONG
+%  ---------------
+%  Lower \workscale (e.g. 0.9) to shrink every work space at once.
+%=====================================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\usepackage{newtxtext,newtxmath}}
+  {\usepackage{mathptmx}}
+
+\usepackage[letterpaper,top=0.75in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+
+%---------------------------- toggle ---------------------------------
+\newif\ifkey
+\keytrue        % <-- \keytrue prints the answer key
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- exam date ------------------------------
+\newcommand{\examdate}{November 16, 2026}
+\newcommand{\examtime}{120 minutes}   % <-- time printed in the footer
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
+\chead{\ifnum\value{page}=1 \footnotesize\textbf{Calculator:}\ Scientific \ / \ Graphing \ / \ No\fi}
+\rhead{\footnotesize Page \thepage\ of 6}
+\lfoot{\footnotesize \textbf{\examdate}}
+\cfoot{\ifnum\value{page}=1 \footnotesize\textbf{Time Allowed:}\ \examtime\fi}
+\rfoot{\footnotesize Chapters 5--8}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+
+%---------------------------- commands -------------------------------
+\newcounter{prob}
+\newcommand{\prob}[2][10]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 pts)}\par\nobreak}
+
+% Extra-credit problem: its own counter, prints (+n pts).
+\newcounter{ecprob}
+\newcommand{\ecprob}[2][3]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{ecprob}%
+  \noindent\textbf{EC \theecprob.}~#2\hfill\textbf{(+#1 pts)}\par\nobreak}
+
+% Lettered part: \sub{a}{text}{pts}
+\newcommand{\sub}[3]{%
+  \par\vspace{3pt}\noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2\hfill(#3 pts)\par\nobreak}
+
+% Blank work space, in inches.
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+% Answer-key overlay: zero height, so it never shifts the layout.
+\newcommand{\key}[1]{%
+  \ifkey
+    \par\nointerlineskip
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+    \nointerlineskip
+  \else
+    \par\nointerlineskip\vbox to 0pt{}\nointerlineskip
+  \fi}
+
+% \blk[width]{answer}: rule on the student copy, answer on the key.
+% \smash keeps a tall answer from making the key's line taller.
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\smash{\color{solred}#2}\else\rule{#1}{0.4pt}\fi}}
+
+% Circle-one choices: \choice plain, \choicek = the answer.
+\newcommand{\choice}[1]{#1}
+\newcommand{\choicek}[1]{\ifkey\smash{\fcolorbox{solred}{white}{\textcolor{solred}{#1}}}\else #1\fi}
+
+% \truefalse{true} or \truefalse{false}.
+\newcommand{\ynbox}[2]{%
+  \makebox[0.6in][c]{%
+    \ifkey\ifnum#1=1
+      \smash{\fcolorbox{solred}{white}{\textcolor{solred}{#2}}}%
+    \else #2\fi
+    \else #2\fi}}
+\newcommand{\truefalse}[1]{%
+  \def\tfarg{#1}\def\tftrue{true}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
+    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
+  \ignorespaces}
+
+% Indent used for key text so it sits under the parts.
+\newcommand{\ki}{\hspace*{3.0em}}
+
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%=====================================================================
+\begin{document}
+
+%----------------------------- HEADER --------------------------------
+\begin{center}
+  {\LARGE\bfseries Midterm 2}\\[3pt]
+\end{center}
+
+\vspace{8pt}
+\noindent
+\textbf{Name:} \rule{2.6in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
+\textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/100}
+
+\vspace{6pt}
+{\small Show all work. Give exact answers in completely simplified form:
+no negative or zero exponents, every expression factored and reduced,
+every radical simplified. Word-problem answers need units.}
+
+%=========================  PAGE 1  ==================================
+
+\prob[10]{Subtract the polynomials.}
+\sub{a}{$(6x^3+2x^2-5x+4)-(2x^3+2x^2+x-3)$}{7}
+\key{\ki Change every sign in the second: $6x^3+2x^2-5x+4-2x^3-2x^2-x+3=\mathbf{4x^3-6x+7}$}
+\work{2.02}
+\hspace*{3.0em}Answer: \blk[1.6in]{$4x^3-6x+7$}
+\sub{b}{Your answer to part (a) is a: \quad circle one \qquad and its degree is \blk[0.5in]{3}}{3}
+\vspace{5pt}
+\hspace*{3.0em}\choice{monomial} \qquad \choice{binomial} \qquad \choicek{trinomial} \qquad \choice{none of these}
+\vspace{4pt}
+
+\prob[10]{Multiply. Simplify completely.}
+% [SG] Module 2, P1(c)
+\sub{a}{$(3x-4)(2x+5)$}{5}
+\key{\ki F $6x^2$, O $15x$, I $-8x$, L $-20$: \ $\mathbf{6x^2+7x-20}$}
+\work{2.00}
+\sub{b}{$(5x-2)^2$}{5}
+\key{\ki $(5x)^2-2(5x)(2)+2^2=\mathbf{25x^2-20x+4}$ \; (three terms, not $25x^2+4$)}
+\work{2.00}
+
+\newpage
+%=========================  PAGE 2  ==================================
+
+\prob[10]{Simplify. Write your answers with positive exponents only.}
+\sub{a}{$\dfrac{18x^4y^2}{-6xy^5}$}{5}
+\key{\ki $-3x^{4-1}y^{2-5}=-3x^3y^{-3}=\mathbf{-\dfrac{3x^3}{y^3}}$}
+\work{2.00}
+\sub{b}{$\dfrac{x^{-2}y^{3}}{x^{4}y^{-1}}$}{5}
+\key{\ki $x^{-2-4}y^{3-(-1)}=x^{-6}y^{4}=\mathbf{\dfrac{y^4}{x^6}}$}
+\work{2.00}
+
+% [SG] Module 11, P1(a)
+\prob[7]{Divide: \quad $\dfrac{12x^5-8x^3+20x^2}{4x^2}$}
+\key{\ki Divide each term: $\dfrac{12x^5}{4x^2}-\dfrac{8x^3}{4x^2}+\dfrac{20x^2}{4x^2}=\mathbf{3x^3-2x+5}$}
+\work{2.20}
+
+\newpage
+%=========================  PAGE 3  ==================================
+
+\prob[12]{Factor completely.}
+% [Q6] Problem 1(a)
+\sub{a}{$18x^6+30x^2$}{5}
+\key{\ki GCF $6x^2$: \ $\mathbf{6x^2(3x^4+5)}$}
+\work{2.50}
+\sub{b}{$x^2-2x-24$}{7}
+\key{\ki Product $-24$, sum $-2$: $-6$ and $4$. \ $\mathbf{(x-6)(x+4)}$}
+\work{2.50}
+
+\newpage
+%=========================  PAGE 4  ==================================
+
+\prob[12]{Solve each equation by factoring.}
+% [SG] Module 5, P1(b)
+\sub{a}{$x^2+8x=-15$}{7}
+\key{\ki Zero first: $x^2+8x+15=0$, \ $(x+3)(x+5)=0$. \quad $\mathbf{\{-5,\,-3\}}$}
+\work{2.20}
+\sub{b}{$4x^2-12x=0$}{5}
+\key{\ki $4x(x-3)=0$. \quad $\mathbf{\{0,\,3\}}$ \; (dividing by $x$ loses the 0)}
+\work{2.00}
+
+\prob[10]{The length of a rectangular deck is 6 feet more than its width.
+Its area is 72 square feet. Draw and label a picture, write an equation,
+and solve it algebraically. Find the length and the width. Include units.}
+\key{\ki Width $w$, length $w+6$: \ $w(w+6)=72$, \ $w^2+6w-72=0$, \ $(w+12)(w-6)=0$; reject $-12$.\\[2pt]
+\ki \textit{The width is 6 feet and the length is 12 feet.} \quad Check: $6\cdot12=72$ \checkmark}
+\work{2.80}
+
+\newpage
+%=========================  PAGE 5  ==================================
+
+\prob[8]{Rational expressions. Both parts use this product:}
+\vspace{2pt}
+\[
+  \frac{x+3}{(x+5)(x-5)}\cdot\frac{(x-5)(x+3)}{x+3}
+\]
+\sub{a}{Find the domain of the product.}{4}
+\hspace*{3.0em}{\small\textit{Hint: find the domain \emph{before} you simplify. Once a factor
+cancels, it is easy to forget it was ever in a denominator.}}
+\key{\ki Each denominator factor $\ne0$: $x\ne-5$, $x\ne5$, $x\ne-3$. \
+\textbf{All real numbers except $\mathbf{-5}$, $\mathbf{5}$, and $\mathbf{-3}$} \; ($-3$ is the one lost after canceling)}
+\work{2.10}
+\sub{b}{Multiply and simplify.}{4}
+\key{\ki Cancel $(x+3)$, $(x-5)$: \ $\mathbf{\dfrac{x+3}{x+5}}$}
+\work{2.10}
+
+% [SG] Module 8, P1(b)
+\prob[6]{Solve. If there is no solution, so state. \quad $\dfrac{6}{x+3}=\dfrac{2}{x-1}$}
+\key{\ki $x\ne-3,1$. \ $6(x-1)=2(x+3)$, \ $6x-6=2x+6$, \ $4x=12$: \ $\mathbf{x=3}$. \ Check: $\tfrac66=\tfrac22$ \checkmark}
+\work{2.40}
+
+\newpage
+%=========================  PAGE 6  ==================================
+
+\prob[8]{Simplify. Assume all variables are nonnegative.}
+\noindent
+\begin{minipage}[t]{0.5\linewidth}
+% [SG] Module 9, P3(b)
+\sub{a}{$\sqrt{3y^5}\cdot\sqrt{12y}$}{4}
+\key{\ki $\sqrt{36y^6}=\mathbf{6y^3}$}
+\work{1.0}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\sub{b}{$\sqrt{75}+\sqrt{12}$}{4}
+\key{\ki $5\sqrt3+2\sqrt3=\mathbf{7\sqrt3}$}
+\work{1.5}
+\end{minipage}
+
+\prob[7]{Solve. Check your answer. \quad $\sqrt{2x+5}=7$}
+\key{\ki Square: $2x+5=49$, $2x=44$: \ $\mathbf{x=22}$. \ Check: $\sqrt{49}=7$ \checkmark}
+\work{1.75}
+
+\vspace{2pt}
+\begin{center}
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\large\bfseries Extra Credit} \quad {\small(up to 12 points)}\\[-2pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+
+\ecprob[2]{Write $0.00072$ in scientific notation.}
+\vspace{6pt}\hspace*{3.0em}\blk[1.4in]{$7.2\times10^{-4}$}
+\vspace{4pt}
+
+\ecprob[3]{Factor completely using the difference of cubes: \quad $x^3-27$}
+\key{\ki $A^3-B^3=(A-B)(A^2+AB+B^2)$: \ $\mathbf{(x-3)(x^2+3x+9)}$}
+\work{0.55}
+
+\ecprob[3]{Rationalize the denominator and simplify: \quad $\dfrac{8}{3-\sqrt5}$}
+\key{\ki $\dfrac{8(3+\sqrt5)}{9-5}=2(3+\sqrt5)=\mathbf{6+2\sqrt5}$}
+\work{1.3}
+
+\ecprob[4]{Circle \textbf{True} or \textbf{False}. \; \textit{Double-check the negatives!}}
+\vspace{2pt}
+\hspace*{1.2em}(a)\; $(x+5)^2=x^2+25$ \truefalse{false}\par
+\vspace{3pt}
+\hspace*{1.2em}(b)\; $5^{-2}$ is a negative number. \truefalse{false}\par
+\vspace{3pt}
+\hspace*{1.2em}(c)\; $x^2+16$ is prime. \truefalse{true}\par
+\vspace{3pt}
+\hspace*{1.2em}(d)\; $\sqrt{9+16}=\sqrt9+\sqrt{16}$ \truefalse{false}\par
+% (a) the middle term 10x is missing.  (b) 5^-2 = 1/25.
+% (d) sqrt(25) = 5, but 3 + 4 = 7.
+
+\end{document}

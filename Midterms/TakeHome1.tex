@@ -1,0 +1,422 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra (Blitzer)
+%  MIDTERM 1 RETAKE (TAKE-HOME) : Chapters 1-4  (100 pts + 10 extra credit)
+%
+%  * Same six pages, same problems, same skills, same point values as
+%    Midterm 1 -- only the numbers (and a few answer types) changed, so
+%    a graded original can't be copied onto this version.
+%  * Where an original answer was a "circle one" or true/false, the
+%    correct choice was moved on purpose (4c, 7c, 7d, 8b, EC4).
+%  * [Q#]/[SG] tags now mark VARIANTS of quiz / study-guide problems.
+%
+%  CONTENTS                                                     pts
+%   Page 1   1  Order of operations (1.8)                          7
+%            2  Evaluate a quadratic at x = 5 (1.2)                3
+%            3  Translate and solve (1.1, 2.5)                     7
+%   Page 2   4  Linear equations (2.1-2.3)                        12
+%            5  Inequalities + number line (2.7)                  10
+%   Page 3   6  Standard form -> slope-intercept, graph (3.2,3.4)  7
+%            7  Slope, point-slope, inc/dec, perp/par (3.3-3.5)   11
+%   Page 4   8  Systems, brace + circled (1)/(2)                  10
+%            9  Fives-and-tens bill problem (4.4)                  7
+%   Page 5  10  Simplify; subtract polynomials; fractions          9
+%           11  Formula for a letter; rectangle                   10
+%   Page 6  12  Percent (2.6)                                      7
+%           EC1-EC4                                              +10
+%
+%  THE TOGGLE
+%      \keyfalse  -> student copy
+%      \keytrue   -> same six pages with answers in dark red
+%=====================================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\usepackage{newtxtext,newtxmath}}
+  {\usepackage{mathptmx}}
+
+\usepackage[letterpaper,top=0.75in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+
+%---------------------------- toggle ---------------------------------
+\newif\ifkey
+\keytrue        % <-- \keytrue prints the answer key
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- exam date ------------------------------
+\newcommand{\examdate}{Take-Home Retake}
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
+\rhead{\footnotesize Page \thepage\ of 6}
+\lfoot{\footnotesize \textbf{\examdate}}
+\rfoot{\footnotesize Chapters 1--4}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+
+%---------------------------- commands -------------------------------
+\newcounter{prob}
+\newcommand{\prob}[2][10]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 pts)}\par\nobreak}
+
+\newcounter{ecprob}
+\newcommand{\ecprob}[2][3]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{ecprob}%
+  \noindent\textbf{EC \theecprob.}~#2\hfill\textbf{(+#1 pts)}\par\nobreak}
+
+\newcommand{\sub}[3]{%
+  \par\vspace{3pt}\noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2\hfill(#3 pts)\par\nobreak}
+
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+\newcommand{\key}[1]{%
+  \ifkey
+    \par\nointerlineskip
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+    \nointerlineskip
+  \else
+    \par\nointerlineskip\vbox to 0pt{}\nointerlineskip
+  \fi}
+
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\color{solred}#2\else\rule{#1}{0.4pt}\fi}}
+
+\newcommand{\choice}[1]{#1}
+\newcommand{\choicek}[1]{\ifkey\smash{\fcolorbox{solred}{white}{\textcolor{solred}{#1}}}\else #1\fi}
+
+\newcommand{\ynbox}[2]{%
+  \makebox[0.6in][c]{%
+    \ifkey\ifnum#1=1
+      \smash{\fcolorbox{solred}{white}{\textcolor{solred}{#2}}}%
+    \else #2\fi
+    \else #2\fi}}
+\newcommand{\truefalse}[1]{%
+  \def\tfarg{#1}\def\tftrue{true}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
+    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
+  \ignorespaces}
+
+\newcommand{\ki}{\hspace*{3.0em}}
+
+%---------------------------- number line ----------------------------
+\tikzset{
+  keyline/.style = {line width=1.4pt, solred},
+  keydot/.style  = {solred, fill=solred},
+  keyopen/.style = {solred, fill=white, line width=1.1pt},
+}
+\newcommand{\nline}[1]{%
+  \begin{tikzpicture}[x=0.31in, line cap=round]
+    \draw[latex-latex, line width=0.6pt] (-10.7,0) -- (10.7,0);
+    \foreach \i in {-10,...,10} {\draw[line width=0.5pt] (\i,0.07) -- (\i,-0.07);}
+    \foreach \i in {-10,-8,-6,-4,-2,0,2,4,6,8,10} {
+      \draw[line width=0.6pt] (\i,0.1) -- (\i,-0.1);
+      \node[font=\scriptsize, below=1pt] at (\i,-0.1) {$\i$};
+    }
+    #1
+  \end{tikzpicture}}
+
+%---------------------------- grid -----------------------------------
+\newcommand{\gridunit}{0.26in}
+\newcommand{\cgrid}[1]{%
+  \begin{tikzpicture}[x=\gridunit,y=\gridunit,>=stealth]
+    \draw[gray!55, line width=0.35pt] (-5,-5) grid (5,5);
+    \draw[<->, line width=0.7pt] (-5.6,0) -- (5.6,0) node[right] {\small $x$};
+    \draw[<->, line width=0.7pt] (0,-5.6) -- (0,5.6) node[above] {\small $y$};
+    \foreach \t in {-5,...,-1,1,2,...,5} {
+      \node[font=\scriptsize, below, fill=white, inner sep=0.5pt] at (\t,-0.12) {$\t$};
+      \node[font=\scriptsize, left,  fill=white, inner sep=0.5pt] at (-0.12,\t) {$\t$};
+    }
+    #1
+  \end{tikzpicture}}
+
+\newcommand{\circled}[1]{\tikz[baseline=(c.base)]\node[draw,circle,inner sep=0.9pt,
+  minimum size=1.15em,font=\footnotesize](c){#1};}
+
+\newcommand{\sys}[2]{%
+  \renewcommand{\arraystretch}{1.35}%
+  $\begin{array}{c}\circled{1}\\ \circled{2}\end{array}
+   \left\{\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}#1\\ #2\end{array}\right.$%
+  \renewcommand{\arraystretch}{1.0}}
+
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Midterm 1 Retake}\\[3pt]
+  {\small\itshape Take-home: partial credit back on Midterm 1}
+\end{center}
+
+\vspace{4pt}
+\noindent
+\textbf{Name:} \rule{2.6in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
+\textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/100}
+
+\vspace{6pt}
+{\small Show all work. Give exact answers in completely simplified form.
+Word-problem answers need units.}
+
+%=========================  PAGE 1  ==================================
+
+\prob[7]{Simplify each expression.}
+\sub{a}{$|-8| + 36 \div (7-3)\cdot 2^2$}{3}
+\key{\ki $8 + 36 \div 4 \cdot 4 = 8 + 9\cdot 4 = 8 + 36 = \mathbf{44}$ \;
+(divide first: it comes first reading left to right)}
+\work{1.25}
+\sub{b}{$20 - 3\big[\,1 + 4(3-5)\,\big]$}{4}
+\key{\ki Innermost first: $3-5=-2$, so the bracket is $1 + 4(-2) = -7$. \;
+$20 - 3(-7) = 20 + 21 = \mathbf{41}$}
+\work{1.25}
+
+\prob[3]{Evaluate \; $x^2 - 4x + 7$ \; for $x = 5$.}
+\key{\ki $(5)^2 - 4(5) + 7 = 25 - 20 + 7 = \mathbf{12}$}
+\work{1.5}
+
+\prob[7]{Translate into an equation, then solve.}
+\sub{a}{Seven less than the product of four and a number is forty-one.}{3}
+\key{\ki $4x - 7 = 41 \;\Rightarrow\; 4x = 48 \;\Rightarrow\; \mathbf{x = 12}$}
+\work{1.2}
+\sub{b}{A 74-inch board is cut into two pieces. One piece is 16 inches longer
+than the other. Find the length of each piece.}{4}
+\key{\ki Shorter $= x$, longer $= x + 16$. \; $x + (x+16) = 74 \Rightarrow 2x = 58
+\Rightarrow x = 29$.\\[2pt]
+\ki \textit{The pieces are 29 inches and 45 inches.}}
+\work{1.6}
+
+\newpage
+%=========================  PAGE 2  ==================================
+
+\prob[12]{Solve each equation.}
+\sub{a}{$4(x - 3) - 7x = 3(x + 2)$}{4}
+\key{\ki $4x - 12 - 7x = 3x + 6 \;\Rightarrow\; -3x - 12 = 3x + 6 \;\Rightarrow\;
+-6x = 18 \;\Rightarrow\; \mathbf{x = -3}$}
+\work{1.5}
+\sub{b}{$\dfrac{5}{6}x - \dfrac{1}{4} = \dfrac{2}{3}x + \dfrac{1}{12}$
+\quad\textit{(clear the fractions first)}}{5}
+\key{\ki LCD 12: \; $10x - 3 = 8x + 1 \;\Rightarrow\; 2x = 4 \;\Rightarrow\; \mathbf{x = 2}$}
+\work{1.5}
+\sub{c}{For the equation $3(x - 2) + 8 = 3x + 2$, which of the following is true?
+Circle one.}{3}
+\vspace{5pt}
+\hspace*{3.0em}\choice{one solution} \qquad\quad \choicek{all real numbers}
+\qquad\quad \choice{no solution}
+\key{\ki $3x - 6 + 8 = 3x + 2 \Rightarrow 3x + 2 = 3x + 2 \Rightarrow 2 = 2$, true for every $x$.}
+\work{0.55}
+
+\prob[10]{Solve each inequality. Write the solution set in interval notation
+and graph it on the number line.}
+\sub{a}{$-2x + 5 < 15$}{4}
+\key{\ki $-2x < 10$. Divide by $-2$ and \textbf{reverse}: $x > -5$. \;
+Open circle at $-5$, shade right.}
+\work{0.85}
+\hfill Solution set: \blk[1.3in]{$(-5,\,\infty)$}\hspace*{0.3in}
+\begin{center}
+\nline{\ifkey
+  \draw[keyline,-latex] (-5,0) -- (10.6,0);
+  \draw[keyopen] (-5,0) circle (2.8pt);
+\fi}
+\end{center}
+\vspace{4pt}
+\sub{b}{$-5x \ge -3(x - 4)$}{6}
+\key{\ki $-5x \ge -3x + 12 \Rightarrow -2x \ge 12$. Divide by $-2$ and
+\textbf{reverse}: $x \le -6$. \; Solid dot at $-6$, shade left.}
+\work{1.1}
+\hfill Solution set: \blk[1.3in]{$(-\infty,\,-6]$}\hspace*{0.3in}
+\begin{center}
+\nline{\ifkey
+  \draw[keyline,-latex] (-6,0) -- (-10.6,0);
+  \fill[keydot] (-6,0) circle (2.8pt);
+\fi}
+\end{center}
+
+\newpage
+%=========================  PAGE 3  ==================================
+
+\prob[7]{Given the linear equation \; $4x + 3y = 12$:}
+\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+\sub{a}{Rewrite it in slope-intercept form.}{2}
+\key{\ki $3y = -4x + 12 \;\Rightarrow\; \mathbf{y = -\tfrac43 x + 4}$}
+\work{0.95}
+\hspace*{3.0em}$y = $ \blk[1.2in]{$-\tfrac43 x + 4$}
+\vspace{8pt}
+\sub{b}{State the slope.}{1}
+\vspace{6pt}\hspace*{3.0em}$m = $ \blk[0.9in]{$-\tfrac43$}
+\vspace{8pt}
+\sub{c}{State the $y$-intercept as a point $(0, b)$.}{1}
+\vspace{6pt}\hspace*{3.0em}\blk[1.0in]{$(0,\,4)$}
+\vspace{8pt}
+\sub{d}{Graph the line. Label the $x$-intercept}{3}
+\hspace*{3.0em}and the $y$-intercept as points.
+\vspace{6pt}
+
+\hspace*{3.0em}$x$-int: \blk[0.75in]{$(3,\,0)$} \quad $y$-int: \blk[0.75in]{$(0,\,4)$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\cgrid{\ifkey
+  \draw[solred, line width=1.2pt] (-0.75,5) -- (5,-2.667);
+  \fill[solred] (0,4) circle (3pt) node[right=3pt, font=\scriptsize, fill=white, inner sep=1pt] {$(0,4)$};
+  \fill[solred] (3,0) circle (3pt) node[above right=2pt, font=\scriptsize, fill=white, inner sep=1pt] {$(3,0)$};
+\fi}
+\end{minipage}
+
+\prob[11]{Lines.}
+\sub{a}{Find the slope of the line through $(-2,\,-7)$ and $(1,\,5)$.}{3}
+\key{\ki $m = \dfrac{5 - (-7)}{1 - (-2)} = \dfrac{12}{3} = \mathbf{4}$}
+\work{1.0}
+\sub{b}{Write the equation of the line with slope $m = 2$, passing through
+$(-3,\,-4)$, in slope-intercept form.}{3}
+\key{\ki $y + 4 = 2(x + 3) \;\Rightarrow\; y + 4 = 2x + 6 \;\Rightarrow\;
+\mathbf{y = 2x + 2}$}
+\work{1.15}
+\sub{c}{Is the line in part (b) increasing or decreasing? Explain.}{2}
+\key{\ki \textit{Increasing, because the slope is positive} ($m = 2 > 0$).}
+\work{0.55}
+\sub{d}{Are the lines $y = 4x - 1$ and $y = \tfrac14 x + 3$ parallel,
+perpendicular, or neither? Circle one and explain.}{3}
+\vspace{5pt}
+\hspace*{3.0em}\choice{parallel} \qquad\quad \choice{perpendicular}
+\qquad\quad \choicek{neither}
+\key{\ki Slopes $4$ and $\tfrac14$: not equal, and $4\cdot\tfrac14 = 1$, not $-1$.}
+\work{0.6}
+
+\newpage
+%=========================  PAGE 4  ==================================
+
+\prob[10]{Solve each system algebraically.}
+\sub{a}{Write the solution as a point.}{6}
+\vspace{4pt}
+\hspace*{3.0em}\sys{2x & - & y & = & 7}{5x & - & 3y & = & 16}
+\key{\ki Multiply \circled{1} by $-3$: $-6x + 3y = -21$. Add to \circled{2}:
+$-x = -5 \Rightarrow x = 5$. \; Then $2(5) - y = 7 \Rightarrow y = 3$. \quad $\mathbf{(5,\,3)}$\\[2pt]
+\ki \textit{Check in} \circled{2}: $5(5) - 3(3) = 16$ \checkmark}
+\work{2.3}
+\hfill Solution: \blk[1.2in]{$(5,\,3)$}\hspace*{0.3in}
+\sub{b}{Show your work, then circle one.}{4}
+\vspace{4pt}
+\hspace*{3.0em}\sys{4x & - & y & = & 3}{-8x & + & 2y & = & -6}
+\key{\ki Multiply \circled{1} by $2$: $8x - 2y = 6$. Add to \circled{2}:
+$0 = 0$, true. \; Same line.}
+\work{2.2}
+\hspace*{3.0em}\choice{one solution} \qquad\quad \choice{no solution}
+\qquad\quad \choicek{infinitely many solutions}
+
+\prob[7]{Write a system of equations and solve. Answer in a sentence with units.}
+\hspace*{1.2em}Marcus has 30 bills in his wallet, all fives and tens, worth \$215.
+How many of each bill does he have?\par
+\key{\ki Let $f$ = number of \$5 bills, $t$ = number of \$10 bills. \quad
+$f + t = 30$ \qquad $5f + 10t = 215$\\[2pt]
+\ki $5(30 - t) + 10t = 215 \Rightarrow 150 + 5t = 215 \Rightarrow t = 13$, \; $f = 17$.
+\quad Check: $85 + 130 = 215$ \checkmark\\[2pt]
+\ki \textit{Marcus has seventeen \$5 bills and thirteen \$10 bills.}}
+\work{2.5}
+
+\newpage
+%=========================  PAGE 5  ==================================
+
+\prob[9]{Simplify.}
+\sub{a}{$5(2x + 3) - (3x - 8)$}{3}
+\key{\ki $10x + 15 - 3x + 8 = \mathbf{7x + 23}$ \;
+(the minus sign changes the sign of every term inside)}
+\work{1.15}
+\sub{b}{$(6x^2 - 3x + 2) - (4x^2 - 7x - 5)$}{4}
+\key{\ki $6x^2 - 3x + 2 - 4x^2 + 7x + 5 = \mathbf{2x^2 + 4x + 7}$}
+\work{1.15}
+\sub{c}{$-\dfrac{3}{8} + \dfrac{1}{6}$}{2}
+\key{\ki $-\dfrac{9}{24} + \dfrac{4}{24} = \mathbf{-\dfrac{5}{24}}$}
+\work{0.95}
+
+\prob[10]{Formulas and geometry.}
+\sub{a}{Solve \; $P = 2l + 2w$ \; for $l$.}{3}
+\key{\ki $P - 2w = 2l \;\Rightarrow\; \mathbf{l = \dfrac{P - 2w}{2}}$}
+\work{1.15}
+\sub{b}{The length of a rectangle is 5 feet more than twice its width. The
+perimeter is 70 feet. Draw and label a picture, write an equation, and find
+the dimensions.}{7}
+\key{\ki Width $w$, length $2w + 5$. \; $2(2w + 5) + 2w = 70 \Rightarrow 6w + 10 = 70
+\Rightarrow w = 10$.\\[2pt]
+\ki \textit{The width is 10 feet and the length is 25 feet.} \;
+Check: $2(25) + 2(10) = 70$ \checkmark}
+\work{3.0}
+
+\newpage
+%=========================  PAGE 6  ==================================
+
+\prob[7]{Solve each percent problem.}
+\sub{a}{$18$ is $40\%$ of what number?}{3}
+\key{\ki $18 = 0.40x \;\Rightarrow\; x = \dfrac{18}{0.40} = \mathbf{45}$}
+\work{1.5}
+\sub{b}{A \$120 pair of boots is on sale for 35\% off. What is the sale price?}{4}
+\key{\ki Discount $0.35(120) = 42$; \; $120 - 42 = \mathbf{\$78}$. \;
+\textit{The sale price is \$78.}}
+\work{1.7}
+
+\vspace{4pt}
+\begin{center}
+\rule{\linewidth}{0.4pt}\\[3pt]
+{\large\bfseries Extra Credit} \quad {\small(up to 10 points)}\\[-2pt]
+\rule{\linewidth}{0.4pt}
+\end{center}
+
+\ecprob[3]{Consider the set
+$\left\{-4,\ -\tfrac35,\ 0,\ 0.75,\ \sqrt{16},\ \sqrt{3},\ \pi\right\}$.
+List the numbers that are:}
+\vspace{10pt}
+\hspace*{1.2em}\makebox[1.0in][l]{integers}\blk[3.0in]{$-4,\ 0,\ \sqrt{16}$}\par
+\vspace{12pt}
+\hspace*{1.2em}\makebox[1.0in][l]{rational}\blk[3.0in]{$-4,\ -\tfrac35,\ 0,\ 0.75,\ \sqrt{16}$}\par
+\vspace{12pt}
+\hspace*{1.2em}\makebox[1.0in][l]{irrational}\blk[3.0in]{$\sqrt3,\ \pi$}\par
+
+\ecprob[2]{Write the equation of the \textbf{vertical} line through $(-3,\,4)$.
+What is its slope?}
+\vspace{14pt}
+\hspace*{1.2em}Equation: \blk[1.0in]{$x = -3$} \hspace{0.6in}
+Slope: \blk[1.0in]{undefined}
+
+\ecprob[2]{A student wrote $48 \div 4 \cdot 2 = 48 \div 8 = 6$. In a complete
+sentence, explain the mistake. Then give the correct value.}
+\key{\ki \textit{Multiplication and division are one step done left to right, so
+the division comes first:} $12\cdot 2 = \mathbf{24}$.}
+\work{1.25}
+
+\ecprob[3]{Circle \textbf{True} or \textbf{False}. \; \textit{Double-check the negatives!}}
+\vspace{6pt}
+\hspace*{1.2em}(a)\; $-4^2 = -16$ \truefalse{true}\par
+\vspace{9pt}
+\hspace*{1.2em}(b)\; The solution of $3x > -12$ is $x < -4$. \truefalse{false}\par
+\vspace{9pt}
+\hspace*{1.2em}(c)\; The $y$-intercept of $y = 5x + 2$ is $(2,\,0)$. \truefalse{false}\par
+% (a) the square touches only the 4: -4^2 = -(16) = -16. TRUE.
+% (b) dividing by a POSITIVE 3: no flip, x > -4. FALSE.
+% (c) the y-intercept is (0, 2). FALSE.
+
+\end{document}

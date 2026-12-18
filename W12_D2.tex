@@ -1,0 +1,1175 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Week 13, Day 1 Board Notes : Sections 7.6, 8.1 and 8.2
+%
+%  ONE FILE, TWO LAYOUTS
+%  ---------------------
+%  Same switch as every prior file this semester. The CONTENT is
+%  identical either way -- same segments, same examples, same colors.
+%  Only the page size, margins and font size change.
+%
+%      \tablettrue   -> 12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+)
+%      \tabletfalse  -> 11pt on US Letter with 0.75 in margins
+%
+%  FOUR COLORS TODAY (same as W12_D1)
+%  ----------------------------------
+%    DARK RED    = worked answers (\ans). Suppressed by \solutionsfalse.
+%    DARK BLUE   = OPTIONAL in-class content
+%                  (\begin{optional} ... \end{optional}).
+%    DARK GREEN  = TALKBOX (\begin{talkbox}{Title} ... \end{talkbox}) --
+%                  a rule you SAY and point at, but do NOT write out.
+%    DARK PURPLE = VIDEO EXTRAS (Part III, after the close). Not timed,
+%                  not part of the class. Problems to work on separate
+%                  Canvas recordings. \videofalse drops Part III
+%                  entirely; since it comes after the last timed page,
+%                  nothing earlier in the file moves.
+%
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, EVERY SECTION GETS ITS OWN PAGE. Section 7.6, Section 8.1 and
+%  Section 8.2 each start on a fresh page, and so does each section's
+%  set of video extras in Part III (V1, V2, V3). Three video pages means
+%  three separate recordings, one per section. The front matter is on
+%  its own page(s) before 7.6 (and vanishes with \patterfalse).
+%
+%  Second, THE LONG DAY, SAME SHAPE AS W12_D1. This file is the whole
+%  period, 125 minutes, with a 5-minute BREAK. The pacing plan runs on
+%  MINUTES INTO CLASS (+0:00 to +2:05). Budget: 125 minutes with every
+%  blue item, 100 minutes with every blue item cut. Take the break when
+%  Part I ends, not at a fixed time. Part III (purple) is outside the
+%  budget.
+%    Part I  = Section 7.6, the last section of Chapter 7.
+%    Part II = Sections 8.1 and 8.2, the start of Chapter 8.
+%
+%  Third, A CHAPTER BOUNDARY AT THE BREAK. Part I is the payoff of
+%  Chapter 7: an EQUATION with rational expressions, where the LCD
+%  stops being something you build fractions up to and becomes a
+%  MULTIPLIER that makes the fractions disappear. Part II starts
+%  radicals, which is the W12_D1 lesson in new clothes: the product
+%  rule works for multiplying, never for adding -- "factors, not terms"
+%  again.
+%
+%  Fourth, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Restrictions first. Multiply EVERY term by the LCD.
+%              Check every answer against the restrictions."
+%    Part II: "A radical sign means the nonnegative root. Pull out the
+%              largest perfect power -- and the product rule is for
+%              multiplying, never adding."
+%  Say the Part I sentence in Segment 1, again in Segment 5, and point
+%  at the box after that. Say the Part II sentence in Segment 9 and
+%  again in Segment 14.
+%  The most common wrong answer in Part I is NOT MULTIPLYING EVERY
+%  TERM BY THE LCD -- the lone whole number gets skipped:
+%  x/(x-3) = 3/(x-3) + 9 becomes x = 3 + 9, so "x = 12".
+%  Runner-up: KEEPING A REJECTED VALUE -- the same problem, done
+%  correctly, gives x = 3, and the student writes {3} instead of the
+%  empty set. Third: treating an EXPRESSION like an equation:
+%  x/6 - x/8 "= 4x - 3x = x".
+%  The most common wrong answer in Part II is sqrt(a+b) = sqrt(a) +
+%  sqrt(b): sqrt(36+64) "= 14". Runner-up: pulling out a perfect
+%  square and forgetting to take its root: sqrt(60) "= 4 sqrt(15)".
+%  Third: an even root of a negative written as a negative number:
+%  sqrt(-16) "= -4", fourth-root(-81) "= -3".
+%
+%  Fifth, THE DECKS. All three opened in LibreOffice, and this time the
+%  lecture slides convert correctly. The "Objective #n: Example" slides
+%  are the problem: their problem TEXT is fine, but most of their
+%  EQUATIONS come out as overlapping, unreadable glyphs:
+%      7.6 slides 21-31 and 34-36 (partly);
+%      8.1 slides 7-10, 17-18 and 26-33;
+%      8.2 slides 5-8, 18-25 and 41-44.
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 7.6, slide 14: the LCD is written "(x - 4)(2x + 7)". It is
+%      (x - 4)(2x - 7); the very next line uses the right one. Say it.
+%    - 7.6, slides 12 and 19: "It checks in the original equation" --
+%      but neither slide shows the check. This file does.
+%    - 7.6, slides 15 and 31: both end in the empty set, for DIFFERENT
+%      reasons (a false statement vs. a rejected value). The deck never
+%      puts them side by side. Talkbox in Segment 5.
+%    - 7.6, slide 36: "If government funding is increased to $750
+%      million" -- nothing was being increased. Read it as "commits."
+%    - 8.1, slide 25: "Because 2^4 = 81." It is 16. Say it.
+%    - 8.2, slide 4: poses sqrt(5) * sqrt(4), then works
+%      sqrt(5) * sqrt(2) = sqrt(10). This file works the problem as
+%      posed: Example \ref{ex:deckfour}.
+%    - 8.2, slides 18-19 are labeled "Objective #1"; they are
+%      Objective #2 (simplifying).
+%    - 8.2, slides 12-17, 22-25 and 28-35 use sqrt(x^2) = x without
+%      ever saying the variables are nonnegative. Talkbox in Segment 14.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line. The worked answers in this file are all
+%  correct as written, and every solution of every equation has been
+%  checked in the original equation.
+%
+%  NARRATION BUDGET is unchanged: narrate the first example of a
+%  segment, half-speed the second, take the third from the room.
+%
+%  THREE BOARD BOXES today: Solving Rational Equations (Segment 1),
+%  Roots (Segment 9), and Product and Quotient Rules for Radicals
+%  (Segment 13). Leave the Roots box up through Segment 13 -- the
+%  perfect-power list in the third box leans on it. Budget about 5
+%  minutes of writing.
+%
+%  EXAMPLE NUMBERING. W12_D1 ended at Example 516 (its last purple
+%  video example). If you have taught other days since (7.4 and 7.5,
+%  most likely), set \setcounter{exnum} below to the last number you
+%  actually wrote. The \say lines refer back to W12_D1's Example 483
+%  (the river) and W11_D2's Example 453 by number; those numbers do
+%  not move.
+%
+%  DAY CODE: this file assumes it is W13_D1. If your calendar differs,
+%  change \daycode and \daytitle.
+%
+%  No TikZ, same as every day this semester. Cancellation uses \cancel
+%  from the cancel package, same as W12_D1.
+%=====================================================================
+
+
+%---------------------------- tablet toggle ------------------------------
+\newif\iftablet
+\tabletfalse      % <-- change to \tablettrue for the Galaxy Tab A9+ layout
+
+\iftablet
+  \documentclass[12pt]{article}
+\else
+  \documentclass[11pt]{article}
+\fi
+
+%---------------------------- packages ------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}   % <-- Times. Must come AFTER amsmath.
+% ---- THE ONLY DIFFERENCE BETWEEN THE TWO LAYOUTS ----
+\iftablet
+  \usepackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \usepackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+% -----------------------------------------------------
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{cancel}
+
+%---------------------------- toggles -------------------------------
+% These two are INDEPENDENT. All four combinations compile.
+%
+%   \solutionstrue  + \pattertrue   = your full teaching copy (default)
+%   \solutionsfalse + \patterfalse  = the document-camera copy
+%   \solutionsfalse + \pattertrue   = blank work space, notes still legible
+%                                     (fine on the tablet, NOT for the camera)
+%   \solutionstrue  + \patterfalse  = answers shown, notes hidden
+%
+% NOTHING IS EVER DELETED FROM THE PAGE (except the front matter, which
+% \patterfalse removes, and Part III, which \videofalse removes). When a
+% toggle is off, the affected material is typeset in WHITE. It still
+% occupies exactly the same space, so the layout, the page breaks and
+% the blank room under each Example heading are identical.
+%
+% CAVEAT: white text is invisible but it is still TEXT. Anyone who
+% selects-all in the PDF, or feeds it to a screen reader, gets the
+% answers back. The 7.6, 8.1 and 8.2 homework is graded, so do not post
+% the \solutionstrue version.
+\newif\ifsolutions
+\solutionsfalse          % <-- \solutionsfalse blanks the worked answers
+
+\newif\ifpatter
+\patterfalse              % <-- \patterfalse blanks the instructor notes:
+                        %     every \say line, every green talkbox, the
+                        %     "(optional)" and "(video)" tags, and the
+                        %     whole front matter (pacing plan, cut list,
+                        %     colors key)
+
+\newif\ifvideo
+\videotrue               % <-- \videofalse drops Part III entirely
+
+% Extra line spacing inside a BLANKED answer, so the gap is sized for
+% handwriting rather than for 11pt type. 1.0 = exactly the typeset
+% height. Has no effect when \solutionstrue.
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- day label -----------------------------
+\newcommand{\daycode}{W12\_D2}            % <-- header
+\newcommand{\daytitle}{Week 13, Day 1:}   % <-- title line
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{vidpurple}{HTML}{5B2A86}
+\definecolor{hidden}{HTML}{FFFFFF}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{\daycode}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Sections 7.6, 8.1 and 8.2}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- commands ------------------------------
+\newcommand{\segment}[2]{%
+  \par\vspace{16pt}\needspace{9\baselineskip}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% New today: every section starts on its own page with a banner.
+% #1 = banner text (e.g. "Section 8.1 -- Finding Roots"), #2 = minutes.
+\newcommand{\sectionpage}[2]{%
+  \clearpage
+  \begin{center}{\large\bfseries #1}\\[2pt]{\small\itshape #2}\end{center}
+  \vspace{-4pt}\hrule height 0.8pt\vspace{4pt}%
+}
+
+% Smaller banner for a Part heading that sits on the same page as a
+% section banner.
+\newcommand{\partline}[1]{%
+  \begin{center}\normalsize\bfseries #1\end{center}\vspace{-8pt}}
+
+% Instructor patter. Hidden (white) but still spaced when \patterfalse.
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+% Short instructor aside inside a segment heading ("never cut" etc.).
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+% Worked answer. \solutionsfalse does NOT delete it -- it recolors it
+% white and opens the leading, leaving a correctly-sized blank.
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% Video extras (Part III). Purple text, purple answers.
+\newenvironment{videoextra}{%
+  \par\begingroup\color{vidpurple}\renewcommand{\answercolor}{vidpurple}}%
+  {\par\endgroup}
+
+\newcommand{\vidtag}{\ifpatter\textnormal{\small\textcolor{vidpurple}{(video)}}\fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newcounter{exnum}
+\setcounter{exnum}{516}         % <-- W12_D1 ended at Ex 516. CHANGE THIS
+                                %     if you have written examples since.
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+% Short display fraction, used everywhere today.
+\newcommand{\df}[2]{\dfrac{#1}{#2}}
+
+% Restriction tag written to the right of an equation, as the deck does.
+\newcommand{\rest}[1]{\qquad\text{\small($#1$)}}
+
+%=====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+  {\large\bfseries \daytitle} Rational Equations; Finding Roots; Multiplying and Dividing Radicals\\[3pt]
+  {\small Section 7.6 -- Solving Rational Equations \;$\cdot$\; Section 8.1 -- Finding Roots\\
+   Section 8.2 -- Multiplying and Dividing Radicals}\\[3pt]
+  {\small\itshape Whole period: \textbf{125 min} with all optional content and a 5-minute break, \textbf{100 min} with every blue item cut. Part III (purple) is not timed.}
+\end{center}
+
+\vspace{3pt}\hrule\vspace{5pt}
+
+% ---- FRONT MATTER: pacing plan, colors key, cut list ----
+\ifpatter
+%
+\begin{defbox}{Pacing Plan --- Minutes into Class, Not the Wall Clock}
+\begin{tabular}{@{}rl@{}}
+\multicolumn{2}{@{}l}{\textit{Part I --- Section 7.6 (its own page)}}\\
+\textbf{+0:00--0:05} & Equations versus Expressions (Segment 1)\\
+\textbf{+0:05--0:14} & A Variable in the Denominator (Segment 2)\\
+\textbf{+0:14--0:22} & When It Turns Quadratic (Segment 3)\\
+\textbf{+0:22--0:30} & Binomial Denominators (Segment 4)\\
+\textbf{+0:30--0:38} & Rejecting a Proposed Solution (Segment 5)\\
+\textbf{+0:38--0:47} & Factor the Denominators First (Segment 6)\\
+\textbf{+0:47--0:52} & An Application (Segment 7)\\
+\textbf{+0:52--1:00} & Pair Practice, 7.6 (Segment 8)\\
+\textbf{+1:00--1:05} & \textbf{BREAK}\\
+\multicolumn{2}{@{}l}{\textit{Part II --- Section 8.1 (its own page)}}\\
+\textbf{+1:05--1:13} & Square Roots (Segment 9)\\
+\textbf{+1:13--1:18} & Models with Square Roots (Segment 10)\\
+\textbf{+1:18--1:21} & Decimal Approximations (Segment 11)\\
+\textbf{+1:21--1:27} & Higher Roots (Segment 12)\\
+\multicolumn{2}{@{}l}{\textit{Part II --- Section 8.2 (its own page)}}\\
+\textbf{+1:27--1:32} & The Product Rule: Multiplying (Segment 13)\\
+\textbf{+1:32--1:42} & Simplifying Square Roots (Segment 14)\\
+\textbf{+1:42--1:48} & The Quotient Rule (Segment 15)\\
+\textbf{+1:48--1:54} & Other Roots (Segment 16)\\
+\textbf{+1:54--2:02} & Pair Practice, 8.1--8.2 (Segment 17)\\
+\textbf{+2:02--2:05} & Close (Segment 18)\\
+\end{tabular}\\[4pt]
+\textbf{Hard checkpoints.} At \textbf{+0:22} you must be starting
+Segment 4. At \textbf{+0:38} you must be starting Segment 6 ---
+factored denominators are what the homework is mostly made of, and
+they must happen before the break.
+\textbf{Do not shorten the break to catch up}; cut blue items instead.
+Part II must start by \textbf{+1:05}. At \textbf{+1:27} you must be
+starting Segment 13: 8.1 is short and easy to over-run, and 8.2 needs
+its full 38 minutes. Never cut Segment 14 --- it is the most common
+wrong answer of the half. At \textbf{+1:54} you must be starting
+Segment 17. If you are running long, cut the blue items in the order
+below until you fit.\\[4pt]
+\textbf{If you finish early,} give the minutes back as more pair
+practice, or take a purple problem from Part III; do not start 8.3.
+\end{defbox}
+
+\begin{defbox}{Reading the Colors and the Boxes}
+\textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+\textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+without breaking anything later in this file.\\[2pt]
+\textcolor{vidpurple}{\textbf{Dark purple is video only.}} Part III, after the close, one
+page per section. Not timed; nothing in class depends on it.\\[3pt]
+\textbf{Black box} $=$ \textbf{write it.} Three today: Solving Rational Equations, Roots,
+and Product and Quotient Rules for Radicals.\\[2pt]
+\textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+Point at the worked example instead. About 25 seconds each.
+\end{defbox}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{A rational equation has an equals sign}, so you may multiply
+both sides by the LCD and the fractions vanish --- but the numbers
+that made a denominator zero are still forbidden at the end.\\[4pt]
+\textbf{A square root asks a question}: what nonnegative number,
+squared, gives this? Higher roots ask the same question with cubes,
+fourth powers, and so on.\\[4pt]
+\textbf{Radicals multiply and divide freely, but never add inside} ---
+it is ``factors, not terms'' from W12\_D1 all over again.
+\end{talkbox}
+
+\begin{defbox}{Cut List, in the Order You Should Cut}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:xysq}}} in Segment 14 (2 min) --- $\sqrt{72x^9y^2}$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:eighty}}} in Segment 10 (2 min) --- the 80-foot skid.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:xsquared}}} in Segment 3 (2 min) --- the LCD is $x^2$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:crossquad}}} in Segment 4 (3 min) --- cross-multiplying into a quadratic.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:onekept}}} in Segment 6 (3 min) --- one kept, one rejected.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:ninety}}} in Segment 7 (2 min) --- \$2250 million.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:quotsimp}}} in Segment 15 (2 min) --- $\sqrt{75/16}$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:cubeneg}}} in Segment 16 (2 min) --- $\sqrt[3]{54}$ and $\sqrt[3]{-24}$.
+  \item \textcolor{optblue}{\textbf{Example \ref{ex:fifty}}} in Segment 11 (1 min) --- $\sqrt{50}$ by estimate.
+  \item \textcolor{optblue}{\textbf{Practice (e)--(f)}} in Segment 8 (3 min).
+  \item \textcolor{optblue}{\textbf{Practice (e)--(f)}} in Segment 17 (3 min).
+\end{enumerate}
+That is 25 minutes of slack: all eleven cut, the class is 100 minutes.
+\textbf{Never cut} Segments 1--7, Segments 9--16, the first half of
+either practice set, or the break. Practice goes last on this list
+on purpose. Anything you cut is a good candidate for the videos, along
+with Part III.
+\end{defbox}
+
+\say{Opening line: ``Last chapter you learned to add rational expressions by building every fraction up to the LCD. Today there is an equals sign, and the LCD gets a new job: you multiply by it and the fractions disappear. After the break we start Chapter 8 --- square roots --- and the most important rule there is one you already know: you can only split things that are multiplied.''}
+%
+\clearpage
+\fi
+% ---- end front matter ----
+
+%=====================================================================
+%  SECTION 7.6 -- its own page
+%=====================================================================
+\ifpatter\else\vspace{4pt}\fi
+\begin{center}\large\bfseries Part I --- Section 7.6: Solving Rational Equations (60 Minutes)\end{center}
+\vspace{-2pt}\hrule height 0.8pt
+%=====================================================================
+
+\segment{1. Equations versus Expressions \pnote{never cut}}{5 min}
+
+\begin{defbox}{Solving Rational Equations}
+A \textbf{rational equation} has one or more rational expressions \textbf{and an equals sign}: \quad
+$\df{7x-4}{5x}=\df95-\df4x$.\\[5pt]
+\textbf{1.} \ List the \textbf{restrictions}: every value that makes \textbf{any} denominator 0. \ (Factor denominators to see them.)\\[3pt]
+\textbf{2.} \ Multiply \textbf{every term on both sides} by the \textbf{LCD}. The fractions disappear.\\[3pt]
+\textbf{3.} \ Solve the equation that is left (linear or quadratic).\\[3pt]
+\textbf{4.} \ \textbf{Reject} any answer on the restriction list. Check the others in the \textbf{original} equation.\\[5pt]
+\textbf{No equals sign?} Then it is an expression --- you may \textbf{not} multiply by the LCD.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3--5 and 20. The last line is not on any slide, and it is the third most common wrong answer of the half. \textbf{Say the Part I sentence: restrictions first; multiply every term by the LCD; check every answer against the restrictions.}}
+
+\begin{example}[(a) Solve: \ $\df x6=\df16+\df x8$. \qquad (b) Subtract: \ $\df x6-\df x8$.]
+\ans{%
+(a) No variable in a denominator, so \textbf{no restrictions}. LCD $=24$.
+\[
+24\cdot\frac x6=24\cdot\frac16+24\cdot\frac x8\qquad 4x=4+3x\qquad \mathbf{x=4}\qquad \{4\}
+\]
+(b) An expression --- \textbf{build up}, do not clear: \ $\df{4x}{24}-\df{3x}{24}=\mathbf{\df{x}{24}}$.}
+\say{Fully narrated. Part (a) is deck slides 21--22 (garbled in the converted copies); (b) is not in the deck. The point is the contrast. In (a) the equals sign lets you multiply \emph{both sides} by 24. In (b) there is no other side --- multiplying by 24 changes the value. \textbf{Third most common wrong answer of Part I}: (b) $=4x-3x=x$. Check (a): $\tfrac46=\tfrac23$ and $\tfrac16+\tfrac48=\tfrac16+\tfrac12=\tfrac23$ \checkmark.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. A Variable in the Denominator \pnote{never cut}}{9 min}
+
+\begin{example}[Solve: \ $\df{7x-4}{5x}=\df95-\df4x$.]
+\ans{%
+Restriction: $x\ne 0$. \quad LCD $=5x$.
+\[
+\begin{aligned}
+5x\cdot\frac{7x-4}{5x}&=5x\cdot\frac95-5x\cdot\frac4x \rest{x\ne 0} &&\text{multiply \emph{every} term}\\
+7x-4&=9x-20 &&\text{the fractions are gone}\\
+16&=2x\\
+\mathbf{8}&=\mathbf{x} &&\text{8 is not 0: keep it}
+\end{aligned}
+\]
+Check: $\df{56-4}{40}=\df{52}{40}=\df{13}{10}$ \ and \ $\df95-\df48=\df{18}{10}-\df5{10}=\df{13}{10}$ \checkmark \qquad $\{8\}$}
+\say{Fully narrated. Deck slides 6--9. Write the restriction to the right of the equation the moment you write the equation, as the deck does --- it has to be there in Step 4. Do the cancellation out loud: $5x$ over $5x$ is 1; $5x$ over 5 is $x$; $5x$ over $x$ is 5. The check on slide 9 is long; use common denominators of 10 instead.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{5}{2x}=\df{17}{18}-\df{1}{3x}$.]
+\ans{%
+Restriction: $x\ne 0$. \quad LCD $=18x$.
+\[
+18x\cdot\frac{5}{2x}=18x\cdot\frac{17}{18}-18x\cdot\frac{1}{3x}\qquad 45=17x-6\qquad 51=17x\qquad \mathbf{x=3}
+\]
+Check: $\df56$ \ and \ $\df{17}{18}-\df19=\df{15}{18}=\df56$ \checkmark \qquad $\{3\}$}
+\say{Half speed. Deck slides 23--25 (garbled in the converted copies). Finding the LCD: $2x$, 18, $3x$ --- the numbers need 18, the variables need one $x$.}
+\end{example}
+
+\begin{example}[Solve: \ $\df4x=\df{5}{2x}+\df34$.]
+\ans{%
+Restriction: $x\ne 0$. \ LCD $=4x$: \quad $16=10+3x$, \ $6=3x$, \ $\mathbf{x=2}$. \quad Check: $2$ and $\tfrac54+\tfrac34=2$ \checkmark \qquad $\{2\}$}
+\say{From the room (not in the deck). The 16 comes from $4x\cdot\tfrac4x$ --- ask someone to say that out loud.}
+\end{example}
+
+\youtry{Solve: $\df2x+\df13=1$.
+        \ans{$x\ne0$; LCD $3x$: \ $6+x=3x$, \ $\mathbf{x=3}$. \ Check: $\tfrac23+\tfrac13=1$ \checkmark}}
+
+\say{Not in the deck. One minute. The 1 on the right side is a term too: $3x\cdot 1=3x$. This is the first appearance of the \textbf{most common wrong answer of Part I} --- watch for $6+x=1$.}
+
+%---------------------------------------------------------------
+\segment{3. When It Turns Quadratic \pnote{never cut}}{8 min}
+
+\begin{example}[Solve: \ $x+\df6x=-5$.]
+\ans{%
+Restriction: $x\ne 0$. \quad LCD $=x$.
+\[
+\begin{aligned}
+x\cdot x+x\cdot\frac6x&=x(-5) &&\text{every term, even the $-5$}\\
+x^2+6&=-5x\\
+x^2+5x+6&=0 &&\text{standard form: W11\_D2}\\
+(x+3)(x+2)&=0 \qquad x=-3\ \ \text{or}\ \ x=-2
+\end{aligned}
+\]
+Check $-3$: $-3+(-2)=-5$ \checkmark \quad Check $-2$: $-2+(-3)=-5$ \checkmark \qquad $\mathbf{\{-3,-2\}}$}
+\say{Fully narrated. Deck slides 26--28 (garbled in the converted copies). Multiplying by $x$ is legal here because $x\ne0$ is on the restriction list --- that is exactly what the list is for. Contrast with W11\_D2's Example 453: there you must never \emph{divide} by $x$. Once there is an $x^2$, it is last week's five steps.}
+\end{example}
+
+\begin{example}[Solve: \ $x-\df{12}{x}=1$.]
+\ans{%
+$x\ne 0$. \ $x^2-12=x$, \ $x^2-x-12=0$, \ $(x-4)(x+3)=0$. \quad $x=4$ or $x=-3$.\\
+Check: $4-3=1$ \checkmark, \ $-3+4=1$ \checkmark \qquad $\mathbf{\{-3,4\}}$}
+\say{Half speed (not in the deck). Get everything on one side \emph{before} factoring --- someone will try $x(x-1)=12$.}
+\end{example}
+
+\begin{example}[Solve: \ $\df x2+\df4x=3$.]
+\ans{%
+$x\ne0$. \ LCD $2x$: \ $x^2+8=6x$, \ $x^2-6x+8=0$, \ $(x-2)(x-4)=0$. \qquad $\mathbf{\{2,4\}}$\\
+Check: $1+2=3$ \checkmark, \ $2+1=3$ \checkmark}
+\say{From the room (not in the deck).}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $1+\df3x=\df{10}{x^2}$. \cuttable]\label{ex:xsquared}
+\ans{%
+$x\ne0$. \ LCD $=x^2$ (not $x^3$): \ $x^2+3x=10$, \ $(x+5)(x-2)=0$. \qquad $\mathbf{\{-5,2\}}$\\
+Check $-5$: $1-\tfrac35=\tfrac25$ and $\tfrac{10}{25}=\tfrac25$ \checkmark \quad Check 2: $1+\tfrac32=\tfrac52$ and $\tfrac{10}{4}=\tfrac52$ \checkmark}
+\say{From the room, two minutes (not in the deck). The LCD of $x$ and $x^2$ is $x^2$ --- the highest power, same as W12\_D1's LCD rule.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Binomial Denominators \pnote{never cut}}{8 min}
+
+\begin{example}[Solve: \ $\df{3x+1}{x-4}=\df{6x+5}{2x-7}$.]
+\ans{%
+Restrictions: $x\ne 4$, \ $x\ne\tfrac72$. \quad LCD $=(x-4)(2x-7)$.
+\[
+\begin{aligned}
+(2x-7)(3x+1)&=(x-4)(6x+5) &&\text{each denominator cancels}\\
+6x^2-19x-7&=6x^2-19x-20 &&\text{FOIL both sides}\\
+-7&=-20 &&\text{\textbf{false}}
+\end{aligned}
+\]
+No proposed solution at all: the solution set is $\mathbf{\varnothing}$.}
+\say{Fully narrated. Deck slides 13--15. \textbf{Slide 14 writes the LCD as $(x-4)(2x+7)$ --- it is $(2x-7)$}; the next line uses the right one. Say so. The $x$'s vanish entirely, and what is left is false: there is nothing to check because nothing was proposed. Hold on to this --- Segment 5 gets $\varnothing$ a different way.}
+\end{example}
+
+\begin{talkbox}{One Fraction Equals One Fraction}
+``When the equation is just one fraction equals one fraction,
+multiplying by the LCD is the same as \emph{cross-multiplying}: top-left
+times bottom-right equals top-right times bottom-left. That shortcut
+works \emph{only} for that shape. The moment there is a third term,
+go back to multiplying every term by the LCD.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $\df{3}{x+1}=\df{2}{x-4}$.]
+\ans{%
+$x\ne-1$, $x\ne4$. \ $3(x-4)=2(x+1)$, \ $3x-12=2x+2$, \ $\mathbf{x=14}$.\\
+Check: $\tfrac{3}{15}=\tfrac15$ and $\tfrac{2}{10}=\tfrac15$ \checkmark \qquad $\{14\}$}
+\say{Half speed (not in the deck). Cross-multiply, then distribute both sides. Restrictions first, even though neither one bites.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $\df{x}{x+2}=\df{3}{x+4}$. \cuttable]\label{ex:crossquad}
+\ans{%
+$x\ne-2$, $x\ne-4$. \ $x(x+4)=3(x+2)$, \ $x^2+4x=3x+6$, \ $x^2+x-6=0$, \ $(x+3)(x-2)=0$. \qquad $\mathbf{\{-3,2\}}$\\
+Check $-3$: $\tfrac{-3}{-1}=3$ and $\tfrac31=3$ \checkmark \quad Check 2: $\tfrac24=\tfrac12$ and $\tfrac36=\tfrac12$ \checkmark}
+\say{From the room, three minutes (not in the deck). Cross-multiplying can produce a quadratic; neither answer is on the restriction list.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Rejecting a Proposed Solution \pnote{never cut}}{8 min}
+
+\begin{example}[Solve: \ $\df{x}{x-3}=\df{3}{x-3}+9$.]
+\ans{%
+Restriction: $x\ne 3$. \quad LCD $=x-3$.
+\[
+\begin{aligned}
+(x-3)\cdot\frac{x}{x-3}&=(x-3)\cdot\frac{3}{x-3}+(x-3)\cdot 9 &&\text{\emph{every} term --- including the 9}\\
+x&=3+9x-27\\
+-8x&=-24 \qquad x=3 &&\text{\textbf{on the restriction list}}
+\end{aligned}
+\]
+$x=3$ makes a denominator 0, so it is \textbf{rejected}. \ The solution set is $\mathbf{\varnothing}$.}
+\say{Fully narrated. Deck slides 29--31 (garbled in the converted copies). Two wrong answers live here. \textbf{The most common wrong answer of Part I}: skipping the 9 --- $x=3+9$, ``$x=12$.'' Check it: $\tfrac{12}{9}=\tfrac43$ but $\tfrac39+9=\tfrac{28}{3}$. \textbf{Runner-up}: doing it right, getting 3, and writing $\{3\}$. Plug 3 into the original: $\tfrac30$. \textbf{Say the Part I sentence again.}}
+\end{example}
+
+\begin{talkbox}{Two Different Ways to Get the Empty Set}
+``In Segment 4 the variable disappeared and we got $-7=-20$: \emph{no}
+answer was ever proposed. Here we got a perfectly good-looking answer,
+$x=3$, and had to throw it out because it divides by zero. Same
+$\varnothing$, different reason. The restriction list is the only thing
+that catches the second kind --- which is why it is Step~1, not
+Step~4.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $\df{x^2}{x-2}=\df{4}{x-2}$.]
+\ans{%
+$x\ne2$. \ $x^2=4$, \ $x^2-4=0$, \ $(x+2)(x-2)=0$, \ $x=-2$ or $x=2$. \quad Reject 2. \qquad $\mathbf{\{-2\}}$\\
+Check $-2$: $\tfrac{4}{-4}=-1$ and $\tfrac{4}{-4}=-1$ \checkmark}
+\say{Half speed (not in the deck). One answer survives, one does not. The answer is $\{-2\}$, not $\varnothing$ and not $\{-2,2\}$.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{3}{x-2}=1+\df{1}{x-2}$.]
+\ans{%
+$x\ne2$. \ $3=(x-2)+1$, \ $\mathbf{x=4}$ --- not on the list. \quad Check: $\tfrac32$ and $1+\tfrac12=\tfrac32$ \checkmark \qquad $\{4\}$}
+\say{From the room (not in the deck). The restriction does not always bite; you still write it.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Factor the Denominators First \pnote{never cut}}{9 min}
+
+\begin{example}[Solve: \ $\df{4x}{x^2-25}=\df{1}{x+5}-\df{2}{x-5}$.]
+\ans{%
+\[
+\frac{4x}{(x+5)(x-5)}=\frac{1}{x+5}-\frac{2}{x-5}\rest{x\ne 5,\ x\ne-5}\qquad\text{LCD }=(x+5)(x-5)
+\]
+\[
+\begin{aligned}
+4x&=(x-5)-2(x+5) &&\text{each fraction keeps what it was missing}\\
+4x&=x-5-2x-10=-x-15\\
+5x&=-15 \qquad \mathbf{x=-3}
+\end{aligned}
+\]
+Check: $\df{-12}{9-25}=\df{-12}{-16}=\df34$ \ and \ $\df12-\df{2}{-8}=\df12+\df14=\df34$ \checkmark \qquad $\{-3\}$}
+\say{Fully narrated. Deck slides 10--12. Factor first: the restrictions and the LCD both come straight out of $(x+5)(x-5)$. The $-2$ must multiply \emph{all} of $(x+5)$ --- the W12\_D1 parentheses again. Slide 12 says it ``checks in the original equation'' and never shows it; this check is worth doing on the board.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{2x-1}{x^2+2x-8}+\df{2}{x+4}=\df{1}{x-2}$.]
+\ans{%
+$x^2+2x-8=(x+4)(x-2)$: \ $x\ne-4$, $x\ne2$. \ LCD $=(x+4)(x-2)$.
+\[
+(2x-1)+2(x-2)=x+4\qquad 4x-5=x+4\qquad 3x=9\qquad \mathbf{x=3}
+\]
+Check: $\df{5}{9+6-8}+\df27=\df57+\df27=1$ \ and \ $\df11=1$ \checkmark \qquad $\{3\}$}
+\say{Half speed. Deck slides 16--19. Slide 19 says ``substitute 3'' and stops. Do the substitution.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{1}{x-2}+\df{1}{x+2}=\df{4}{x^2-4}$.]
+\ans{%
+$x\ne2$, $x\ne-2$. \ $(x+2)+(x-2)=4$, \ $2x=4$, \ $x=2$ --- \textbf{rejected}. \qquad $\mathbf{\varnothing}$}
+\say{From the room (not in the deck). It looks routine and ends in $\varnothing$. Anyone who skipped the restrictions writes $\{2\}$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $\df{x}{x-1}-\df{2}{x+1}=\df{4}{x^2-1}$. \cuttable]\label{ex:onekept}
+\ans{%
+$x\ne\pm1$. \ $x(x+1)-2(x-1)=4$, \ $x^2-x+2=4$, \ $x^2-x-2=0$, \ $(x-2)(x+1)=0$.\\
+$x=2$ \checkmark; \ $x=-1$ \textbf{rejected}. \qquad $\mathbf{\{2\}}$ \qquad Check 2: $\tfrac21-\tfrac23=\tfrac43$ and $\tfrac43$ \checkmark}
+\say{From the room, three minutes (not in the deck). Factoring, a quadratic, and a rejection in one problem --- a good homework-sized example.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. An Application \pnote{never cut}}{5 min}
+
+\begin{example}[The cost $y$, in millions of dollars, to remove $x$ percent of a river's pollutants is $y=\df{250x}{100-x}$. If the government commits \$750 million, what percentage of the pollutants can be removed?]
+\ans{%
+Restriction: $x\ne 100$.
+\[
+\begin{aligned}
+750&=\frac{250x}{100-x} &\qquad 75{,}000-750x&=250x\\
+750(100-x)&=250x &\qquad 75{,}000&=1000x \qquad \mathbf{x=75}
+\end{aligned}
+\]
+\textbf{75\% of the pollutants can be removed.}}
+\say{Narrated. Deck slides 34--36 (garbled in the converted copies). This is \emph{W12\_D1's Example 483 run backwards}: last time we plugged in $x$ and found the cost; now we know the cost and solve for $x$. Slide 36 says funding is ``increased to \$750 million'' --- nothing was being increased; read it as ``commits.'' The restriction $x\ne100$ is the same real-world statement as before: no amount removes it all.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Same river. What percentage can \$2250 million remove? \cuttable]\label{ex:ninety}
+\ans{%
+$2250(100-x)=250x$, \ $225{,}000=2500x$, \ $\mathbf{x=90}$. \quad \textbf{90\%.}}
+\say{From the room, two minutes (not in the deck). Triple the money, and you only get from 75\% to 90\%.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{8. Pair Practice --- 7.6 \pnote{never cut the first half}}{8 min}
+
+\say{Pairs, about five minutes of work, then one problem on the board. The rule for this set: \textbf{restriction list first, written to the right of the equation}. Walk the room and look for exactly two things: a term that did not get multiplied by the LCD, and a rejected value left in the answer. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Solve: $\df1x+\df13=\df12$.\\
+        \ans{$x\ne0$; LCD $6x$: $6+2x=3x$, \ $\mathbf{x=6}$. \ Check: $\tfrac16+\tfrac13=\tfrac12$ \checkmark}
+  \item Solve: $x-\df8x=2$.\\
+        \ans{$x\ne0$: $x^2-2x-8=0$, $(x-4)(x+2)=0$. \ $\mathbf{\{-2,4\}}$.}
+  \item Solve: $\df{x}{x-5}=\df{5}{x-5}+2$.\\
+        \ans{$x\ne5$: $x=5+2(x-5)=2x-5$, so $x=5$ --- rejected. \ $\mathbf{\varnothing}$.}
+  \item Solve: $\df{2}{x+3}=\df{1}{x-1}$.\\
+        \ans{$x\ne-3,1$: $2(x-1)=x+3$, \ $\mathbf{x=5}$. \ Check: $\tfrac28=\tfrac14$ \checkmark}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=5]
+  \item Solve: $\df{3}{x-2}+\df{1}{x+2}=\df{16}{x^2-4}$. \cuttable\\
+        \ans{$x\ne\pm2$: $3(x+2)+(x-2)=16$, $4x+4=16$, \ $\mathbf{x=3}$. \ Check: $3+\tfrac15=\tfrac{16}{5}$ \checkmark}
+  \item Solve: $1-\df4x=-\df{3}{x^2}$. \cuttable\\
+        \ans{$x\ne0$; LCD $x^2$: $x^2-4x+3=0$, $(x-1)(x-3)=0$. \ $\mathbf{\{1,3\}}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board --- it has the best wrong answers: $\{5\}$ (right algebra, forgot the restriction); $x=7$ (never multiplied the 2 by $x-5$: $x=5+2$); and ``$x=5$, so the answer is 5, but it is undefined'' (knows something is wrong, does not know to write $\varnothing$). Ask the room to match each to its slip. Then check 7 in the original to kill it: $\tfrac72$ versus $\tfrac52+2=\tfrac92$.}
+
+%=====================================================================
+\begin{center}\large\bfseries Break --- 5 Minutes\end{center}
+\vspace{-2pt}\hrule
+\say{Erase the Solving Rational Equations box during the break; nothing after it uses it. Chapter 8 starts on the next page.}
+%=====================================================================
+
+%=====================================================================
+%  SECTION 8.1 -- its own page
+%=====================================================================
+\sectionpage{Part II --- Section 8.1: Finding Roots}{Segments 9--12, 22 minutes}
+
+\segment{9. Square Roots \pnote{never cut}}{8 min}
+
+\begin{defbox}{Roots}
+$\sqrt{a}=b$ \ means \ $b^2=a$ \ \textbf{and} $b\ge 0$. \quad $\sqrt{a}$ is the \textbf{principal} (nonnegative) square root.\\[3pt]
+\hspace*{1.5em}$\sqrt{\phantom{a}}$ is the \textbf{radical sign}; what is under it is the \textbf{radicand}. \ $\sqrt{25}=5$, \ $-\sqrt{25}=-5$, \ $\sqrt{-25}$ is \textbf{not a real number}.\\[5pt]
+$\sqrt[n]{a}=b$ \ means \ $b^n=a$. \quad $n$ is the \textbf{index} (for square roots, 2, not written).\\[3pt]
+\hspace*{1.5em}\textbf{Odd index:} any radicand; the root has the radicand's sign. \quad $\sqrt[3]{-8}=-2$.\\[2pt]
+\hspace*{1.5em}\textbf{Even index:} radicand must be $\ge 0$. \quad $\sqrt[4]{-16}$ is not a real number.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3--5, 20--21 and 23, condensed. Leave it up through Segment 13. \textbf{Say the Part II sentence: a radical sign means the nonnegative root; pull out the largest perfect power; the product rule is for multiplying, never adding.} The second half of the sentence waits for 8.2; say it anyway.}
+
+\begin{example}[Evaluate: \ (a) $\sqrt{81}$ \quad (b) $\sqrt{\tfrac{1}{25}}$ \quad (c) $\sqrt{36+64}$ \quad (d) $\sqrt{36}+\sqrt{64}$]
+\ans{%
+(a) $\mathbf{9}$ \qquad
+(b) $\mathbf{\tfrac15}$, because $\left(\tfrac15\right)^2=\tfrac1{25}$ \qquad
+(c) $\sqrt{100}=\mathbf{10}$ \qquad
+(d) $6+8=\mathbf{14}$}
+\say{Fully narrated. Deck slides 7--10 (garbled in the converted copies). (c) and (d) are the whole point: \textbf{$10\ne 14$}. Do what is under the radical first --- it is a grouping symbol, like parentheses. \textbf{Most common wrong answer of Part II}: (c) $=14$. Plant it now; it comes back in 8.2.}
+\end{example}
+
+\begin{example}[Evaluate: \ (a) $\sqrt{-16}$ \quad (b) $\sqrt{144+25}$ \quad (c) $\sqrt{144}+\sqrt{25}$]
+\ans{%
+(a) \textbf{Not a real number} \qquad (b) $\sqrt{169}=\mathbf{13}$ \qquad (c) $12+5=\mathbf{17}$}
+\say{Half speed. Deck slide 6. (a): ask ``what number times itself is $-16$?'' $4\cdot4=16$, $(-4)(-4)=16$. Nothing works. \textbf{Third most common wrong answer of Part II}: $-4$.}
+\end{example}
+
+\begin{talkbox}{Two Square Roots, One Symbol}
+``25 has two square roots, 5 and $-5$. The symbol $\sqrt{25}$ means only
+the nonnegative one: $\sqrt{25}=5$, never $\pm5$. If you want the
+negative one, put the minus \emph{outside}: $-\sqrt{25}=-5$. A minus
+outside is fine; a minus inside a square root is not a real number.''
+\end{talkbox}
+
+\begin{example}[Evaluate: \ (a) $-\sqrt{49}$ \quad (b) $\sqrt{-49}$ \quad (c) $\sqrt{\tfrac{9}{49}}$]
+\ans{%
+(a) $\mathbf{-7}$ \qquad (b) \textbf{Not a real number} \qquad (c) $\mathbf{\tfrac37}$}
+\say{From the room (not in the deck). (a) and (b) differ only in where the minus sits.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{10. Models with Square Roots \pnote{never cut}}{5 min}
+
+\begin{example}[Police use $f(x)=\sqrt{20x}$ to estimate a car's speed $f(x)$, in miles per hour, from the length $x$, in feet, of its skid marks on dry asphalt. The skid marks are 45 feet long and the speed limit is 35 mph. Should the officer believe the driver was not speeding?]
+\ans{%
+$f(45)=\sqrt{20\cdot 45}=\sqrt{900}=\mathbf{30}$ mph. \quad \textbf{Yes} --- 30 is under the 35 mph limit.}
+\say{Narrated. Deck slides 12--13. Multiply under the radical first, then take the root. Say ``the model estimates'' --- it is a model, not a radar gun.}
+\end{example}
+
+\begin{example}[Evaporation from a lake, in inches per day, is $E=\df{w}{20\sqrt a}$, where $a$ is the area in square miles and $w$ the wind speed in mph. Find $E$ for a 4-square-mile lake on a day with a 20 mph wind.]
+\ans{%
+$E=\df{20}{20\sqrt4}=\df{20}{40}=\mathbf{\tfrac12}$. \quad \textbf{Half an inch per day.}}
+\say{Half speed. Deck slides 14--15. $20\sqrt4$ is $20\cdot 2$, not $\sqrt{80}$ --- the 20 is outside the radical.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Same skid formula: the marks are 80 feet long. Speeding? \cuttable]\label{ex:eighty}
+\ans{%
+$\sqrt{20\cdot80}=\sqrt{1600}=\mathbf{40}$ mph. \quad \textbf{Yes, speeding} (40 $>$ 35).}
+\say{From the room, two minutes (not in the deck). 80 feet is not quite twice 45, and the speed is not twice 30 either --- square roots grow slowly.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{11. Decimal Approximations \pnote{never cut}}{3 min}
+
+\begin{example}[The percentage of bachelor's degrees awarded to women in U.S. colleges $t$ years after 1975 is modeled by $P=2.2\sqrt t+45$. Find the percentage for 1995, to the nearest percent.]
+\ans{%
+$t=1995-1975=20$. \quad $P=2.2\sqrt{20}+45\approx 2.2(4.472)+45\approx 9.84+45=54.84$. \quad \textbf{About 55\%.}}
+\say{Narrated. Deck slides 17--18 (garbled in the converted copies). $\sqrt{20}$ is \emph{irrational} --- 20 is not a perfect square, so the decimal never ends or repeats. Sanity check before the calculator: $16<20<25$, so $\sqrt{20}$ is between 4 and 5. Round only at the very end.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Between which two whole numbers is $\sqrt{50}$? Then approximate it. \cuttable]\label{ex:fifty}
+\ans{%
+$49<50<64$, so between \textbf{7 and 8} (very close to 7). \quad $\sqrt{50}\approx\mathbf{7.07}$.}
+\say{From the room, one minute (not in the deck).}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{12. Higher Roots \pnote{never cut}}{6 min}
+
+\begin{example}[{Find: \ $\sqrt[3]{8}$, \ $\sqrt[3]{-8}$, \ $\sqrt[4]{16}$, \ $-\sqrt[4]{16}$, \ $\sqrt{-36}$.}]
+\ans{%
+$\sqrt[3]{8}=\mathbf{2}$ ($2^3=8$) \quad
+$\sqrt[3]{-8}=\mathbf{-2}$ ($(-2)^3=-8$) \quad
+$\sqrt[4]{16}=\mathbf{2}$ ($2^4=16$) \quad
+$-\sqrt[4]{16}=\mathbf{-2}$ \quad
+$\sqrt{-36}$: \textbf{not real}}
+\say{Fully narrated. Deck slides 24--25. \textbf{Slide 25 says ``Because $2^4=81$'' --- it is 16.} Say so. Point at the odd/even lines of the box: a cube root of a negative is fine; a fourth root of a negative is not; a minus \emph{outside} the fourth root is fine.}
+\end{example}
+
+\begin{example}[{Find, or say it is not a real number: \ (a) $\sqrt[3]{-125}$ \quad (b) $\sqrt[5]{-1}$ \quad (c) $\sqrt[8]{-1}$}]
+\ans{%
+(a) $\mathbf{-5}$ \qquad (b) $\mathbf{-1}$ \qquad (c) \textbf{Not a real number} (even index, negative radicand)}
+\say{Half speed. Deck slides 22--23. (b) and (c) have the same radicand; only the index changes the answer.}
+\end{example}
+
+\begin{example}[{Find, or say it is not a real number: \ (a) $\sqrt[3]{1}$ \ (b) $\sqrt[3]{-27}$ \ (c) $\sqrt[3]{\tfrac{1}{125}}$ \ (d) $\sqrt[4]{81}$ \ (e) $\sqrt[4]{-81}$ \ (f) $-\sqrt[4]{81}$ \ (g) $\sqrt[5]{-\tfrac{1}{32}}$}]
+\ans{%
+(a) $\mathbf{1}$ \quad (b) $\mathbf{-3}$ \quad (c) $\mathbf{\tfrac15}$ \quad (d) $\mathbf{3}$ \quad (e) \textbf{not real} \quad (f) $\mathbf{-3}$ \quad (g) $\mathbf{-\tfrac12}$}
+\say{From the room, rapid fire. Deck slides 26--33 (garbled in the converted copies). Ask for the reason with each answer: ``because $3^4=81$,'' ``because $\left(-\tfrac12\right)^5=-\tfrac1{32}$.'' (e) versus (f) is the payoff.}
+\end{example}
+
+%=====================================================================
+%  SECTION 8.2 -- its own page
+%=====================================================================
+\sectionpage{Part II --- Section 8.2: Multiplying and Dividing Radicals}{Segments 13--18, 38 minutes}
+
+\segment{13. The Product Rule: Multiplying \pnote{never cut}}{5 min}
+
+\begin{defbox}{Product and Quotient Rules for Radicals}
+\textbf{Product:} \ $\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab}$ \qquad
+\textbf{Quotient:} \ $\df{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\df ab}$ \ ($b\ne0$) \qquad \textbf{same index}; works in both directions.\\[5pt]
+\textbf{Never for sums:} \ $\sqrt{a+b}\ne\sqrt a+\sqrt b$.\\[5pt]
+\textbf{Simplified} means the radicand has no perfect-power factor (other than 1). \ Variables: $\sqrt{x^{2n}}=x^n$ --- halve the exponent.\\[3pt]
+\hspace*{1.5em}Squares: 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 \quad Cubes: 8, 27, 64, 125 \quad Fourth powers: 16, 81
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3, 12, 27 and 37, condensed to $n$th roots, plus ``never for sums'' and the perfect-power list, which the deck never collects in one place. This box carries the rest of the day.}
+
+\begin{example}[Multiply: \ (a) $\sqrt3\cdot\sqrt{10}$ \quad (b) $\sqrt{2x}\cdot\sqrt{13y}$ \quad (c) $\sqrt3\cdot\sqrt3$]
+\ans{%
+(a) $\mathbf{\sqrt{30}}$ \qquad (b) $\mathbf{\sqrt{26xy}}$ \qquad (c) $\sqrt9=\mathbf{3}$}
+\say{Fully narrated. Deck slides 5--8 (garbled in the converted copies). Multiply the radicands, keep one radical sign. (c) is worth a pause: a square root times itself gives back the radicand --- that is what ``square root'' means.}
+\end{example}
+
+\begin{example}[Multiply: \ (a) $\sqrt5\cdot\sqrt4$ \quad (b) $\sqrt{3x}\cdot\sqrt{7y}$]\label{ex:deckfour}
+\ans{%
+(a) $\sqrt{20}=\sqrt{4\cdot5}=\mathbf{2\sqrt5}$ \quad (or $\sqrt4=2$ first: $2\sqrt5$) \qquad (b) $\mathbf{\sqrt{21xy}}$}
+\say{Half speed. Deck slide 4. \textbf{The slide poses $\sqrt5\cdot\sqrt4$ and then works $\sqrt5\cdot\sqrt2=\sqrt{10}$.} Work it as posed; it previews Segment 14 --- $\sqrt{20}$ is not finished.}
+\end{example}
+
+\begin{talkbox}{Factors, Not Terms --- Again}
+``$\sqrt{9\cdot16}=\sqrt9\cdot\sqrt{16}=12$, and $\sqrt{144}$ really is 12.
+But $\sqrt{9+16}=\sqrt{25}=5$, while $\sqrt9+\sqrt{16}=7$. The product
+rule splits things that are \emph{multiplied}. It is the same rule as
+canceling in Chapter 7: factors, never terms.''
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{14. Simplifying Square Roots \pnote{never cut}}{10 min}
+
+\begin{example}[Simplify: \ $\sqrt{300}$.]
+\ans{%
+\[
+\sqrt{300}=\sqrt{100\cdot 3}=\sqrt{100}\cdot\sqrt3=\mathbf{10\sqrt3}
+\]
+Slower but still right: \ $\sqrt{300}=\sqrt{4\cdot75}=2\sqrt{75}=2\sqrt{25\cdot3}=2\cdot5\sqrt3=10\sqrt3$.}
+\say{Fully narrated. Deck slides 10--11. Look for the \emph{largest} perfect square factor --- read down the list on the box: does 144 divide 300? 121? 100? Yes. The slower path shows that a smaller square is not wrong, just not finished. \textbf{Say the Part II sentence again.}}
+\end{example}
+
+\begin{example}[Simplify, or say it does not simplify: \ (a) $\sqrt{60}$ \quad (b) $\sqrt{55}$]
+\ans{%
+(a) $\sqrt{4\cdot15}=\mathbf{2\sqrt{15}}$ \qquad (b) \textbf{Does not simplify}: $55=5\cdot11$ has no perfect square factor.}
+\say{Half speed. Deck slides 18--21 (garbled in the converted copies; slides 18--19 are mislabeled ``Objective \#1''). \textbf{Runner-up wrong answer of Part II}: $4\sqrt{15}$ --- the 4 came out but its root was never taken. Check by squaring: $(4\sqrt{15})^2=16\cdot15=240$, not 60.}
+\end{example}
+
+\begin{talkbox}{Variables Under a Square Root}
+``For this chapter, every variable under a square root stands for a
+nonnegative number --- so $\sqrt{x^2}=x$, no absolute value. The deck
+uses that assumption on every variable slide and never says it out
+loud. To take the square root of a variable power, halve an even
+exponent; for an odd exponent, split off one factor first:
+$x^5=x^4\cdot x$.''
+\end{talkbox}
+
+\begin{example}[Simplify: \ (a) $\sqrt{x^4}$, $\sqrt{x^{10}}$, $\sqrt{x^{12}}$ \quad (b) $\sqrt{40x^3}$ \quad (c) $\sqrt{32x^5}$]
+\ans{%
+(a) $\mathbf{x^2}$, \ $\mathbf{x^5}$, \ $\mathbf{x^6}$\\[3pt]
+(b) $\sqrt{4x^2\cdot10x}=\sqrt{4x^2}\cdot\sqrt{10x}=\mathbf{2x\sqrt{10x}}$\\[3pt]
+(c) $\sqrt{16x^4\cdot2x}=\mathbf{4x^2\sqrt{2x}}$}
+\say{Half speed. Deck slides 12--17. Gather \emph{all} the perfect squares --- number and variable --- into one radical, everything else into the other. $\sqrt{x^{10}}=x^5$, not $x^8$: halve, do not subtract 2.}
+\end{example}
+
+\begin{example}[(a) Simplify $\sqrt{40x^{16}}$. \quad (b) Multiply, then simplify: $\sqrt{15x^6}\cdot\sqrt{3x^7}$.]
+\ans{%
+(a) $\sqrt{4x^{16}\cdot10}=\mathbf{2x^8\sqrt{10}}$\\[3pt]
+(b) $\sqrt{45x^{13}}=\sqrt{9x^{12}\cdot5x}=\mathbf{3x^6\sqrt{5x}}$}
+\say{From the room. Deck slides 22--25 (garbled in the converted copies). In (b) multiply first: $x^6\cdot x^7=x^{13}$ (add exponents), then split $x^{13}=x^{12}\cdot x$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify: \ $\sqrt{72x^9y^2}$. \cuttable]\label{ex:xysq}
+\ans{%
+$\sqrt{36x^8y^2\cdot2x}=\mathbf{6x^4y\sqrt{2x}}$}
+\say{From the room, two minutes (not in the deck). Two variables; $y^2$ comes out completely.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{15. The Quotient Rule \pnote{never cut}}{6 min}
+
+\begin{example}[Simplify: \ $\sqrt{\df{64x^2}{25}}$.]
+\ans{%
+\[
+\sqrt{\frac{64x^2}{25}}=\frac{\sqrt{64x^2}}{\sqrt{25}}=\mathbf{\frac{8x}{5}}
+\]}
+\say{Fully narrated. Deck slides 28--29. Root of the top over root of the bottom. Both are perfect squares, so nothing is left under a radical.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{\sqrt{50x^3}}{\sqrt{2x}}$.]
+\ans{%
+\[
+\frac{\sqrt{50x^3}}{\sqrt{2x}}=\sqrt{\frac{50x^3}{2x}}=\sqrt{25x^2}=\mathbf{5x}
+\]}
+\say{Half speed. Deck slides 30--31. Use the rule in the other direction: divide \emph{first}. Neither $\sqrt{50x^3}$ nor $\sqrt{2x}$ is pretty on its own; the quotient is.}
+\end{example}
+
+\begin{example}[Simplify: \ (a) $\sqrt{\df{49}{25}}$ \quad (b) $\df{\sqrt{48x^5}}{\sqrt{3x}}$]
+\ans{%
+(a) $\mathbf{\tfrac75}$ \qquad (b) $\sqrt{16x^4}=\mathbf{4x^2}$}
+\say{From the room. Deck slides 32--35.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify: \ $\sqrt{\df{75}{16}}$. \cuttable]\label{ex:quotsimp}
+\ans{%
+$\df{\sqrt{75}}{\sqrt{16}}=\df{\sqrt{25\cdot3}}{4}=\mathbf{\df{5\sqrt3}{4}}$}
+\say{From the room, two minutes (not in the deck). Quotient rule, then the numerator still needs Segment 14.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{16. Other Roots \pnote{never cut}}{6 min}
+
+\begin{example}[{Simplify: \ $\sqrt[3]{40}$.}]
+\ans{%
+\[
+\sqrt[3]{40}=\sqrt[3]{8\cdot5}=\sqrt[3]{8}\cdot\sqrt[3]{5}=\mathbf{2\sqrt[3]{5}}
+\]}
+\say{Fully narrated. Deck slides 38--39 and 41--42 (41--42 garbled in the converted copies). Same move, but now look for the largest perfect \emph{cube}: read the cube list on the box. 4 is a perfect square, but that does not help a cube root.}
+\end{example}
+
+\begin{example}[{Simplify: \ $\sqrt[4]{96}$.}]
+\ans{%
+$\sqrt[4]{16\cdot6}=\sqrt[4]{16}\cdot\sqrt[4]{6}=\mathbf{2\sqrt[4]{6}}$}
+\say{Half speed. Deck slide 40. Largest perfect fourth power.}
+\end{example}
+
+\begin{example}[{(a) Multiply, then simplify: $\sqrt[5]{8}\cdot\sqrt[5]{8}$. \quad (b) Simplify: $\sqrt[3]{\df{125}{27}}$.}]
+\ans{%
+(a) $\sqrt[5]{64}=\sqrt[5]{32\cdot2}=\mathbf{2\sqrt[5]{2}}$ \qquad (b) $\df{\sqrt[3]{125}}{\sqrt[3]{27}}=\mathbf{\df53}$}
+\say{From the room. Deck slides 43--46 (43--44 garbled in the converted copies). (a): $32=2^5$ is a perfect fifth power --- not on the box; add it out loud.}
+\end{example}
+
+\begin{optional}
+\begin{example}[{Simplify: \ (a) $\sqrt[3]{54}$ \quad (b) $\sqrt[3]{-24}$ \cuttable}]\label{ex:cubeneg}
+\ans{%
+(a) $\sqrt[3]{27\cdot2}=\mathbf{3\sqrt[3]{2}}$ \qquad (b) $\sqrt[3]{-8\cdot3}=\mathbf{-2\sqrt[3]{3}}$}
+\say{From the room, two minutes (not in the deck). (b): a negative under an odd root is fine --- pull out $-8$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{17. Pair Practice --- 8.1 and 8.2 \pnote{never cut the first half}}{8 min}
+
+\say{Pairs again, same routine: five or six minutes of work, then one on the board. Look for a perfect square pulled out without its root, and for a sum split under a radical. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Find: $\sqrt[3]{-64}$.\\
+        \ans{$\mathbf{-4}$, because $(-4)^3=-64$.}
+  \item Simplify: $\sqrt{45}$.\\
+        \ans{$\sqrt{9\cdot5}=\mathbf{3\sqrt5}$.}
+  \item Multiply, then simplify: $\sqrt6\cdot\sqrt{10}$.\\
+        \ans{$\sqrt{60}=\sqrt{4\cdot15}=\mathbf{2\sqrt{15}}$.}
+  \item Simplify: $\sqrt{18x^3}$.\\
+        \ans{$\sqrt{9x^2\cdot2x}=\mathbf{3x\sqrt{2x}}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=5]
+  \item Simplify: $\df{\sqrt{72x}}{\sqrt{2x}}$. \cuttable\\
+        \ans{$\sqrt{36}=\mathbf{6}$.}
+  \item Simplify: $\sqrt[4]{32}$. \cuttable\\
+        \ans{$\sqrt[4]{16\cdot2}=\mathbf{2\sqrt[4]{2}}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board --- it has the best wrong answers: $\sqrt{60}$ (right product, never simplified); $4\sqrt{15}$ (pulled out the 4 and forgot its root); $\sqrt{16}=4$ (\emph{added} the radicands); and $2\sqrt{30}$ (pulled a 2 out of 60 as if it were a perfect square). Ask the room to match each to its slip. Check the right answer by squaring: $(2\sqrt{15})^2=4\cdot15=60$ \checkmark.}
+
+%---------------------------------------------------------------
+\segment{18. Close, and Homework}{3 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{To solve a rational equation}, list the restrictions, multiply
+every term by the LCD, solve, and throw out anything on the list. \;
+\textbf{A radical sign means the nonnegative root}; an even root of a
+negative is not a real number. \; \textbf{Radicals multiply and divide
+by combining radicands} --- then pull out the largest perfect power ---
+\textbf{but never split a sum.}
+\end{talkbox}
+
+\say{Say those three while pointing at the Roots box and the Product and Quotient Rules box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``7.6, 8.1 and 8.2, due \underline{\hspace{5em}}. On every rational equation, write the restriction list on the first line. On every radical, check your answer by squaring (or cubing) it.'' (Fill in the due date from your calendar.) If you record the Part III videos, tell them where they are on Canvas --- one per section.}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start 8.3.}
+
+%=====================================================================
+%  PART III -- VIDEO EXTRAS (purple). Not timed. \videofalse drops it.
+%  One page per section = one recording per section.
+%=====================================================================
+\ifvideo
+\begin{videoextra}
+
+%---------------------------------------------------------------------
+\sectionpage{Part III --- Video V1: Section 7.6, Solving Rational Equations}{Not timed --- about 15 minutes of recording}
+
+\say{Five problems, none in the deck. Work every one the same way as class: restriction list on the first line, multiply every term by the LCD, check in the original. Point to make out loud in every problem: \emph{the restriction list is written before anything else.}}
+
+\segment{V1. Section 7.6 --- More Rational Equations \vidtag}{video}
+
+\begin{example}[Solve: \ $\df{x+1}{3}-\df{x-1}{4}=1$. \vidtag]
+\ans{%
+No variable in a denominator: no restrictions. \ LCD $=12$.
+\[
+4(x+1)-3(x-1)=12\qquad 4x+4-3x+3=12\qquad x+7=12\qquad \mathbf{x=5}
+\]
+Check: $\df63-\df44=2-1=1$ \checkmark \qquad $\{5\}$}
+\say{Video (not in the deck). The $-3$ multiplies \emph{both} terms of $x-1$: $-3x+3$. This is the W12\_D1 parentheses rule turning up inside an equation.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{x+2}{x}=\df{3}{x-2}$. \vidtag]
+\ans{%
+$x\ne0$, $x\ne2$. \ Cross-multiply: $(x+2)(x-2)=3x$, \ $x^2-4=3x$, \ $x^2-3x-4=0$, \ $(x-4)(x+1)=0$.\\
+Check 4: $\tfrac64=\tfrac32$ and $\tfrac32$ \checkmark \quad Check $-1$: $\tfrac{1}{-1}=-1$ and $\tfrac{3}{-3}=-1$ \checkmark \qquad $\mathbf{\{-1,4\}}$}
+\say{Video (not in the deck). One fraction equals one fraction, so cross-multiplying is allowed. $(x+2)(x-2)$ is a difference of squares --- no FOIL needed.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{2x}{x-4}=\df{8}{x-4}+x$. \vidtag]
+\ans{%
+$x\ne4$. \ LCD $=x-4$:
+\[
+2x=8+x(x-4)\qquad 2x=8+x^2-4x\qquad 0=x^2-6x+8=(x-2)(x-4)
+\]
+$x=2$ \checkmark; \ $x=4$ \textbf{rejected}. \qquad $\mathbf{\{2\}}$ \qquad Check 2: $\tfrac{4}{-2}=-2$ and $\tfrac{8}{-2}+2=-2$ \checkmark}
+\say{Video (not in the deck). The lone $x$ on the right must be multiplied by $x-4$ --- skip it and you get $2x=8$, $x=4$, and an empty set that is wrong for the wrong reason.}
+\end{example}
+
+\newpage
+
+\begin{example}[Solve: \ $\df{2}{x-3}-\df{3}{x+3}=\df{12}{x^2-9}$. \vidtag]
+\ans{%
+$x^2-9=(x+3)(x-3)$: \ $x\ne\pm3$. \ LCD $=(x+3)(x-3)$:
+\[
+2(x+3)-3(x-3)=12\qquad 2x+6-3x+9=12\qquad -x+15=12\qquad x=3
+\]
+$x=3$ is on the restriction list: \textbf{rejected}. \qquad $\mathbf{\varnothing}$}
+\say{Video (not in the deck). Factor first to see both restrictions. The minus in front of 3 hits both terms: $-3x+9$. Then the answer we worked for gets thrown out --- the second kind of empty set.}
+\end{example}
+
+\begin{example}[The cost $y$, in millions of dollars, to remove $x$ percent of the pollutants discharged into a river is $y=\df{250x}{100-x}$. What percentage of the pollutants can \$1000 million remove? \vidtag]
+\ans{%
+$x\ne100$. \ $1000(100-x)=250x$, \ $100{,}000=1250x$, \ $\mathbf{x=80}$. \quad \textbf{80\%.}}
+\say{Video (not in the deck). Put it next to class: \$750 million $\to$ 75\%, \$1000 million $\to$ 80\%. A third more money buys five more percentage points.}
+\end{example}
+
+%---------------------------------------------------------------------
+\sectionpage{Part III --- Video V2: Section 8.1, Finding Roots}{Not timed --- about 10 minutes of recording}
+
+\say{Four problems, none in the deck. Point to make out loud in every problem: \emph{say the reason} --- ``because $\ldots$ squared (cubed) is $\ldots$.''}
+
+\segment{V2. Section 8.1 --- More Roots \vidtag}{video}
+
+\begin{example}[Evaluate: \ (a) $\sqrt{0.49}$ \quad (b) $-\sqrt{\tfrac{9}{64}}$ \quad (c) $\sqrt{25-16}$ \quad (d) $\sqrt{25}-\sqrt{16}$ \vidtag]
+\ans{%
+(a) $\mathbf{0.7}$, because $0.7^2=0.49$ \qquad (b) $\mathbf{-\tfrac38}$ \qquad (c) $\sqrt9=\mathbf{3}$ \qquad (d) $5-4=\mathbf{1}$}
+\say{Video (not in the deck). (c) versus (d) is class's $\sqrt{36+64}$ versus $\sqrt{36}+\sqrt{64}$, with subtraction: the radical does not split over a minus sign either.}
+\end{example}
+
+\begin{example}[{Find, or say it is not a real number: \ (a) $\sqrt[3]{-\tfrac18}$ \quad (b) $\sqrt[6]{64}$ \quad (c) $\sqrt[6]{-64}$ \quad (d) $\sqrt[3]{0.001}$ \vidtag}]
+\ans{%
+(a) $\mathbf{-\tfrac12}$ \qquad (b) $\mathbf{2}$, because $2^6=64$ \qquad (c) \textbf{Not a real number} (even index) \qquad (d) $\mathbf{0.1}$}
+\say{Video (not in the deck). (b) and (c): same radicand size, but the sign and the even index decide everything.}
+\end{example}
+
+\begin{example}[Police use $f(x)=\sqrt{20x}$ to estimate a car's speed $f(x)$, in miles per hour, from the length $x$, in feet, of its skid marks on dry asphalt. Find the speed for marks of 5, 20 and 80 feet. What happens to the speed when the length is multiplied by 4? \vidtag]
+\ans{%
+$f(5)=\sqrt{100}=\mathbf{10}$, \ $f(20)=\sqrt{400}=\mathbf{20}$, \ $f(80)=\sqrt{1600}=\mathbf{40}$ mph.\\
+Multiplying the length by 4 \textbf{doubles} the speed, because $\sqrt4=2$.}
+\say{Video (not in the deck). This is the product rule in disguise: $\sqrt{20\cdot4x}=\sqrt4\cdot\sqrt{20x}=2\sqrt{20x}$ --- a preview of 8.2.}
+\end{example}
+
+\begin{example}[Use $P=2.2\sqrt t+45$ (percentage of bachelor's degrees awarded to women, $t$ years after 1975) for the year 2015, to the nearest percent. \vidtag]
+\ans{%
+$t=40$. \ $P=2.2\sqrt{40}+45\approx2.2(6.325)+45\approx13.91+45=58.91$. \quad \textbf{About 59\%.}}
+\say{Video (not in the deck). $36<40<49$, so $\sqrt{40}$ is between 6 and 7 --- check that before trusting the calculator. Round only at the end.}
+\end{example}
+
+%---------------------------------------------------------------------
+\sectionpage{Part III --- Video V3: Section 8.2, Multiplying and Dividing Radicals}{Not timed --- about 15 minutes of recording}
+
+\say{Six problems, none in the deck. Point to make out loud in every problem: \emph{find the largest perfect power first}, and check the answer by squaring (or cubing) it.}
+
+\segment{V3. Section 8.2 --- More Products, Quotients and Simplifying \vidtag}{video}
+
+\begin{example}[Simplify: \ $\sqrt{180}$. \vidtag]
+\ans{%
+$\sqrt{36\cdot5}=\mathbf{6\sqrt5}$. \quad Check: $(6\sqrt5)^2=36\cdot5=180$ \checkmark}
+\say{Video (not in the deck). Someone will find $\sqrt{9\cdot20}=3\sqrt{20}$ and stop. $\sqrt{20}$ still has a 4 in it --- that is why we want the \emph{largest} square.}
+\end{example}
+
+\begin{example}[Multiply, then simplify: \ $\sqrt{12x}\cdot\sqrt{3x}$. \vidtag]
+\ans{%
+$\sqrt{36x^2}=\mathbf{6x}$}
+\say{Video (not in the deck). Neither factor simplifies nicely alone; the product is a perfect square. Multiply first.}
+\end{example}
+
+\begin{example}[Simplify: \ $\sqrt{98x^7y^4}$. \vidtag]
+\ans{%
+$\sqrt{49x^6y^4\cdot2x}=\mathbf{7x^3y^2\sqrt{2x}}$}
+\say{Video (not in the deck). Three pieces: $98=49\cdot2$; $x^7=x^6\cdot x$; $y^4$ is already a perfect square.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{\sqrt{45x^9}}{\sqrt{5x}}$. \vidtag]
+\ans{%
+$\sqrt{\df{45x^9}{5x}}=\sqrt{9x^8}=\mathbf{3x^4}$}
+\say{Video (not in the deck). Divide under one radical: $45\div5=9$, $x^9\div x=x^8$ (subtract exponents).}
+\end{example}
+
+\begin{example}[{Simplify: \ $\sqrt[3]{24x^5}$. \vidtag}]
+\ans{%
+$\sqrt[3]{8x^3\cdot3x^2}=\mathbf{2x\sqrt[3]{3x^2}}$}
+\say{Video (not in the deck). For a cube root, pull out exponents that are multiples of 3: $x^5=x^3\cdot x^2$. The $x^2$ stays inside --- it is not a perfect cube.}
+\end{example}
+
+\begin{example}[{Simplify: \ (a) $\sqrt[4]{80}$ \quad (b) $\sqrt[4]{\df{16}{81}}$ \vidtag}]
+\ans{%
+(a) $\sqrt[4]{16\cdot5}=\mathbf{2\sqrt[4]{5}}$ \qquad (b) $\df{\sqrt[4]{16}}{\sqrt[4]{81}}=\mathbf{\df23}$}
+\say{Video (not in the deck). The two fourth powers on the board list, 16 and 81, do all the work.}
+\end{example}
+
+\end{videoextra}
+\fi
+
+\end{document}

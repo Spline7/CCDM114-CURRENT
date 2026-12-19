@@ -1,0 +1,396 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 6.5 -- A General Factoring Strategy
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W11_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{6.5}{A General Factoring Strategy}
+\lecturetime{54}{43}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{Which Method? (Segment 1)}
+\pace{0:04}{0:10}{The Strategy, and Naming the Method (Segment 2)}
+\pace{0:10}{0:20}{Two Terms (Segment 3)}
+\pace{0:20}{0:30}{Three Terms (Segment 4)}
+\pace{0:30}{0:36}{Four Terms (Segment 5)}
+\pace{0:36}{0:44}{Is It Done? Factoring Completely, and Prime (Segment 6)}
+\pace{0:44}{0:54}{Pair Practice --- 6.5 (Segment 7)}
+\end{pacingplan}
+
+\colorkey{One here: A Strategy for Factoring a Polynomial.}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{Part I has no new formula.} It is a checklist that tells you
+which of the last four classes' methods to use: GCF first, count the
+terms, match a pattern, then ask whether every factor is finished.\\[4pt]
+The idea that holds the day together: \textbf{factoring is not the
+goal by itself --- after the break you find out what it is for.}\\[4pt]
+\textbf{Part II is the zero-product principle.} If a product is
+zero, one of its factors is zero. So get zero on one side, factor,
+and split into small equations you already know how to solve.
+\end{talkbox}
+
+\say{Opening line: ``For two weeks somebody has asked `how do I know which method to use?' and I have said: not today. Today. Before the break: one checklist that decides for you. After the break: what all this factoring is \emph{for}. Every factoring problem asks the same four questions, in the same order.''}
+
+\begin{cutlist}{11}{43}
+  \item \cut{\textbf{Example \ref{ex:fourthblue}}} in Segment 6 (2 min) --- $3x^4y-48y^5$.
+  \item \cut{\textbf{Example \ref{ex:psttwo}}} in Segment 4 (2 min) --- $12x^3+36x^2y+27xy^2$.
+  \item \cut{\textbf{Example \ref{ex:minusfour}}} in Segment 3 (2 min) --- $81-x^4$.
+  \item \cut{\textbf{Example \ref{ex:notdone}}} in Segment 5 (2 min) --- $x^3-2x^2+3x-6$.
+  \item \cut{\textbf{Practice (e)--(f)}} in Segment 7 (3 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Which Method? \pnote{never cut}}{4 min}
+
+\begin{talkbox}{Four Classes, One Question}
+``You now own five tools: the GCF (6.1), grouping (6.1),
+$x^2+bx+c$ (6.2), $ax^2+bx+c$ (6.3), and the special forms (6.4).
+Until today the section title told you which one to use. On a test,
+and in 6.6, nothing will. So today the question is not \emph{how} to
+factor --- you know how --- but \emph{which}, and \emph{when to
+stop}.''
+\end{talkbox}
+
+\begin{example}[Without factoring anything: what would you try first? \ (a) $x^2-49$ \quad (b) $6x^2+12x$ \quad (c) $x^2+8x+16$ \quad (d) $x^3+x^2+5x+5$]
+\ans{%
+(a) difference of two squares. \quad (b) GCF ($6x$). \quad (c) perfect square trinomial. \quad (d) grouping (four terms).}
+\say{From the room, one minute (not in the deck). The point is that students already answer correctly by instinct. Ask \emph{how} they knew; the answers --- ``it had a common factor,'' ``two terms with a minus,'' ``four terms'' --- are the strategy box. Write it next.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The Strategy, and Naming the Method \pnote{never cut}}{6 min}
+
+\begin{defbox}{A Strategy for Factoring a Polynomial}
+\textbf{1.} \ \textbf{GCF first.} \ (The \textbf{negative} of the GCF if the leading coefficient is negative.)\\[5pt]
+\textbf{2.} \ \textbf{Count the terms.}\\
+\hspace*{1.5em}\textbf{Two:} \ $A^2-B^2=(A+B)(A-B)$, \quad $A^3+B^3=(A+B)(A^2-AB+B^2)$, \quad $A^3-B^3=(A-B)(A^2+AB+B^2)$.\\
+\hspace*{3em}$A^2+B^2$ is \textbf{prime}.\\[2pt]
+\hspace*{1.5em}\textbf{Three:} \ perfect square trinomial? \ $A^2\pm 2AB+B^2=(A\pm B)^2$.\\
+\hspace*{3em}If not: \ leading coefficient 1 $\Rightarrow$ product $c$, sum $b$; \ otherwise trial and error or grouping.\\[2pt]
+\hspace*{1.5em}\textbf{Four:} \ grouping.\\[5pt]
+\textbf{3.} \ \textbf{Done?} \ Every factor with more than one term: can it be factored again?\\[5pt]
+\textbf{4.} \ \textbf{Check} by multiplying. \qquad If nothing works, the polynomial is \textbf{prime}.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3--4, plus two lines the deck leaves out: $A^2+B^2$ is prime, and ``if nothing works, prime.'' Every line of it is something from the last four classes, so it goes up fast. This box stays up through the break.}
+
+\begin{example}[Name the method; then factor. \ (a) $24y^2-36y$ \quad (b) $w^2-100$ \quad (c) $y^3+125$ \quad (d) $3xy-y+6x-2$]\label{ex:name}
+\ans{%
+(a) GCF: \ $\mathbf{12y(2y-3)}$. \quad
+(b) difference of squares: \ $\mathbf{(w+10)(w-10)}$.\\[3pt]
+(c) sum of cubes: \ $\mathbf{(y+5)(y^2-5y+25)}$.\\[3pt]
+(d) grouping --- Segment 5.}
+\say{Fully narrated for (a), the rest from the room. Deck slides 5--8 (garbled in the converted copies). The deck calls (a) ``common factoring'' --- same thing as ``GCF.'' The deck only names the methods; factor (a)--(c) because each takes ten seconds, and leave (d) for Segment 5. Point at the matching line of the box for each one.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Two Terms \pnote{never cut}}{10 min}
+
+\begin{example}[Factor completely: \ $24x^3-3$.]
+\ans{%
+\[
+\begin{aligned}
+24x^3-3&=3(8x^3-1) &&\text{Step 1: GCF}\\
+&=3\bigl[(2x)^3-1^3\bigr] &&\text{Step 2: difference of cubes}\\
+&=3(2x-1)\bigl[(2x)^2+(2x)(1)+1^2\bigr]\\
+&=\mathbf{3(2x-1)(4x^2+2x+1)} &&\text{Step 3: done}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 10--11. Say the step number out loud on every line and point at the box. The point: $24x^3-3$ is \emph{not} a difference of cubes (24 is not a cube). The GCF is what makes it one --- same move as Example 6.4.6, $18x^3-2x$.}
+\end{example}
+
+\begin{example}[Factor completely: \ $4x^5-64x$.]
+\ans{%
+\[
+\begin{aligned}
+4x^5-64x&=4x(x^4-16) &&\text{GCF}\\
+&=4x(x^2+4)(x^2-4) &&\text{difference of squares}\\
+&=\mathbf{4x(x^2+4)(x+2)(x-2)} &&\text{$x^2-4$ again; $x^2+4$ prime}
+\end{aligned}
+\]}
+\say{Half speed. Deck slides 21--22 (garbled in the converted copies). \textbf{The most common wrong answer of Part I is the middle line}: $4x(x^2+4)(x^2-4)$, stopped early. Step 3 of the box is there for exactly this. Same shape as Example 6.4.7, $81x^4-16$.}
+\end{example}
+
+\begin{example}[Factor completely: \ $2x^5+54x^2$.]
+\ans{%
+\[
+2x^5+54x^2=2x^2(x^3+27)=\mathbf{2x^2(x+3)(x^2-3x+9)}
+\]}
+\say{From the room. Deck slides 27--28. Sum of cubes, so: same sign, opposite sign, always positive. Watch for $2x(x^4+27x)$ --- a common factor but not the \emph{greatest} one.}
+\end{example}
+
+\youtry{Factor completely: $5x^2+45$.
+        \ans{$5(x^2+9)$, and $x^2+9$ is a sum of squares, so it is prime. \ $\mathbf{5(x^2+9)}$.}}
+
+\say{Not in the deck. One minute. Students will either stop and worry, or write $5(x+3)^2$ or $5(x+3)(x-3)$. Multiply both back: $5x^2+30x+45$ and $5x^2-45$. Neither is the original. ``Prime'' describes the $x^2+9$, not the whole answer --- $5x^2+45$ \emph{did} factor.}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $81-x^4$. \cuttable]\label{ex:minusfour}
+\ans{%
+\[
+81-x^4=(9+x^2)(9-x^2)=\mathbf{(9+x^2)(3+x)(3-x)}
+\]}
+\say{From the room, two minutes (not in the deck). The number comes first, so $A=9$, $B=x^2$. Only the minus factor factors again.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Three Terms \pnote{never cut}}{10 min}
+
+\begin{example}[Factor completely: \ $125x^2+50xy+5y^2$.]
+\ans{%
+\[
+\begin{aligned}
+125x^2+50xy+5y^2&=5(25x^2+10xy+y^2) &&\text{GCF}\\
+&=5\bigl[(5x)^2+2\cdot 5x\cdot y+y^2\bigr] &&\text{perfect square?}\\
+&=\mathbf{5(5x+y)^2} &&\text{yes}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 15--16. Before the GCF, this is not a perfect square trinomial (125 is not a square). After it, it is. Run Section 6.4's three checks out loud: $25x^2=(5x)^2$, $y^2$, $2\cdot 5x\cdot y=10xy$.}
+\end{example}
+
+\begin{example}[Factor completely: \ $4x^2-16x-48$.]
+\ans{%
+\[
+4x^2-16x-48=4(x^2-4x-12)=\mathbf{4(x-6)(x+2)}
+\]
+Product $-12$, sum $-4$: \ $-6$ and $2$.}
+\say{Half speed. Deck slides 19--20 (garbled in the converted copies). Skip the GCF and you are doing a 6.3 problem with $ac=-192$. Two wrong answers that multiply back correctly: $(4x-24)(x+2)$ and $(2x-12)(2x+4)$ --- both have a common factor inside a binomial, so they are not finished. Example 6.4.8, $3x^2-75$, was the same trap.}
+\end{example}
+
+\begin{example}[Factor completely: \ $3x^3-30x^2+75x$.]
+\ans{%
+\[
+3x^3-30x^2+75x=3x(x^2-10x+25)=\mathbf{3x(x-5)^2}
+\]}
+\say{From the room. Deck slides 25--26. The perfect square check: $25=5^2$, $2\cdot x\cdot 5=10x$, minus sign.}
+\end{example}
+
+\youtry{Factor completely: $6x^2-11x-10$.
+        \ans{No GCF; not a perfect square ($-10$). \ $ac=-60$; sum $-11$: $-15$ and $4$. \ $3x(2x-5)+2(2x-5)=\mathbf{(2x-5)(3x+2)}$.}}
+
+\say{Not in the deck. Two minutes. The point is the \emph{order}: GCF? no. Perfect square? no. Then 6.3. Trial and error works too; the swapped-sign twin $(2x+5)(3x-2)$ gives $+11x$ --- Example 6.3.5.}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $12x^3+36x^2y+27xy^2$. \cuttable]\label{ex:psttwo}
+\ans{%
+\[
+12x^3+36x^2y+27xy^2=3x(4x^2+12xy+9y^2)=\mathbf{3x(2x+3y)^2}
+\]}
+\say{From the room, two minutes. Deck slides 31--32. The GCF is $3x$, not 3: every term has an $x$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Four Terms \pnote{never cut}}{6 min}
+
+\begin{example}[Factor completely: \ $3xy-y+6x-2$.]
+\ans{%
+\[
+\begin{aligned}
+3xy-y+6x-2&=y(3x-1)+2(3x-1) &&\text{four terms: grouping}\\
+&=\mathbf{(3x-1)(y+2)} &&\text{done: both factors are degree 1}
+\end{aligned}
+\]
+Check: \ $3xy+6x-y-2$.}
+\say{Fully narrated. This is (d) from Example \ref{ex:name}, deck slides 7--8; the deck names the method but never factors it. The $-y$ group: factor out $y$ and the 1 stays behind, $y(3x-1)$ --- the lost 1 again. Ask: what if we group $3xy+6x$ and $-y-2$? Do it: $3x(y+2)-1(y+2)$. Same answer.}
+\end{example}
+
+\begin{example}[Factor completely: \ $x^3-4x^2-9x+36$.]
+\ans{%
+\[
+\begin{aligned}
+x^3-4x^2-9x+36&=x^2(x-4)-9(x-4) &&\text{grouping; $-9$, not $9$}\\
+&=(x-4)(x^2-9)\\
+&=\mathbf{(x-4)(x+3)(x-3)} &&\text{Step 3: $x^2-9$ factors again}
+\end{aligned}
+\]}
+\say{Half speed. Deck slides 23--24 (garbled in the converted copies). If you taught Example 6.4.9 ($x^3+3x^2-9x-27$), this is its twin. Students stop at $(x-4)(x^2-9)$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $x^3-2x^2+3x-6$. \cuttable]\label{ex:notdone}
+\ans{%
+\[
+x^3-2x^2+3x-6=x^2(x-2)+3(x-2)=\mathbf{(x-2)(x^2+3)}
+\]}
+\say{From the room, two minutes (not in the deck). Contrast with the last one: here Step 3 says done. $x^2+3$ is a sum, and 3 is not a perfect square anyway.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Is It Done? Factoring Completely, and Prime \pnote{never cut}}{8 min}
+
+\begin{example}[Factor completely: \ $32x^4y-2y^5$.]
+\ans{%
+\[
+\begin{aligned}
+32x^4y-2y^5&=2y(16x^4-y^4) &&\text{GCF}\\
+&=2y\bigl[(4x^2)^2-(y^2)^2\bigr] &&\text{two terms}\\
+&=2y(4x^2+y^2)(4x^2-y^2) &&\text{difference of squares}\\
+&=2y(4x^2+y^2)\bigl[(2x)^2-y^2\bigr]\\
+&=\mathbf{2y(4x^2+y^2)(2x+y)(2x-y)} &&\text{again; $4x^2+y^2$ is prime}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 12--14. Four factors. Walk Step 3 out loud over each one: $2y$, one term, done. $4x^2+y^2$, a sum of squares, done. $2x+y$ and $2x-y$, degree 1, done. That walk is the habit to build.}
+\end{example}
+
+\begin{talkbox}{When Are You Done?}
+``Look at each factor that has more than one term. Two terms: is it a
+difference of squares, or a sum or difference of cubes? Three terms:
+is there a pair, or a perfect square? If every factor says no, you
+are done. A factor of degree 1, like $x+3$, is always done.''
+\end{talkbox}
+
+\begin{example}[Factor completely, or say it is prime. \ (a) $x^2+x+1$ \quad (b) $3x^2+12$ \quad (c) $x^2-8$]\label{ex:prime}
+\ans{%
+(a) \textbf{Prime}: product 1, sum 1 --- only $1,1$ and $-1,-1$, which add to $\pm 2$.\\[3pt]
+(b) $\mathbf{3(x^2+4)}$ --- not prime; the GCF came out, and only $x^2+4$ is prime.\\[3pt]
+(c) \textbf{Prime}: 8 is not a perfect square, and product $-8$, sum 0 has no answer.}
+\say{From the room (not in the deck). Ninety seconds. The deck's strategy (slides 3--4) never says what to do when nothing works; this is the line we added to the box. (b) is the trap: a polynomial with a GCF is never prime.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $3x^4y-48y^5$. \cuttable]\label{ex:fourthblue}
+\ans{%
+\[
+\begin{aligned}
+3x^4y-48y^5&=3y(x^4-16y^4)=3y(x^2+4y^2)(x^2-4y^2)\\
+&=\mathbf{3y(x^2+4y^2)(x+2y)(x-2y)}
+\end{aligned}
+\]}
+\say{From the room, two minutes. Deck slides 29--30, the third copy of the same problem in this deck.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Pair Practice --- 6.5 \pnote{never cut the first half}}{10 min}
+
+\say{Pairs, about six minutes of work, then one problem on the board. The rule for this set: \textbf{name the method out loud before writing anything}. Walk the room and look for exactly two things: a missing GCF, and an answer that stopped early. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Factor completely: $3x^3-12x$.\\
+        \ans{GCF, then difference of squares: \ $3x(x^2-4)=\mathbf{3x(x+2)(x-2)}$.}
+  \item Factor completely: $2x^2+7x-15$.\\
+        \ans{No GCF; $a\ne 1$. \ $ac=-30$; sum $7$: $10$ and $-3$. \ $2x(x+5)-3(x+5)=\mathbf{(x+5)(2x-3)}$.}
+  \item Factor completely: $x^3+2x^2-4x-8$.\\
+        \ans{Grouping: \ $x^2(x+2)-4(x+2)=(x+2)(x^2-4)=(x+2)(x+2)(x-2)=\mathbf{(x+2)^2(x-2)}$.}
+  \item Factor completely, or say it is prime: $16x^2+9$.\\
+        \ans{No GCF; a sum of squares. \ \textbf{Prime}.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=5]
+  \item Factor completely: $54x^3+2$. \cuttable\\
+        \ans{$2(27x^3+1)=\mathbf{2(3x+1)(9x^2-3x+1)}$.}
+  \item Factor completely: $2x^4-32$. \cuttable\\
+        \ans{$2(x^4-16)=2(x^2+4)(x^2-4)=\mathbf{2(x^2+4)(x+2)(x-2)}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board -- it has the best wrong answers: $(x+2)(x^2-4)$ (stopped early), $x^2(x+2)-4(x+2)$ (stopped earlier --- a sum, not a product), $(x+2)(x^2+4)$ (factored $+4$ out of the second group instead of $-4$), and $(x+2)(x-2)$ (lost a factor when writing the square). Ask the room to match each to its slip, then multiply the right answer back.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W11_D2.tex, which covered
+%  Sections 6.5, 6.6. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, THE LONG DAY AGAIN. This file is the whole period, 120
+%  minutes, same shape as W11_D1: the pacing plan runs on MINUTES
+%  INTO CLASS (+0:00 to +2:00), with a 10-minute BREAK between the
+%  two sections. Budget: 120 minutes with everything, 99 minutes with
+%  every blue item cut. Take the break when Part I ends, not at a
+%  fixed time.
+%
+%  Second, THE END OF FACTORING, AND ITS FIRST USE. 6.5 has no new
+%  formula. It is the answer to the question we kept deferring --
+%  "how do I know which method to use?" -- and it is a CHECKLIST, not
+%  a technique. 6.6 is the payoff: factoring is how you SOLVE a
+%  quadratic equation. That is a new verb. Before today every answer
+%  was an EXPRESSION; after the break every answer is a set of NUMBERS.
+%
+%  Third, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Every factoring problem asks the same four questions,
+%              in the same order: GCF? How many terms? Done? Check?"
+%    Part II: "Zero is the only number that does this. Get zero on one
+%              side, factor, then split."
+%  Say the Part I sentence in Segment 1 and point at the strategy box
+%  after that. Say the Part II sentence in Segment 8, again in
+%  Segment 11, and point at it after that.
+%  The most common wrong answer in Part I is STOPPING EARLY:
+%  4x^5 - 64x = 4x(x^2 + 4)(x^2 - 4), or 4x^2 - 16x - 48 =
+%  (2x - 12)(2x + 4). The runner-up is factoring a SUM of squares
+%  (x^2 + 4 = (x + 2)^2) -- still prime, same as W11_D1.
+%  The most common wrong answer in Part II is USING THE ZERO-PRODUCT
+%  PRINCIPLE WHEN THE RIGHT SIDE IS NOT ZERO: (x - 1)(x + 4) = 14, so
+%  x - 1 = 14 or x + 4 = 14. Runner-up: DIVIDING BY x, which turns
+%  x^2 = 4x into x = 4 and loses 0. Third: the sign slip at the end,
+%  x + 5 = 0 so x = 5.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 7 and 14),
+%  same routine as before. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit these:
+%    - Same conversion problem as the last two decks. In 6.5 the
+%      "Objective #n: Example" slides are embedded Word documents full
+%      of equation objects, and when the deck is converted to PDF they
+%      come out GARBLED or BLANK: slides 5-8 and 17-32. Slides 3-4 and
+%      10-16 (plain equation objects) convert correctly. The 6.6 deck
+%      is worse: the converter I used (LibreOffice) would not open it
+%      at all, so a student without PowerPoint may get nothing. Its
+%      embedded-Word slides are 7-8, 25-37 and 43-46; expect those to
+%      be the broken ones in any converted copy. Opened in PowerPoint
+%      itself, both decks should be fine. Every problem on those
+%      slides is an Example in this file, and its \say line names the
+%      slides.
+%    - 6.5, slides 3-4 (the strategy): never says what to do when
+%      nothing works, and never says a sum of two squares is prime.
+%      This file's strategy box adds both. Example \ref{ex:prime}.
+%    - 6.5, slides 5-8: "Common factoring" is the deck's name for
+%      "factor out the GCF." Same thing. The slides only NAME the
+%      method; this file also factors (a)-(c), and (d) in Segment 5.
+%    - 6.5, slides 12-14, 21-22 and 29-30 are the SAME problem three
+%      times (GCF, then a difference of squares, then another one).
+%      This file narrates slides 12-14, takes 21-22 from the room, and
+%      makes 29-30 blue (Example \ref{ex:fourthblue}).
+%    - 6.6, slide 40: the gymnast's variable is t, but the slide says
+%      the graph crosses y = 8 "when x = 0 and once when x = 0.5."
+%      Say t. Example \ref{ex:gymnast}.
+%    - 6.6, slides 39-42 use function notation s(t), which this
+%      course has not done yet. The talkbox in Segment 13 says how to
+%      read it.
+%    - 6.6, slides 17, 20, 24 and 42 show graphs. Optional to discuss;
+%      the talkbox in Segment 9 is the 25-second version.
+%    - 6.6, slides 31-34: x^2 = 10x - 25 has ONE solution. The deck's
+%      solution set is {5}, correctly; students write {5, 5}.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in
+%  this file are all correct as written.
+%
+%  THREE BOARD BOXES today: A Strategy for Factoring a Polynomial
+%  (Segment 2, written whole), The Zero-Product Principle (Segment 8),
+%  and Solving a Quadratic Equation by Factoring (Segment 9). The
+%  strategy box should stay up through the break -- Step 2 of the
+%  solving box says "Factor," and that means "use the strategy box."
+%  Budget about 5 minutes of writing.
+%

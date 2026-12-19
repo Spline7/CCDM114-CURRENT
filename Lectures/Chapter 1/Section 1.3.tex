@@ -1,0 +1,262 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 1.3 -- The Real Numbers
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W2_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{1.3}{The Real Numbers}
+\lecturetime{37}{33}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:06}{Sets, and the first three number sets (Segment 1)}
+\pace{0:06}{0:11}{The number line (Segment 2)}
+\pace{0:11}{0:18}{Rational numbers as decimals (Segment 3)}
+\pace{0:18}{0:22}{Irrational numbers and real numbers (Segment 4)}
+\pace{0:22}{0:28}{Classifying numbers (Segment 5)}
+\pace{0:28}{0:32}{Inequality symbols (Segment 6)}
+\pace{0:32}{0:37}{Absolute value (Segment 7)}
+\end{pacingplan}
+
+\colorkey{Nine here: Set language, Three sets to memorize, The number line, The rational numbers, The irrational numbers, The real numbers, The whole family, on one page, Four symbols, and Absolute value.}
+
+\say{Opening line for the day: ``We stopped in the middle of fractions last time. We finish that in the first twenty-five minutes, and then everything after the break is the algebra that Chapter 2 is built on. Same rule as Day 1 --- copy the board, not the slides.''}
+
+\begin{cutlist}{4}{33}
+  \item \cut{\textbf{Example 1.3.4}} in Segment 3 (2 min) --- one long division is enough if the one you keep is the repeating one.
+  \item \cut{\textbf{Example 1.3.8}} in Segment 6 (2 min) --- keep the ``insert $<$ or $>$'' example, drop true/false.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Framing for the whole section: ``Section 1.1 was about \emph{writing} algebra. Section 1.2 was about fractions. Section 1.3 is a vocabulary section --- we are naming the numbers we have been using all along, so that later I can say `let $x$ be any real number' and you know exactly what I mean.'' Tell them plainly that this section is mostly definitions and it moves fast.}
+%---------------------------------------------------------------
+\segment{1. Sets, and the first three number sets}{6 min}
+
+\begin{defbox}{Set language}
+A \textbf{set} is a collection of objects whose contents can be clearly determined.
+The objects in the set are its \textbf{elements}.\\[2pt]
+Braces $\{\ \}$ mean ``the set of.'' Commas separate the elements.
+Three dots $\dots$ mean the pattern continues forever.
+\end{defbox}
+
+\begin{defbox}{Three sets to memorize}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Natural numbers} & $\{1,\,2,\,3,\,4,\,5,\dots\}$ \quad (the counting numbers)\\
+\textbf{Whole numbers}   & $\{0,\,1,\,2,\,3,\,4,\,5,\dots\}$ \quad (naturals, plus $0$)\\
+\textbf{Integers}        & $\{\dots,-3,-2,-1,\,0,\,1,\,2,\,3,\dots\}$\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\say{Each set swallows the one above it. Draw that as three nested loops on the board --- it takes ten seconds and it is the picture they will actually remember in Segment 5.}
+
+\begin{example}[Write a positive or negative integer for each situation.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item A debt of \$500. \hfill \ans{$-500$}
+  \item $282$ feet below sea level. \hfill \ans{$-282$}
+  \item A gain of $15$ yards. \hfill \ans{$+15$, usually written $15$}
+  \item Four degrees below zero. \hfill \ans{$-4$}
+  \item A withdrawal of \$40 from checking. \hfill \ans{$-40$}
+\end{enumerate}
+\say{The point is not arithmetic. It is that the minus sign is carrying a \emph{meaning} --- loss, below, down, owed. Say that once out loud.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The number line}{5 min}
+
+\begin{defbox}{The number line}
+The \textbf{number line} is a picture of the numbers. It extends forever in both directions.
+Zero separates the positives (to the \emph{right}) from the negatives (to the \emph{left}).\\[2pt]
+\textbf{Zero is neither positive nor negative.}\\[2pt]
+To \textbf{graph} a number, put a solid dot at its location.
+\end{defbox}
+
+\numline[6]{}
+
+\begin{example}[Graph $-4$, $-1\frac{1}{2}$, $0$, and $3$ on one number line.]
+\ans{%
+\numline[6]{\nldot{-4}{} \nldot{-1.5}{} \nldot{0}{} \nldot{3}{}}
+The dot for $-1\frac{1}{2}$ sits halfway between $-2$ and $-1$.}
+\say{Ask where $-1\frac{1}{2}$ goes \emph{before} you place it. Half the room will say between $-1$ and $-2$ but on the wrong side. Let them argue for twenty seconds, then settle it: bigger negative means farther left.}
+\end{example}
+
+\youtry{Graph $-5$, $-\frac{1}{2}$, $2$, and $\frac{9}{2}$.
+\ans{%
+\numline[6]{\nldot{-5}{} \nldot{-0.5}{} \nldot{2}{} \nldot{4.5}{}}}}
+
+%---------------------------------------------------------------
+\segment{3. Rational numbers as decimals}{7 min}
+
+\begin{defbox}{The rational numbers}
+A \textbf{rational number} is any number that can be written as $\dfrac{a}{b}$,
+where $a$ and $b$ are integers and $b \neq 0$.\\[2pt]
+Every integer is rational: \; $5 = \dfrac{5}{1}$, \; $-7 = \dfrac{-7}{1}$, \; $0 = \dfrac{0}{1}$.\\[2pt]
+\textbf{To write a fraction as a decimal, divide the denominator into the numerator.}
+The result always either \textbf{terminates} (stops) or \textbf{repeats} forever.
+\end{defbox}
+
+\begin{example}[Write $\frac{3}{8}$ as a decimal.]
+\say{Do the long division on the board, all of it. Many of them have not divided by hand since middle school and this is the last section where you can slip it in painlessly.}
+\ans{$8\,\overline{)\,3.000}$ gives $0.375$, and the division ends. \quad $\dfrac{3}{8} = 0.375$ --- a \emph{terminating} decimal.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Write $\frac{5}{11}$ as a decimal. \cuttable]
+\ans{$11\,\overline{)\,5.000\dots}$ gives $0.454545\dots$, and the block $45$ repeats forever.
+\[
+\frac{5}{11} = 0.\overline{45}
+\]
+The bar goes over exactly the block that repeats.}
+\say{If you keep only one long division today, keep this one --- the repeating case is the one they have never actually seen worked out.}
+\end{example}
+\end{optional}
+
+\begin{example}[Write $\frac{2}{3}$ as a decimal.]
+\ans{$\dfrac{2}{3} = 0.6666\dots = 0.\overline{6}$}
+\end{example}
+
+\youtry{$\dfrac{7}{20} = $ \ans{$0.35$, terminating} \qquad
+        $\dfrac{1}{6} = $ \ans{$0.1\overline{6}$, repeating}}
+
+%---------------------------------------------------------------
+\segment{4. Irrational numbers and real numbers}{4 min}
+
+\begin{defbox}{The irrational numbers}
+An \textbf{irrational number} is a number whose decimal representation
+\emph{neither terminates nor repeats}. Irrational numbers cannot be written
+as a quotient of two integers.\\[2pt]
+Examples: \quad $\pi$, \quad $\sqrt{3}$, \quad $-\sqrt{2}$, \quad $\sqrt{10}$
+\end{defbox}
+
+\say{The trap, and they will fall in it in five minutes: a square root is not automatically irrational. $\sqrt{9} = 3$, which is a natural number. Write $\sqrt{9}=3$ on the board and box it before you move on. Also: $3.14$ is rational; $\pi$ is not. $3.14$ is a decimal that stops.}
+
+\begin{defbox}{The real numbers}
+The \textbf{real numbers} are all the numbers that can be located on a number line.
+The real numbers are exactly the rationals together with the irrationals.\\[2pt]
+\textbf{Every real number is either rational or irrational --- never both, never neither.}
+\end{defbox}
+
+\begin{defbox}{The whole family, on one page}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Set} & \textbf{What is in it}\\
+\midrule
+Natural    & $\{1,2,3,4,\dots\}$\\
+Whole      & $\{0,1,2,3,4,\dots\}$\\
+Integers   & $\{\dots,-3,-2,-1,0,1,2,3,\dots\}$\\
+Rational   & anything writable as $\frac{a}{b}$ with $a,b$ integers, $b\neq 0$\\
+Irrational & decimals that neither terminate nor repeat\\
+Real       & everything rational or irrational\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{defbox}
+
+%---------------------------------------------------------------
+\segment{5. Classifying numbers}{6 min}
+
+\say{This is the assessed skill from 1.3. Put the set on the board once, then work down the six parts, and make them call out each answer. Do not lecture through it.}
+
+\begin{example}[Classify.] From the set
+\[
+\left\{\, -9,\;\; -1.3,\;\; 0,\;\; 0.\overline{3},\;\; \frac{\pi}{2},\;\; \sqrt{9},\;\; \sqrt{10} \,\right\}
+\]
+list all numbers that are:
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item natural numbers \hfill \ans{$\sqrt{9}$ \; (because $\sqrt{9}=3$)}
+  \item whole numbers \hfill \ans{$0,\ \sqrt{9}$}
+  \item integers \hfill \ans{$-9,\ 0,\ \sqrt{9}$}
+  \item rational numbers \hfill \ans{$-9,\ -1.3,\ 0,\ 0.\overline{3},\ \sqrt{9}$}
+  \item irrational numbers \hfill \ans{$\dfrac{\pi}{2},\ \sqrt{10}$}
+  \item real numbers \hfill \ans{all seven of them}
+\end{enumerate}
+\say{Three things to say while you work it: $\sqrt{9}$ is a natural number in disguise; $-1.3$ is rational because it is $-\frac{13}{10}$; $0.\overline{3}$ is rational because it is $\frac{1}{3}$. Then note that (f) is always the whole set, because every number on this list can be put on a number line.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Inequality symbols}{4 min}
+
+\begin{defbox}{Four symbols}
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Means} & \textbf{Examples}\\
+\midrule
+$<$    & is less than                & $10 < 32$, \quad $-5 < 3$, \quad $-7 < -2$\\
+$>$    & is greater than             & $6 > -4$, \quad $11 > 8$, \quad $-6 > -12$\\
+$\leq$ & is less than or equal to    & $3.4 \leq 4.5$, \quad $-2 \leq -2$\\
+$\geq$ & is greater than or equal to & $5 \geq 5$, \quad $0 \geq -3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{defbox}
+
+\say{One rule beats all memory tricks: \emph{the smaller number is the one farther left on the number line.} Point at the number line you already drew. That handles negatives, which is where they lose points.}
+
+\begin{example}[Insert $<$ or $>$ to make each statement true.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-12 \ \rule{1.1em}{0.4pt}\ -6$ \hfill \ans{$-12 < -6$}
+  \item $0 \ \rule{1.1em}{0.4pt}\ -3$ \hfill \ans{$0 > -3$}
+  \item $-5 \ \rule{1.1em}{0.4pt}\ 3$ \hfill \ans{$-5 < 3$}
+  \item $-\frac{1}{2} \ \rule{1.1em}{0.4pt}\ -\frac{3}{4}$ \hfill \ans{$-\frac{1}{2} > -\frac{3}{4}$}
+\end{enumerate}
+\end{example}
+
+\begin{optional}
+\begin{example}[True or false? \cuttable]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-2 \geq -2$ \hfill \ans{True --- ``or equal to'' is satisfied.}
+  \item $-4 \geq 1$ \hfill \ans{False --- neither $-4>1$ nor $-4=1$.}
+  \item $5 \leq 5$ \hfill \ans{True.}
+\end{enumerate}
+\say{The whole lesson of this example: $\leq$ is true if \emph{either} half is true. Say it that way, exactly once.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Absolute value}{5 min}
+
+\begin{defbox}{Absolute value}
+The \textbf{absolute value} of a real number $a$, written $|a|$, is the
+\emph{distance} from $0$ to $a$ on the number line.\\[2pt]
+Distance is never negative, so $|a|$ is never negative.
+\end{defbox}
+
+\say{Do not say ``absolute value makes it positive.'' That sentence is what produces $-|{-6}| = 6$ on the test. Say ``absolute value measures how far from zero,'' and keep pointing at the number line.}
+
+\begin{example}[Find each absolute value.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $|-4|$ \hfill \ans{$4$ \; ($-4$ is $4$ units from $0$)}
+  \item $|3|$ \hfill \ans{$3$}
+  \item $|0|$ \hfill \ans{$0$ \; (the only absolute value that is not positive)}
+  \item $\left|-\sqrt{2}\right|$ \hfill \ans{$\sqrt{2}$}
+  \item $\left|-\frac{3}{5}\right|$ \hfill \ans{$\dfrac{3}{5}$}
+\end{enumerate}
+\end{example}
+
+\begin{example}[The one they miss.] Find $-|-6|$.
+\ans{%
+\[
+-|-6| = -(6) = -6
+\]
+The bars close first, then the minus sign outside applies.}
+\say{Frame it as order of operations, not as a new rule: the absolute value bars are a grouping symbol, so they are the ``P'' in PEMDAS. Then ask them $-|8|$ and $|-8|$ back to back.}
+\end{example}
+
+\vspace{2pt}
+
+\end{document}

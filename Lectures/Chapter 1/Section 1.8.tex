@@ -1,0 +1,399 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 1.8 -- Exponents and Order of Operations
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W3_D1.tex, W3_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{1.8}{Exponents and Order of Operations}
+\lecturetime{48}{37}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:06}{Exponents (Segment 1)}
+\pace{0:06}{0:11}{$(-b)^n$ versus $-b^n$ (Segment 2)}
+\pace{0:11}{0:16}{Like terms, now with exponents (Segment 3)}
+\pace{0:16}{0:20}{The order of operations agreement (Segment 4)}
+\pace{0:20}{0:30}{Order of operations: the drill (Segment 5)}
+\pace{0:30}{0:37}{Fraction bars are grouping symbols (Segment 6)}
+\pace{0:37}{0:43}{Order of operations with variables (Segment 7)}
+\optpace{0:43}{0:46}{A mathematical model (Segment 8)}
+\pace{0:46}{0:48}{Close, then the quiz (Segment 9)}
+\end{pacingplan}
+
+\colorkey{Three here: Definition of a natural number exponent, Where the parentheses are, and Order of operations.}
+
+\begin{cutlist}{11}{37}
+  \item \cut{\textbf{Example \ref{ex:ooo4}}} in Segment 5 (3 min) --- the fourth order-of-operations problem.
+  \item \cut{\textbf{Example \ref{ex:frac3}}} in Segment 6 (3 min) --- the third fraction-bar problem.
+  \item \cut{\textbf{Example \ref{ex:likeexp}}} in Segment 3 (2 min) --- the mixed-degree collection.
+  \item \cut{\textbf{Segment 8} entirely, Example \ref{ex:avgcost}} (3 min) --- the leftover 1.8 model. It is a debt from last period, not a prerequisite for anything.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Exponents}{6 min}
+
+\begin{defbox}{Definition of a natural number exponent}
+If $b$ is a real number and $n$ is a natural number,
+\[
+b^n = \underbrace{b\cdot b\cdot b\cdots b}_{n \text{ factors}}
+\]
+$b$ is the \textbf{base}, $n$ is the \textbf{exponent}. Read $b^n$ as ``$b$ to the $n$th power.''
+\end{defbox}
+
+\say{The one sentence that prevents half the errors in this section: ``An exponent is shorthand for repeated \emph{multiplication}, not for multiplying by the exponent.'' Write $3^4 = 81$ and cross out $3^4 = 12$ right next to it. Ten seconds, and it pays for itself on the quiz.}
+
+\begin{example}[Evaluate.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $6^2$ \hfill \ans{$6\cdot 6 = 36$}
+  \item $2^5$ \hfill \ans{$2\cdot 2\cdot 2\cdot 2\cdot 2 = 32$}
+  \item $(-4)^2$ \hfill \ans{$(-4)(-4) = 16$}
+  \item $(-2)^3$ \hfill \ans{$(-2)(-2)(-2) = -8$}
+\end{enumerate}
+\end{example}
+
+\begin{talkbox}{The sign shortcut, and where it comes from}
+Parts (c) and (d) are just Section 1.7, Segment 3 again: an exponent tells you how
+many negative factors there are. Negative base with an \textbf{even}
+exponent gives a positive answer; negative base with an \textbf{odd}
+exponent gives a negative one. Nothing new --- count the negatives.
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{2. $(-b)^n$ versus $-b^n$ \pnote{never cut --- slow down here}}{5 min}
+
+\begin{defbox}{Where the parentheses are}
+\[
+(-b)^n \;=\; \text{the base is } -b \;\text{---the negative is raised to the power}
+\]
+\[
+-b^n \;=\; -(b^n) \;\text{---raise } b \text{ to the power \emph{first}, then take the opposite}
+\]
+The exponent attaches to whatever is \textbf{immediately} beneath it.
+\end{defbox}
+
+\say{Pens down for thirty seconds, the same way you did it for the minus sign in front of parentheses last class. Then write $(-5)^2$ and $-5^2$ one above the other, point at each base with your finger, and say the bases out loud: ``the base here is negative five; the base here is five.'' The finger matters more than the sentence.}
+
+\begin{example}[Evaluate.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $(-1)^4$ \hfill \ans{$(-1)(-1)(-1)(-1) = 1$}
+  \item $-1^4$ \hfill \ans{$-(1\cdot 1\cdot 1\cdot 1) = -1$}
+  \item $(-5)^2$ \hfill \ans{$(-5)(-5) = 25$}
+  \item $-5^2$ \hfill \ans{$-(5\cdot 5) = -25$}
+\end{enumerate}
+\say{Ask which two differ only by a pair of parentheses, and what those parentheses changed. Take the answer from the room, do not supply it.}
+\end{example}
+
+\youtry{$(-3)^4 = $ \ans{$81$} \qquad
+        $-3^4 = $ \ans{$-81$} \qquad
+        $(-2)^5 = $ \ans{$-32$}}
+
+%---------------------------------------------------------------
+\segment{3. Like terms, now with exponents}{5 min}
+
+\begin{talkbox}{The like-terms rule, sharpened}
+Terms are like terms when their variable parts are \emph{identical} ---
+same letters \textbf{and} same exponents. $3x^2$ and $7x^2$ are like
+terms. $5x^3$ and $4x^2$ are not, and no amount of staring will make
+them combine. This is the same rule from Day 2; the exponent is just one
+more thing that has to match.
+\end{talkbox}
+
+\begin{example}[Simplify, if possible.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $3x^2 + 7x^2$ \hfill \ans{$10x^2$}
+  \item $7x^3 + x^3$ \hfill \ans{$8x^3$ \; (the coefficient of $x^3$ is $1$)}
+  \item $5x^3 + 4x^2$ \hfill \ans{cannot be simplified --- unlike terms}
+  \item $10x^2 - 8x^3$ \hfill \ans{cannot be simplified --- unlike terms}
+\end{enumerate}
+\say{Expect $10x^2 + 8x^3 = 18x^5$ from somebody. Let it be said out loud, then kill it: adding terms never adds exponents. Twenty seconds. Better here than on the quiz.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify $6y^2 - 9y + 2y^2 + 4y$. \cuttable]\label{ex:likeexp}
+\ans{%
+\[
+(6y^2 + 2y^2) + (-9y + 4y) = 8y^2 - 5y
+\]}
+\end{example}
+\end{optional}
+
+\youtry{$4a^2 + 11a^2 = $ \ans{$15a^2$} \qquad
+        $3n^2 + 3n = $ \ans{cannot be simplified}}
+
+%---------------------------------------------------------------
+\segment{4. The order of operations agreement \pnote{never cut}}{4 min}
+
+\begin{defbox}{Order of operations}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Perform all operations inside \textbf{grouping symbols}, innermost first.
+  \item Evaluate all \textbf{exponential} expressions.
+  \item Do all \textbf{multiplications and divisions} in the order they occur, \textbf{left to right}.
+  \item Do all \textbf{additions and subtractions} in the order they occur, \textbf{left to right}.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{The two words that do the damage}
+``PEMDAS'' makes it look like there are six steps and that
+multiplication outranks division. There are \textbf{four} steps, and
+multiplication and division share step 3 as equals, settled left to
+right. Same for addition and subtraction in step 4. If they remember
+nothing else, they should remember \emph{left to right}.
+\end{talkbox}
+
+\begin{example}[Two that punish going out of order.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $24 \div 4 \cdot 2$ \hfill \ans{$6\cdot 2 = 12$ \; (not $24\div 8 = 3$)}
+  \item $20 - 8 - 3$ \hfill \ans{$12 - 3 = 9$ \; (not $20 - 5 = 15$)}
+\end{enumerate}
+\say{Work both wrong ways on the board first, get two different answers, and then say: ``Both of those are arithmetic that works. The agreement is what makes one of them the right one. It is a convention, and everybody on earth uses the same one.''}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Order of operations: the drill \pnote{never cut}}{10 min}
+
+\say{This is the longest segment of the day and it should feel like a workout, not a lecture. Rule for yourself: narrate Example \theexnum{} fully, narrate the next one at half speed, then stop narrating. For the rest, write only the step names in the right margin and let the class supply the arithmetic. If you are still explaining the fourth one, you are behind.}
+
+\begin{example}[Simplify $9 + 2\cdot 3$.]
+\ans{%
+\begin{align*}
+9 + 2\cdot 3 &= 9 + 6 && \text{\small Multiply first.}\\
+             &= 15 && \text{\small Add.}
+\end{align*}}
+\end{example}
+
+\begin{example}[Simplify $2^3 - 15 \div 5 - 6$.]
+\ans{%
+\begin{align*}
+2^3 - 15 \div 5 - 6 &= 8 - 15\div 5 - 6 && \text{\small Exponent.}\\
+                    &= 8 - 3 - 6 && \text{\small Divide.}\\
+                    &= 5 - 6 = -1 && \text{\small Subtract, left to right.}
+\end{align*}}
+\end{example}
+
+\begin{example}[{Simplify $5[2(3 - 7) + 6]$.}]
+\ans{%
+\begin{align*}
+5[2(3-7) + 6] &= 5[2(-4) + 6] && \text{\small Innermost grouping: } 3-7=-4.\\
+              &= 5[-8 + 6] && \text{\small Multiply inside the brackets.}\\
+              &= 5[-2] && \text{\small Add inside the brackets.}\\
+              &= -10
+\end{align*}}
+\say{Point out that step 1 of the agreement got used twice --- parentheses, then brackets --- before anything else happened at all. ``Innermost first'' is a loop, not a single step.}
+\end{example}
+
+\begin{example}[Simplify $7^2 - 48 \div 4^2 \cdot 5 - 2$.]
+\ans{%
+\begin{align*}
+7^2 - 48 \div 4^2\cdot 5 - 2 &= 49 - 48 \div 16 \cdot 5 - 2 && \text{\small Both exponents.}\\
+                             &= 49 - 3\cdot 5 - 2 && \text{\small Divide (it is left of the $\times$).}\\
+                             &= 49 - 15 - 2 && \text{\small Multiply.}\\
+                             &= 34 - 2 = 32 && \text{\small Subtract, left to right.}
+\end{align*}}
+\say{This is the problem the quiz question is modeled on, so protect the time for it. The trap is line 2: they will want to multiply $16\cdot 5$ because ``M comes before D.'' Ask the room which operation is further left \emph{before} you write anything.}
+\end{example}
+
+\begin{optional}
+\begin{example}[{Simplify $-25 \div 5 + 3[4 - 2(7 - 9)]$. \cuttable}]\label{ex:ooo4}
+\ans{%
+\begin{align*}
+-25 \div 5 + 3[4 - 2(7-9)] &= -25\div 5 + 3[4 - 2(-2)]\\
+                           &= -25\div 5 + 3[4 + 4]\\
+                           &= -5 + 3[8]\\
+                           &= -5 + 24 = 19
+\end{align*}}
+\end{example}
+\end{optional}
+
+\youtry{$12 - 3(5 - 8) = $ \ans{$21$} \qquad
+        $(-2)^3 + 6 \div 3 = $ \ans{$-6$}}
+
+%---------------------------------------------------------------
+\segment{6. Fraction bars are grouping symbols}{7 min}
+
+\begin{talkbox}{What a fraction bar really is}
+A fraction bar is a grouping symbol with invisible parentheses around
+the top and around the bottom. So it is step 1, not step 3: simplify the
+numerator completely, simplify the denominator completely, \emph{then}
+divide. The division is the last thing you do, not the first.
+\end{talkbox}
+
+\say{Say it, then draw it: put actual parentheses around the numerator and the denominator of the first example in a different color before you touch the arithmetic. Do that once, visibly, and most of the segment teaches itself.}
+
+\begin{example}[Simplify $\dfrac{5(4 - 9) - 10}{2^3 - 1}$.]
+\ans{%
+\begin{align*}
+\frac{5(4-9) - 10}{2^3 - 1} &= \frac{5(-5) - 10}{8 - 1} && \text{\small Top and bottom separately.}\\[2pt]
+                            &= \frac{-25 - 10}{7} = \frac{-35}{7} = -5
+\end{align*}}
+\end{example}
+
+\begin{example}[Simplify $\dfrac{3(-4) + 8}{(-2)^2 - 6}$.]
+\ans{%
+\[
+\frac{3(-4) + 8}{(-2)^2 - 6} = \frac{-12 + 8}{4 - 6} = \frac{-4}{-2} = 2
+\]}
+\say{Ask for the sign of the answer before the arithmetic finishes: negative over negative is positive, which is Section 1.7, Segment 6 showing up inside Section 1.8. That callback is worth naming out loud.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify $\dfrac{2(7 - 10)^2}{-9 + 3}$. \cuttable]\label{ex:frac3}
+\ans{%
+\[
+\frac{2(7-10)^2}{-9+3} = \frac{2(-3)^2}{-6} = \frac{2\cdot 9}{-6} = \frac{18}{-6} = -3
+\]}
+\end{example}
+\end{optional}
+
+\youtry{$\frac{10 - 4^2}{-3} = $ \ans{$\frac{-6}{-3} = 2$} \qquad
+        $\frac{2 + 3\cdot 4}{7 - 5} = $ \ans{$\frac{14}{2} = 7$}}
+
+%---------------------------------------------------------------
+\segment{7. Order of operations with variables}{6 min}
+
+\begin{talkbox}{The one habit this segment exists to install}
+When you substitute a number for a letter, the number goes in
+\textbf{inside parentheses}. Always. Not because the parentheses are
+mathematically required every time, but because when the number is
+negative they \emph{are} required, and no human being reliably
+remembers which case they are in. Write the parentheses every time and
+the question never comes up.
+\end{talkbox}
+
+\begin{example}[Evaluate $2x^2 - 5x$ for $x = -3$.]
+\ans{%
+\begin{align*}
+2x^2 - 5x &= 2(-3)^2 - 5(-3) && \text{\small Substitute, \emph{with parentheses}.}\\
+          &= 2(9) + 15 && \text{\small Exponent first, then multiply.}\\
+          &= 18 + 15 = 33
+\end{align*}}
+\say{Do this one fully narrated, because it is the one they did not get to see finished. Stop after the substitution line and ask the room what the base of that exponent is. Answer: negative three, \emph{because you wrote the parentheses}. Without them the base is $3$, the term is $-2\cdot 9 = -18$, and the answer comes out $-3$ instead of $33$. Write the wrong answer next to the right one and cross it out.}
+\end{example}
+
+\begin{example}[Evaluate $(x - y)^2 - 3y$ for $x = 2$ and $y = -4$.]
+\ans{%
+\begin{align*}
+(x-y)^2 - 3y &= \big(2 - (-4)\big)^2 - 3(-4) && \text{\small Substitute both.}\\
+             &= (6)^2 + 12 && \text{\small Grouping symbol first.}\\
+             &= 36 + 12 = 48
+\end{align*}}
+\say{Half speed. The only new thing is two letters instead of one; the routine is untouched. Note out loud that $2 - (-4)$ got finished \emph{completely} before the exponent touched it --- grouping symbols are step 1 and they do not care that there is a subtraction inside.}
+\end{example}
+
+\begin{example}[{Simplify $4[3(x - 5) + 7]$.}]
+\ans{%
+\begin{align*}
+4[3(x-5) + 7] &= 4[3x - 15 + 7] && \text{\small Innermost grouping, by distributing.}\\
+              &= 4[3x - 8] && \text{\small Combine inside the brackets.}\\
+              &= 12x - 32 && \text{\small Distribute the $4$.}
+\end{align*}}
+\say{Do not narrate this one. Write the three lines and let the room supply each step as you point. Name the one idea and move: with a variable inside the parentheses you cannot ``do the parentheses'' by arithmetic, so you clear them by distributing instead. Then it is Thursday's two-word routine again --- distribute, combine --- one layer at a time from the inside out.}
+\end{example}
+
+\youtry{Evaluate $-x^2$ for $x = -6$: \ans{$-(-6)^2 = -36$} \qquad
+        Simplify $5[2(a - 3) + 4] = $ \ans{$10a - 10$}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{8. A mathematical model \pnote{first thing to cut}}{3 min}
+
+\begin{example}[Application.]\label{ex:avgcost} A company has weekly fixed costs of \$180{,}000, and it costs \$25 to make each backpack. The average cost per backpack when $x$ backpacks are made per week is
+\[
+C = \frac{25x + 180{,}000}{x}.
+\]
+Find the average cost per backpack when the company makes 900 per week.
+\ans{%
+\[
+C = \frac{25(900) + 180{,}000}{900} = \frac{22{,}500 + 180{,}000}{900} = \frac{202{,}500}{900} = 225
+\]
+The average cost is \$225 per backpack when 900 backpacks are made per week.}
+\say{One beat only, and it is the reason this problem was in 1.8 and not earlier: the fraction bar is a grouping symbol, so the entire numerator had to be finished before anything was divided. Then the sentence answer, then stop. Do not get drawn into what happens as $x$ grows --- that is a Chapter 7 conversation and it will cost you six minutes you do not have.}
+\end{example}
+\end{optional}
+
+\say{Then close Chapter 1 out loud and mean it: ``That is Chapter 1. Everything in it was about taking something complicated and writing it more simply. Put your pen down for a second.''}
+
+%---------------------------------------------------------------
+\segment{9. Close, then the quiz}{2 min}
+
+\begin{talkbox}{The four sentences of today}
+Same signs multiply or divide to a positive; different signs to a
+negative. \; To divide, multiply by the reciprocal. \; The exponent
+attaches to whatever is immediately beneath it --- watch the
+parentheses. \; And the order of operations is four steps, with
+\emph{left to right} inside steps 3 and 4.
+\end{talkbox}
+
+\say{Say those four while pointing at the four places on the board where they already live. Do not write them. Sixty seconds, maximum.}
+
+\say{Then the transition, and be direct about it: ``Quiz now. Eighteen minutes. It covers 1.4 through 1.8 --- distributing, combining like terms, signed arithmetic in all four operations, exponents, and order of operations. Everything on it is something that is currently on this board or was on it last class. Clear your desk.''}
+
+\say{If you are \emph{ahead} of schedule --- possible today, since the cut list is deep --- do not start 1.9 and do not start the quiz early. Spend the extra minutes on Segment 5 with problems you invent on the spot, calling on the room for one step at a time. Order of operations is the single most transferable thing in Chapter 1, and it is what Chapter 2 assumes you already own.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W3_D1.tex, which covered
+%  Sections 1.7, 1.8. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Today is a SHORT day on purpose. The period still runs 125 minutes,
+%  but the last 18 of them belong to the quiz, so the content budget is
+%  102 minutes instead of 120. That is nearly a fifth of the class gone,
+%  and both sections still have to land, so the cut list at the bottom
+%  of the front matter is not decoration -- plan to use some of it.
+%
+%  Section 1.7 is eight textbook objectives and Section 1.8 is four, but
+%  the count is misleading. Most of 1.7 is one idea (signs) applied to
+%  three operations, and most of 1.8 is one idea (a fixed order) applied
+%  to progressively uglier expressions. Budget accordingly: the two
+%  places worth real minutes are Segment 9 (simplifying with
+%  multiplication) and Segment 16 (order of operations drill).
+%
+%  NINE BOARD BOXES. Every black \defbox is a rule they need for
+%  Chapter 2, and each is at most five lines. Boarding all nine should
+%  cost about 8 minutes total. That is the number to protect. The green
+%  talkboxes are spoken over a worked example and cost 20-30 seconds
+%  each.
+%
+%=====================================================================
+%  PLANNING NOTES carried over from W3_D2.tex, which covered
+%  Sections 1.8, 2.1, 2.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Two things.
+%
+%  First, today opens with a DEBT. Last period ran out of clock in the
+%  middle of Segment 18 -- order of operations with variables -- because
+%  the quiz took the last eighteen minutes on schedule. Part 0 pays that
+%  debt off in eleven minutes and it is NOT optional in spirit, even
+%  though Segment 3 inside it is: substituting a negative number into
+%  x^2 is the single most common way a student loses points in Chapter 2,
+%  and they have not yet practiced it under your eye.
+%
+%  Second, there is no quiz today, so the full 120 minutes of content are
+%  yours. That sounds like relief. It is not, because Sections 2.1 and
+%  2.2 together are seven textbook objectives and the last two segments
+%  are where the whole chapter actually lives. See the pacing plan.
+%
+%  TWELVE BOARD BOXES. More than usual, but they are the shortest boxes
+%  of the term -- most are two lines, and four of them are a single
+%  displayed equation. Boarding all twelve should cost about 10 minutes.
+%  The green talkboxes are spoken over a worked example, 20-30 seconds.
+%

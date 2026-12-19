@@ -1,0 +1,104 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  QUIZ 5 : Sections 5.1 - 5.4
+%
+%  * Exactly two pages, so it prints on one sheet double-sided.
+%  * 50 points + 5 extra credit, sized for a 15-minute quiz.
+%    All numbers are small integers -- no calculator needed.
+%      Problem 1 (15 pts)  Sec 5.1  Subtract two trinomials (a middle
+%                                   term cancels), classify the answer
+%                                   as a monomial/binomial/trinomial,
+%                                   and list the degree of each of its
+%                                   terms
+%      Problem 2 (8 pts)   Sec 5.2  Product rule and power rule
+%      Problem 3 (12 pts)  Sec 5.2  Monomial times a trinomial
+%      Problem 4 (15 pts)  Sec 5.3  FOIL, sum-and-difference
+%      Problem 5 (+5 EC)   Sec 5.4  Evaluate a polynomial in two
+%                                   variables
+%  Required points: 15+8+12+15 = 50.
+%  Extra credit:    +5 (Problem 5).
+%
+%  ADJUSTING THE WORK SPACE
+%  ------------------------
+%  Every problem ends with \work{...}, which is inches of blank room
+%  underneath it. The page is full, so if you add space in one place
+%  take it out of another or you will spill onto a third page.
+%  \workscale scales every one of them at once.
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114quiz}   % add [student] for the student copy
+
+\quiztitle{Quiz 5}
+\quizsections{5.1--5.4}
+\quizdate{October 21, 2026}
+\quizpoints{50}
+
+\begin{document}
+
+%=====================  PAGE 1 : Sections 5.1 and 5.2  ================
+\prob[15]{Subtract the polynomials.\qquad
+  $\bigl(5x^2 + 3x - 4\bigr) - \bigl(2x^2 + 3x - 9\bigr)$}
+\begin{enumerate}[label=(\alph*)]
+  \item Simplify your answer completely. \hfill (9 pts)
+\end{enumerate}
+\vspace{4pt}\hspace*{2.0em}Answer: \tblk[1.3in]{$3x^2 + 5$}
+\key{\hspace*{2.0em}Change the sign of every term in the second polynomial:
+$5x^2 + 3x - 4 - 2x^2 - 3x + 9 = (5x^2 - 2x^2) + (3x - 3x) + (-4 + 9) = 3x^2 + 5$.}
+\work{1.7}
+
+\begin{enumerate}[label=(\alph*),start=2]
+  \item Your simplified answer from part (a) is a: \hfill (3 pts)
+\end{enumerate}
+\vspace{4pt}\hspace*{2.0em}\bub\ Monomial \qquad \bubk\ Binomial \qquad \bub\ Trinomial
+\key{\hspace*{2.0em}The $x$-terms cancel, leaving two terms.}
+\work{0.3}
+
+\begin{enumerate}[label=(\alph*),start=3]
+  \item Write the degree of each term of your simplified answer from part (a),
+        as a comma-separated list. \hfill (3 pts)
+\end{enumerate}
+\vspace{4pt}\hspace*{2.0em}Degrees: \tblk[1.0in]{$2,\ 0$}
+\key{\hspace*{2.0em}$3x^2$ has degree $2$; the nonzero constant $5$ has degree $0$.}
+\work{0.45}
+
+\prob[8]{Simplify each expression. Write your answers with positive exponents.}
+\vspace{6pt}
+\hspace*{2.0em}(a)\; $x^4 \cdot x^6 = $ \tblk[0.8in]{$x^{10}$} \;(4 pts)
+\hfill
+(b)\; $\bigl(x^3\bigr)^4 = $ \tblk[0.8in]{$x^{12}$} \;(4 pts)\hspace*{1.2em}\par
+\key{\hspace*{2.0em}Product rule: add the exponents, $4 + 6 = 10$.
+\hspace{1.45in} Power rule: multiply the exponents, $3 \cdot 4 = 12$.}
+\work{1.0}
+
+\prob[12]{Find the product of the monomial and the polynomial.\qquad
+  $3x^2\bigl(2x^2 - 5x + 4\bigr)$}
+\vspace{6pt}\hspace*{2.0em}Answer: \tblk[1.8in]{$6x^4 - 15x^3 + 12x^2$}
+\key{\hspace*{2.0em}Distribute $3x^2$ to each term:
+$3x^2 \cdot 2x^2 - 3x^2 \cdot 5x + 3x^2 \cdot 4 = 6x^4 - 15x^3 + 12x^2$.}
+\work{2.7}
+
+\newpage
+%=====================  PAGE 2 : Sections 5.3 and 5.4  ================
+\prob[15]{Multiply. Write each answer in descending powers of $x$.}
+\begin{enumerate}[label=(\alph*)]
+  \item Use the FOIL method:\quad $(2x + 3)(x - 4)$ \hfill (9 pts)
+\end{enumerate}
+\vspace{4pt}\hspace*{2.0em}Answer: \tblk[1.5in]{$2x^2 - 5x - 12$}
+\key{\hspace*{2.0em}F: $2x^2$ \quad O: $-8x$ \quad I: $3x$ \quad L: $-12$. \quad
+Combine like terms: $2x^2 - 5x - 12$.}
+\work{2.6}
+
+\begin{enumerate}[label=(\alph*),start=2]
+  \item $(x + 7)(x - 7)$ \hfill (6 pts)
+\end{enumerate}
+\vspace{4pt}\hspace*{2.0em}Answer: \tblk[1.5in]{$x^2 - 49$}
+\key{\hspace*{2.0em}Sum and difference of two terms: $(A+B)(A-B) = A^2 - B^2 = x^2 - 49$.}
+\work{2.2}
+
+\probx{(+5 extra credit)}{\textbf{Extra Credit:} Evaluate the polynomial \;$x^2y - 3xy + 2$\; for $x = 2$ and $y = -1$.}
+\vspace{6pt}\hspace*{2.0em}Value: \tblk[0.8in]{$4$}
+\key{\hspace*{2.0em}$(2)^2(-1) - 3(2)(-1) + 2 = -4 + 6 + 2 = 4$.}
+\work{1.2}
+
+\end{document}

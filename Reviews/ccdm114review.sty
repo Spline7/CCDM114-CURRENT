@@ -1,0 +1,316 @@
+%=====================================================================
+%  ccdm114review.sty  --  CCDM 114N Introductory Algebra study guides
+%
+%  Layout for the Midterm 1, Midterm 2 and Final study guides (based
+%  on the Final Review format). The guide files hold only content.
+%
+%  PACKAGE OPTIONS  (default: the ANSWER KEY, Letter paper)
+%    tablet     12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+).
+%    student    STUDENT COPY. Answers omitted; \workspace opens blank
+%               room under each problem; grids print blank. Post this.
+%    camera     DOCUMENT-CAMERA COPY. Answers typeset in WHITE so the
+%               page matches the key; \finalmap keeps only its space.
+%               The white answers are recoverable by select-all --
+%               never post it.
+%    nomap      Drops the instructor mapping (\finalmap) everywhere,
+%               e.g. before sharing the key.
+%    nopatter   Instructor notes (\say, \pnote) turn white.
+%
+%  PREAMBLE SETUP (in each guide)
+%    \reviewtitle{Final Exam Study Guide}
+%    \reviewscope{Cumulative Review}      % or Chapters 1--4
+%    \finalmaplabel{Departmental final}   % optional; default Instructor
+%  The title block prints itself at \begin{document}.
+%
+%  BODY COMMANDS
+%    \module{Title}                  module heading (Final style)
+%    \module{Title}{Textbook}{Weight}  midterm-guide style, with the
+%                                    textbook sections and a weight
+%    \theme{Title}{subtitle}         concept-group divider
+%    \parttitle{Title}{subtitle}     same look; used by the midterm guides
+%    \begin{defbox}{..}  \begin{watchbox}{..}  \begin{talkbox}{..}
+%    \begin{example}[..] ... \end{example}    \begin{excont}{n}{..}
+%    \begin{prob}[..] \begin{parts} \item .. \end{parts} \end{prob}
+%    \ans{..}  \workspace{1.2in}  \finalmap{..}  \nope{..}  \youtry{..}
+%    \coordgrid{tikz}  \numline{tikz}  \apt{x}{y}{pos}
+%    \shaderight{x} \shadeleft{x} \opendot{x} \closeddot{x}
+%    \summarypage{One-Page Review}   new page with a banner
+%    \closingnote{...}               centered small italic line
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccdm114review}[2026/12/19 CCDM 114N study guides]
+
+\newif\iftablet      \tabletfalse
+\newif\ifsolutions   \solutionstrue
+\newif\ifkeeplayout  \keeplayoutfalse
+\newif\ifshowmap     \showmaptrue
+\newif\ifpatter      \pattertrue
+\DeclareOption{tablet}{\tablettrue}
+\DeclareOption{student}{\solutionsfalse\keeplayoutfalse}
+\DeclareOption{camera}{\solutionsfalse\keeplayouttrue}
+\DeclareOption{nomap}{\showmapfalse}
+\DeclareOption{nopatter}{\patterfalse}
+\ProcessOptions\relax
+
+%---------------------------- packages ------------------------------
+\iftablet
+  \RequirePackage[fontsize=12pt]{scrextend}
+\fi
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{mathptmx}
+\iftablet
+  \RequirePackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \RequirePackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{needspace}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage[makeroom]{cancel}
+\RequirePackage{tikz}
+\RequirePackage{xparse}
+
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- guide data ----------------------------
+\newcommand{\@reviewtitle}{Study Guide}
+\newcommand{\@reviewscope}{}
+\newcommand{\@finalmaplabel}{Instructor}
+\newcommand{\reviewtitle}[1]{\renewcommand{\@reviewtitle}{#1}}
+\newcommand{\reviewscope}[1]{\renewcommand{\@reviewscope}{#1}}
+\newcommand{\finalmaplabel}[1]{\renewcommand{\@finalmaplabel}{#1}}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{hidden}{HTML}{FFFFFF}
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{\ifsolutions ANSWER KEY\else \@reviewtitle\fi}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- \@reviewscope}
+\rfoot{\footnotesize Fall 2026}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- title ---------------------------------
+\newcommand{\makereviewtitle}{%
+  \begin{center}
+    {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+    {\large\bfseries \@reviewtitle \quad$\bullet$\quad \@reviewscope}\\[3pt]
+    {\small\ifsolutions\textbf{ANSWER KEY}\else Work these problems. Answers are released separately.\fi}
+  \end{center}
+  \vspace{3pt}\hrule\vspace{6pt}}
+\AtBeginDocument{\makereviewtitle}
+
+%---------------------------- answers -------------------------------
+\newcommand{\answercolor}{solred}
+
+% Three-way \ans: printed, omitted, or whited-out-but-space-preserving.
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    \par\vspace{3pt}{\color{solred}\textbf{Answer.}~#1}\par\vspace{3pt}%
+  \else
+    \ifkeeplayout
+      \par\vspace{3pt}%
+      \begingroup
+        \renewcommand{\answercolor}{hidden}%
+        \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+        \color{hidden}\textbf{Answer.}~#1%
+      \endgroup
+      \par\vspace{3pt}%
+    \fi
+  \fi}
+
+% Blank work room. Suppressed when the whited-out answer already holds
+% the space open, so the two builds stay the same length.
+\newcommand{\workspace}[1]{%
+  \ifsolutions
+    \vspace{2pt}%
+  \else
+    \ifkeeplayout
+      \vspace{2pt}%
+    \else
+      \par\vspace{4pt}\vspace{#1}\par\vspace{4pt}%
+    \fi
+  \fi}
+
+% Instructor mapping. Key: printed in red. Document camera: the box is
+% measured and only its height is kept -- no text reaches the PDF.
+% Student copy: nothing.
+\newcommand{\finalmap}[1]{%
+  \ifshowmap
+    \ifsolutions
+      \par\vspace{1pt}{\small\color{solred}\textbf{\@finalmaplabel:}~#1}\par\vspace{4pt}%
+    \else
+      \ifkeeplayout
+        \par\vspace{1pt}%
+        \setbox0=\vbox{\small\textbf{\@finalmaplabel:}~#1}%
+        \vspace*{\dimexpr\ht0+\dp0\relax}%
+        \par\vspace{4pt}%
+      \fi
+    \fi
+  \fi}
+
+% Instructor patter (midterm guides).
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+%---------------------------- boxes ---------------------------------
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{watchbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize watch out},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,boxrule=0.5pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+%---------------------------- examples ------------------------------
+\newcounter{exnum}\setcounter{exnum}{0}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newenvironment{excont}[2]{%
+  \par\vspace{9pt}\noindent
+  \textbf{Example #1, continued.}~#2\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+\newcommand{\un}[1]{\text{#1}}
+\newcommand{\nope}[1]{{\color{\answercolor}\xcancel{#1}}}
+
+%---------------------------- graphing ------------------------------
+% Every grid and number line has a fixed bounding box, so the drawn
+% answer (key only) never changes the page layout between builds.
+\tikzset{
+  ansline/.style={color=solred, line width=1.3pt},
+  ansdash/.style={color=solred, line width=1.3pt, dash pattern=on 5pt off 3pt},
+  ansfill/.style={fill=solred, fill opacity=0.15, draw=none},
+}
+
+% \coordgrid{answer drawing}: -10..10 grid, like the departmental exam.
+\newcommand{\coordgrid}[1]{%
+  \par\vspace{3pt}%
+  \begin{center}
+  \begin{tikzpicture}[x=0.27cm,y=0.27cm]
+    \useasboundingbox (-12,-12) rectangle (12,12);
+    \draw[black!30, line width=0.3pt, step=1] (-10,-10) grid (10,10);
+    \draw[thick,<->,>=stealth] (-11,0) -- (11,0) node[right,font=\scriptsize]{$x$};
+    \draw[thick,<->,>=stealth] (0,-11) -- (0,11) node[above,font=\scriptsize]{$y$};
+    \foreach \v in {-10,-5,5,10}{%
+      \node[font=\tiny,below=1pt] at (\v,0) {$\v$};
+      \node[font=\tiny,left=1pt] at (0,\v) {$\v$};}
+    \ifsolutions
+      \begin{scope}\clip (-10.4,-10.4) rectangle (10.4,10.4); #1 \end{scope}
+    \fi
+  \end{tikzpicture}
+  \end{center}\vspace{1pt}}
+
+% labeled answer point: \apt{x}{y}{node placement}
+\newcommand{\apt}[3]{%
+  \fill[solred] (#1,#2) circle (2.6pt)
+    node[#3,font=\scriptsize,text=solred,fill=white,inner sep=1pt]{$(#1,\,#2)$};}
+
+% \numline{answer drawing}: -10..10, like the departmental exam.
+\newcommand{\numline}[1]{%
+  \par\vspace{2pt}%
+  \begin{center}
+  \begin{tikzpicture}[x=0.5cm]
+    \useasboundingbox (-11,-0.65) rectangle (11,0.45);
+    \draw[<->,>=stealth] (-10.8,0) -- (10.8,0);
+    \foreach \i in {-10,...,10}{%
+      \draw (\i,0.12) -- (\i,-0.12) node[below,font=\tiny]{$\i$};}
+    \ifsolutions #1\fi
+  \end{tikzpicture}
+  \end{center}\vspace{1pt}}
+
+\newcommand{\shaderight}[1]{\draw[solred,line width=2.4pt,-stealth] (#1,0) -- (10.75,0);}
+\newcommand{\shadeleft}[1]{\draw[solred,line width=2.4pt,-stealth] (#1,0) -- (-10.75,0);}
+\newcommand{\opendot}[1]{\draw[solred,line width=1.2pt,fill=white] (#1,0) circle (4.2pt);}
+\newcommand{\closeddot}[1]{\fill[solred] (#1,0) circle (4.2pt);}
+
+%---------------------------- structure -----------------------------
+\newcommand{\weight}[1]{{\small\bfseries[#1]}}
+
+% \module{Title}  or  \module{Title}{Textbook sections}{Weight}
+\NewDocumentCommand{\module}{m g g}{%
+  \par\vspace{18pt}\needspace{10\baselineskip}\noindent
+  {\large\bfseries #1}%
+  \IfValueT{#3}{\hfill\weight{#3}}%
+  \IfValueT{#2}{\par\nobreak\vspace{1pt}{\small\itshape Textbook: #2}}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{8pt}}
+
+\newcounter{probnum}
+\newenvironment{prob}[1][]{%
+  \par\vspace{10pt}\needspace{5\baselineskip}\refstepcounter{probnum}%
+  \noindent\textbf{P\theprobnum.}~#1\par\nobreak\vspace{3pt}
+  \begingroup\leftskip=1.1em}{\endgroup\par\vspace{4pt}}
+
+\newenvironment{parts}{\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=3pt]}%
+  {\end{enumerate}}
+
+% Concept-group divider.
+\newcommand{\theme}[2]{%
+  \par\vspace{16pt}\needspace{6\baselineskip}
+  \begin{center}\large\bfseries #1\end{center}
+  \vspace{-4pt}{\small\itshape\begin{center}#2\end{center}}
+  \vspace{-4pt}\hrule\vspace{4pt}}
+\newcommand{\parttitle}[2]{\theme{#1}{#2}}
+
+% A new page with a banner, e.g. \summarypage{ONE-PAGE REVIEW}
+\newcommand{\summarypage}[1]{%
+  \newpage
+  \begin{center}\large\bfseries #1\end{center}
+  \vspace{-2pt}\hrule\vspace{6pt}}
+
+% Centered small italic closing line.
+\newcommand{\closingnote}[1]{\begin{center}\small\itshape #1\end{center}}
+
+\endinput

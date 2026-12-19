@@ -1,0 +1,376 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 8.2 -- Multiplying and Dividing Radicals
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W12_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{8.2}{Multiplying and Dividing Radicals}
+\lecturetime{36}{28}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{The Product Rule: Multiplying (Segment 1)}
+\pace{0:05}{0:15}{Simplifying Square Roots (Segment 2)}
+\pace{0:15}{0:21}{The Quotient Rule (Segment 3)}
+\pace{0:21}{0:27}{Other Roots (Segment 4)}
+\pace{0:27}{0:33}{Pair Practice --- 8.2 (Segment 5)}
+\pace{0:33}{0:36}{Close, and Homework (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Product and Quotient Rules for Radicals.}
+
+\begin{cutlist}{8}{28}
+  \item \cut{\textbf{Example \ref{ex:xysq}}} in Segment 2 (2 min) --- $\sqrt{72x^9y^2}$.
+  \item \cut{\textbf{Example \ref{ex:quotsimp}}} in Segment 3 (2 min) --- $\sqrt{75/16}$.
+  \item \cut{\textbf{Example \ref{ex:cubeneg}}} in Segment 4 (2 min) --- $\sqrt[3]{54}$ and $\sqrt[3]{-24}$.
+  \item \cut{\textbf{Practice (d)--(e)}} in Segment 5 (2 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The Product Rule: Multiplying \pnote{never cut}}{5 min}
+
+\begin{defbox}{Product and Quotient Rules for Radicals}
+\textbf{Product:} \ $\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab}$ \qquad
+\textbf{Quotient:} \ $\df{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\df ab}$ \ ($b\ne0$) \qquad \textbf{same index}; works in both directions.\\[5pt]
+\textbf{Never for sums:} \ $\sqrt{a+b}\ne\sqrt a+\sqrt b$.\\[5pt]
+\textbf{Simplified} means the radicand has no perfect-power factor (other than 1). \ Variables: $\sqrt{x^{2n}}=x^n$ --- halve the exponent.\\[3pt]
+\hspace*{1.5em}Squares: 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 \quad Cubes: 8, 27, 64, 125 \quad Fourth powers: 16, 81
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3, 12, 27 and 37, condensed to $n$th roots, plus ``never for sums'' and the perfect-power list, which the deck never collects in one place. This box carries the rest of the day.}
+
+\begin{example}[Multiply: \ (a) $\sqrt3\cdot\sqrt{10}$ \quad (b) $\sqrt{2x}\cdot\sqrt{13y}$ \quad (c) $\sqrt3\cdot\sqrt3$]
+\ans{%
+(a) $\mathbf{\sqrt{30}}$ \qquad (b) $\mathbf{\sqrt{26xy}}$ \qquad (c) $\sqrt9=\mathbf{3}$}
+\say{Fully narrated. Deck slides 5--8 (garbled in the converted copies). Multiply the radicands, keep one radical sign. (c) is worth a pause: a square root times itself gives back the radicand --- that is what ``square root'' means.}
+\end{example}
+
+\begin{example}[Multiply: \ (a) $\sqrt5\cdot\sqrt4$ \quad (b) $\sqrt{3x}\cdot\sqrt{7y}$]\label{ex:deckfour}
+\ans{%
+(a) $\sqrt{20}=\sqrt{4\cdot5}=\mathbf{2\sqrt5}$ \quad (or $\sqrt4=2$ first: $2\sqrt5$) \qquad (b) $\mathbf{\sqrt{21xy}}$}
+\say{Half speed. Deck slide 4. \textbf{The slide poses $\sqrt5\cdot\sqrt4$ and then works $\sqrt5\cdot\sqrt2=\sqrt{10}$.} Work it as posed; it previews Segment 2 --- $\sqrt{20}$ is not finished.}
+\end{example}
+
+\begin{talkbox}{Factors, Not Terms --- Again}
+``$\sqrt{9\cdot16}=\sqrt9\cdot\sqrt{16}=12$, and $\sqrt{144}$ really is 12.
+But $\sqrt{9+16}=\sqrt{25}=5$, while $\sqrt9+\sqrt{16}=7$. The product
+rule splits things that are \emph{multiplied}. It is the same rule as
+canceling in Chapter 7: factors, never terms.''
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{2. Simplifying Square Roots \pnote{never cut}}{10 min}
+
+\begin{example}[Simplify: \ $\sqrt{300}$.]
+\ans{%
+\[
+\sqrt{300}=\sqrt{100\cdot 3}=\sqrt{100}\cdot\sqrt3=\mathbf{10\sqrt3}
+\]
+Slower but still right: \ $\sqrt{300}=\sqrt{4\cdot75}=2\sqrt{75}=2\sqrt{25\cdot3}=2\cdot5\sqrt3=10\sqrt3$.}
+\say{Fully narrated. Deck slides 10--11. Look for the \emph{largest} perfect square factor --- read down the list on the box: does 144 divide 300? 121? 100? Yes. The slower path shows that a smaller square is not wrong, just not finished. \textbf{Say the Part II sentence again.}}
+\end{example}
+
+\begin{example}[Simplify, or say it does not simplify: \ (a) $\sqrt{60}$ \quad (b) $\sqrt{55}$]
+\ans{%
+(a) $\sqrt{4\cdot15}=\mathbf{2\sqrt{15}}$ \qquad (b) \textbf{Does not simplify}: $55=5\cdot11$ has no perfect square factor.}
+\say{Half speed. Deck slides 18--21 (garbled in the converted copies; slides 18--19 are mislabeled ``Objective \#1''). \textbf{Runner-up wrong answer of Part II}: $4\sqrt{15}$ --- the 4 came out but its root was never taken. Check by squaring: $(4\sqrt{15})^2=16\cdot15=240$, not 60.}
+\end{example}
+
+\begin{talkbox}{Variables Under a Square Root}
+``For this chapter, every variable under a square root stands for a
+nonnegative number --- so $\sqrt{x^2}=x$, no absolute value. The deck
+uses that assumption on every variable slide and never says it out
+loud. To take the square root of a variable power, halve an even
+exponent; for an odd exponent, split off one factor first:
+$x^5=x^4\cdot x$.''
+\end{talkbox}
+
+\begin{example}[Simplify: \ (a) $\sqrt{x^4}$, $\sqrt{x^{10}}$, $\sqrt{x^{12}}$ \quad (b) $\sqrt{40x^3}$ \quad (c) $\sqrt{32x^5}$]
+\ans{%
+(a) $\mathbf{x^2}$, \ $\mathbf{x^5}$, \ $\mathbf{x^6}$\\[3pt]
+(b) $\sqrt{4x^2\cdot10x}=\sqrt{4x^2}\cdot\sqrt{10x}=\mathbf{2x\sqrt{10x}}$\\[3pt]
+(c) $\sqrt{16x^4\cdot2x}=\mathbf{4x^2\sqrt{2x}}$}
+\say{Half speed. Deck slides 12--17. Gather \emph{all} the perfect squares --- number and variable --- into one radical, everything else into the other. $\sqrt{x^{10}}=x^5$, not $x^8$: halve, do not subtract 2.}
+\end{example}
+
+\begin{example}[(a) Simplify $\sqrt{40x^{16}}$. \quad (b) Multiply, then simplify: $\sqrt{15x^6}\cdot\sqrt{3x^7}$.]
+\ans{%
+(a) $\sqrt{4x^{16}\cdot10}=\mathbf{2x^8\sqrt{10}}$\\[3pt]
+(b) $\sqrt{45x^{13}}=\sqrt{9x^{12}\cdot5x}=\mathbf{3x^6\sqrt{5x}}$}
+\say{From the room. Deck slides 22--25 (garbled in the converted copies). In (b) multiply first: $x^6\cdot x^7=x^{13}$ (add exponents), then split $x^{13}=x^{12}\cdot x$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify: \ $\sqrt{72x^9y^2}$. \cuttable]\label{ex:xysq}
+\ans{%
+$\sqrt{36x^8y^2\cdot2x}=\mathbf{6x^4y\sqrt{2x}}$}
+\say{From the room, two minutes (not in the deck). Two variables; $y^2$ comes out completely.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. The Quotient Rule \pnote{never cut}}{6 min}
+
+\begin{example}[Simplify: \ $\sqrt{\df{64x^2}{25}}$.]
+\ans{%
+\[
+\sqrt{\frac{64x^2}{25}}=\frac{\sqrt{64x^2}}{\sqrt{25}}=\mathbf{\frac{8x}{5}}
+\]}
+\say{Fully narrated. Deck slides 28--29. Root of the top over root of the bottom. Both are perfect squares, so nothing is left under a radical.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{\sqrt{50x^3}}{\sqrt{2x}}$.]
+\ans{%
+\[
+\frac{\sqrt{50x^3}}{\sqrt{2x}}=\sqrt{\frac{50x^3}{2x}}=\sqrt{25x^2}=\mathbf{5x}
+\]}
+\say{Half speed. Deck slides 30--31. Use the rule in the other direction: divide \emph{first}. Neither $\sqrt{50x^3}$ nor $\sqrt{2x}$ is pretty on its own; the quotient is.}
+\end{example}
+
+\begin{example}[Simplify: \ (a) $\sqrt{\df{49}{25}}$ \quad (b) $\df{\sqrt{48x^5}}{\sqrt{3x}}$]
+\ans{%
+(a) $\mathbf{\tfrac75}$ \qquad (b) $\sqrt{16x^4}=\mathbf{4x^2}$}
+\say{From the room. Deck slides 32--35.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify: \ $\sqrt{\df{75}{16}}$. \cuttable]\label{ex:quotsimp}
+\ans{%
+$\df{\sqrt{75}}{\sqrt{16}}=\df{\sqrt{25\cdot3}}{4}=\mathbf{\df{5\sqrt3}{4}}$}
+\say{From the room, two minutes (not in the deck). Quotient rule, then the numerator still needs Segment 2.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Other Roots \pnote{never cut}}{6 min}
+
+\begin{example}[{Simplify: \ $\sqrt[3]{40}$.}]
+\ans{%
+\[
+\sqrt[3]{40}=\sqrt[3]{8\cdot5}=\sqrt[3]{8}\cdot\sqrt[3]{5}=\mathbf{2\sqrt[3]{5}}
+\]}
+\say{Fully narrated. Deck slides 38--39 and 41--42 (41--42 garbled in the converted copies). Same move, but now look for the largest perfect \emph{cube}: read the cube list on the box. 4 is a perfect square, but that does not help a cube root.}
+\end{example}
+
+\begin{example}[{Simplify: \ $\sqrt[4]{96}$.}]
+\ans{%
+$\sqrt[4]{16\cdot6}=\sqrt[4]{16}\cdot\sqrt[4]{6}=\mathbf{2\sqrt[4]{6}}$}
+\say{Half speed. Deck slide 40. Largest perfect fourth power.}
+\end{example}
+
+\begin{example}[{(a) Multiply, then simplify: $\sqrt[5]{8}\cdot\sqrt[5]{8}$. \quad (b) Simplify: $\sqrt[3]{\df{125}{27}}$.}]
+\ans{%
+(a) $\sqrt[5]{64}=\sqrt[5]{32\cdot2}=\mathbf{2\sqrt[5]{2}}$ \qquad (b) $\df{\sqrt[3]{125}}{\sqrt[3]{27}}=\mathbf{\df53}$}
+\say{From the room. Deck slides 43--46 (43--44 garbled in the converted copies). (a): $32=2^5$ is a perfect fifth power --- not on the box; add it out loud.}
+\end{example}
+
+\begin{optional}
+\begin{example}[{Simplify: \ (a) $\sqrt[3]{54}$ \quad (b) $\sqrt[3]{-24}$ \cuttable}]\label{ex:cubeneg}
+\ans{%
+(a) $\sqrt[3]{27\cdot2}=\mathbf{3\sqrt[3]{2}}$ \qquad (b) $\sqrt[3]{-8\cdot3}=\mathbf{-2\sqrt[3]{3}}$}
+\say{From the room, two minutes (not in the deck). (b): a negative under an odd root is fine --- pull out $-8$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Pair Practice --- 8.2 \pnote{never cut the first half}}{6 min}
+
+\say{Pairs again, same routine: four or five minutes of work, then one on the board. Look for a perfect square pulled out without its root, and for a sum split under a radical. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Simplify: $\sqrt{45}$.\\
+        \ans{$\sqrt{9\cdot5}=\mathbf{3\sqrt5}$.}
+  \item Multiply, then simplify: $\sqrt6\cdot\sqrt{10}$.\\
+        \ans{$\sqrt{60}=\sqrt{4\cdot15}=\mathbf{2\sqrt{15}}$.}
+  \item Simplify: $\sqrt{18x^3}$.\\
+        \ans{$\sqrt{9x^2\cdot2x}=\mathbf{3x\sqrt{2x}}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Simplify: $\df{\sqrt{72x}}{\sqrt{2x}}$. \cuttable\\
+        \ans{$\sqrt{36}=\mathbf{6}$.}
+  \item Simplify: $\sqrt[4]{32}$. \cuttable\\
+        \ans{$\sqrt[4]{16\cdot2}=\mathbf{2\sqrt[4]{2}}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board --- it has the best wrong answers: $\sqrt{60}$ (right product, never simplified); $4\sqrt{15}$ (pulled out the 4 and forgot its root); $\sqrt{16}=4$ (\emph{added} the radicands); and $2\sqrt{30}$ (pulled a 2 out of 60 as if it were a perfect square). Ask the room to match each to its slip. Check the right answer by squaring: $(2\sqrt{15})^2=4\cdot15=60$ \checkmark.}
+
+%---------------------------------------------------------------
+\segment{6. Close, and Homework}{3 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{To solve a rational equation}, list the restrictions, multiply
+every term by the LCD, solve, and throw out anything on the list. \;
+\textbf{A radical sign means the nonnegative root}; an even root of a
+negative is not a real number. \; \textbf{Radicals multiply and divide
+by combining radicands} --- then pull out the largest perfect power ---
+\textbf{but never split a sum.}
+\end{talkbox}
+
+\say{Say those three while pointing at the Roots box and the Product and Quotient Rules box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``7.6, 8.1 and 8.2, due \underline{\hspace{5em}}. On every rational equation, write the restriction list on the first line. On every radical, check your answer by squaring (or cubing) it.'' (Fill in the due date from your calendar.) If you record the Part III videos, tell them where they are on Canvas --- one per section.}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start 8.3.}
+
+%=====================================================================
+%  PART III -- VIDEO EXTRAS (purple). Not timed. \videofalse drops it.
+%  One page per section = one recording per section.
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 15 minutes of recording]
+
+\say{Six problems, none in the deck. Point to make out loud in every problem: \emph{find the largest perfect power first}, and check the answer by squaring (or cubing) it.}
+
+\segment{V. Section 8.2 --- More Products, Quotients and Simplifying \vidtag}{video}
+
+\begin{example}[Simplify: \ $\sqrt{180}$. \vidtag]
+\ans{%
+$\sqrt{36\cdot5}=\mathbf{6\sqrt5}$. \quad Check: $(6\sqrt5)^2=36\cdot5=180$ \checkmark}
+\say{Video (not in the deck). Someone will find $\sqrt{9\cdot20}=3\sqrt{20}$ and stop. $\sqrt{20}$ still has a 4 in it --- that is why we want the \emph{largest} square.}
+\end{example}
+
+\begin{example}[Multiply, then simplify: \ $\sqrt{12x}\cdot\sqrt{3x}$. \vidtag]
+\ans{%
+$\sqrt{36x^2}=\mathbf{6x}$}
+\say{Video (not in the deck). Neither factor simplifies nicely alone; the product is a perfect square. Multiply first.}
+\end{example}
+
+\begin{example}[Simplify: \ $\sqrt{98x^7y^4}$. \vidtag]
+\ans{%
+$\sqrt{49x^6y^4\cdot2x}=\mathbf{7x^3y^2\sqrt{2x}}$}
+\say{Video (not in the deck). Three pieces: $98=49\cdot2$; $x^7=x^6\cdot x$; $y^4$ is already a perfect square.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{\sqrt{45x^9}}{\sqrt{5x}}$. \vidtag]
+\ans{%
+$\sqrt{\df{45x^9}{5x}}=\sqrt{9x^8}=\mathbf{3x^4}$}
+\say{Video (not in the deck). Divide under one radical: $45\div5=9$, $x^9\div x=x^8$ (subtract exponents).}
+\end{example}
+
+\begin{example}[{Simplify: \ $\sqrt[3]{24x^5}$. \vidtag}]
+\ans{%
+$\sqrt[3]{8x^3\cdot3x^2}=\mathbf{2x\sqrt[3]{3x^2}}$}
+\say{Video (not in the deck). For a cube root, pull out exponents that are multiples of 3: $x^5=x^3\cdot x^2$. The $x^2$ stays inside --- it is not a perfect cube.}
+\end{example}
+
+\begin{example}[{Simplify: \ (a) $\sqrt[4]{80}$ \quad (b) $\sqrt[4]{\df{16}{81}}$ \vidtag}]
+\ans{%
+(a) $\sqrt[4]{16\cdot5}=\mathbf{2\sqrt[4]{5}}$ \qquad (b) $\df{\sqrt[4]{16}}{\sqrt[4]{81}}=\mathbf{\df23}$}
+\say{Video (not in the deck). The two fourth powers on the board list, 16 and 81, do all the work.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W12_D2.tex, which covered
+%  Sections 7.6, 8.1, 8.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, EVERY SECTION GETS ITS OWN PAGE. Section 7.6, Section 8.1 and
+%  Section 8.2 each start on a fresh page, and so does each section's
+%  set of video extras in Part III (V1, V2, V3). Three video pages means
+%  three separate recordings, one per section. The front matter is on
+%  its own page(s) before 7.6 (and vanishes with \patterfalse).
+%
+%  Second, THE LONG DAY, SAME SHAPE AS W12_D1. This file is the whole
+%  period, 125 minutes, with a 5-minute BREAK. The pacing plan runs on
+%  MINUTES INTO CLASS (+0:00 to +2:05). Budget: 125 minutes with every
+%  blue item, 100 minutes with every blue item cut. Take the break when
+%  Part I ends, not at a fixed time. Part III (purple) is outside the
+%  budget.
+%    Part I  = Section 7.6, the last section of Chapter 7.
+%    Part II = Sections 8.1 and 8.2, the start of Chapter 8.
+%
+%  Third, A CHAPTER BOUNDARY AT THE BREAK. Part I is the payoff of
+%  Chapter 7: an EQUATION with rational expressions, where the LCD
+%  stops being something you build fractions up to and becomes a
+%  MULTIPLIER that makes the fractions disappear. Part II starts
+%  radicals, which is the W12_D1 lesson in new clothes: the product
+%  rule works for multiplying, never for adding -- "factors, not terms"
+%  again.
+%
+%  Fourth, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Restrictions first. Multiply EVERY term by the LCD.
+%              Check every answer against the restrictions."
+%    Part II: "A radical sign means the nonnegative root. Pull out the
+%              largest perfect power -- and the product rule is for
+%              multiplying, never adding."
+%  Say the Part I sentence in Segment 1, again in Segment 5, and point
+%  at the box after that. Say the Part II sentence in Segment 9 and
+%  again in Segment 14.
+%  The most common wrong answer in Part I is NOT MULTIPLYING EVERY
+%  TERM BY THE LCD -- the lone whole number gets skipped:
+%  x/(x-3) = 3/(x-3) + 9 becomes x = 3 + 9, so "x = 12".
+%  Runner-up: KEEPING A REJECTED VALUE -- the same problem, done
+%  correctly, gives x = 3, and the student writes {3} instead of the
+%  empty set. Third: treating an EXPRESSION like an equation:
+%  x/6 - x/8 "= 4x - 3x = x".
+%  The most common wrong answer in Part II is sqrt(a+b) = sqrt(a) +
+%  sqrt(b): sqrt(36+64) "= 14". Runner-up: pulling out a perfect
+%  square and forgetting to take its root: sqrt(60) "= 4 sqrt(15)".
+%  Third: an even root of a negative written as a negative number:
+%  sqrt(-16) "= -4", fourth-root(-81) "= -3".
+%
+%  Fifth, THE DECKS. All three opened in LibreOffice, and this time the
+%  lecture slides convert correctly. The "Objective #n: Example" slides
+%  are the problem: their problem TEXT is fine, but most of their
+%  EQUATIONS come out as overlapping, unreadable glyphs:
+%      7.6 slides 21-31 and 34-36 (partly);
+%      8.1 slides 7-10, 17-18 and 26-33;
+%      8.2 slides 5-8, 18-25 and 41-44.
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 7.6, slide 14: the LCD is written "(x - 4)(2x + 7)". It is
+%      (x - 4)(2x - 7); the very next line uses the right one. Say it.
+%    - 7.6, slides 12 and 19: "It checks in the original equation" --
+%      but neither slide shows the check. This file does.
+%    - 7.6, slides 15 and 31: both end in the empty set, for DIFFERENT
+%      reasons (a false statement vs. a rejected value). The deck never
+%      puts them side by side. Talkbox in Segment 5.
+%    - 7.6, slide 36: "If government funding is increased to $750
+%      million" -- nothing was being increased. Read it as "commits."
+%    - 8.1, slide 25: "Because 2^4 = 81." It is 16. Say it.
+%    - 8.2, slide 4: poses sqrt(5) * sqrt(4), then works
+%      sqrt(5) * sqrt(2) = sqrt(10). This file works the problem as
+%      posed: Example \ref{ex:deckfour}.
+%    - 8.2, slides 18-19 are labeled "Objective #1"; they are
+%      Objective #2 (simplifying).
+%    - 8.2, slides 12-17, 22-25 and 28-35 use sqrt(x^2) = x without
+%      ever saying the variables are nonnegative. Talkbox in Segment 14.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line. The worked answers in this file are all
+%  correct as written, and every solution of every equation has been
+%  checked in the original equation.
+%
+%  THREE BOARD BOXES today: Solving Rational Equations (Segment 1),
+%  Roots (Segment 9), and Product and Quotient Rules for Radicals
+%  (Segment 13). Leave the Roots box up through Segment 13 -- the
+%  perfect-power list in the third box leans on it. Budget about 5
+%  minutes of writing.
+%

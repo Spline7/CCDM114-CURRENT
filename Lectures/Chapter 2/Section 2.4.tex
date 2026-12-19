@@ -1,0 +1,299 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 2.4 -- Formulas and Percents
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W4_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{2.4}{Formulas and Percents}
+\lecturetime{29}{21}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:11}{Solving a formula for a variable (Segment 1)}
+\pace{0:11}{0:15}{Percents, decimals, and back (Segment 2)}
+\pace{0:15}{0:23}{The percent formula (Segment 3)}
+\optpace{0:23}{0:29}{Percent increase and decrease (Segment 4)}
+\end{pacingplan}
+
+\colorkey{Four here: Solving a formula for a specified variable, Percent means per hundred, The percent formula, and Percent change.}
+
+\begin{cutlist}{8}{21}
+  \item \cut{\textbf{Segment 4} entirely, Examples \ref{ex:pctdec} and \ref{ex:taxchange}} (6 min) --- percent increase and decrease. \emph{Say the one-sentence version anyway: the change is compared to the original amount, never to the new one.}
+  \item \cut{\textbf{Example \ref{ex:formx}}} in Segment 1 (2 min) --- solving $\frac{x}{3} - 4y = 5$ for $x$. Only cut this if the first three formulas went cleanly.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Solving a formula for a variable \pnote{never cut --- hardest idea of the day}}{11 min}
+
+\begin{defbox}{Solving a formula for a specified variable}
+A \textbf{formula} contains two or more letters. It is \textbf{solved
+for} a variable when that variable stands alone on one side and does not
+appear on the other.\\[4pt]
+To solve for a specified variable, \textbf{treat every other letter as
+though it were a number} and run the same routine: addition property to
+isolate the terms containing it, multiplication property to strip its
+coefficient.
+\end{defbox}
+
+\begin{talkbox}{Why this feels harder than it is, and what to say about it}
+Nothing here is new. The reason the room seizes up is that the answer
+is not a number, and for eight days ``solved'' has meant ``a number
+came out at the end.''\\[4pt]
+So change the definition out loud before you start: \textbf{solved means
+the letter you were asked about is alone.} $l = \frac{A}{w}$ is a
+finished answer, and it is finished for exactly the same reason $x = 6$
+is --- the letter is by itself on one side and nowhere on the other.
+Say that sentence twice. It is the whole segment.\\[4pt]
+The practical trick, if they want one: cover the other letters with your
+thumb and pretend they are $3$ and $7$. Whatever you would do to
+$3x + 7 = c$, do to $mx + b = y$.
+\end{talkbox}
+
+\begin{example}[Solve $A = lw$ for $l$.]
+\ans{%
+\begin{align*}
+A &= lw\\
+\frac{A}{w} &= \frac{lw}{w} && \text{\small Divide both sides by $w$.}\\
+\frac{A}{w} &= l
+\end{align*}}
+\say{Fully narrated and start here, because it is one move. Ask what is stuck to the $l$ --- $w$ is, by multiplication --- and what undoes multiplication. Then say the finishing line: ``$l$ is alone. That is the answer. There is no number coming.'' Somebody will ask what happened to the area formula; the answer is nothing, it is the same formula rearranged, the way $8 = m$ and $m = 8$ were the same sentence on Thursday.}
+\end{example}
+
+\begin{example}[Solve $P = 2l + 2w$ for $w$.]
+\ans{%
+\begin{align*}
+2l + 2w &= P\\
+2l + 2w - 2l &= P - 2l && \text{\small Subtract $2l$ from both sides.}\\
+2w &= P - 2l && \text{\small Simplify.}\\
+\frac{2w}{2} &= \frac{P - 2l}{2} && \text{\small Divide both sides by $2$.}\\
+w &= \frac{P - 2l}{2}
+\end{align*}}
+\say{Half speed. Two things. First, addition property before multiplication property --- same order as Section 2.5, Segment 5 last period, and for the same reason. Second, and this is where the points go: the division by $2$ hits the \emph{entire} right side, so it is $\frac{P - 2l}{2}$ and not $\frac{P}{2} - 2l$. Write the wrong version next to the right one and cross it out. Do \emph{not} let anyone ``cancel'' the $2$s in $\frac{P-2l}{2}$ --- that is a Chapter 6 conversation and today the answer is simply that it is finished.}
+\end{example}
+
+\begin{example}[Solve $y = mx + b$ for $x$.]
+\ans{%
+\begin{align*}
+y - b &= mx + b - b && \text{\small Subtract $b$ from both sides.}\\
+y - b &= mx && \text{\small Simplify.}\\
+\frac{y - b}{m} &= x && \text{\small Divide both sides by $m$.}
+\end{align*}}
+\say{No narration --- margin words only, ``subtract $b$,'' ``divide by $m$.'' Then spend the saved thirty seconds on this: three letters and not one number in the entire problem, and it was still the same two moves. Mention, once, that they will see this exact formula again in Chapter 4 and will be glad they have already taken it apart.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve $\dfrac{x}{3} - 4y = 5$ for $x$. \cuttable]\label{ex:formx}
+\ans{%
+\begin{align*}
+3\left(\frac{x}{3} - 4y\right) &= 3(5) && \text{\small Clear the fraction first.}\\
+x - 12y &= 15\\
+x &= 15 + 12y && \text{\small Add $12y$ to both sides.}
+\end{align*}}
+\say{Worth keeping if Section 2.3, Segment 3 went well, because it is the only place today where clearing a fraction and solving for a variable happen in the same problem. If Section 2.3, Segment 3 was rough, cut it --- do not compound.}
+\end{example}
+\end{optional}
+
+\youtry{Solve $A = \frac{1}{2}bh$ for $h$: \ans{$h = \frac{2A}{b}$} \qquad
+        Solve $C = 2\pi r$ for $r$: \ans{$r = \frac{C}{2\pi}$} \qquad
+        Solve $T = D + pm$ for $m$: \ans{$m = \frac{T - D}{p}$}}
+
+\vspace{2pt}
+
+%---------------------------------------------------------------
+\segment{2. Percents, decimals, and back}{4 min}
+
+\begin{defbox}{Percent means per hundred}
+$45\% = \dfrac{45}{100} = 0.45$.\\[5pt]
+\textbf{Decimal $\rightarrow$ percent:} move the decimal point two places
+\textbf{right}, attach a percent sign.\\[3pt]
+\textbf{Percent $\rightarrow$ decimal:} move the decimal point two places
+\textbf{left}, drop the percent sign.
+\end{defbox}
+
+\begin{example}[Convert.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $0.47$ as a percent \hfill \ans{$47\%$}
+  \item $1.25$ as a percent \hfill \ans{$125\%$}
+  \item $63\%$ as a decimal \hfill \ans{$0.63$}
+  \item $150\%$ as a decimal \hfill \ans{$1.5$}
+\end{enumerate}
+\say{Take all four from the room in under ninety seconds; this is review and treating it as new is insulting. The only one to slow down on is (b): a percent over $100$ is a decimal bigger than $1$, and that is not an error, it just means ``more than the whole thing.'' Then the rule that matters for the next segment: \textbf{before a percent goes into an equation it becomes a decimal.} Every time. No exceptions today.}
+\end{example}
+
+\youtry{$0.08 = $ \ans{$8\%$} \qquad $0.4 = $ \ans{$40\%$} \qquad
+        $7\% = $ \ans{$0.07$} \qquad $2.5\% = $ \ans{$0.025$}}
+
+%---------------------------------------------------------------
+\segment{3. The percent formula \pnote{never cut}}{8 min}
+
+\begin{defbox}{The percent formula}
+\[
+A = P \cdot B
+\]
+\begin{tabular}{@{}rl@{}}
+$A$ & the amount, the number being compared to $B$\\
+$P$ & the percent, \textbf{written as a decimal}\\
+$B$ & the base, the number $A$ is compared \emph{to}\\
+\end{tabular}\\[5pt]
+It is one English sentence: \quad ``\;$A$ \; \textbf{is} \; $P$ percent \; \textbf{of} \; $B$.''
+\end{defbox}
+
+\begin{talkbox}{Three questions, one formula}
+There are only three percent problems in existence, and they are the
+same formula with a different letter missing. \textbf{``What is\ldots''}
+is missing $A$. \textbf{``\ldots what percent\ldots''} is missing $P$.
+\textbf{``\ldots of what number''} is missing $B$.\\[4pt]
+So do not teach three procedures. Teach one: write the sentence
+underneath the English, word above word --- \emph{is} sits over the
+equal sign and \emph{of} sits over the multiplication --- and then solve
+for whichever letter is blank. That lining-up is the entire technique
+and it is worth doing physically on the board with the words stacked
+above the symbols.\\[4pt]
+The word \textbf{``of''} is the one to point at. In this section it
+means multiply, and it means multiply in Section 2.5 too.
+\end{talkbox}
+
+\begin{example}[What is $9\%$ of $50$?]
+\ans{%
+\begin{align*}
+A &= 0.09 \cdot 50 && \text{\small $A$ is the unknown; $9\%$ becomes $0.09$.}\\
+A &= 4.5
+\end{align*}
+$4.5$ is $9\%$ of $50$.}
+\say{Fully narrated, and write the English words above the symbols: ``What'' over $A$, ``is'' over $=$, ``$9$ percent'' over $0.09$, ``of'' over the dot, ``$50$'' over $50$. It takes fifteen extra seconds and it is the thing they will copy.}
+\end{example}
+
+\begin{example}[$9$ is $60\%$ of what?]
+\ans{%
+\begin{align*}
+9 &= 0.60 \cdot B\\
+\frac{9}{0.60} &= \frac{0.60B}{0.60} && \text{\small Divide both sides by $0.60$.}\\
+15 &= B
+\end{align*}
+$9$ is $60\%$ of $15$.}
+\say{Half speed. This is the one they will get backwards, because the instinct is to multiply $9$ by $0.6$. Ask before solving: is the answer bigger or smaller than $9$? Bigger --- $9$ is only part of it. Getting that prediction on the board first makes the wrong answer visibly wrong.}
+\end{example}
+
+\begin{example}[$18$ is what percent of $50$?]
+\ans{%
+\begin{align*}
+18 &= P \cdot 50\\
+\frac{18}{50} &= \frac{50P}{50} && \text{\small Divide both sides by $50$.}\\
+0.36 &= P
+\end{align*}
+$P = 0.36 = 36\%$, so $18$ is $36\%$ of $50$.}
+\say{No narration. One thing only, and it is where the points go: the answer to a ``what percent'' question is \textbf{not} $0.36$. You solved for $P$, $P$ is a decimal by definition, and the question asked for a percent --- so the last line of the problem is converting back. Circle it.}
+\end{example}
+
+\youtry{What is $12\%$ of $8$? \ans{$0.96$} \qquad
+        $5$ is $25\%$ of what? \ans{$20$} \qquad
+        $3$ is what percent of $12$? \ans{$25\%$}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{4. Percent increase and decrease \cuttable}{6 min}
+
+\begin{defbox}{Percent change}
+\textbf{The change is what percent of the \emph{original} amount?}
+\[
+\text{change} = P \cdot (\text{original amount})
+\]
+Find the change by subtracting, then run the percent formula with the
+\textbf{original} amount as the base $B$.
+\end{defbox}
+
+\begin{example}[A television regularly sells for \$940. The sale price is \$611. Find the percent decrease.]\label{ex:pctdec}
+\ans{%
+\begin{align*}
+\text{decrease} &= 940 - 611 = 329\\
+329 &= P \cdot 940\\
+\frac{329}{940} &= P\\
+0.35 &= P
+\end{align*}
+The price decreased by $35\%$.}
+\say{Two beats. One: find the change first, on its own line, before touching the percent formula --- students who try to do it in one step divide the wrong pair of numbers. Two: the base is $940$, the \emph{original} price, not $611$. Say why in one sentence: a decrease is measured against what you started with.}
+\end{example}
+
+\begin{example}[You paid \$1200 in taxes. In year 1 taxes decrease by $20\%$; in year 2 they increase by $20\%$. What do you pay in year 2?]\label{ex:taxchange}
+\ans{%
+\begin{align*}
+\text{Year 1 decrease:} \quad & 0.20(1200) = 240, \quad \text{so you pay } 1200 - 240 = \$960.\\
+\text{Year 2 increase:} \quad & 0.20(960) = 192, \quad \text{so you pay } 960 + 192 = \$1152.
+\end{align*}
+Year 2 is \$1152, which is \emph{less} than the original \$1200. The overall change is
+\[
+1200 - 1152 = 48, \qquad 48 = P \cdot 1200, \qquad P = 0.04,
+\]
+an overall decrease of $4\%$.}
+\begin{talkbox}{Why the twenties do not cancel}
+Down $20\%$ then up $20\%$ does not come back to where you started, and
+this is the most useful thirty seconds in Section 2.4.\\[4pt]
+The reason is that the two percents are taken \emph{of different
+numbers}. The decrease was $20\%$ of $1200$; the increase was $20\%$ of
+$960$. Same percent, smaller base, smaller dollar amount --- so the
+climb back up is shorter than the fall.\\[4pt]
+Ask the room to guess the answer before you compute it. Most will say
+\$1200. Being wrong out loud is what makes this stick, and it is the one
+thing from today they will still remember in April.
+\end{talkbox}
+\end{example}
+\end{optional}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W4_D2.tex, which covered
+%  Sections 2.2, 2.3, 2.4, 2.5. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Three things, and the third one is the real one.
+%
+%  First, today opens with a DEBT again, and it is the same debt shape
+%  as last period: Segment 18 of W3_D2 -- the phone-plan application --
+%  was the thing the cut list said to drop, and it got dropped. It is
+%  Example 156 here, it runs five minutes, and it is worth paying back
+%  on the nose because part (b) of it is the only place in the course so
+%  far where a student has been handed an OUTPUT and asked to work
+%  backwards. That is the whole idea of Section 2.5, so it is not a
+%  leftover, it is a prologue. The numbering is deliberately unchanged:
+%  if Example 156 never got written on the board, calling it 156 again
+%  keeps the students' notes matching yours. If you DID somehow get to
+%  it last period, bump \setcounter{exnum} to 156 and relabel.
+%
+%  Second, there is a 20-minute quiz, and it is at the END. That is the
+%  schedule you have used all term and it works, but it has one failure
+%  mode and today is the day it can bite: if you run five minutes long,
+%  the five minutes come out of the quiz, not out of Section 2.5. Put a
+%  hard stop at 1:45 in your head now.
+%
+%  Third -- and this is the actual problem with today -- three textbook
+%  sections and ten objectives are budgeted into 100 minutes of content.
+%  That is the densest day of the term by a wide margin. It is only
+%  survivable because 2.3 introduces NO new property (it is Segment 17
+%  of last period with harder cleanup in front of it), and because 2.4
+%  and 2.5 are short sections. But it means you cannot teach today the
+%  way you taught last Tuesday. The narration budget is: narrate the
+%  first example of a segment, half-speed the second, and write the
+%  third in silence while the room calls out the steps. If you find
+%  yourself explaining a third example, you are behind.
+%
+%  TEN BOARD BOXES, and two of them are tables (the translation table in
+%  Segment 12 and the three-types table in Segment 6). Budget about 14
+%  minutes of writing across the period, which is more than usual. The
+%  green talkboxes are spoken over a worked example, 20-30 seconds.
+%

@@ -1,0 +1,341 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 9.3 -- The Quadratic Formula
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W14_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{9.3}{The Quadratic Formula}
+\lecturetime{30}{27}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:08}{The Quadratic Formula: Rational Answers (Segment 1)}
+\pace{0:08}{0:17}{Radical Answers; Reduce Factors (Segment 2)}
+\pace{0:17}{0:25}{Choosing the Method; a Model (Segment 3)}
+\pace{0:25}{0:30}{Pair Practice --- 9.3 (Segment 4)}
+\end{pacingplan}
+
+\colorkey[video]{One here: The Quadratic Formula.}
+
+\begin{cutlist}{3}{27}
+  \item \cut{\textbf{Example \ref{ex:formopt}}} in Segment 2 (2 min) --- $3x^2-2x-2=0$ and $x^2+x+1=0$.
+  \item \cut{\textbf{Practice (c)}} in Segment 4 (1 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The Quadratic Formula: Rational Answers \pnote{never cut}}{8 min}
+
+\begin{defbox}{The Quadratic Formula}
+\textbf{First} write the equation in \textbf{standard form} \ $ax^2+bx+c=0$, \ then read $a$, $b$, $c$ \textbf{with their signs}.\\[5pt]
+\hspace*{1.5em}\(\displaystyle x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\) \qquad Work out $b^2-4ac$ first. \ Negative: \textbf{no real solution}.\\[5pt]
+\textbf{Finish:} simplify the radical, then reduce only a factor common to \textbf{every} term of the numerator and the denominator.\\[5pt]
+\textbf{Choosing:} \ no $x$-term, or $(\text{binomial})^2=d$ $\to$ square root property; \ factors easily $\to$ factor; \ otherwise $\to$ formula.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 4 and 19--21, condensed. The ``with their signs'' and ``every term'' phrases are not on any slide, and they are the runner-up and third most common wrong answers of the half. Leave this box up through Part II. \textbf{Say the Part I sentence again.} The formula comes from completing the square, Section 9.2; we skip that, so do not promise a derivation.}
+
+\begin{example}[Solve with the quadratic formula: \ $x^2+8x+15=0$.]
+\ans{%
+$a=1$, \ $b=8$, \ $c=15$. \quad $b^2-4ac=64-60=4$.
+\[
+x=\frac{-8\pm\sqrt4}{2(1)}=\frac{-8\pm2}{2}\qquad x=\frac{-6}{2}=-3\quad\text{or}\quad x=\frac{-10}{2}=-5\qquad\mathbf{\{-5,-3\}}
+\]}
+\say{Fully narrated. Deck slides 5--7. Write $a$, $b$, $c$ in a row above the equation every time today. Compute $b^2-4ac$ on the side and drop it in. Split the $\pm$ into two fractions only when the radical is gone.}
+\end{example}
+
+\begin{talkbox}{It Factors --- and the Formula Does Not Care}
+``$x^2+8x+15=(x+3)(x+5)$, so you could have factored it in ten seconds.
+The formula works on \emph{every} quadratic, factorable or not. When
+$b^2-4ac$ is a perfect square, the equation factors; when it is not, the
+formula is the only tool you have.''
+\end{talkbox}
+
+\begin{example}[Solve with the quadratic formula: \ $8x^2+2x-1=0$.]
+\ans{%
+$a=8$, \ $b=2$, \ $c=-1$. \quad $b^2-4ac=4-4(8)(-1)=4+32=36$.\\
+$x=\df{-2\pm6}{16}$: \ $\df{4}{16}=\df14$ \ or \ $\df{-8}{16}=-\df12$. \qquad $\mathbf{\{-\tfrac12,\tfrac14\}}$}
+\say{Half speed. Deck slides 11--14 (garbled in the converted copies). $c$ is $-1$, so $-4ac$ is \emph{plus} 32. It factors, $(4x-1)(2x+1)$; the deck uses the formula anyway, and that is fine.}
+\end{example}
+
+\begin{example}[Solve with the quadratic formula: \ $2x^2-7x+3=0$.]
+\ans{%
+$a=2$, \ $b=-7$, \ $c=3$. \quad $b^2-4ac=(-7)^2-24=49-24=25$.\\
+$x=\df{-(-7)\pm5}{4}=\df{7\pm5}{4}$: \ $\mathbf{3}$ \ or \ $\mathbf{\tfrac12}$.}
+\say{From the room (not in the deck). \textbf{Runner-up wrong answer of Part I}: $b=-7$ makes $-b=+7$, and $(-7)^2=+49$. Parentheses around every negative you substitute.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Radical Answers; Reduce Factors \pnote{never cut}}{9 min}
+
+\begin{example}[Solve with the quadratic formula: \ $2x^2=-4x+5$.]
+\ans{%
+\[
+\begin{aligned}
+2x^2+4x-5&=0 &&\text{standard form first: } a=2,\ b=4,\ c=-5\\
+x&=\frac{-4\pm\sqrt{16-4(2)(-5)}}{2(2)}=\frac{-4\pm\sqrt{56}}{4} &&16+40=56\\
+&=\frac{-4\pm2\sqrt{14}}{4} &&\sqrt{56}=\sqrt{4\cdot14}=2\sqrt{14}\\
+&=\frac{2(-2\pm\sqrt{14})}{4}=\mathbf{\frac{-2\pm\sqrt{14}}{2}} &&\text{factor 2 out of the whole numerator}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 8--10. Reading $c=5$ from the original equation is the runner-up wrong answer: everything on one side first. \textbf{Third most common wrong answer of Part I}: $-1\pm2\sqrt{14}$ (the 4 divided only the first term) or $\tfrac{-4\pm\sqrt{14}}{2}$ (the 2 divided only the radical term).}
+\end{example}
+
+\begin{talkbox}{Reduce Factors, Not Terms --- Third Week Running}
+``It is $\df{12(\sqrt7-\sqrt3)}{4}$ from Example 8.4.6 again. Factor
+the largest number you can out of \emph{every} term upstairs, then cancel
+it against the bottom. If no number divides every term and the
+denominator, the answer is finished.''
+\end{talkbox}
+
+\begin{example}[Solve with the quadratic formula: \ $x^2=6x-4$.]
+\ans{%
+$x^2-6x+4=0$: \ $a=1$, $b=-6$, $c=4$. \ $b^2-4ac=36-16=20$.\\
+$x=\df{6\pm\sqrt{20}}{2}=\df{6\pm2\sqrt5}{2}=\df{2(3\pm\sqrt5)}{2}=\mathbf{3\pm\sqrt5}$}
+\say{Half speed. Deck slides 15--17 (15--16 garbled in the converted copies). Standard form first again. Here the 2 divides everything.}
+\end{example}
+
+\begin{talkbox}{A Negative Under the Radical}
+``$x^2+2x+5=0$: $b^2-4ac=4-20=-16$. The square root of a negative is not
+a real number, so there is \emph{no real solution} --- stop. Section 9.4
+gives those answers a name; we are not covering it. This is the formula's
+version of $x^2=-4$.''
+\end{talkbox}
+
+\begin{example}[Solve with the quadratic formula: \ $x^2+4x-1=0$.]
+\ans{%
+$b^2-4ac=16+4=20$. \quad $x=\df{-4\pm2\sqrt5}{2}=\mathbf{-2\pm\sqrt5}$}
+\say{From the room (not in the deck).}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ (a) $3x^2-2x-2=0$ \quad (b) $x^2+x+1=0$ \cuttable]\label{ex:formopt}
+\ans{%
+(a) $b^2-4ac=4+24=28$; \ $x=\df{2\pm2\sqrt7}{6}=\df{2(1\pm\sqrt7)}{6}=\mathbf{\df{1\pm\sqrt7}{3}}$ \qquad
+(b) $1-4=-3$: \ \textbf{no real solution}}
+\say{From the room, two minutes (not in the deck). (a): the 2 cancels into the 6, leaving a 3 underneath --- not 1.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Choosing the Method; a Model \pnote{never cut}}{8 min}
+
+\begin{example}[Name the most efficient method, then solve.]
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $3x^2+5x-2=0$ \quad \ans{Factor: $(3x-1)(x+2)=0$, \ $\mathbf{x=\tfrac13}$ or $\mathbf{x=-2}$.}
+  \item $4x^2-7=0$ \quad \ans{No $x$-term: square root property. $x^2=\tfrac74$, \ $\mathbf{x=\pm\tfrac{\sqrt7}{2}}$.}
+  \item $(x+4)^2=5$ \quad \ans{Squared binomial: square root property. $x+4=\pm\sqrt5$, \ $\mathbf{x=-4\pm\sqrt5}$.}
+  \item $x^2-2x-6=0$ \quad \ans{Does not factor: formula. $b^2-4ac=4+24=28$, \ $x=\tfrac{2\pm2\sqrt7}{2}=\mathbf{1\pm\sqrt7}$.}
+\end{enumerate}
+\say{Half speed --- the room names the method, you write the work. This is the deck's table, slides 19--21. \textbf{Slide 19 ends (b) with ``$x^2=\pm\sqrt7/2$''}; it is $x$, not $x^2$. Deck slides 22--23 (garbled) ask for the method on $ax^2+c=0$: square root property, which is (b).}
+\end{example}
+
+\begin{talkbox}{Never Divide by $x$}
+``$3x^2=12x$ has no constant term, and it is tempting to divide by $x$ and
+get $x=4$. That throws away $x=0$ --- Example 6.6.6. Bring
+everything to one side and factor out the GCF.''
+\end{talkbox}
+
+\begin{example}[Name the method, then solve: \ (a) $3x^2=12x$ \quad (b) $x^2+6x=-2$]
+\ans{%
+(a) Factor: $3x(x-4)=0$, \ $\mathbf{x=0}$ or $\mathbf{x=4}$ \qquad
+(b) Formula: $x^2+6x+2=0$, \ $36-8=28$, \ $x=\tfrac{-6\pm2\sqrt7}{2}=\mathbf{-3\pm\sqrt7}$}
+\say{From the room (not in the deck).}
+\end{example}
+
+\begin{example}[The percentage $p$ of the U.S.\ population that was foreign-born $x$ years after 1920 is modeled by $p=0.004x^2-0.37x+14.1$. In which year will 25\% be foreign-born?]
+\ans{%
+$25=0.004x^2-0.37x+14.1$, \ so \ $0.004x^2-0.37x-10.9=0$. \ $a=0.004$, $b=-0.37$, $c=-10.9$.\\
+$b^2-4ac=0.1369+0.1744=0.3113$. \quad $x=\df{0.37\pm\sqrt{0.3113}}{0.008}\approx116$ \ or \ $\approx-23.5$.\\
+Reject the negative. \ $1920+116=$ \textbf{the year 2036.}}
+\say{Narrated, calculator out. Deck slides 26--29 (26--28 garbled). Subtract 25 first --- standard form. The decimals do not change a single step. \textbf{Slide 28 reads ``$\approx 23$ or 116'' in the converted copy}; the first root is negative. Answer the question asked: a year, not $x$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Pair Practice --- 9.3 \pnote{never cut the first half}}{5 min}
+
+\say{Pairs, about four minutes of work, then one problem on the board. The rule for this set: \textbf{write $a$, $b$, $c$ in a row before you touch the formula}. Walk the room and look for a number canceled into only one term. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Solve with the formula: $x^2-4x-3=0$.\\
+        \ans{$b^2-4ac=16+12=28$, \ $x=\tfrac{4\pm2\sqrt7}{2}=\mathbf{2\pm\sqrt7}$.}
+  \item Solve by the fastest method: $x^2+2x-15=0$.\\
+        \ans{Factor: $(x+5)(x-3)=0$, \ $\mathbf{x=-5}$ or $\mathbf{x=3}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Solve with the formula: $3x^2+4x-1=0$. \cuttable\\
+        \ans{$16+12=28$, \ $x=\tfrac{-4\pm2\sqrt7}{6}=\mathbf{\tfrac{-2\pm\sqrt7}{3}}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (a) on the board --- it has the best wrong answers: $-2\pm\sqrt7$ (used $-b=-4$); $3$ and $1$ (computed $16-12=4$, missing that $c$ is negative); $2\pm2\sqrt7$ (the 2 divided only the first term). Ask the room to match each to its slip. Then check on a calculator: $2+\sqrt7\approx4.646$, and $4.646^2-4(4.646)-3\approx0$ \checkmark. (Item (b) was added when the old combined 9.1/9.3 set was split.)}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{Five problems, none in the deck. Point to make out loud in every problem: \emph{standard form, $a$, $b$, $c$ with signs, $b^2-4ac$ first.}}
+
+\segment{V. Section 9.3 --- More Quadratic Formula \vidtag}{video}
+
+\begin{example}[Solve with the formula: \ $x^2+5x+6=0$. \vidtag]
+\ans{%
+$25-24=1$, \ $x=\df{-5\pm1}{2}$: \ $\mathbf{-2}$ or $\mathbf{-3}$.}
+\say{Video (not in the deck). It factors, $(x+2)(x+3)$; the formula agrees.}
+\end{example}
+
+\begin{example}[Solve with the formula: \ $2x^2-3x-5=0$. \vidtag]
+\ans{%
+$9+40=49$, \ $x=\df{3\pm7}{4}$: \ $\mathbf{\tfrac52}$ or $\mathbf{-1}$.}
+\say{Video (not in the deck). $c=-5$ makes $-4ac$ positive.}
+\end{example}
+
+\begin{example}[Solve with the formula: \ $x^2-2x-4=0$. \vidtag]
+\ans{%
+$4+16=20$, \ $x=\df{2\pm2\sqrt5}{2}=\mathbf{1\pm\sqrt5}$}
+\say{Video (not in the deck).}
+\end{example}
+
+\begin{example}[Solve with the formula: \ $3x^2=6x-1$. \vidtag]
+\ans{%
+$3x^2-6x+1=0$, \ $36-12=24$, \ $x=\df{6\pm2\sqrt6}{6}=\df{2(3\pm\sqrt6)}{6}=\mathbf{\df{3\pm\sqrt6}{3}}$}
+\say{Video (not in the deck). Standard form first. The 2 cancels; the 3 underneath stays.}
+\end{example}
+
+\begin{example}[Name the fastest method, then solve: \ (a) $5x^2=20$ \quad (b) $x^2-x-12=0$ \quad (c) $x^2+3x+4=0$ \vidtag]
+\ans{%
+(a) Square root: $x=\mathbf{\pm2}$ \qquad (b) Factor: $(x-4)(x+3)$, \ $\mathbf{4}$, $\mathbf{-3}$ \qquad (c) Formula: $9-16<0$, \ \textbf{no real solution}}
+\say{Video (not in the deck).}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W14_D2.tex, which covered
+%  Sections 9.1, 9.3, 9.5. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Six things.
+%
+%  First, EVERY SECTION GETS ITS OWN PAGE, same as W13_D2. Section 9.1,
+%  Section 9.3 and Section 9.5 each start on a fresh page, and so does
+%  each section's set of video extras in Part III (V1, V2, V3). The
+%  front matter is on its own page(s) before 9.1 (and vanishes with
+%  \patterfalse).
+%
+%  Second, THE PERIOD IS 120 MINUTES, not 125. Same shape as W13_D2:
+%  the whole period with a 5-minute BREAK. The pacing plan runs on
+%  MINUTES INTO CLASS (+0:00 to +2:00). Budget: 120 minutes with every
+%  blue item, 99 minutes with every blue item cut. Take the break when
+%  Part I ends, not at a fixed time. Part III (purple) is outside the
+%  budget.
+%    Part I  = Sections 9.1 and 9.3: SOLVING quadratic equations.
+%    Part II = Section 9.5: GRAPHING quadratic equations.
+%  Sections 9.2 (completing the square) and 9.4 (complex numbers) are
+%  skipped. That is what makes three sections fit: the quadratic
+%  formula is stated, not derived, and a negative under the radical is
+%  simply "no real solution."
+%
+%  Third, THE BREAK SPLITS SOLVING FROM GRAPHING. Part I finds the x
+%  that makes ax^2 + bx + c = 0. Part II draws every point of
+%  y = ax^2 + bx + c -- and its x-intercepts are exactly Part I's
+%  equation with y = 0. Say that at the start of Segment 8; it is the
+%  reason 9.5 comes after 9.1 and 9.3.
+%
+%  Fourth, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Square alone? Take plus-or-minus the root. Otherwise:
+%              standard form, the formula, and reduce only factors."
+%    Part II: "a says which way it opens; x = -b/(2a) finds the turn;
+%              y = 0 finds where it crosses, x = 0 where it starts."
+%  Say the Part I sentence in Segment 1, again in Segment 4, and point
+%  at the boxes after that. Say the Part II sentence in Segment 8 and
+%  again in Segment 10.
+%  The most common wrong answer in Part I is DROPPING THE PLUS-OR-MINUS:
+%  x^2 = 36 "so x = 6", or (x-5)^2 = 36 "so x = 11".
+%  Runner-up: SIGN ERRORS IN THE FORMULA -- reading a, b, c before the
+%  equation is in standard form, writing -b as -4 when b = -4, or
+%  computing b^2 - 4ac = 16 - 12 when c is negative.
+%  Third: REDUCING A TERM INSTEAD OF A FACTOR -- the same slip as
+%  W13_D2: (-4 +- 2 sqrt14)/4 "= -1 +- 2 sqrt14".
+%  The most common wrong answer in Part II is THE VERTEX WITHOUT ITS
+%  MINUS: x = b/(2a). For y = x^2 + 2x - 8 that gives (1, -5) instead
+%  of (-1, -9). Runner-up: INTERCEPTS WITH THE WRONG SIGN -- reading
+%  (x+4)(x-2) as x-intercepts 4 and -2. Third: ANSWERING WITH THE WRONG
+%  COORDINATE in a max/min problem -- "the maximum height is 200 feet"
+%  when 200 is the horizontal distance and 205 is the height.
+%
+%  Fifth, GRAPHS. 9.5 needs graph paper, so this file draws grids with
+%  LaTeX's built-in picture environment (via pict2e) -- still no TikZ.
+%  The grid and axes are always printed. The parabola, its points and
+%  its axis of symmetry are an ANSWER: dark red with \solutionstrue,
+%  white with \solutionsfalse, so the document-camera copy gets a blank
+%  grid to draw on. Each parabola is one \qbezier, which is an exact
+%  parabola, not an approximation.
+%
+%  Sixth, THE DECKS. All three opened in LibreOffice. As before, the
+%  lecture slides convert correctly and the "Objective #n: Example"
+%  slides are the problem: their problem TEXT is fine, but many of
+%  their EQUATIONS come out as overlapping, unreadable glyphs:
+%      9.1 slides 10-20 (every Objective #1 slide), 28-29 (the
+%          square-root lines) and 36-37 (the two points);
+%      9.3 slides 11-16 (problem lines and the a, b, c lines), 22-23
+%          and 26-28 (the model);
+%      9.5 slides 7-8, 18-21, 27-28, 37-40 and 48-52 (the equation in
+%          the problem line and most first steps).
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 9.1, slide 3: the property is stated for d POSITIVE. x^2 = 0 has
+%      one solution, and x^2 = -9 has no real solution. Talkbox in
+%      Segment 1. (No complex numbers: 9.4 is skipped.)
+%    - 9.1, slide 25: a^2 = 25 -> "a = 5", silently dropping -5. Right
+%      answer, skipped step. Slide 29 does it properly ("Reject
+%      -45.8"). This file writes the +- and then rejects.
+%    - 9.1, slide 35: sqrt40 ~ 6.32 and it stops. sqrt40 = 2 sqrt10.
+%      This file finishes it. Say it -- 8.2 was two days ago.
+%    - 9.3, slides 3-4: "derived using completing the square." That is
+%      9.2, which we skip. Do not promise the derivation.
+%    - 9.3, slides 11-14: 8x^2 + 2x - 1 = 0 factors, (4x-1)(2x+1).
+%      The formula is still fine; say so (Segment 4's talkbox).
+%    - 9.3, slide 19: the 4x^2 - 7 = 0 example ends "x^2 = +- sqrt7/2".
+%      It should be x = +- sqrt7/2. Typo; point it out.
+%    - 9.3, slide 28: "~ 23 or 116". The first root is NEGATIVE,
+%      about -23.5; the minus is lost in the converted copy.
+%    - 9.5, slide 15: "the y-intercepts is -8." Typo; harmless.
+%    - 9.5, slides 3-4: slide 3 says "quadratic equation y = ...",
+%      slide 4 says "quadratic function f(x) = ...". Same parabola;
+%      f(x) and y are interchangeable today.
+%    - 9.5, slide 52: "x ~ -2 or x ~ 402" and the -2 just disappears.
+%      Say why: a negative distance is behind the archer.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line. The worked answers in this file are all
+%  correct as written, and every solution of every equation has been
+%  checked.
+%
+%  THREE BOARD BOXES today: The Square Root Property (Segment 1), The
+%  Quadratic Formula (Segment 4), and Graphing a Parabola (Segment 8).
+%  Erase the Square Root Property box at the break. LEAVE the Quadratic
+%  Formula box up through Part II -- x-intercepts in Segments 8 and 10
+%  and the archer in Segment 11 all need it. Budget about 5 minutes of
+%  writing.
+%

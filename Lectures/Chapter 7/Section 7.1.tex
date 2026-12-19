@@ -1,0 +1,437 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 7.1 -- Rational Expressions and Their Simplification
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W12_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{7.1}{Rational Expressions and Their Simplification}
+\lecturetime{47}{37}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{What Is a Rational Expression? (Segment 1)}
+\pace{0:04}{0:12}{Excluded Values (Segment 2)}
+\pace{0:12}{0:20}{Simplifying: Factors, Not Terms (Segment 3)}
+\pace{0:20}{0:28}{More Simplifying (Segment 4)}
+\pace{0:28}{0:37}{Opposite Factors (Segment 5)}
+\pace{0:37}{0:42}{An Application (Segment 6)}
+\pace{0:42}{0:47}{Pair Practice --- 7.1 (Segment 7)}
+\end{pacingplan}
+
+\colorkey[video]{Two here: Rational Expressions and Simplifying a Rational Expression.}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{A rational expression is a fraction made of polynomials}, and
+every rule today is a grade-school fraction rule plus the word
+\emph{factor}.\\[4pt]
+The idea that holds the day together: \textbf{you may only cancel
+things that are multiplied} --- so factor first, every time.\\[4pt]
+\textbf{Part II} is the one fraction rule that is about \emph{adding}:
+same denominator, combine the numerators, and the minus sign belongs
+to the whole second numerator.
+\end{talkbox}
+
+\say{Opening line: ``New chapter, old tools. A rational expression is a fraction with polynomials in it. Every single thing we do today is something you already know how to do with $\tfrac{6}{8}$ --- except first you have to factor. Last week's strategy box is the engine for the whole chapter.''}
+
+\begin{cutlist}{10}{37}
+  \item \cut{\textbf{Example \ref{ex:ninetynine}}} in Segment 6 (2 min) --- 99\% of the pollutants.
+  \item \cut{\textbf{Example \ref{ex:threesq}}} in Segment 4 (2 min) --- $\frac{3x^2-12}{x^2+4x+4}$.
+  \item \cut{\textbf{Example \ref{ex:noexcl}}} in Segment 2 (2 min) --- no excluded values.
+  \item \cut{\textbf{Example \ref{ex:fourminus}}} in Segment 5 (2 min) --- $\frac{4-x^2}{x^2+x-6}$.
+  \item \cut{\textbf{Practice (d)}} in Segment 7 (2 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. What Is a Rational Expression? \pnote{never cut}}{4 min}
+
+\begin{defbox}{Rational Expressions}
+A \textbf{rational expression} is a quotient of two polynomials: \quad
+$\df{x+3}{x^2+2x}$, \quad $\df{5}{x-2}$, \quad $\df{x}{7}$.\\[5pt]
+It is \textbf{undefined} at any number that makes the \textbf{denominator} 0.
+Those numbers are \textbf{excluded}.\\[3pt]
+\textbf{To find them:} set the denominator equal to 0 and solve. \ (A zero \textbf{numerator} is fine.)
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3--4, plus the last line, which the deck never says out loud.}
+
+\begin{example}[Evaluate $\df{x-3}{2x-5}$ at \ (a) $x=1$ \quad (b) $x=3$ \quad (c) $x=\tfrac52$.]
+\ans{%
+(a) $\df{1-3}{2-5}=\df{-2}{-3}=\mathbf{\tfrac23}$. \qquad
+(b) $\df{0}{1}=\mathbf{0}$ --- allowed. \qquad
+(c) $\df{\frac12}{0}$ --- \textbf{undefined}.}
+\say{From the room, one minute (not in the deck). The point is (b) versus (c): a zero on top gives the answer 0, a zero on the bottom gives no answer at all. Ask ``what is $6\div 0$?'' if anyone hesitates. That is why only the denominator matters.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Excluded Values \pnote{never cut}}{8 min}
+
+\begin{talkbox}{This Is Last Class's Part II}
+``Finding excluded values is solving an equation: set the denominator
+equal to zero, factor, set each factor equal to zero. Same five steps as
+last class, except you never get to skip Step 1 --- the zero is always
+there because you put it there.''
+\end{talkbox}
+
+\begin{example}[Find all numbers for which $\df{x-3}{2x-5}$ is undefined.]
+\ans{%
+\[
+2x-5=0\qquad 2x=5\qquad x=\tfrac52
+\]
+Undefined for $\mathbf{x=\tfrac52}$ \ (that is, $2.5$).}
+\say{Fully narrated. Deck slides 5--6 (wrong equation shown in the converted copies). This is (c) from the last example; we already saw the zero. Point out that 3 makes the \emph{numerator} zero and is \emph{not} on the list.}
+\end{example}
+
+\begin{example}[Find all numbers for which $\df{x+3}{x^2+2x}$ is undefined.]
+\ans{%
+\[
+x^2+2x=0\qquad x(x+2)=0\qquad x=0\ \ \text{or}\ \ x=-2
+\]
+Undefined for $\mathbf{x=0}$ \textbf{and} $\mathbf{x=-2}$.}
+\say{Half speed. Deck slides 7--8 (wrong equation shown in the converted copies). Someone will divide by $x$ and lose 0 --- Example 6.6.6, $x^2=4x$, all over again. Never divide by $x$.}
+\end{example}
+
+\begin{example}[Find all numbers for which $\df{7x-28}{8x-40}$ is undefined.]
+\ans{%
+$8x-40=0$, \ $8x=40$, \ $x=5$. \qquad Undefined for $\mathbf{x=5}$ only.}
+\say{From the room. Deck slides 9--10 (blank in the converted copies). Then ask: what about 4? $7(4)-28=0$, so the numerator is zero at 4 --- and the expression is just 0 there. The slide never says this. \textbf{Third most common wrong answer of Part I}: putting 4 on the list.}
+\end{example}
+
+\youtry{Find all numbers for which $\df{8x-40}{x^2+3x-28}$ is undefined.
+        \ans{$x^2+3x-28=(x+7)(x-4)=0$. \ Undefined for $\mathbf{x=-7}$ \textbf{and} $\mathbf{x=4}$.}}
+
+\say{Deck slides 11--12 (blank in the converted copies). One minute. Note that the numerator from the last problem is now the denominator --- and 5 is now \emph{not} excluded.}
+
+\begin{optional}
+\begin{example}[Find all numbers for which each is undefined. \ (a) $\df{x}{x^2+4}$ \quad (b) $\df{1}{x^2-6x+9}$ \cuttable]\label{ex:noexcl}
+\ans{%
+(a) \textbf{None.} $x^2+4$ is a sum of squares; $x^2\ge 0$, so $x^2+4\ge 4$ and is never 0.\\[3pt]
+(b) $(x-3)^2=0$, \ $x=3$. \ \textbf{Just} $\mathbf{x=3}$ --- one number, listed once.}
+\say{From the room, two minutes (not in the deck). (a) is the sum-of-squares fact from Section 6.5 doing new work: prime \emph{and} never zero. (b) echoes Section 6.6's one-solution example: $\{3\}$, not $\{3,3\}$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Simplifying: Factors, Not Terms \pnote{never cut}}{8 min}
+
+\begin{defbox}{Simplifying a Rational Expression}
+\textbf{Fundamental principle:} \quad $\df{PR}{QR}=\df{P}{Q}$ \qquad ($Q\ne 0$, $R\ne 0$).\\[5pt]
+\textbf{1.} \ \textbf{Factor} the numerator and the denominator \textbf{completely}.\\[3pt]
+\textbf{2.} \ Divide out \textbf{common factors} --- \textbf{factors only, never terms.}\\[5pt]
+\textbf{Opposites:} \quad $\df{a-b}{b-a}=-1$. \qquad \textbf{But} \ $\df{a+b}{b+a}=1$.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 14, 15 and 18, plus ``never terms'' and the last fraction, which the deck leaves out. The opposites line waits until Segment 5; write it now anyway so the box goes up once.}
+
+\begin{example}[Simplify: \ $\df{x^2+2x-24}{2x-8}$.]
+\ans{%
+\[
+\frac{x^2+2x-24}{2x-8}=\frac{(x-4)(x+6)}{2(x-4)}=\frac{\cancel{(x-4)}(x+6)}{2\cancel{(x-4)}}=\mathbf{\frac{x+6}{2}}
+\]}
+\say{Fully narrated. Deck slides 16--17 (wrong equation shown in the converted copies). Before factoring, ask the room what they would cancel. Someone will strike the $x$'s or the $x^2$ against $2x$. Then: ``the $x$ in $x^2$ is glued to the rest by a plus sign --- it is a \emph{term}, not a \emph{factor}.'' \textbf{Say the Part I sentence: factor first; then cancel factors, never terms.} And stop at $\tfrac{x+6}{2}$: the 2 and the 6 are not both factors of the top.}
+\end{example}
+
+\begin{talkbox}{Factors, Not Terms}
+``Things you can cancel are \emph{multiplied} by everything else. In
+$\tfrac{2\cdot 7}{2\cdot 5}$ the 2's cancel. In $\tfrac{2+7}{2+5}$
+they do not --- that is $\tfrac97$, not $\tfrac75$. Check with numbers
+when you are unsure.''
+\end{talkbox}
+
+\begin{example}[Simplify, or say it does not simplify. \ (a) $\df{x+6}{6}$ \quad (b) $\df{5x+10}{5}$ \quad (c) $\df{x+6}{x+6}$]\label{ex:termsnot}
+\ans{%
+(a) \textbf{Does not simplify.} The 6 on top is a term. \ (Test $x=4$: $\tfrac{10}{6}\ne 4$.)\\[3pt]
+(b) $\df{5(x+2)}{5}=\mathbf{x+2}$. \ Factor first, and then the 5 is a factor.\\[3pt]
+(c) $\mathbf{1}$ --- the whole $(x+6)$ is one factor, on top and bottom.}
+\say{Half speed (not in the deck). Ninety seconds. (a) is \textbf{the most common wrong answer of Part I}: $\tfrac{x+6}{6}=x$. Plug in a number to kill it. (b) and (c) are the contrast: both \emph{do} cancel, once the thing is a factor.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{7x+28}{21x}$.]
+\ans{%
+\[
+\frac{7x+28}{21x}=\frac{7(x+4)}{7\cdot 3x}=\mathbf{\frac{x+4}{3x}}
+\]}
+\say{From the room. Deck slides 24--25 (blank in the converted copies). Watch for $\tfrac{4}{3}$ or $\tfrac{x+4}{3}$ --- both cancel an $x$ out of a sum.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. More Simplifying \pnote{never cut}}{8 min}
+
+\begin{example}[Simplify: \ $\df{x+1}{x^2-2x-3}$.]\label{ex:oneleft}
+\ans{%
+\[
+\frac{x+1}{x^2-2x-3}=\frac{1\cdot\cancel{(x+1)}}{(x-3)\cancel{(x+1)}}=\mathbf{\frac{1}{x-3}}
+\]}
+\say{Fully narrated. Deck slide 21 (wrong equation shown in the converted copies). The point is the 1. When the whole numerator cancels, a 1 is left, not a 0 and not nothing. Writing $1\cdot(x+1)$ on top, as the deck does, makes it impossible to lose.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{x^2-1}{x^2+2x+1}$.]
+\ans{%
+\[
+\frac{x^2-1}{x^2+2x+1}=\frac{(x+1)(x-1)}{(x+1)^2}=\frac{\cancel{(x+1)}(x-1)}{\cancel{(x+1)}(x+1)}=\mathbf{\frac{x-1}{x+1}}
+\]}
+\say{Half speed. Deck slides 28--29 (blank in the converted copies). Write $(x+1)^2$ out as two factors before canceling; only one of them goes. Then stop: $\tfrac{x-1}{x+1}$ is \emph{not} $-1$ --- those are not opposites (the $x$'s have the same sign).}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{x^3-x^2}{7x-7}$.]
+\ans{%
+\[
+\frac{x^3-x^2}{7x-7}=\frac{x^2(x-1)}{7(x-1)}=\mathbf{\frac{x^2}{7}}
+\]}
+\say{From the room. Deck slides 26--27 (blank in the converted copies). GCF on both levels; nothing else.}
+\end{example}
+
+\youtry{Simplify: $\df{x^2+6x+9}{x^2-9}$.
+        \ans{$\df{(x+3)^2}{(x+3)(x-3)}=\mathbf{\df{x+3}{x-3}}$.}}
+
+\say{Not in the deck. One minute. Perfect square on top, difference of squares on bottom --- the strategy box names both in one line.}
+
+\begin{optional}
+\begin{example}[Simplify: \ $\df{3x^2-12}{x^2+4x+4}$. \cuttable]\label{ex:threesq}
+\ans{%
+\[
+\frac{3(x^2-4)}{(x+2)^2}=\frac{3(x+2)(x-2)}{(x+2)(x+2)}=\mathbf{\frac{3(x-2)}{x+2}}
+\]}
+\say{From the room, two minutes (not in the deck). GCF, then a difference of squares hiding inside it --- ``factor \emph{completely}'' from the box. Leaving it as $\tfrac{3x-6}{x+2}$ is also correct.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Opposite Factors \pnote{never cut}}{9 min}
+
+\begin{example}[Simplify: \ $\df{x-2}{2-x}$.]
+\ans{%
+\[
+\frac{x-2}{2-x}=\frac{-1\,(2-x)}{(2-x)}=\mathbf{-1}
+\]
+Check $x=5$: \ $\df{3}{-3}=-1$ \checkmark}
+\say{Fully narrated. Deck slides 19--20 (wrong equation shown in the converted copies). Point at the opposites line of the box. Factor $-1$ out of the top: $x-2=-1(2-x)$. Then test a number --- the check is the convincing part. \textbf{Runner-up wrong answer of Part I}: 1.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{x^2-7x+12}{9-x^2}$.]
+\ans{%
+\[
+\begin{aligned}
+\frac{x^2-7x+12}{9-x^2}&=\frac{(x-3)(x-4)}{(3+x)(3-x)} &&\text{factor}\\
+&=\frac{\cancel{(x-3)}(x-4)}{(3+x)(-1)\cancel{(x-3)}} &&\text{$3-x=(-1)(x-3)$}\\
+&=\mathbf{-\frac{x-4}{x+3}} \quad\text{or}\quad \mathbf{\frac{4-x}{x+3}}
+\end{aligned}
+\]}
+\say{Half speed. Deck slides 22--23 (the converted copies show this slide's fraction on \emph{every} slide from 3 to 23, rules included). The deck rewrites $3-x$ as $(-1)(-3+x)$ and then as $(-1)(x-3)$; that is two moves for one idea. The deck also writes $(3+x)$; it is the same as $(x+3)$ --- a \emph{sum} reads the same both ways, which is the second half of the opposites line.}
+\end{example}
+
+\begin{talkbox}{Three Ways to Write a Negative Answer}
+``$-\dfrac{x-4}{x+3}$, \ $\dfrac{-(x-4)}{x+3}$, and $\dfrac{4-x}{x+3}$
+are all the same thing: the minus can sit in front, on the numerator,
+or be pushed \emph{into} the numerator. All three get full credit. The
+one thing you may \emph{not} do is put it on the numerator \emph{and}
+the denominator --- two minuses cancel.''
+\end{talkbox}
+
+\begin{example}[Simplify: \ $\df{9x^2-49}{28-12x}$.]
+\ans{%
+\[
+\frac{9x^2-49}{28-12x}=\frac{(3x+7)(3x-7)}{4(7-3x)}=\mathbf{-\frac{3x+7}{4}}
+\quad\text{or}\quad \frac{-3x-7}{4}
+\]}
+\say{From the room. Deck slides 30--33 (blank in the converted copies); the deck lists all three forms. Pull 4 out of the bottom first, \emph{then} spot that $3x-7$ and $7-3x$ are opposites.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify: \ $\df{4-x^2}{x^2+x-6}$. \cuttable]\label{ex:fourminus}
+\ans{%
+\[
+\frac{(2+x)(2-x)}{(x+3)(x-2)}=\mathbf{-\frac{x+2}{x+3}}
+\]}
+\say{From the room, two minutes (not in the deck). Two traps in one: $2-x$ against $x-2$ gives $-1$; $2+x$ against nothing --- it stays, and it is the same as $x+2$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. An Application \pnote{never cut}}{5 min}
+
+\begin{example}[The cost $y$, in millions of dollars, to remove $x$ percent of the pollutants discharged into a river is $y=\df{250x}{100-x}$. \ (a) Find the cost to remove 40\%. \ (b) 95\%. \ (c) For what $x$ is the expression undefined, and what does that mean?]
+\ans{%
+(a) $\df{250(40)}{100-40}=\df{10000}{60}\approx 167$. \quad \textbf{About \$167 million.}\\[3pt]
+(b) $\df{250(95)}{100-95}=\df{23750}{5}=4750$. \quad \textbf{\$4750 million, or \$4.75 billion.}\\[3pt]
+(c) $100-x=0$, so $\mathbf{x=100}$. \quad \textbf{No amount of money removes all of the pollutants.}}
+\say{Narrated (a), the rest from the room. Deck slides 35--40 (blank in the converted copies). Slide 40 says ``the expression undefined when $x=100$'' --- missing ``is,'' and it never says what it means. Say it: the excluded value is a real-world statement. Also: going from 40\% to 95\% does not double the cost; it multiplies it by almost 30.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Same river. Find the cost to remove 99\%. \cuttable]\label{ex:ninetynine}
+\ans{%
+$\df{250(99)}{100-99}=\df{24750}{1}=24750$. \quad \textbf{\$24.75 billion.}}
+\say{From the room, two minutes (not in the deck). The last 4\% (95 to 99) costs five times as much as the first 95. That is what ``undefined at 100'' looks like as you get close.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Pair Practice --- 7.1 \pnote{never cut the first half}}{5 min}
+
+\say{Pairs, about four minutes of work, then one problem on the board. The rule for this set: \textbf{factor everything before you cancel anything}. Walk the room and look for exactly two things: a canceled term, and an opposite pair turned into $+1$. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Find all numbers for which $\df{x+1}{x^2-5x-14}$ is undefined.\\
+        \ans{$(x-7)(x+2)=0$: \ $\mathbf{x=7}$ \textbf{and} $\mathbf{x=-2}$.}
+  \item Simplify: $\df{x^2-16}{x^2+x-12}$.\\
+        \ans{$\df{(x+4)(x-4)}{(x+4)(x-3)}=\mathbf{\df{x-4}{x-3}}$.}
+  \item Simplify: $\df{5-x}{x^2-25}$.\\
+        \ans{$\df{5-x}{(x+5)(x-5)}=\mathbf{-\df{1}{x+5}}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Simplify: $\df{2x^2-7x+3}{x^2-9}$. \cuttable\\
+        \ans{$\df{(2x-1)(x-3)}{(x+3)(x-3)}=\mathbf{\df{2x-1}{x+3}}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board -- it has the best wrong answers: $\tfrac{1}{x+5}$ (canceled $5-x$ with $x-5$ and kept $+1$); $-\tfrac{1}{x-5}$ (canceled $5-x$ with $x+5$ --- those are \emph{not} opposites, $x+5$ is $5+x$); and ``does not simplify'' (never factored $x^2-25$). Ask the room to match each to its slip, then check the right answer at $x=0$: $\tfrac{5}{-25}=-\tfrac15$ \checkmark.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}
+
+\segment{V. Section 7.1 --- Excluded Values and Simplifying \vidtag}{video}
+
+\begin{example}[Find all numbers for which $\df{x+4}{x^3-9x}$ is undefined. \vidtag]
+\ans{%
+\[
+x^3-9x=0\qquad x(x^2-9)=0\qquad x(x+3)(x-3)=0
+\]
+Undefined for $\mathbf{x=0}$, $\mathbf{x=-3}$ \textbf{and} $\mathbf{x=3}$.}
+\say{Video (not in the deck). Three excluded values from a cubic --- the GCF and then a difference of squares. The $-4$ that zeroes the numerator is not on the list.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{x^3+8}{x^2-4}$. \vidtag]
+\ans{%
+\[
+\frac{x^3+8}{x^2-4}=\frac{\cancel{(x+2)}(x^2-2x+4)}{\cancel{(x+2)}(x-2)}=\mathbf{\frac{x^2-2x+4}{x-2}}
+\]}
+\say{Video (not in the deck). Sum of cubes on top. Then stop: $x^2-2x+4$ is prime and has nothing to do with $x-2$ --- the $-2x$ and the $-2$ are terms.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{2x^2+5x-3}{6x^2-x-1}$. \vidtag]
+\ans{%
+\[
+\frac{(2x-1)(x+3)}{(3x+1)(2x-1)}=\mathbf{\frac{x+3}{3x+1}}
+\]
+Check the bottom: $(3x+1)(2x-1)=6x^2-3x+2x-1=6x^2-x-1$ \checkmark}
+\say{Video (not in the deck). Two 6.3 trinomials. Factor both fully before looking for a match.}
+\end{example}
+
+\begin{example}[Simplify: \ $\df{y^2-49}{7-y}$. \vidtag]
+\ans{%
+\[
+\frac{y^2-49}{7-y}=\frac{(y+7)(y-7)}{-(y-7)}=\frac{(y+7)\cancel{(y-7)}}{-\cancel{(y-7)}}=\mathbf{-(y+7)} \quad\text{or}\quad \mathbf{-y-7}
+\]}
+\say{Video (not in the deck). Opposites with no denominator left over. The answer is a polynomial, not a fraction.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W12_D1.tex, which covered
+%  Sections 7.1, 7.2, 7.3. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, THE LONG DAY, SHORTER BREAK. This file is the whole period,
+%  125 minutes, with a 5-minute BREAK (W11_D2 had 10). The pacing plan
+%  runs on MINUTES INTO CLASS (+0:00 to +2:05). Budget: 125 minutes
+%  with every blue item, 100 minutes with every blue item cut. Take the
+%  break when Part I ends, not at a fixed time. Part III (purple) is
+%  outside the budget.
+%
+%  Second, A NEW CHAPTER THAT IS MOSTLY THE OLD ONE. Chapter 7 is
+%  fractions whose tops and bottoms are polynomials. Every skill today
+%  is "factor, then do what you did with fractions in grade school."
+%  The W11_D2 strategy box is the engine of every problem; finding
+%  excluded values is literally W11_D2's Part II (set it equal to zero,
+%  factor, split). Part I is 7.1 plus the multiplying half of 7.2.
+%  Part II is the dividing half of 7.2, then 7.3.
+%
+%  Third, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Factor first. Then cancel FACTORS -- never terms."
+%    Part II: "Same denominator: keep it, put the second numerator in
+%              parentheses, combine, then factor and simplify."
+%  Say the Part I sentence in Segment 3, again in Segment 7, and point
+%  at the simplifying box after that. Say the Part II sentence in
+%  Segment 10 and again in Segment 11.
+%  The most common wrong answer in Part I is CANCELING TERMS:
+%  (x+6)/6 = x, or (x^2+2x-24)/(2x-8) "= (x^2-24)/(-8)". Runner-up:
+%  treating x - 2 over 2 - x as 1 instead of -1. Third: excluding the
+%  zeros of the NUMERATOR.
+%  The most common wrong answer in Part II is NOT DISTRIBUTING THE
+%  MINUS over the second numerator: (x^2-1) - (5x+13) written as
+%  x^2 - 1 - 5x + 13. Runner-up: ADDING THE DENOMINATORS,
+%  (3x+1)/7 + (5x-6)/7 = (8x-5)/14. Third: flipping the FIRST fraction
+%  when dividing.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 8 and 14), same
+%  routine as before. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. All three opened in LibreOffice this time (6.6
+%  did not), but the converted copies are WORSE than blank in places:
+%    - 7.1 and 7.2: on the lecture slides, the converted copy replaces
+%      the math with ANOTHER SLIDE'S equation. In 7.1, EVERY equation on
+%      slides 3-23 -- even the rules on slides 14 and 18 -- shows the
+%      fraction from slide 22; 7.2 slides 7-10 show the division problem
+%      from slides 23-24. A student following a
+%      converted copy is looking at the wrong problem, not a blank.
+%    - All three decks: every "Objective #n: Example" slide is an
+%      embedded Word document and comes out BLANK when converted:
+%      7.1 slides 9-12, 24-33, 35-40; 7.2 slides 11-18, 25-30;
+%      7.3 slides 11-14, 21-26, 31-34.
+%    - 7.3's lecture slides (3-10, 16-20, 28-30) convert correctly.
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 7.1 never says "factors, not terms." The simplifying box adds it,
+%      and Example \ref{ex:termsnot} is that warning as a problem.
+%    - 7.1, slides 9-10: (7x-28)/(8x-40). The numerator is zero at 4;
+%      the slide never says 4 is NOT excluded. Say it.
+%    - 7.1, slides 22-23 and 30-33: negative answers appear in up to
+%      three forms. Talkbox in Segment 5.
+%    - 7.1, slides 39-40: "The expression undefined when x = 100" is
+%      missing "is", and the slide never says what x = 100 MEANS.
+%    - 7.2, slides 5-6 and 11-12 multiply the answer out; every other
+%      slide leaves it factored. Both are correct. Decide which you
+%      will accept on the homework and say so (talkbox, Segment 7).
+%    - 7.2 never mentions excluded values in products and quotients;
+%      neither does this file.
+%    - 7.3, slide 28 poses x^2/(x-5) + (4x+5)/(5-x) and NEVER WORKS IT.
+%      This file does: Example \ref{ex:slide28}.
+%    - 7.3, slides 33-34 stop at (-4x^2+12x)/(x^2-2x-9) without
+%      factoring the numerator to check. It does not simplify, but you
+%      only know that after factoring. Example \ref{ex:stopped}.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in this
+%  file are all correct as written.
+%
+%  FOUR BOARD BOXES today: Rational Expressions (Segment 1), Simplifying
+%  (Segment 3), Multiplying and Dividing (Segment 7), and Adding and
+%  Subtracting with the Same Denominator (Segment 10). Leave the
+%  Multiplying and Dividing box up through the break -- its division
+%  line is Segment 9. Budget about 6 minutes of writing.
+%

@@ -1,0 +1,163 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  QUIZ 1 : Sections 1.1 - 1.6
+%
+%  * Exactly two pages, so it prints on one sheet double-sided.
+%  * 19 problems. Eighteen are worth 5 points; Problem 10 (classifying
+%    numbers, five parts) is worth 10. Total 100 points.
+%  * Times throughout: newtxtext if you have it -- the same package
+%    your lecture files use -- and the psnfss Times clone if not.
+%    The \IfFileExists below picks automatically, so this compiles
+%    anywhere.
+%
+%  ADJUSTING THE WORK SPACE
+%  ------------------------
+%  Every problem ends with \work{...}, which is inches of blank room
+%  underneath it. The page is full, so if you add space in one place
+%  take it out of another or you will spill onto a third page.
+%  \workscale scales every one of them at once.
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114quiz}   % add [student] for the student copy
+
+\quiztitle{Quiz 1}
+\quizsections{1.1--1.6}
+\quizdate{August 31, 2026}
+\quizpoints{100}
+
+\begin{document}
+
+% \vspace{3pt}\hrule
+
+%=====================  PAGE 1 : Sections 1.1-1.2  ===================
+% \prob{Evaluate $5 + 3(x-2)^2$ for $x = 5$.}
+% \key{$5 + 3(5-2)^2 = 5 + 3(3)^2 = 5 + 3(9) = 5 + 27 = 32$}
+% \work{0.45}
+
+\prob{Evaluate $\dfrac{4x + y}{2y - x}$ for $x = 3$ and $y = 6$.}
+\key{$\dfrac{4(3)+6}{2(6)-3} = \dfrac{12+6}{12-3} = \dfrac{18}{9} = 2$}
+\work{1.3}
+
+\prob{Let $x$ represent the number. Write each phrase as an algebraic expression.}
+\begin{enumerate}[label=(\alph*)]
+  \item five less than a number \hfill \tblk{$x-5$}
+  \item the quotient of $12$ and a number \hfill \tblk{$\dfrac{12}{x}$}
+  \item twice a number, increased by $9$ \hfill \tblk{$2x+9$}
+  \item the product of $7$ and a number \hfill \tblk{$7x$}
+\end{enumerate}
+
+\work{0.05}
+
+\prob{Is $x = 5$ a solution of $6x - 4 = 3x + 11$? Simplify each side separately, then answer yes or no.}
+\key{Left: $6(5)-4 = 26$. \quad Right: $3(5)+11 = 26$. \quad $26 = 26$, so \textbf{yes}, $5$ is a solution.}
+\work{1.3}
+
+% \prob{A phone plan charges a \$35 activation fee plus \$20 per month. Let $m$ be the number
+% of months and $C$ the total cost in dollars.}
+% \begin{enumerate}[label=(\alph*)]
+%   \item Write a formula for $C$. \hfill \tblk[1.35in]{$C = 20m + 35$}
+%   \item Find the total cost of $7$ months of service.
+%   \item Answer part (b) in a complete sentence.
+% \end{enumerate}
+% \key{\hspace*{1.4em}(b) $C = 20(7) + 35 = 140 + 35 = 175$ \qquad
+% (c) Seven months of service costs \$175.}
+% \work{0.38}
+
+% \prob{Convert. \quad (a) $4\frac{2}{5}$ to an improper fraction \hfill \tblk[0.8in]{$\dfrac{22}{5}$} \quad
+% (b) $\dfrac{29}{8}$ to a mixed number \hfill \tblk[0.8in]{$3\frac{5}{8}$}}
+% \key{\hspace*{1.4em}(a) $\dfrac{4\cdot 5 + 2}{5} = \dfrac{22}{5}$ \qquad
+% (b) $29 \div 8$ is $3$ with remainder $5$}
+% \work{1.2}
+
+% \prob{(a) Write the prime factorization of $72$. \hfill \tblk[0.8in]{$2^3\cdot 3^2$} \quad
+% (b) Reduce $\dfrac{45}{60}$ to lowest terms. \hfill \tblk[0.8in]{$\dfrac{3}{4}$}}
+% \key{\hspace*{1.4em}(a) $72 = 8\cdot 9 = (2\cdot 2)(3\cdot 3)\cdot 2 = 2^3\cdot 3^2$ \qquad
+% (b) $\dfrac{45}{60} = \dfrac{3\cdot 3\cdot 5}{2\cdot 2\cdot 3\cdot 5} = \dfrac{3}{4}$}
+% \work{0.32}
+
+\prob{Multiply or divide. Write each answer in lowest terms.}
+\twoparts{$2\tfrac{1}{4}\cdot 1\tfrac{1}{3}$}{$\dfrac{9}{10} \div \dfrac{3}{5}$}
+\key{(a) $\dfrac{9}{4}\cdot\dfrac{4}{3} = \dfrac{36}{12} = 3$ \qquad\qquad
+(b) $\dfrac{9}{10}\cdot\dfrac{5}{3} = \dfrac{45}{30} = \dfrac{3}{2} = 1\frac{1}{2}$}
+\work{1.3}
+
+\prob{Add or subtract. Write each answer in lowest terms.}
+\twoparts{$\dfrac{3}{10} + \dfrac{4}{15}$}{$2\tfrac{1}{3} - 1\tfrac{5}{6}$}
+\key{(a) LCD $=30$: $\dfrac{9}{30} + \dfrac{8}{30} = \dfrac{17}{30}$ \qquad
+(b) $\dfrac{7}{3} - \dfrac{11}{6} = \dfrac{14}{6} - \dfrac{11}{6} = \dfrac{3}{6} = \dfrac{1}{2}$}
+\work{1}
+
+\newpage
+%=====================  PAGE 2 : Sections 1.3-1.6  ===================
+\prob[10]{Consider the set $\left\{\, -7,\;\; -2.5,\;\; 0,\;\; 0.\overline{6},\;\;
+\sqrt{4},\;\; \sqrt{7},\;\; \pi \,\right\}$. List all numbers in the set that are:}
+\begin{enumerate}[label=(\alph*)]
+  \item natural numbers \hfill \tblk[2.5in]{$\sqrt{4}$ \ \ (since $\sqrt{4}=2$)}
+  \item whole numbers \hfill \tblk[2.5in]{$0,\ \sqrt{4}$}
+  \item integers \hfill \tblk[2.5in]{$-7,\ 0,\ \sqrt{4}$}
+  \item rational numbers \hfill \tblk[2.5in]{$-7,\ -2.5,\ 0,\ 0.\overline{6},\ \sqrt{4}$}
+  \item irrational numbers \hfill \tblk[2.5in]{$\sqrt{7},\ \pi$}
+\end{enumerate}
+\work{0.05}
+
+% \prob{Insert $<$ or $>$ between each pair of numbers to make a true statement.}
+% \begin{enumerate}[label=(\alph*)]
+%   \item $-8 \ \tblk[0.55in]{$<$}\ -3$ \hfill (c)\; $-\dfrac{1}{4} \ \tblk[0.55in]{$>$}\ -\dfrac{1}{2}$ \hfill\mbox{}
+%   \item $0 \ \tblk[0.55in]{$>$}\ -5$ \hfill (d)\; $-6 \ \tblk[0.55in]{$<$}\ 2$ \hfill\mbox{}
+% \end{enumerate}
+% \work{0.08}
+
+% \prob{Find each value.}
+% \fourparts{$|-9| = $ \tblk[0.55in]{$9$}}{$|0| = $ \tblk[0.55in]{$0$}}%
+% {$-|7| = $ \tblk[0.55in]{$-7$}}{$\left|-\tfrac{2}{3}\right| = $ \tblk[0.55in]{$\dfrac{2}{3}$}}
+% \key{\hspace*{1.4em}\textit{In (c) the bars close first, then the minus sign outside applies.}}
+% \work{0.16}
+
+% \prob{Use the expression $8x - 5y + 3x + 2$.}
+% \begin{enumerate}[label=(\alph*)]
+%   \item Rewrite the expression as a sum. \hfill \tblk[1.7in]{$8x + (-5y) + 3x + 2$}
+%   \item How many terms does it have? \hfill \tblk[1.7in]{four}
+%   \item What is the constant term? \hfill \tblk[1.7in]{$2$}
+%   \item Which two terms are like terms? \hfill \tblk[1.7in]{$8x$ and $3x$}
+% \end{enumerate}
+% \work{0.05}
+
+% \prob{Simplify, and name the property you used in each.}
+% \twoparts{$4(7y)$}{$9 + (x + 6)$}
+% \key{(a) $4(7y) = (4\cdot 7)y = 28y$ --- associative property of multiplication\\
+% (b) $9 + (x+6) = 9 + (6+x) = (9+6)+x = 15 + x$ --- commutative, then associative}
+% \work{0.47}
+
+\prob{Use the distributive property to multiply.}
+\twoparts{$-3(4x - 6)$}{$\dfrac{2}{5}(10x + 15)$}
+\key{(a) $-3(4x) + (-3)(-6) = -12x + 18$ \qquad
+(b) $\dfrac{2}{5}(10x) + \dfrac{2}{5}(15) = 4x + 6$}
+\work{1.3}
+
+% \prob{Simplify by combining like terms.}
+% \twoparts{$10b - 3 - 4b + 8$}{$6m + 7n - m - 9n$}
+% \key{(a) $(10b - 4b) + (-3 + 8) = 6b + 5$ \qquad
+% (b) $(6m - m) + (7n - 9n) = 5m - 2n$}
+% \work{0.47}
+
+\prob{Simplify: \quad $6(3x + 2) - (4x - 9)$}
+\key{$18x + 12 - 4x + 9 = 14x + 21$ \quad \textit{[the minus sign changes the sign of every term inside]}}
+\work{1.3}
+
+\prob{Add.}
+\threeparts{$-13 + (-6) = $ \tblk[0.6in]{$-19$}}{$-15 + 8 = $ \tblk[0.6in]{$-7$}}%
+{$-\tfrac{1}{2} + \tfrac{3}{8} = $ \tblk[0.6in]{$-\dfrac{1}{8}$}}
+\key{\hspace*{1.2em}(a) same signs: add, keep the sign. \quad (b) different signs: $15-8=7$, and $-15$ wins.
+\quad (c) $-\dfrac{4}{8} + \dfrac{3}{8}$}
+\work{1.3}
+
+\prob{Subtract or simplify.}
+\threeparts{$-9 - 4 = $ \tblk[0.6in]{$-13$}}{$7 - (-12) = $ \tblk[0.6in]{$19$}}%
+{$-5 - (-5) = $ \tblk[0.6in]{$0$}}
+\par\vspace{3pt}\hspace*{1.2em}(d)\;\,Simplify: \quad $3x - (7x - 2) - 8$
+\key{\hspace*{1.2em}(a) $-9+(-4)$ \quad (b) $7+12$ \quad (c) $-5+5$\\
+\hspace*{1.2em}(d) $3x - 7x + 2 - 8 = -4x - 6$}
+\work{1.3}
+
+\end{document}

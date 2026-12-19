@@ -1,0 +1,409 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 6.1 -- The Greatest Common Factor and Factoring by Grouping
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W10_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{6.1}{The Greatest Common Factor and Factoring by Grouping}
+\lecturetime{40}{32}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{Factoring Is Multiplying Backward (Segment 1)}
+\pace{0:04}{0:10}{The Greatest Common Factor of Monomials (Segment 2)}
+\pace{0:10}{0:19}{Factoring Out the GCF (Segment 3)}
+\pace{0:19}{0:24}{Factoring Out the Negative of the GCF (Segment 4)}
+\pace{0:24}{0:34}{Factoring by Grouping (Segment 5)}
+\pace{0:34}{0:40}{Pair Practice --- 6.1 (Segment 6)}
+\end{pacingplan}
+
+\colorkey{Two here: Factoring and the GCF and Factoring by Grouping.}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{Part I is the distributive property run backward.} Find the
+biggest thing every term shares, pull it out front, and put what is
+left in parentheses; grouping is the same move done twice.\\[4pt]
+The single idea that holds the day together: \textbf{factoring is
+multiplying run backward --- and every factorization is checked by
+multiplying it forward again.}\\[4pt]
+\textbf{Part II is FOIL run backward.} To factor $x^2+bx+c$, find two
+numbers that \textbf{multiply to $c$} and \textbf{add to $b$}.
+\end{talkbox}
+
+\say{Opening line: ``For two weeks we multiplied polynomials. Today we run it backward. Before the break: pulling out what every term shares, and grouping. After the break: undoing FOIL. Here is the sentence for the whole day: factoring is multiplying run backward --- and you check every answer by multiplying it forward again.''}
+
+\begin{cutlist}{8}{32}
+  \item \cut{\textbf{Example \ref{ex:gcfmore}}} in Segment 3 (3 min) --- two more GCF factorizations.
+  \item \cut{\textbf{Example \ref{ex:groupmore}}} in Segment 5 (3 min) --- two more groupings.
+  \item \cut{\textbf{Practice (c)--(d)}} in Segment 6 (2 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Factoring Is Multiplying Backward \pnote{never cut}}{4 min}
+
+\begin{defbox}{Factoring and the GCF}
+\textbf{Factoring} writes a \textbf{sum} as a \textbf{product}: \quad $ab+ac=a(b+c)$ \ (the distributive property, backward).\\[5pt]
+\textbf{GCF of monomials:} \ \emph{number part} $=$ the largest integer that divides every coefficient;\\
+\hspace*{1.5em}\emph{variable part} $=$ each variable that is in \textbf{every} term, to the \textbf{smallest} power that appears.\\[5pt]
+\textbf{Factoring out the GCF:} divide \textbf{each term} by the GCF; the quotients go inside the parentheses.\\
+\hspace*{1.5em}If the leading coefficient is negative, factor out the \textbf{negative} of the GCF.\\[5pt]
+\textbf{Check:} \ multiply back. You must get the original polynomial.
+\end{defbox}
+
+\say{Write only the first line now. The GCF line goes up in Segment 2, the factoring-out line in Segment 3 (its second half in Segment 4), and the Check line in Segment 3. This box stays up through the break.}
+
+\begin{example}[Multiply $3a(a+2)$. Then factor $3a^2+6a$.]\label{ex:first}
+\ans{%
+\[
+3a(a+2)=3a\cdot a+3a\cdot 2=3a^2+6a
+\qquad\text{so}\qquad
+3a^2+6a=\mathbf{3a(a+2)}
+\]}
+\say{Fully narrated. Deck slide 2. Draw one arrow left-to-right labeled ``multiply'' and one right-to-left labeled ``factor.'' Same equation, read in two directions. That is the whole chapter.}
+\end{example}
+
+\begin{example}[Which of these are factored --- written as a product? \ (a) $5x(x+3)$ \quad (b) $5x^2+15x$ \quad (c) $x(x+2)+3(x+2)$.]\label{ex:isfactored}
+\ans{%
+(a) \textbf{Factored} --- one product. \quad
+(b) \textbf{Not factored} --- a sum. \quad
+(c) \textbf{Not factored} --- a \emph{sum} of two products. The last thing you do is add.}
+\say{From the room (not in the deck). Thirty seconds. (c) is the trap, and it is a preview: in Segment 5 we finish factoring exactly this kind of expression.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The Greatest Common Factor of Monomials \pnote{never cut}}{6 min}
+
+\say{Write the GCF line of the box now.}
+
+\begin{talkbox}{Two Questions, Asked Separately}
+``Ask two questions, one at a time. \textbf{Numbers:} what is the
+biggest number that goes into every coefficient? \textbf{Variables:}
+which letters are in \emph{every} term, and what is the
+\textbf{smallest} power of each?'' Why smallest: $x^2$ goes into
+$x^3$, but $x^3$ does not go into $x^2$. The GCF has to fit inside
+every term.
+\end{talkbox}
+
+\begin{example}[Find the greatest common factor of $18x^3$ and $15x^2$.]\label{ex:gcfcoef}
+\ans{%
+Numbers: the largest integer dividing 18 and 15 is 3. \quad Variables: smallest power of $x$ is $x^2$.
+\[
+18x^3=3x^2\cdot 6x,\qquad 15x^2=3x^2\cdot 5 \qquad\Longrightarrow\qquad \text{GCF}=\mathbf{3x^2}
+\]}
+\say{Fully narrated. Deck slides 5--6. Point out the deck's gap: slide 4 defines the GCF only by its variable part and never says the number part is the GCF of the coefficients. The box says it. Wrong answers to name: $x^2$ (forgot the numbers) and $3x^3$ (took the biggest power).}
+\end{example}
+
+\begin{example}[Find the greatest common factor of $x^4y$, \ $x^3y^2$, and $x^2y$.]
+\ans{%
+\[
+x^4y=x^2y\cdot x^2,\qquad x^3y^2=x^2y\cdot xy,\qquad x^2y=x^2y\cdot 1 \qquad\Longrightarrow\qquad \text{GCF}=\mathbf{x^2y}
+\]}
+\say{Half speed. Deck slides 7--8. The $y$ in the first and third terms is $y^1$, so the smallest power of $y$ is 1. The last term \emph{is} the GCF; what is left is 1. Hold on to that --- it is the number-one slip today.}
+\end{example}
+
+\begin{example}[Find the greatest common factor of $12x^5y^2$, \ $18x^3y^4$, and $30x^4y^3$.]
+\ans{%
+Numbers: 6 divides 12, 18, and 30. \quad $x$: smallest power $x^3$. \quad $y$: smallest power $y^2$.
+\qquad GCF $=\mathbf{6x^3y^2}$.}
+\say{From the room (not in the deck). Do the three questions out loud: numbers, $x$, $y$.}
+\end{example}
+
+\youtry{Find the GCF of $8x$ and $9$.
+        \ans{No common number except 1, and the 9 has no $x$. \ GCF $=\mathbf{1}$.}}
+
+\say{Not in the deck. Fifteen seconds. A variable that is missing from even one term cannot be in the GCF.}
+
+%---------------------------------------------------------------
+\segment{3. Factoring Out the GCF \pnote{never cut}}{9 min}
+
+\say{Write the first half of the factoring-out line now (``divide each term by the GCF''), and the Check line.}
+
+\begin{talkbox}{What Goes Inside Is a Division --- Section 5.5, Segment 5}
+``Last class we divided a polynomial by a monomial, one term at a
+time. Factoring out the GCF \emph{is that division}, written as a
+product. To fill the parentheses, divide every term by the GCF.''
+Write $7x^2+28x=7x\left(\dfrac{7x^2}{7x}+\dfrac{28x}{7x}\right)$.
+``And the check is last class's check: multiply back.''
+\end{talkbox}
+
+\begin{example}[Factor: \ $7x^2+28x$.]
+\ans{%
+\[
+\begin{aligned}
+\text{GCF}&=7x\\
+7x^2+28x&=7x\cdot x+7x\cdot 4\\
+&=\mathbf{7x(x+4)}
+\end{aligned}
+\]
+Check: \ $7x(x+4)=7x^2+28x$.}
+\say{Fully narrated. Deck slides 11--12. Three steps, in the deck's words: determine the GCF; write each term as the GCF times its other factor; factor out the GCF.}
+\end{example}
+
+\begin{example}[Factor: \ $6x^2+18$.]
+\ans{%
+\[
+6x^2+18=6\cdot x^2+6\cdot 3=\mathbf{6(x^2+3)}
+\]}
+\say{Half speed. Deck slides 15--16. The GCF is just 6 --- the 18 has no $x$, so no $x$ comes out.}
+\end{example}
+
+\begin{example}[Factor: \ $25x^2+35x^3$.]
+\ans{%
+\[
+\text{GCF}=5x^2:\qquad 25x^2+35x^3=5x^2\cdot 5+5x^2\cdot 7x=\mathbf{5x^2(5+7x)}
+\]}
+\say{From the room. Deck slides 17--18. The deck writes $5+7x$; $5x^2(7x+5)$ is equally correct. Watch for $5x(5x+7x^2)$ --- true, but not the \emph{greatest} common factor.}
+\end{example}
+
+\begin{example}[Factor: \ $8x^3y^2-14x^2y+2xy$.]\label{ex:lostone}
+\ans{%
+\[
+\begin{aligned}
+\text{GCF}&=2xy\\
+8x^3y^2-14x^2y+2xy&=2xy\cdot 4x^2y-2xy\cdot 7x+2xy\cdot \mathbf{1}\\
+&=\mathbf{2xy(4x^2y-7x+1)}
+\end{aligned}
+\]}
+\say{From the room, then insist on the check. Deck slides 21--22. This is the most common wrong answer of the day: $2xy(4x^2y-7x)$. Multiply it back --- you get two terms, not three. When a whole term is the GCF, it leaves a \textbf{1}. Section 5.5, Segment 6 slip, the same slip.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor: \ (a) $15x^5+12x^4-27x^3$ \quad (b) $5x^4y-10x^2y^2+25xy$. \cuttable]\label{ex:gcfmore}
+\ans{%
+(a) GCF $=3x^3$: \ $3x^3\cdot 5x^2+3x^3\cdot 4x-3x^3\cdot 9=\mathbf{3x^3(5x^2+4x-9)}$.\\[4pt]
+(b) GCF $=5xy$: \ $5xy\cdot x^3-5xy\cdot 2xy+5xy\cdot 5=\mathbf{5xy(x^3-2xy+5)}$.}
+\say{From the room, three minutes. Deck slides 19--20 and 13--14. Signs ride along with their terms, exactly as they did in division.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Factoring Out the Negative of the GCF \pnote{never cut}}{5 min}
+
+\say{Write the second half of the factoring-out line now (``if the leading coefficient is negative\ldots'').}
+
+\begin{talkbox}{Pull Out a Minus, Flip Every Sign}
+``We like the first term inside the parentheses to be positive. So
+when the leading coefficient is negative, pull out the
+\emph{negative} of the GCF. Dividing by a negative flips the sign of
+\textbf{every} term inside --- not just the first one.''
+\end{talkbox}
+
+\begin{example}[Factor out the negative of the GCF: \ $-5x^2+30$.]
+\ans{%
+\[
+-5x^2+30=-5\cdot x^2-5\cdot(-6)=\mathbf{-5(x^2-6)}
+\]}
+\say{Fully narrated. Deck slide 24. The wrong answer is $-5(x^2+6)$: multiply it back and you get $-30$. Every sign inside flips.}
+\end{example}
+
+\begin{example}[Factor: \ $-5x^3+50x^2-10x$.]\label{ex:neg2}
+\ans{%
+\[
+\begin{aligned}
+-5x^3+50x^2-10x&=-5x(x^2)-5x(-10x)-5x(2)\\
+&=\mathbf{-5x(x^2-10x+2)}
+\end{aligned}
+\]}
+\say{Half speed. Deck slide 25. The slide says ``The GCF is $5x$'' and then factors out $-5x$. Both are right: $5x$ is the GCF; $-5x$ is its negative, which is what we pull out. Say it before a student calls it a typo.}
+\end{example}
+
+\begin{example}[Factor: \ $-16a^4b^5+24a^3b^4-20ab^2$.]
+\ans{%
+\[
+\begin{aligned}
+&=-4ab^2\cdot 4a^3b^3-4ab^2\cdot(-6a^2b^2)-4ab^2\cdot 5\\
+&=\mathbf{-4ab^2(4a^3b^3-6a^2b^2+5)}
+\end{aligned}
+\]}
+\say{From the room. Deck slides 26--27. Numbers: 4. $a$: smallest power $a^1$. $b$: smallest power $b^2$. Then the minus.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Factoring by Grouping \pnote{never cut}}{10 min}
+
+\begin{defbox}{Factoring by Grouping}
+\textbf{1.} \ \textbf{Group} terms that have a common monomial factor (usually two groups of two).\\[3pt]
+\textbf{2.} \ \textbf{Factor out} the GCF of each group.\\[3pt]
+\textbf{3.} \ \textbf{Factor out} the common \textbf{binomial} factor. \ The two parentheses must match \emph{exactly}.\\[3pt]
+If the third term is negative, factor a \textbf{negative} out of the second group.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slide 31 plus one line.}
+
+\begin{talkbox}{The Common Factor Can Be a Whole Binomial}
+Point at Example~\ref{ex:isfactored}(c). ``This is a sum of two terms. The first is
+$x$ times $(x+2)$, the second is 3 times $(x+2)$. They share
+$(x+2)$ --- so pull it out, exactly like pulling out a $7x$.'' Write
+$x\,\boxed{(x+2)}+3\,\boxed{(x+2)}=(x+2)(x+3)$. Grouping just
+\emph{manufactures} this situation from four terms.
+\end{talkbox}
+
+\begin{example}[Factor out the common binomial factor: \ (a) $x^2(x+1)+7(x+1)$ \quad (b) $x(y+4)-7(y+4)$ \quad (c) $7x(x+y)-(x+y)$.]
+\ans{%
+(a) $\mathbf{(x+1)(x^2+7)}$. \qquad
+(b) $\mathbf{(y+4)(x-7)}$. \qquad
+(c) $7x(x+y)-1\cdot(x+y)=\mathbf{(x+y)(7x-1)}$.}
+\say{Fully narrated on (a), the room on (b) and (c). Deck slides 38--41 and 29--30. In (c), the second term is $-1$ times $(x+y)$; the deck writes the $-1$ in. Wrong answer: $(x+y)(7x)$ --- the lost 1 again.}
+\end{example}
+
+\begin{example}[Factor by grouping: \ $x^3+5x^2+2x+10$.]
+\ans{%
+\[
+\begin{aligned}
+x^3+5x^2+2x+10&=(x^3+5x^2)+(2x+10) &&\text{group}\\
+&=x^2(x+5)+2(x+5) &&\text{GCF of each group}\\
+&=\mathbf{(x+5)(x^2+2)} &&\text{common binomial}
+\end{aligned}
+\]
+Check: \ $(x+5)(x^2+2)=x^3+2x+5x^2+10$. \checkmark}
+\say{Fully narrated. Deck slides 42--43. Say the step name for every line, pointing at the box. Then FOIL it back --- order of terms does not matter.}
+\end{example}
+
+\begin{example}[Factor by grouping: \ $3x^2+6x+4x+8$.]
+\ans{%
+\[
+(3x^2+6x)+(4x+8)=3x(x+2)+4(x+2)=\mathbf{(x+2)(3x+4)}
+\]}
+\say{Half speed. Deck slides 32--33. Do not combine $6x+4x$ first --- grouping needs all four terms.}
+\end{example}
+
+\begin{example}[Factor by grouping: \ $xy+3x-5y-15$.]\label{ex:neggroup}
+\ans{%
+\[
+\begin{aligned}
+xy+3x-5y-15&=(xy+3x)+(-5y-15)\\
+&=x(y+3)-5(y+3) &&\text{factor out $-5$, not 5}\\
+&=\mathbf{(y+3)(x-5)}
+\end{aligned}
+\]}
+\say{From the room. Deck slides 44--45. Have them try factoring out $+5$ first: $x(y+3)+5(-y-3)$. The parentheses do not match, so the method stalls. The other wrong answer is $x(y+3)-5(y-3)$: a sign flipped inside but not checked. Multiply back: $-5(y-3)=-5y+15$, not $-5y-15$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor by grouping: \ (a) $3a^2x+6a^2y-2bx-4by$ \quad (b) $5x^2-xy+15xy-3y^2$. \cuttable]\label{ex:groupmore}
+\ans{%
+(a) $(3a^2x+6a^2y)+(-2bx-4by)=3a^2(x+2y)-2b(x+2y)=\mathbf{(x+2y)(3a^2-2b)}$.\\[4pt]
+(b) $(5x^2-xy)+(15xy-3y^2)=x(5x-y)+3y(5x-y)=\mathbf{(5x-y)(x+3y)}$.}
+\say{From the room, three minutes. Deck slides 36--37 and 34--35. In (b) the middle two terms are like terms; combining them into $14xy$ first would leave three terms, and grouping needs four. (Factoring $5x^2+14xy-3y^2$ directly is 6.3.)}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Pair Practice --- 6.1 \pnote{never cut the first half}}{6 min}
+
+\say{Pairs, about four minutes of work, then one problem on the board. Walk the room and look for exactly two things: a lost 1, and a second group whose parentheses do not match the first. None of these four is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Factor: $12x^4-18x^3+6x^2$.\\
+        \ans{GCF $=6x^2$: \ $6x^2\cdot 2x^2-6x^2\cdot 3x+6x^2\cdot 1=\mathbf{6x^2(2x^2-3x+1)}$.}
+  \item Factor by grouping: $x^3-4x^2+3x-12$.\\
+        \ans{$x^2(x-4)+3(x-4)=\mathbf{(x-4)(x^2+3)}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Factor out the negative of the GCF: $-9x^3+12x^2$. \cuttable\\
+        \ans{$-3x^2\cdot 3x-3x^2\cdot(-4)=\mathbf{-3x^2(3x-4)}$.}
+  \item Factor by grouping: $xy-2x-7y+14$. \cuttable\\
+        \ans{$x(y-2)-7(y-2)=\mathbf{(y-2)(x-7)}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (a) on the board -- it has the best wrong answers: $6x^2(2x^2-3x)$ (lost the 1), $6x^2(2x^2-3x+0)$, $2x^2(6x^2-9x+3)$ (not the \emph{greatest} factor), and $6(2x^4-3x^3+x^2)$ (forgot the $x$'s). Ask the room to match each to its slip. If you cut (c)--(d), (d) is still worth asking out loud: what do you factor out of $-7y+14$ so the parentheses match?}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W10_D2.tex, which covered
+%  Sections 6.1, 6.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, A SHORTER DAY. This file is the whole period, but the period
+%  is 100 minutes, not 120. Same shape otherwise: the pacing plan runs
+%  on MINUTES INTO CLASS (+0:00 to +1:40), with a 10-minute BREAK
+%  between the two sections. Budget: 100 minutes with everything,
+%  83 minutes with every blue item cut. Take the break when Part I
+%  ends, not at a fixed time.
+%
+%  Second, A NEW CHAPTER. Chapter 5 was multiplying and dividing
+%  polynomials; Chapter 6 runs it backward. Nothing in this file
+%  uses the ac-method or trinomials with a leading coefficient other
+%  than 1: if a student asks about 2x^2 + 7x + 3, that is 6.3, and it
+%  is not today. (A leading coefficient that is a GCF, like
+%  2x^3 + 6x^2 - 56x, IS today -- Segment 12.)
+%
+%  Third, THE WHOLE DAY IS ONE SENTENCE. Factoring is multiplying run
+%  backward, and you check every factorization by multiplying it
+%  forward again:
+%       3a(a + 2)   = 3a^2 + 6a         -> distributive property (6.1)
+%       (x+3)(x+8)  = x^2 + 11x + 24    -> FOIL (6.2)
+%  Part I runs the distributive property backward (the GCF, then
+%  grouping, which is the GCF twice). Part II runs FOIL backward:
+%  two numbers that MULTIPLY to c and ADD to b. The bridge to W10_D1
+%  is direct: what goes inside the parentheses is each term DIVIDED
+%  by the GCF -- that is 5.5, Segment 5, written as a product.
+%  The single most common wrong answer today is the lost 1:
+%  2xy is a term of 8x^3y^2 - 14x^2y + 2xy, and when it is factored
+%  out it leaves 1, not 0 and not nothing (the same slip as last
+%  class). The runner-up is swapped signs in 6.2:
+%  x^2 - 3x - 18 = (x + 6)(x - 3). Say the "run it backward" sentence
+%  in Segment 1, again in Segment 7, and point at it after that.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 6 and 13),
+%  same routine as last time. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit these:
+%    - Both decks build almost every worked problem out of embedded
+%      Word documents that themselves contain Equation Editor objects.
+%      When the decks were converted (to PDF, and to .pptx), those
+%      objects came out BLANK or WRONG: in 6.1, slides 5-8, 15-22,
+%      26-27 and 38-45 came out empty, and in 6.2, slides 20-35 did.
+%      Worse, some equations came out from the WRONG SLIDE: 6.1,
+%      slide 2 showed the 3a^2x + 6a^2y - 2bx - 4by polynomial from
+%      slide 37 instead of its own 3a^2 + 6a = 3a(a + 2). Opened in
+%      PowerPoint itself the slides should be fine. Every problem on
+%      those slides is an Example in this file, and its \say line
+%      names the slides.
+%    - 6.1, slide 4: the GCF definition talks only about the
+%      variable part ("the smallest power of a variable"). It never
+%      says the number part is the GCF of the coefficients. Say it on
+%      Example \ref{ex:gcfcoef}; the black box has it.
+%    - 6.1, slide 25: says "The GCF is 5x" and then factors out -5x.
+%      Both are right -- 5x is the GCF, -5x is its negative -- but
+%      students read it as a contradiction. Example \ref{ex:neg2}.
+%    - 6.1, slides 34-35: 5x^2 - xy + 15xy - 3y^2 has like terms in
+%      the middle. Grouping needs the four-term form, so do NOT combine
+%      them first. Example \ref{ex:groupmore}(b) (blue) says so.
+%    - 6.2, slides 5-6 list all eight factor pairs of 24 (negatives
+%      too) with their Outside + Inside sums; slide 17 switches to
+%      listing only factor pairs and their sums "to speed things up."
+%      This file teaches the shortcut from the start and uses the
+%      slide-6 table only as the reason the shortcut works. Also:
+%      slide 15 lists the pairs of -18 as 2(-9), (-2)9, and slide 17
+%      as (9)(-2), (-9)(2). Same pairs, different order.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in
+%  this file are all correct as written.
+%
+%  THREE BOARD BOXES today: Factoring and the GCF (written one line at
+%  a time in Segments 1, 2, 3, 4), Factoring by Grouping, and
+%  Factoring x^2 + bx + c (written one line at a time in Segments 7,
+%  8, 9). The GCF box should stay up through the break -- Segment 12
+%  points back at it. Budget about 5 minutes of writing.
+%

@@ -1,0 +1,333 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 4.3 -- Solving Systems of Linear Equations by the Addition Method
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W7_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{4.3}{Solving Systems of Linear Equations by the Addition Method}
+\lecturetime{66}{53}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:13}{The addition method (Segment 1)}
+\pace{0:13}{0:29}{Multiplying one equation first (Segment 2)}
+\pace{0:29}{0:41}{Multiplying both equations (Segment 3)}
+\pace{0:41}{0:51}{When the variables disappear, again (Segment 4)}
+\pace{0:51}{1:01}{Choosing a method (Segment 5)}
+\pace{1:01}{1:06}{Close, and homework (Segment 6)}
+\end{pacingplan}
+
+\colorkey{Two here: Solving a linear system by addition and Comparing the three methods.}
+
+\begin{cutlist}{13}{53}
+  \item \cut{\textbf{Example \ref{ex:fractions}}} in Segment 3 (5 min) --- the fraction-answer system solved by eliminating twice.
+  \item \cut{\textbf{Example \ref{ex:mult1b}}} in Segment 2 (4 min) --- the second multiply-one-equation example.
+  \item \cut{\textbf{The method-choice You-try}} in Segment 5 (4 min) --- keep the comparison table, drop the drill.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The addition method \pnote{never cut}}{13 min}
+
+\begin{talkbox}{Let the room discover the cancellation}
+Point at the system you left in the corner. Ask: ``What happens if I
+just \emph{add} these two equations, left side to left side, right side
+to right side?'' Someone will notice the $-y$ and $+y$. \textbf{Adding
+wipes out a variable in one step} --- no solving for anything, no
+parentheses.\\[4pt]
+Why is adding two equations legal? Because each side of the second
+equation is the same number ($4x+y$ \emph{is} $8$), so adding it to
+both sides of the first is just ``do the same thing to both sides,''
+which they have trusted since Chapter 2.
+\end{talkbox}
+
+\begin{defbox}{Solving a linear system by addition}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item If necessary, rewrite both equations in the form $Ax+By=C$.
+  \item If necessary, multiply one or both equations by nonzero numbers
+        so the $x$-coefficients or the $y$-coefficients \textbf{add to $0$}.
+  \item \textbf{Add} the equations. One variable disappears.
+  \item \textbf{Solve} the resulting equation.
+  \item \textbf{Back-substitute} into either original equation.
+  \item \textbf{Check} in both original equations.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Solve by addition: $\begin{cases} 3x-y=27\\ 4x+y=8\end{cases}$]\label{ex:add1}
+\ans{%
+\textbf{Steps 1--2:} Already in $Ax+By=C$ form, and the $y$-coefficients
+($-1$ and $+1$) already add to $0$. Nothing to do.\\[5pt]
+\textbf{Step 3:} Add, column by column:
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}
+3x & - & y & = & 27\\
+4x & + & y & = & 8\\ \hline
+7x &   &   & = & 35
+\end{array}
+\]
+\textbf{Step 4:} $x = 5$.\\[5pt]
+\textbf{Step 5:} Back-substitute into $3x-y=27$: \; $15-y=27 \Rightarrow -y=12 \Rightarrow y=-12$.\\[5pt]
+\textbf{Step 6:} Check $(5,-12)$: \; $3(5)-(-12) = 15+12 = 27$\checkmark; \;
+$4(5)+(-12) = 8$\checkmark. \; Solution: $\{(5,-12)\}$.}
+\say{Fully narrated. Stack the equations with the variables lined up in columns -- that alignment is the whole method. Draw the line under them like a grade-school addition problem and let the room watch the $y$'s cancel. Mention the other name students will see online: the \textbf{elimination method}. Also point back at Example 4.2.2: $4x+y=4$, $3x-y=3$ has the same $+y/-y$ setup -- adding gives $7x=7$ immediately, one line instead of five.}
+\end{example}
+
+\youtry{Solve by addition: $\begin{cases}x+y=5\\ x-y=9\end{cases}$
+        \ans{Add: $2x=14 \Rightarrow x=7$; $7+y=5 \Rightarrow y=-2$. Solution $\{(7,-2)\}$.}}
+
+%---------------------------------------------------------------
+\segment{2. Multiplying one equation first \pnote{never cut}}{16 min}
+
+\begin{talkbox}{The real skill of 4.3}
+``What if nothing cancels? Then we \emph{make} something cancel.
+Multiplying an equation by a number does not change its line ---
+$x+4y=13$ and $-2x-8y=-26$ are the same line --- so we are free to
+multiply until one variable has \textbf{opposite} coefficients in the
+two equations.''\\[4pt]
+The question to ask every time: \textbf{what number turns this
+coefficient into the opposite of that one?} Multiply \textbf{every}
+term, including the one on the right side --- forgetting the constant
+is the most common error in this whole section.
+\end{talkbox}
+
+\begin{example}[Solve by addition: $\begin{cases} 2x+3y=6\\ 4y=13-x\end{cases}$]\label{ex:mult1a}
+\ans{%
+\textbf{Step 1:} Rewrite the second equation in $Ax+By=C$ form (add $x$ to both sides): \; $x+4y=13$.\\[5pt]
+\textbf{Step 2:} To cancel $x$, multiply the second equation by $-2$:
+\[
+\begin{array}{r@{\quad}c@{\quad}l}
+2x+3y=6 & \xrightarrow{\text{no change}} & \phantom{-}2x+3y=6\\[2pt]
+x+4y=13 & \xrightarrow{\times(-2)} & -2x-8y=-26
+\end{array}
+\]
+\textbf{Step 3:} Add:
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}
+2x & + & 3y & = & 6\\
+-2x & - & 8y & = & -26\\ \hline
+  &   & -5y & = & -20
+\end{array}
+\]
+\textbf{Step 4:} $y = 4$.\\[5pt]
+\textbf{Step 5:} $2x+3(4)=6 \Rightarrow 2x=-6 \Rightarrow x=-3$.\\[5pt]
+\textbf{Step 6:} Check $(-3,4)$: \; $2(-3)+3(4) = 6$\checkmark; \;
+$4(4) = 16$ and $13-(-3) = 16$\checkmark. \; Solution: $\{(-3,4)\}$.}
+\say{Fully narrated, seven minutes. Step 1 matters here for the first time: the variables have to line up in columns before anything can cancel, so rewrite before you multiply. At step 2, ask the room: ``what do I multiply $x$ by to get $-2x$?'' Write the arrows with the multiplier on them -- it makes the step visible and checkable. Draw an arrow from the $-2$ to the $13$ and say ``the right side too.'' The check uses the \emph{original} second equation, $4y=13-x$, not the rewritten one.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve by addition: $\begin{cases} 4x-y=22\\ 3x+4y=26\end{cases}$ \cuttable]\label{ex:mult1b}
+\ans{%
+Multiply the first equation by $4$ so the $y$-terms become $-4y$ and $+4y$:
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}
+16x & - & 4y & = & 88\\
+3x & + & 4y & = & 26\\ \hline
+19x &   &    & = & 114
+\end{array}
+\]
+$x = 6$. \; Back-substitute: $4(6)-y=22 \Rightarrow -y=-2 \Rightarrow y=2$.\\[3pt]
+Check: $24-2=22$\checkmark; \; $18+8=26$\checkmark. \; Solution: $\{(6,2)\}$.}
+\say{Half speed, from the room. Ask which variable is easier to cancel and why: $y$, because $-y$ times $4$ is instantly $-4y$. Cancelling $x$ would need multipliers on both equations -- which is exactly Segment 3.}
+\end{example}
+\end{optional}
+
+\youtry{Solve by addition: $\begin{cases}4x+5y=3\\ 2x-3y=7\end{cases}$
+        \ans{Multiply Eq.\,2 by $-2$: $-4x+6y=-14$. Add: $11y=-11$, $y=-1$. Then $2x+3=7$, $x=2$. Solution $\{(2,-1)\}$.}}
+
+%---------------------------------------------------------------
+\segment{3. Multiplying both equations \pnote{first example never cut}}{12 min}
+
+\begin{talkbox}{When one multiplier is not enough}
+Sometimes no single number fixes one equation to match the other ---
+$3x$ and $2x$, say: nothing whole times $2$ makes $-3$. Then multiply
+\textbf{both}, aiming for a common multiple: make them $6x$ and $-6x$.
+It is the same idea as finding a common denominator, and they have
+done that for years.
+\end{talkbox}
+
+\begin{example}[Solve by addition: $\begin{cases} 3x+4y=2\\ 2x+5y=-1\end{cases}$]\label{ex:multboth}
+\ans{%
+To cancel $x$, aim for $6x$ and $-6x$: multiply the first equation by
+$2$ and the second by $-3$:
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}
+6x & + & 8y & = & 4\\
+-6x & - & 15y & = & 3\\ \hline
+  &   & -7y & = & 7
+\end{array}
+\]
+$y = -1$. \; Back-substitute: $3x+4(-1)=2 \Rightarrow 3x=6 \Rightarrow x=2$.\\[3pt]
+Check: $3(2)+4(-1) = 2$\checkmark; \; $2(2)+5(-1) = -1$\checkmark. \; Solution: $\{(2,-1)\}$.}
+\say{Fully narrated. Before multiplying, ask: ``what number can both $3$ and $2$ reach?'' Six. Then: ``which one gets the minus sign?'' Either -- only one of them needs it. Watch the right sides: $-1$ times $-3$ is $+3$, and that sign is where this example usually goes wrong. Ask afterward whether cancelling $y$ would have worked too (yes: $\times 5$ and $\times(-4)$, making $20y$ and $-20y$) -- it just uses bigger numbers.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve by addition: $\begin{cases} 2x=9+3y\\ 4y=8-3x\end{cases}$ \cuttable]\label{ex:fractions}
+\ans{%
+Rewrite: \; $2x-3y=9$ and $3x+4y=8$.\\[5pt]
+\textbf{Eliminate $y$:} multiply by $4$ and $3$: \;
+$8x-12y=36$, \; $9x+12y=24$. \; Add: $17x=60$, so $x=\tfrac{60}{17}$.\\[5pt]
+\textbf{Back-substituting $\tfrac{60}{17}$ is miserable.} Instead,
+eliminate \emph{again}, this time $x$: multiply by $-3$ and $2$: \;
+$-6x+9y=-27$, \; $6x+8y=16$. \; Add: $17y=-11$, so $y=-\tfrac{11}{17}$.\\[5pt]
+Solution: $\left\{\left(\tfrac{60}{17},\,-\tfrac{11}{17}\right)\right\}$.}
+\say{Only if the clock allows. The one new idea: when back-substituting would mean fraction arithmetic, you can eliminate the \emph{other} variable from the rewritten system instead -- two clean eliminations beat one messy substitution. Skip the check aloud; if a student asks, it works ($\tfrac{120}{17}+\tfrac{33}{17}=\tfrac{153}{17}=9$). And point out that graphing would never have found this answer.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. When the variables disappear, again \pnote{never cut}}{10 min}
+
+\begin{talkbox}{Point at the table, do not rewrite it}
+``Same thing can happen with addition: you add, and \emph{both}
+variables vanish. Same meaning as before.'' Point at the Section 4.2, Segment 3
+box --- that is why its title said \emph{by any method}.
+\end{talkbox}
+
+\begin{example}[Solve by addition: $\begin{cases} x+2y=4\\ 3x+6y=13\end{cases}$]
+\ans{%
+Multiply the first equation by $-3$ and add:
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}
+-3x & - & 6y & = & -12\\
+3x & + & 6y & = & 13\\ \hline
+0 &   &    & = & 1
+\end{array}
+\]
+$0=1$ is \textbf{false}: \textbf{no solution}, inconsistent, solution set $\varnothing$.}
+\say{Fully narrated but quick. Once $0=1$ is on the board, point at the Section 4.2, Segment 3 table and let the room say ``no solution'' before you do. Worth one sentence: the left sides were multiples of each other but the right sides were not -- parallel lines.}
+\end{example}
+
+\begin{example}[Solve by addition: $\begin{cases} x-5y=7\\ 3x-15y=21\end{cases}$]
+\ans{%
+Multiply the first equation by $-3$ and add:
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}
+-3x & + & 15y & = & -21\\
+3x & - & 15y & = & 21\\ \hline
+0 &   &    & = & 0
+\end{array}
+\]
+$0=0$ is \textbf{true}: \textbf{infinitely many solutions}, dependent.
+Solution set: $\{(x,y)\mid x-5y=7\}$.}
+\say{From the room. The second equation is just the first times $3$ -- the same line. Emphasize again that $0=0$ does \emph{not} mean the answer is $(0,0)$; that is the specific wrong answer this example tends to produce.}
+\end{example}
+
+\youtry{Solve by addition.\\[4pt]
+        \textbf{(a)} $\begin{cases}2x-y=3\\ -4x+2y=5\end{cases}$ \ans{Multiply Eq.\,1 by $2$ and add: $0=11$, false: \textbf{no solution}, $\varnothing$.}\\[4pt]
+        \textbf{(b)} $\begin{cases}3x+y=4\\ 6x+2y=8\end{cases}$ \ans{Multiply Eq.\,1 by $-2$ and add: $0=0$, true: \textbf{infinitely many}, $\{(x,y)\mid 3x+y=4\}$.}}
+
+%---------------------------------------------------------------
+\segment{5. Choosing a method}{10 min}
+
+\begin{defbox}{Comparing the three methods}
+\begin{tabular}{@{}p{0.17\linewidth}p{0.37\linewidth}p{0.38\linewidth}@{}}
+\toprule
+\textbf{Method} & \textbf{Best when} & \textbf{Drawback}\\
+\midrule
+Graphing & You want to \emph{see} the solution; small integer answers & Cannot read fractions or points off the grid\\
+\addlinespace[3pt]
+Substitution & A variable is already alone, or has coefficient $1$ or $-1$ & Can produce messy fractions if no variable is easy to isolate\\
+\addlinespace[3pt]
+Addition & Both equations are in $Ax+By=C$ form & You cannot see the solution\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\say{Board this, then return to the scoreboard at the top of the board and check off ``Addition.'' Say the one rule that matters: \textbf{all three methods always give the same answer} -- the choice is about which one costs you the least work. Graphing and substitution only ``lose'' when they make the arithmetic ugly, never by giving a different answer.}
+
+\begin{optional}
+\youtry{\cuttable\; For each system, say which method you would use and why --- then solve \emph{one} of them.\\[4pt]
+        \textbf{(a)} $\begin{cases}y=4x-7\\ 3x+2y=8\end{cases}$ \ans{Substitution ($y$ is alone): $3x+2(4x-7)=8 \Rightarrow x=2$, $y=1$.}\\[4pt]
+        \textbf{(b)} $\begin{cases}5x+2y=4\\ 3x-2y=12\end{cases}$ \ans{Addition ($+2y$, $-2y$ already cancel): $8x=16 \Rightarrow x=2$, $y=-3$.}\\[4pt]
+        \textbf{(c)} $\begin{cases}y=2x+1\\ y=-x+4\end{cases}$ \ans{Substitution (set equal), or graphing (small integers): $x=1$, $y=3$.}}
+\end{optional}
+
+\say{If you run the You-try, let students argue for different methods on (c) -- there is no single right choice, and hearing ``I'd graph it because the numbers are small'' from a classmate is the best possible outcome of this segment.}
+
+%---------------------------------------------------------------
+\segment{6. Close, and homework}{5 min}
+
+\begin{talkbox}{The four sentences of today}
+Both new methods do the same thing: \textbf{make one variable
+disappear}, leaving one equation in one unknown. \; \textbf{Substitution}
+replaces a variable with an expression --- in parentheses --- and is
+best when something is already alone. \; \textbf{Addition} multiplies
+until a variable has opposite coefficients, then adds --- every term,
+right side included. \; And if \textbf{both} variables disappear, a
+\textbf{false} statement means no solution and a \textbf{true}
+statement means infinitely many --- whichever method you used.
+\end{talkbox}
+
+\say{Say those four while pointing at where they live on the board -- the crossed-out question mark from Section 4.2, Segment 1, the parentheses in Section 4.2, Segment 2, the multiplier arrows in Segment 2, and the Section 4.2, Segment 3 table. Do not write them. Under a minute.}
+
+\say{Homework: ``4.2 and 4.3, due next class. Two rules. One: every system you solve, by any method, gets checked in \emph{both original} equations before you box the answer. Two: when you multiply an equation, multiply \emph{every} term, including the number on the right.'' (Adjust the due date to your calendar.)}
+
+\say{Preview in one sentence: ``Next time, all three methods go to work on word problems -- you will build the system yourself before you solve it.'' (Adjust to whatever actually comes next on your calendar.)}
+
+\say{If you are somehow \emph{ahead} at 2:03, do not start the next section. Put up $\begin{cases}2x+y=7\\ x-3y=-7\end{cases}$ and have half the room solve it by substitution (solve the first for $y$) and half by addition (multiply the first by $3$). Both halves should land on $(2,3)$. Watching two methods agree is the most convincing argument for the Segment 5 rule.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W7_D1.tex, which covered
+%  Sections 4.2, 4.3. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Four things.
+%
+%  First, TWO FULL SECTIONS, both of them methods. Last class (W6_D2)
+%  gave the room the question -- where do two lines meet? -- and one
+%  way to answer it, graphing. Today adds the other two: substitution
+%  (4.2) and addition (4.3). Budget: 125 min - 7 min break = 118 min
+%  of content, budgeted at exactly 118. Unlike W6_D2 there is NO
+%  built-in margin; the cut list is your margin (19 min of it). This
+%  file assumes NO QUIZ today; if there is one, its time comes out of
+%  the cut list in order.
+%
+%  Second, the ARC of the day is a single argument: graphing's
+%  weakness is precision, and both of today's methods fix it. Segment
+%  1 puts a system on the board whose lines cross at an ugly point
+%  nobody can read off a grid; Segment 2 comes back and nails that
+%  exact point with substitution. Do not skip that callback -- it is
+%  the reason 4.2 exists, and it takes three minutes.
+%
+%  Third, the THREE OUTCOMES appear once per method, on purpose. On
+%  W6_D2 they were pictures (cross, parallel, same line). Today they
+%  are algebra: one answer, a false statement, a true statement. The
+%  vanishing-variables table goes up in Segment 3 (substitution) and
+%  gets REUSED, not rewritten, in Segment 8 (addition). Leave it up if
+%  the board allows; Segment 8 is short precisely because that table
+%  already exists.
+%
+%  Fourth, 4.3 is the harder half and gets the bigger share of the
+%  clock (61 min vs 47). The addition method itself is easy when the
+%  coefficients are already opposites; the real skill is choosing the
+%  MULTIPLIERS that create opposites. Segments 6 and 7 are built as a
+%  ladder -- multiply one equation, then multiply both -- and should
+%  not be compressed into one segment even if you are behind. Cut the
+%  blue examples instead.
+%
+%  EXAMPLES. All Section 4.2 and 4.3 examples marked as book examples
+%  come straight from the textbook slides, so they match what students
+%  see in the book. Segment 7's first example and several You-try
+%  problems are new.
+%
+%  FOUR BOARD BOXES today, two of them tables (Segments 3 and 9).
+%  Budget about 9 minutes of writing across the period.
+%

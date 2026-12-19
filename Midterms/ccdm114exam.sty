@@ -1,0 +1,244 @@
+%=====================================================================
+%  ccdm114exam.sty  --  CCDM 114N Introductory Algebra midterms
+%
+%  Layout for the midterms (Midterm 2 format) and the take-home
+%  retakes (TakeHome2 format). The exam files hold only content.
+%
+%  PACKAGE OPTIONS
+%    student   Student copy. Default is the answer key (answers in
+%              dark red, laid over the page so nothing moves).
+%    retake    Take-home retake header spacing (TakeHome2 format).
+%
+%  PREAMBLE SETUP (in each exam file)
+%    \examtitle{Midterm 2}
+%    \examsubtitle{Take-home: partial credit back on Midterm 1}  % optional
+%    \examchapters{5--8}          % footer, right
+%    \examdate{November 16, 2026} % footer, left
+%    \examtime{120 minutes}       % footer, page 1
+%    \exampoints{100}             % the "Score: ___/100" line
+%  The title block prints itself at \begin{document}; the page count
+%  in the header ("Page 1 of 6") is automatic.
+%
+%  BODY COMMANDS
+%    \instructions{...}             the small-print directions
+%    \prob[pts]{text}               numbered problem
+%    \ecprob[pts]{text}             extra-credit problem (EC 1, EC 2, ...)
+%    \sub{a}{text}{pts}             lettered part
+%    \key{answer}                   answer overlay (key copy only)
+%    \work{inches}                  blank work space (\workscale scales all)
+%    \blk[width]{answer}            answer blank
+%    \answerline[width]{answer}     indented "Answer: ____"
+%    \choices{\choice{a} \qquad \choicek{b} ...}  circle-one line
+%    \choices*{...}                 the same, without the space below
+%    \truefalse{true|false}         True / False, key circles one
+%    \tfitem[gap]{a}{statement}{true|false}   a lettered true/false line
+%    \hint{...}                     small italic hint under a part
+%    \banner{Extra Credit}{(up to 12 points)}  ruled section banner
+%    \ki  \si                       indents: key/answer (3em), part (1.2em)
+%    \nline{tikz}  \cgrid{tikz}  \sys{..}{..}  \circled{1}   (Midterm 1)
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccdm114exam}[2026/12/19 CCDM 114N midterms]
+
+\newif\ifkey \keytrue
+\newif\ifretake \retakefalse
+\DeclareOption{student}{\keyfalse}
+\DeclareOption{key}{\keytrue}
+\DeclareOption{retake}{\retaketrue}
+\ProcessOptions\relax
+
+%---------------------------- packages -------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\RequirePackage{newtxtext,newtxmath}}
+  {\RequirePackage{mathptmx}}
+\RequirePackage[letterpaper,top=0.75in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{needspace}
+\RequirePackage{lastpage}
+\RequirePackage{tikz}
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- exam data ------------------------------
+\newcommand{\@examtitle}{Midterm}
+\newcommand{\@examsubtitle}{}
+\newcommand{\@examchapters}{}
+\newcommand{\@examdate}{Fall 2026}
+\newcommand{\@examtime}{120 minutes}
+\newcommand{\@exampoints}{100}
+\newcommand{\examtitle}[1]{\renewcommand{\@examtitle}{#1}}
+\newcommand{\examsubtitle}[1]{\renewcommand{\@examsubtitle}{#1}}
+\newcommand{\examchapters}[1]{\renewcommand{\@examchapters}{#1}}
+\newcommand{\examdate}[1]{\renewcommand{\@examdate}{#1}}
+\newcommand{\examtime}[1]{\renewcommand{\@examtime}{#1}}
+\newcommand{\exampoints}[1]{\renewcommand{\@exampoints}{#1}}
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
+\chead{\ifnum\value{page}=1 \footnotesize\textbf{Calculator:}\ Scientific \ / \ Graphing \ / \ No\fi}
+\rhead{\footnotesize Page \thepage\ of \pageref{LastPage}}
+\lfoot{\footnotesize \textbf{\@examdate}}
+\cfoot{\ifnum\value{page}=1 \footnotesize\textbf{Time Allowed:}\ \@examtime\fi}
+\rfoot{\footnotesize Chapters \@examchapters}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%---------------------------- title block ----------------------------
+\newcommand{\makeexamtitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@examtitle}\\[3pt]
+    \if\relax\detokenize\expandafter{\@examsubtitle}\relax\else{\small\itshape \@examsubtitle}\fi
+  \end{center}
+  \ifretake\vspace{4pt}\else\vspace{8pt}\fi
+  \noindent
+  \textbf{Name:} \rule{2.6in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
+  \textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/\@exampoints}\par}
+\AtBeginDocument{\makeexamtitle}
+
+\newcommand{\instructions}[1]{\par\vspace{6pt}{\small #1}\par}
+
+%---------------------------- problems -------------------------------
+\newcounter{prob}
+\newcommand{\prob}[2][10]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 \ifnum#1=1 pt\else pts\fi)}\par\nobreak}
+
+% Extra-credit problem: its own counter, prints (+n pts).
+\newcounter{ecprob}
+\newcommand{\ecprob}[2][3]{%
+  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{ecprob}%
+  \noindent\textbf{EC \theecprob.}~#2\hfill\textbf{(+#1 pts)}\par\nobreak}
+
+% Lettered part: \sub{a}{text}{pts}
+\newcommand{\sub}[3]{%
+  \par\vspace{3pt}\noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2\hfill(#3 pts)\par\nobreak}
+
+% Blank work space, in inches. Lower \workscale (e.g. 0.9) if it runs long.
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+% Answer-key overlay: zero height, so it never shifts the layout.
+\newcommand{\key}[1]{%
+  \ifkey
+    \par\nointerlineskip
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+    \nointerlineskip
+  \else
+    % empty zero-height box: keeps page breaks identical to the key
+    \par\nointerlineskip\vbox to 0pt{}\nointerlineskip
+  \fi}
+
+% \blk[width]{answer}: rule on the student copy, answer on the key.
+% \smash keeps a tall answer from making the key's line taller.
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\smash{\color{solred}#2}\else\rule{#1}{0.4pt}\fi}}
+
+% Indents: \ki = key text / answer lines, \si = level of a lettered part.
+\newcommand{\ki}{\hspace*{3.0em}}
+\newcommand{\si}{\hspace*{1.2em}}
+
+% Indented "Answer: ____" line.
+\newcommand{\answerline}[2][1.6in]{\par\ki Answer: \blk[#1]{#2}}
+
+% Circle-one choices: \choice plain, \choicek = the answer.
+\newcommand{\choice}[1]{#1}
+\newcommand{\choicek}[1]{\ifkey\smash{\fcolorbox{solred}{white}{\textcolor{solred}{#1}}}\else #1\fi}
+% A whole circle-one line, indented, with a little air around it.
+% \choices*{...} leaves out the air underneath.
+\newcommand{\choices}{\@ifstar{\@choices{}}{\@choices{\vspace{4pt}}}}
+\newcommand{\@choices}[2]{\par\vspace{5pt}\ki #2\par#1}
+
+% \truefalse{true} or \truefalse{false}.
+\newcommand{\ynbox}[2]{%
+  \makebox[0.6in][c]{%
+    \ifkey\ifnum#1=1
+      \smash{\fcolorbox{solred}{white}{\textcolor{solred}{#2}}}%
+    \else #2\fi
+    \else #2\fi}}
+\newcommand{\truefalse}[1]{%
+  \def\tfarg{#1}\def\tftrue{true}%
+  \hfill\makebox[1.6in][l]{%
+    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
+    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
+  \ignorespaces}
+% \tfitem[space above]{a}{statement}{true|false}
+\newcommand{\tfitem}[4][3pt]{\par\vspace{#1}\si(#2)\; #3 \truefalse{#4}\par}
+
+% Small italic hint under a part.
+\newcommand{\hint}[1]{\par\ki{\small\textit{#1}}\par}
+
+% Ruled banner: \banner{Extra Credit}{(up to 12 points)}
+\newcommand{\banner}[2]{%
+  \par\vspace{2pt}%
+  \begin{center}
+  \rule{\linewidth}{0.4pt}\\[3pt]
+  {\large\bfseries #1} \quad {\small #2}\\[-2pt]
+  \rule{\linewidth}{0.4pt}
+  \end{center}}
+
+%---------------------------- number line (Midterm 1) ----------------
+% \nline{extra tikz}: -10..10, ticks every unit, labels every 2.
+% Key marks go inside \ifkey ... \fi.
+\tikzset{
+  keyline/.style = {line width=1.4pt, solred},
+  keydot/.style  = {solred, fill=solred},
+  keyopen/.style = {solred, fill=white, line width=1.1pt},
+}
+\newcommand{\nline}[1]{%
+  \begin{tikzpicture}[x=0.31in, line cap=round]
+    \draw[latex-latex, line width=0.6pt] (-10.7,0) -- (10.7,0);
+    \foreach \i in {-10,...,10} {\draw[line width=0.5pt] (\i,0.07) -- (\i,-0.07);}
+    \foreach \i in {-10,-8,-6,-4,-2,0,2,4,6,8,10} {
+      \draw[line width=0.6pt] (\i,0.1) -- (\i,-0.1);
+      \node[font=\scriptsize, below=1pt] at (\i,-0.1) {$\i$};
+    }
+    #1
+  \end{tikzpicture}}
+
+%---------------------------- grid (Midterm 1) -----------------------
+% \cgrid{extra tikz}: -5..5 plane, every unit labeled.
+\newcommand{\gridunit}{0.26in}
+\newcommand{\cgrid}[1]{%
+  \begin{tikzpicture}[x=\gridunit,y=\gridunit,>=stealth]
+    \draw[gray!55, line width=0.35pt] (-5,-5) grid (5,5);
+    \draw[<->, line width=0.7pt] (-5.6,0) -- (5.6,0) node[right] {\small $x$};
+    \draw[<->, line width=0.7pt] (0,-5.6) -- (0,5.6) node[above] {\small $y$};
+    \foreach \t in {-5,...,-1,1,2,...,5} {
+      \node[font=\scriptsize, below, fill=white, inner sep=0.5pt] at (\t,-0.12) {$\t$};
+      \node[font=\scriptsize, left,  fill=white, inner sep=0.5pt] at (-0.12,\t) {$\t$};
+    }
+    #1
+  \end{tikzpicture}}
+
+% \circled{1}: the circled equation labels used in class.
+\newcommand{\circled}[1]{\tikz[baseline=(c.base)]\node[draw,circle,inner sep=0.9pt,
+  minimum size=1.15em,font=\footnotesize](c){#1};}
+
+% \sys{eq1 cells}{eq2 cells}: circled 1 and 2, then a brace. Each
+% argument is five &-separated cells (ax & sign & by & = & c).
+\newcommand{\sys}[2]{%
+  \renewcommand{\arraystretch}{1.35}%
+  $\begin{array}{c}\circled{1}\\ \circled{2}\end{array}
+   \left\{\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}#1\\ #2\end{array}\right.$%
+  \renewcommand{\arraystretch}{1.0}}
+
+\endinput

@@ -1,0 +1,323 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 4.2 -- Solving Systems of Linear Equations by the Substitution Method
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W7_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{4.2}{Solving Systems of Linear Equations by the Substitution Method}
+\lecturetime{52}{46}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{A system you cannot read off a graph (Segment 1)}
+\pace{0:05}{0:27}{The substitution method (Segment 2)}
+\pace{0:27}{0:41}{When the variables disappear (Segment 3)}
+\pace{0:41}{0:52}{Supply and demand (Segment 4)}
+\end{pacingplan}
+
+\colorkey{Two here: Solving a linear system by substitution and When both variables are eliminated --- by \emph{any} method.}
+
+\begin{talkbox}{What today actually is, in three sentences}
+Last class you learned to answer ``where do two lines meet?'' by
+drawing them, and you learned that the answer can be one point, no
+point, or every point. Graphing lets you \emph{see} all of that --- but
+it is only as accurate as your drawing, and it falls apart the moment
+the answer is a fraction.\\[4pt]
+Today's two methods trade the picture for exactness. Both work the
+same way underneath: \textbf{get rid of one variable}, so that two
+equations in two unknowns become \textbf{one equation in one unknown},
+which you have known how to solve since Chapter 2.
+\textbf{Substitution} gets rid of a variable by \emph{replacing} it;
+\textbf{addition} gets rid of it by \emph{adding the equations} so it
+cancels.\\[4pt]
+\textbf{Nothing here is new arithmetic.} Distributing, combining like
+terms, solving a linear equation, multiplying both sides by a number.
+The new idea is only the goal: \emph{make a variable disappear on
+purpose} --- and noticing what it means when \emph{both} disappear.
+\end{talkbox}
+
+\say{Opening line: ``Last time you found where two lines meet by drawing them. Today I am going to show you a system where drawing does not work -- and then two ways to get the answer exactly, no graph paper, no guessing, fractions and all.''}
+
+\begin{cutlist}{6}{46}
+  \item \cut{\textbf{Example \ref{ex:solveforx}}} in Segment 2 (4 min) --- isolating $x$ instead of $y$.
+  \item \cut{\textbf{Part (a)}} of Example \ref{ex:concert} in Segment 4 (2 min) --- plugging $p=50$ into each model.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. A system you cannot read off a graph}{5 min}
+
+\begin{talkbox}{Show the failure, do not just describe it}
+Write \textbf{Graphing}, \textbf{Substitution}, \textbf{Addition}
+across the top of the board and check off Graphing --- that was last
+class. Then sketch $y = x+1$ and $y=-2x+3$ on one grid ($y$-intercepts
+$1$ and $3$; slopes $1$ and $-2$). Ask: ``Where do they cross?''\\[4pt]
+The honest answers will be ``a bit less than 1'' and ``somewhere under
+2.'' Write the room's best guess --- something like $(0.7,\,1.7)$ ---
+with a big question mark after it. \textbf{That point is a fraction,
+and no hand-drawn graph will ever tell you which fraction.} Leave the
+sketch and the question mark up; you are coming back to it within
+twenty minutes.\\[4pt]
+Then the one-sentence idea of the whole day: \textbf{make one
+variable disappear}, so that two equations in two variables become
+one equation in one variable.
+\end{talkbox}
+
+\say{Five minutes, strictly. The sketch does not need to be good -- a sloppy sketch makes the point better. Do not solve it yet.}
+
+%---------------------------------------------------------------
+\segment{2. The substitution method \pnote{never cut}}{22 min}
+
+\begin{defbox}{Solving a linear system by substitution}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Solve} either equation for one variable in terms of the
+        other. (Skip if one is already solved.)
+  \item \textbf{Substitute} that expression into the \emph{other}
+        equation. Result: one equation, one variable.
+  \item \textbf{Solve} that equation.
+  \item \textbf{Back-substitute} the value into the equation from
+        step 1 to find the other variable.
+  \item \textbf{Check} the ordered pair in \textbf{both} original
+        equations.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Solve by substitution: $\begin{cases} y=2x-8\\ 2x+3y=16\end{cases}$]\label{ex:sub1}
+\ans{%
+\textbf{1.} The first equation is already solved for $y$.\\[5pt]
+\textbf{2.} Replace $y$ in the second equation with $(2x-8)$:
+\[2x+3(2x-8)=16.\]
+\textbf{3.} Solve:
+\begin{align*}
+2x+6x-24 &= 16\\
+8x-24 &= 16\\
+8x &= 40\\
+x &= 5
+\end{align*}
+\textbf{4.} Back-substitute into $y=2x-8$: \; $y = 2(5)-8 = 2$.\\[5pt]
+\textbf{5.} Check $(5,2)$: \; Eq.\ 1: $2 = 10-8$ \textbf{True.} \;
+Eq.\ 2: $2(5)+3(2) = 10+6 = 16$ \textbf{True.}\\[3pt]
+Solution: $\{(5,2)\}$.}
+\say{Fully narrated, six minutes. Write the parentheses in step 2 \emph{before} writing what goes inside them: you are replacing the whole $y$, so the whole expression gets multiplied by $3$. At step 3, point at the equation and say ``no $y$ anywhere. That is the entire trick.'' Step 4: back-substitute into whichever equation is already solved for a variable -- it is the least work.}
+\end{example}
+
+\begin{talkbox}{The one error that ruins substitution}
+When the expression you substitute has more than one term,
+\textbf{it goes in parentheses, every time.} In the next example you
+will replace $y$ in $3x-y$ with $-4x+4$. Without parentheses you get
+$3x-4x+4$, which is wrong; with them you get $3x-(-4x+4) = 3x+4x-4$,
+which is right. The minus sign in front has to reach \emph{every}
+term.
+\end{talkbox}
+
+\begin{example}[Solve by substitution: $\begin{cases} 4x+y=4\\ 3x-y=3\end{cases}$]\label{ex:sub2}
+\ans{%
+\textbf{1.} Solve the first equation for $y$ (coefficient $1$ makes it easy): \; $y = -4x+4$.\\[5pt]
+\textbf{2--3.} Substitute into the \emph{other} equation and solve:
+\begin{align*}
+3x-(-4x+4) &= 3\\
+3x+4x-4 &= 3\\
+7x-4 &= 3\\
+7x &= 7\\
+x &= 1
+\end{align*}
+\textbf{4.} $y = -4(1)+4 = 0$.\\[5pt]
+\textbf{5.} Check $(1,0)$: \; $4(1)+0 = 4$ \textbf{True}; \; $3(1)-0 = 3$
+\textbf{True}. \; Solution: $\{(1,0)\}$.}
+\say{Half speed. Ask the room which variable to isolate, and why: look for a coefficient of $1$ or $-1$ -- no fractions that way. Stress: substitute into the \emph{other} equation. Substituting back into the equation you just solved gives $4=4$ and teaches nothing. (Keep this system in mind -- it comes back in Section 4.3, Segment 1, solved a different way.)}
+\end{example}
+
+\begin{example}[Return to Segment 1: solve $\begin{cases} y=x+1\\ y=-2x+3\end{cases}$ exactly.]\label{ex:callback}
+\ans{%
+Both equations are solved for $y$, so substitute $x+1$ for $y$ in the second:
+\begin{align*}
+x+1 &= -2x+3\\
+3x &= 2\\
+x &= \tfrac{2}{3}
+\end{align*}
+Back-substitute: \; $y = \tfrac23 + 1 = \tfrac53$.\\[5pt]
+Check in Eq.\ 2: \; $-2\!\left(\tfrac23\right)+3 = -\tfrac43+\tfrac93 = \tfrac53$. \textbf{True.}\\[3pt]
+Solution: $\left\{\left(\tfrac23,\tfrac53\right)\right\}$ --- about $(0.67,\,1.67)$.}
+\say{Take it from the room -- it is short. Then walk to the Segment 1 sketch, cross out the question mark, and write $\left(\tfrac23,\tfrac53\right)$ next to the guess. Say: \textbf{this is why substitution exists.} The guess was close; the algebra is exact. Note the shortcut: when both equations are solved for the same variable, substitution just means \emph{set them equal}.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve by substitution: $\begin{cases} 3x+2y=-1\\ x-y=3\end{cases}$ \cuttable]\label{ex:solveforx}
+\ans{%
+Solve the second equation for $x$: \; $x = y+3$.\\[3pt]
+Substitute into the first:
+\begin{align*}
+3(y+3)+2y &= -1\\
+3y+9+2y &= -1\\
+5y &= -10\\
+y &= -2
+\end{align*}
+Back-substitute: $x = -2+3 = 1$. \; Check: $3(1)+2(-2) = -1$\checkmark; \;
+$1-(-2) = 3$\checkmark. \; Solution: $\{(1,-2)\}$.}
+\say{Half speed. Its only job: you may isolate $x$ instead of $y$. The best variable to isolate is whichever has a coefficient of $1$ -- here, the $x$ in the second equation.}
+\end{example}
+\end{optional}
+
+\youtry{Solve by substitution: $\begin{cases}y=5x-13\\ 2x+3y=12\end{cases}$
+        \ans{$2x+3(5x-13)=12 \Rightarrow 17x-39=12 \Rightarrow x=3$; $y=5(3)-13=2$. Solution $\{(3,2)\}$.}}
+
+%---------------------------------------------------------------
+\segment{3. When the variables disappear \pnote{never cut}}{14 min}
+
+\begin{talkbox}{Warn them before it happens}
+Say: ``Sometimes you will do everything right and \emph{both}
+variables will vanish, leaving just numbers. That is not a mistake.
+It is the algebra telling you which of last class's three pictures
+you are looking at.'' Name the pictures again: cross, parallel, same
+line.
+\end{talkbox}
+
+\begin{example}[Solve by substitution: $\begin{cases} 3x+y=-5\\ y=-3x+3\end{cases}$]
+\ans{%
+Substitute $-3x+3$ for $y$ in the first equation:
+\begin{align*}
+3x+(-3x+3) &= -5\\
+3x-3x+3 &= -5\\
+3 &= -5 \qquad\textbf{False.}
+\end{align*}
+The variables dropped out and left a \textbf{false statement}. No
+values of $x$ and $y$ can make $3=-5$ true, so the system has
+\textbf{no solution}. It is \textbf{inconsistent}; solution set
+$\varnothing$.}
+\say{Fully narrated. When you reach $3=-5$, stop and let it sit. Then connect it to last class: rewrite the first equation as $y=-3x-5$ and ask what the room notices -- slope $-3$ in both, different intercepts, \textbf{parallel lines}. The false statement \emph{is} the parallel picture. Warn against the classic wrong answers: ``$x=0$,'' ``$(3,-5)$,'' or erasing everything and starting over.}
+\end{example}
+
+\begin{example}[Solve by substitution: $\begin{cases} y=3x-4\\ 9x-3y=12\end{cases}$]
+\ans{%
+Substitute $3x-4$ for $y$ in the second equation:
+\begin{align*}
+9x-3(3x-4) &= 12\\
+9x-9x+12 &= 12\\
+12 &= 12 \qquad\textbf{True.}
+\end{align*}
+The variables dropped out and left a \textbf{true statement}. Every
+point on the line satisfies both equations: \textbf{infinitely many
+solutions}. The equations are \textbf{dependent}. Solution set:
+$\{(x,y)\mid y=3x-4\}$ \; (or, equivalently, $\{(x,y)\mid 9x-3y=12\}$).}
+\say{Half speed. Ask the room to predict before you finish: ``parallel again?'' Then the reveal -- $12=12$ is always true. Solve $9x-3y=12$ for $y$ to show it \emph{is} $y=3x-4$: the same line in disguise. The answer is not ``$12$,'' and not ``all real numbers'' -- it is all the points \emph{on that line}.}
+\end{example}
+
+\begin{defbox}{When both variables are eliminated --- by \emph{any} method}
+\begin{tabular}{@{}p{0.34\linewidth}p{0.28\linewidth}p{0.28\linewidth}@{}}
+\toprule
+\textbf{You end up with} & \textbf{The system has} & \textbf{Graphically}\\
+\midrule
+A \textbf{false} statement (like $3=-5$) & No solution; \textbf{inconsistent}; $\varnothing$ & Parallel lines\\
+\addlinespace[3pt]
+A \textbf{true} statement (like $12=12$) & Infinitely many; \textbf{dependent} & The same line\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\say{Write ``by \emph{any} method'' in the title on purpose -- this box gets reused in Section 4.3, Segment 4 without a single change. Leave it up if the board allows.}
+
+\youtry{Solve by substitution.\\[4pt]
+        \textbf{(a)} $\begin{cases}y=2x+5\\ 4x-2y=3\end{cases}$ \ans{$4x-2(2x+5)=3 \Rightarrow -10=3$, false: \textbf{no solution}, $\varnothing$.}\\[4pt]
+        \textbf{(b)} $\begin{cases}x=2y-1\\ 3x-6y=-3\end{cases}$ \ans{$3(2y-1)-6y=-3 \Rightarrow -3=-3$, true: \textbf{infinitely many}, $\{(x,y)\mid x=2y-1\}$.}}
+
+%---------------------------------------------------------------
+\segment{4. Supply and demand}{11 min}
+
+\begin{talkbox}{Why economists care about systems}
+As a price goes \emph{up}, people want to buy \emph{fewer} (demand
+falls), but sellers want to supply \emph{more}. Two lines, one falling
+and one rising --- they have to cross somewhere. The crossing is the
+price where the number people want to buy equals the number available.
+Economists call it \textbf{equilibrium}.
+\end{talkbox}
+
+\begin{example}[At a price of $p$ dollars per ticket, the number of concert tickets that can be sold is given by the demand model $N=-25p+7800$, and the number that promoters will make available is given by the supply model $N=5p+6000$. \textbf{(a)} How many tickets can be sold, and how many supplied, at \$50 per ticket? \textbf{(b)} Find the price at which supply equals demand. How many tickets are supplied and sold at that price?]\label{ex:concert}
+\begin{optional}
+\ans{\textbf{(a)} \cuttable\; Demand: $N=-25(50)+7800 = -1250+7800 = 6550$ tickets sold.\\
+Supply: $N=5(50)+6000 = 250+6000 = 6250$ tickets supplied.}
+\end{optional}
+\ans{%
+\textbf{(b)} Both equations are solved for $N$, so substitute (set them equal):
+\begin{align*}
+-25p+7800 &= 5p+6000\\
+7800 &= 30p+6000\\
+1800 &= 30p\\
+60 &= p
+\end{align*}
+Back-substitute: \; $N = 5(60)+6000 = 6300$.\\[3pt]
+Check in demand: $-25(60)+7800 = -1500+7800 = 6300$ \textbf{True.}\\[5pt]
+Solution $(60,\,6300)$: at \textbf{\$60 per ticket}, \textbf{6300
+tickets} are supplied and sold.}
+\say{Fully narrated. If you do part (a), use it for one sentence: at \$50, demand (6550) beats supply (6250), so the price is too low -- tickets would sell out. Part (b) is the point. Name the method out loud: two expressions both equal to $N$, so set them equal -- exactly the Segment 1 callback, with bigger numbers. Finish with the sentence in words; ``$(60,6300)$'' alone does not answer a question about tickets.}
+\end{example}
+
+\youtry{For two-bedroom apartments, demand is $p=-30x+1800$ and supply is $p=30x$, where $p$ is monthly rent and $x$ is the number of apartments. Find the equilibrium quantity and price.
+        \ans{$30x=-30x+1800 \Rightarrow 60x=1800 \Rightarrow x=30$; $p=30(30)=900$. At \$900/month, 30 apartments are demanded and 30 are offered.}}
+
+\say{Bridge into the break: check off ``Substitution'' on the scoreboard. ``Substitution is great when a variable is already by itself, or easy to get by itself. After the break: what to do when \emph{nothing} is by itself.''}
+
+\vspace{2pt}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W7_D1.tex, which covered
+%  Sections 4.2, 4.3. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Four things.
+%
+%  First, TWO FULL SECTIONS, both of them methods. Last class (W6_D2)
+%  gave the room the question -- where do two lines meet? -- and one
+%  way to answer it, graphing. Today adds the other two: substitution
+%  (4.2) and addition (4.3). Budget: 125 min - 7 min break = 118 min
+%  of content, budgeted at exactly 118. Unlike W6_D2 there is NO
+%  built-in margin; the cut list is your margin (19 min of it). This
+%  file assumes NO QUIZ today; if there is one, its time comes out of
+%  the cut list in order.
+%
+%  Second, the ARC of the day is a single argument: graphing's
+%  weakness is precision, and both of today's methods fix it. Segment
+%  1 puts a system on the board whose lines cross at an ugly point
+%  nobody can read off a grid; Segment 2 comes back and nails that
+%  exact point with substitution. Do not skip that callback -- it is
+%  the reason 4.2 exists, and it takes three minutes.
+%
+%  Third, the THREE OUTCOMES appear once per method, on purpose. On
+%  W6_D2 they were pictures (cross, parallel, same line). Today they
+%  are algebra: one answer, a false statement, a true statement. The
+%  vanishing-variables table goes up in Segment 3 (substitution) and
+%  gets REUSED, not rewritten, in Segment 8 (addition). Leave it up if
+%  the board allows; Segment 8 is short precisely because that table
+%  already exists.
+%
+%  Fourth, 4.3 is the harder half and gets the bigger share of the
+%  clock (61 min vs 47). The addition method itself is easy when the
+%  coefficients are already opposites; the real skill is choosing the
+%  MULTIPLIERS that create opposites. Segments 6 and 7 are built as a
+%  ladder -- multiply one equation, then multiply both -- and should
+%  not be compressed into one segment even if you are behind. Cut the
+%  blue examples instead.
+%
+%  EXAMPLES. All Section 4.2 and 4.3 examples marked as book examples
+%  come straight from the textbook slides, so they match what students
+%  see in the book. Segment 7's first example and several You-try
+%  problems are new.
+%
+%  FOUR BOARD BOXES today, two of them tables (Segments 3 and 9).
+%  Budget about 9 minutes of writing across the period.
+%

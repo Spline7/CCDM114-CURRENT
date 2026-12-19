@@ -1,0 +1,358 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 2.3 -- Solving Linear Equations
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W4_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{2.3}{Solving Linear Equations}
+\lecturetime{40}{26}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{The routine, unchanged (Segment 1)}
+\pace{0:03}{0:11}{Parentheses on either side (Segment 2)}
+\pace{0:11}{0:21}{Equations containing fractions (Segment 3)}
+\optpace{0:21}{0:26}{Equations containing decimals (Segment 4)}
+\pace{0:26}{0:36}{No solution, one solution, all real numbers (Segment 5)}
+\optpace{0:36}{0:40}{A 2.3 application (Segment 6)}
+\end{pacingplan}
+
+\colorkey{Four here: Solving a linear equation, Clearing an equation of fractions, Clearing an equation of decimals, and Three kinds of equation.}
+
+\begin{talkbox}{What today actually is, in two sentences}
+Last period the verb changed from \emph{simplify} to \emph{solve}, and
+you gave them two properties and a four-step routine. Today you do not
+give them anything new at all: 2.3 is that same routine with messier
+cleanup in front of it, 2.4 is that same routine run on a formula
+instead of on numbers, and 2.5 is that same routine run on a sentence
+in English.\\[4pt]
+Say that at the top and mean it, because the danger today is entirely
+one of morale. Three section numbers on the board looks like three new
+things to learn, and it is one thing applied three ways. A room that
+believes it is learning three things at once stops trying somewhere
+around 1:20, which is exactly when Section 2.5 starts.\\[4pt]
+The structural risk is density. Last period the risk was that the
+material was too easy in isolation; today the risk is that there is
+simply too much of it, and the failure mode is the same either way ---
+you arrive at the last twenty minutes with the most valuable segment
+still ahead of you. \textbf{Section 2.5, Segments 2--4, are the payoff
+of the entire chapter.} Everything before them is technique. Protect
+them by cutting early and cutting whole segments.
+\end{talkbox}
+
+\say{Opening line: ``Three things. One: I owe you one problem from Thursday, we do it first, it takes five minutes. Two: there is a quiz at the end of today on 2.1 and 2.2 --- twenty minutes, four problems, nothing on it from today. Three: the board is going to say 2.3, 2.4 and 2.5 before you leave, and I want to tell you right now that this is not three new things. You learned two properties on Thursday and a four-step list. There are no more properties. Today is those same two properties in three different disguises, and by the end you will be able to answer a question in English, which is the whole point of the last eight days.''}
+
+\begin{cutlist}{14}{26}
+  \item \cut{\textbf{Segment 6} entirely, Example \ref{ex:seawater}} (4 min) --- the 2.3 application. Section 2.5 has better ones.
+  \item \cut{\textbf{Segment 4} entirely, Example \ref{ex:decimal}} (5 min) --- clearing decimals. \emph{Say the one-sentence version: it is Segment 3 with a power of ten instead of an LCD.} This is a whole textbook objective, so cut it with your eyes open --- but it is the objective the homework leans on least.
+  \item \cut{\textbf{Example \ref{ex:frac2}}} in Segment 3 (3 min) --- the second LCD problem.
+  \item \cut{\textbf{Example \ref{ex:parens3}}} in Segment 2 (2 min) --- the third parentheses problem.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The routine, unchanged}{3 min}
+
+\begin{defbox}{Solving a linear equation}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Simplify} the algebraic expression on each side --- distribute, combine like terms.
+  \item \textbf{Collect} all variable terms on one side and all constant terms on the other side.
+  \item \textbf{Isolate} the variable and solve.
+  \item \textbf{Check} the proposed solution in the \emph{original} equation.
+\end{enumerate}
+\end{defbox}
+
+\say{Write it, then say the only thing that matters about it: ``This is the same box you copied at the end of Thursday. Word for word. I am writing it again because it goes in the corner and stays there for the next three weeks, and because I want you to watch what Section 2.3 actually does to it.'' Then, pointing at step 1: ``All of 2.3 lives right here. Steps 2, 3 and 4 never change again. Everything new today is a new kind of mess inside step one.''}
+
+\begin{talkbox}{The sentence that makes today survivable}
+Section 2.3 has five objectives in the book and not one new property in
+it. Parentheses, fractions and decimals are three different messes, and
+the response to all three is the same: \textbf{clean the mess, then run
+the routine you already have.}\\[4pt]
+If the room believes that, today is long but easy. If they do not, they
+will try to memorise three separate procedures and they will fail the
+unit test. Say it now, and then say it again at the top of Segments 3
+and 5 --- not as a summary, as a promise you are keeping.
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{2. Parentheses on either side \pnote{never cut}}{8 min}
+
+\begin{example}[Solve and check $7x = 3(x + 8)$.]
+\ans{%
+\begin{align*}
+7x &= 3x + 24 && \text{\small Step 1: distributive property.}\\
+7x - 3x &= 3x + 24 - 3x && \text{\small Step 2: subtract $3x$.}\\
+4x &= 24\\
+x &= 6 && \text{\small Step 3: divide by $4$.}
+\end{align*}
+\textbf{Check:} $7(6) = 42$ \; and \; $3(6 + 8) = 3(14) = 42$. \; True. Solution set $\{6\}$.}
+\say{Fully narrated, and name the step number out loud as you write each line, pointing at the corner box. The only new thing on the board is the very first line. Ask the room what would have happened if they had subtracted $3$ from both sides at the start --- the answer is that $3$ is not a term, it is a factor glued to a parenthesis, and until you distribute there is nothing to move.}
+\end{example}
+
+\begin{example}[Solve and check $-7x + 25 + 3x = 16 - 2x - 3$.]
+\ans{%
+\begin{align*}
+-4x + 25 &= 13 - 2x && \text{\small Step 1: combine on each side.}\\
+-4x + 25 + 2x &= 13 - 2x + 2x && \text{\small Step 2: add $2x$.}\\
+-2x + 25 &= 13\\
+-2x &= -12 && \text{\small Subtract $25$.}\\
+x &= 6 && \text{\small Step 3: divide by $-2$.}
+\end{align*}
+\textbf{Check:} $-7(6) + 25 + 3(6) = -42 + 25 + 18 = 1$ \; and \; $16 - 2(6) - 3 = 16 - 12 - 3 = 1$. \; True. Solution set $\{6\}$.}
+\say{Half speed. Two things and then move: the smaller variable term here is $-2x$, so it is the one that travels, exactly as the choosing rule said last period. And the last line is divide by \emph{negative} two --- the sign belongs to the coefficient, which is the third time this week you have said that and will not be the last.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve and check $4(2x + 1) - 29 = 3(2x - 5)$. \cuttable]\label{ex:parens3}
+\ans{%
+\begin{align*}
+8x + 4 - 29 &= 6x - 15 && \text{\small Distribute on both sides.}\\
+8x - 25 &= 6x - 15 && \text{\small Combine.}\\
+2x - 25 &= -15 && \text{\small Subtract $6x$.}\\
+2x &= 10 && \text{\small Add $25$.}\\
+x &= 5
+\end{align*}
+\textbf{Check:} $4(11) - 29 = 15$ \; and \; $3(5) = 15$. \; True. Solution set $\{5\}$.}
+\say{No narration at all --- the room supplies each step while you write. Parentheses on \emph{both} sides is the only escalation, and it is not really one.}
+\end{example}
+\end{optional}
+
+\youtry{$5(x - 2) = 3x + 4 \;\Rightarrow\;$ \ans{$x = 7$} \qquad
+        $2(y + 3) - 5 = 4y - 1 \;\Rightarrow\;$ \ans{$y = 1$} \qquad
+        $6 - 3(n + 2) = n \;\Rightarrow\;$ \ans{$n = 0$}}
+
+%---------------------------------------------------------------
+\segment{3. Equations containing fractions \pnote{never cut --- and watch the clock}}{10 min}
+
+\begin{defbox}{Clearing an equation of fractions}
+Multiply \textbf{every term on both sides} by the \textbf{LCD} of all
+the fractions in the equation. Every denominator divides out, and what
+is left is an equation with no fractions in it at all.
+\[
+\text{This is part of \textbf{step 1}. It is cleanup, not a new step.}
+\]
+\end{defbox}
+
+\begin{talkbox}{The distinction that saves them}
+In Section 2.2 you multiplied both sides by a reciprocal to make one
+coefficient into $1$. Here you multiply both sides by an LCD to make
+\emph{every} denominator disappear at once. Same property, different
+target.\\[4pt]
+And say the warning, because it is where the points go: the LCD hits
+\textbf{every term}, including the terms that were never fractions to
+begin with. The student who multiplies the two fractions by $30$ and
+leaves the $7$ alone has changed the equation, and the answer will be
+wrong in a way that checking will catch and nothing else will.
+\end{talkbox}
+
+\begin{example}[Solve and check $\dfrac{2x - 1}{3} - \dfrac{x - 2}{5} = \dfrac{x}{2}$.]
+\ans{%
+The LCD of $3$, $5$ and $2$ is $30$.
+\begin{align*}
+30\left(\frac{2x-1}{3}\right) - 30\left(\frac{x-2}{5}\right) &= 30\left(\frac{x}{2}\right) && \text{\small Multiply every term by $30$.}\\
+10(2x - 1) - 6(x - 2) &= 15x && \text{\small Divide out the denominators.}\\
+20x - 10 - 6x + 12 &= 15x && \text{\small Distribute --- watch the $-6$.}\\
+14x + 2 &= 15x && \text{\small Combine like terms.}\\
+2 &= x && \text{\small Subtract $14x$.}
+\end{align*}
+\textbf{Check:} \; $\dfrac{2(2)-1}{3} - \dfrac{2-2}{5} = \dfrac{3}{3} - \dfrac{0}{5} = 1$ \quad and \quad $\dfrac{2}{2} = 1$. \; True. Solution set $\{2\}$.}
+\say{Fully narrated and slowly, and budget four of the ten minutes for this one problem. Two places to stop dead. First, the fraction bar is a grouping symbol, so the $10$ multiplies the \emph{whole} numerator --- write $10(2x-1)$ with the parentheses and do not let anyone write $10 \cdot 2x - 1$. Second, that $-6$ distributes across both terms, so the $+12$ is positive; put a box around it. Then point out that once line two is on the board the problem is Segment 2 again, and it is.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve $\dfrac{x}{4} = \dfrac{2x}{3} + \dfrac{5}{6}$. \cuttable]\label{ex:frac2}
+\ans{%
+The LCD of $4$, $3$ and $6$ is $12$.
+\begin{align*}
+12 \cdot \frac{x}{4} &= 12 \cdot \frac{2x}{3} + 12 \cdot \frac{5}{6}\\
+3x &= 8x + 10\\
+-5x &= 10 && \text{\small Subtract $8x$.}\\
+x &= -2 && \text{\small Divide by $-5$.}
+\end{align*}
+\textbf{Check:} $\dfrac{-2}{4} = -\dfrac{1}{2}$ \; and \; $\dfrac{2(-2)}{3} + \dfrac{5}{6} = -\dfrac{4}{3} + \dfrac{5}{6} = -\dfrac{8}{6} + \dfrac{5}{6} = -\dfrac{1}{2}$. \; True. Solution set $\{-2\}$.}
+\say{Half speed, and only if the clock allows. The one beat worth having: there are three terms and three separate multiplications, so write all three before you simplify any of them. Students who simplify as they go lose a term.}
+\end{example}
+\end{optional}
+
+\youtry{$\frac{x}{2} + 1 = \frac{x}{3} + 2 \;\Rightarrow\;$ \ans{$x = 6$} \qquad
+        $\frac{x+1}{4} = 3 \;\Rightarrow\;$ \ans{$x = 11$} \qquad
+        $\frac{3x}{4} - \frac{1}{2} = \frac{x}{4} \;\Rightarrow\;$ \ans{$x = 1$}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{4. Equations containing decimals \cuttable}{5 min}
+
+\begin{defbox}{Clearing an equation of decimals}
+Multiply every term on both sides by a \textbf{power of $10$}. The
+exponent on the $10$ is the \textbf{greatest number of decimal places}
+appearing in the equation.
+\end{defbox}
+
+\begin{example}[Solve $0.48x + 3 = 0.2(x - 6)$.]\label{ex:decimal}
+\ans{%
+\begin{align*}
+0.48x + 3 &= 0.2x - 1.2 && \text{\small Distribute first, then count places.}\\
+100(0.48x + 3) &= 100(0.2x - 1.2) && \text{\small Two decimal places, so multiply by $100$.}\\
+48x + 300 &= 20x - 120\\
+28x + 300 &= -120 && \text{\small Subtract $20x$.}\\
+28x &= -420 && \text{\small Subtract $300$.}\\
+x &= -15 && \text{\small Divide by $28$.}
+\end{align*}
+\textbf{Check:} $0.48(-15) + 3 = -7.2 + 3 = -4.2$ \; and \; $0.2(-21) = -4.2$. \; True. Solution set $\{-15\}$.}
+\say{Distribute \emph{before} you count decimal places --- the $1.2$ does not exist until you have, and if you count on the original you will pick $100$ for the wrong reason and get away with it, which is worse than getting it wrong. Then one closing sentence and stop: you are allowed to just divide by $0.48$ and friends instead, and nobody does, because the whole point is to never do arithmetic with decimals when integers are one multiplication away.}
+\end{example}
+
+\youtry{$0.6x - 1.2 = 0.3x \;\Rightarrow\;$ \ans{$x = 4$} \qquad
+        $0.25x + 1 = 0.5 \;\Rightarrow\;$ \ans{$x = -2$}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. No solution, one solution, all real numbers \pnote{never cut}}{10 min}
+
+\begin{defbox}{Three kinds of equation}
+\begin{tabular}{@{}p{0.31\linewidth}p{0.62\linewidth}@{}}
+\toprule
+\textbf{Identity} & True for \emph{every} real number. Solution set $\{x \mid x \text{ is a real number}\}$.\\
+\addlinespace[2pt]
+\textbf{Conditional} & True for at least one real number, but not all. Solution set is that number, e.g.\ $\{6\}$.\\
+\addlinespace[2pt]
+\textbf{Inconsistent} \newline (contradiction) & True for \emph{no} real number. Solution set $\emptyset$.\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{How to read the last line of the work}
+Solve as usual. Then look at what you ended up with, and there are
+exactly three possibilities.\\[4pt]
+$x = \text{a number}$ --- conditional, and that number is the answer.
+\quad A \textbf{false} numerical statement like $0 = 6$ --- the variable
+vanished and left a lie, so no number can work: $\emptyset$. \quad A
+\textbf{true} numerical statement like $6 = 6$ --- the variable vanished
+and left something that was always going to be true, so every number
+works.\\[4pt]
+The one to hammer: \textbf{when the variable disappears, that is
+information, not a mistake.} Half the room will assume they did the
+algebra wrong and start over. Tell them the disappearance \emph{is} the
+answer, and that they should keep going only long enough to see whether
+what is left is true or false.
+\end{talkbox}
+
+\begin{example}[Solve $2x = 2(x + 3)$.]
+\ans{%
+\begin{align*}
+2x &= 2x + 6 && \text{\small Distribute.}\\
+2x - 2x &= 2x + 6 - 2x && \text{\small Subtract $2x$.}\\
+0 &= 6 && \text{\small False.}
+\end{align*}
+The equation is inconsistent. There is no solution; the solution set is $\emptyset$.}
+\say{Fully narrated. Before you write the last line, ask the room what they expect to happen next and let somebody say ``the $x$'s cancelled.'' Then read $0 = 6$ out loud as an English sentence --- ``zero equals six'' --- and ask whether that is true. It is not, for any $x$, which is exactly why there is no $x$ that works. Write $\emptyset$ and name it: the empty set, a set with nothing in it, and \emph{not} the same as zero.}
+\end{example}
+
+\begin{example}[Solve $3(x - 1) + 9 = 8x + 6 - 5x$.]
+\ans{%
+\begin{align*}
+3x - 3 + 9 &= 3x + 6 && \text{\small Simplify each side.}\\
+3x + 6 &= 3x + 6\\
+6 &= 6 && \text{\small Subtract $3x$. True.}
+\end{align*}
+The equation is an identity. The solution set is $\{x \mid x \text{ is a real number}\}$.}
+\say{Half speed. Stop at line two and point: the two sides are now identical, character for character, so this equation was never a question --- it was a statement of a fact about arithmetic dressed up to look like a question. Every real number is a solution. Test one on the spot; let the room pick the number.}
+\end{example}
+
+\begin{example}[Solve $5 + 4x = 9x + 5$.]
+\ans{%
+\begin{align*}
+5 + 4x - 5 &= 9x + 5 - 5 && \text{\small Subtract $5$.}\\
+4x &= 9x\\
+4x - 4x &= 9x - 4x && \text{\small Subtract $4x$.}\\
+0 &= 5x\\
+0 &= x && \text{\small Divide by $5$.}
+\end{align*}
+This is a conditional equation; it is true only when $x = 0$. The solution set is $\{0\}$.}
+\say{No narration. This is the one that costs them points and it is the reason this segment is ten minutes instead of six: the answer is \textbf{zero}, and zero is a perfectly good solution. Put $\emptyset$ and $\{0\}$ side by side on the board and say the difference out loud --- ``no solutions'' versus ``one solution, which happens to be the number zero.'' Then leave both on the board until the end of the period.}
+\end{example}
+
+\youtry{$4(x + 2) = 4x + 5 \;\Rightarrow\;$ \ans{$\emptyset$, inconsistent} \qquad
+        $3 + 2x = 3(x + 1) - x \;\Rightarrow\;$ \ans{identity, all real numbers} \qquad
+        $7x - 3 = 4x - 3 \;\Rightarrow\;$ \ans{$\{0\}$, conditional}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{6. A 2.3 application \cuttable}{4 min}
+
+\begin{example}[Application.]\label{ex:seawater} The formula
+\[
+p = 15 + \frac{5d}{11}
+\]
+describes the pressure $p$ of sea water, in pounds per square foot, at a depth of $d$ feet below the surface. At what depth is the pressure 30 pounds per square foot?
+\ans{%
+\begin{align*}
+30 &= 15 + \frac{5d}{11} && \text{\small Substitute } p = 30.\\
+11(30) &= 11\left(15 + \frac{5d}{11}\right) && \text{\small Multiply both sides by the LCD, $11$.}\\
+330 &= 165 + 5d\\
+165 &= 5d && \text{\small Subtract $165$.}\\
+33 &= d && \text{\small Divide by $5$.}
+\end{align*}
+The pressure is 30 pounds per square foot at a depth of 33 feet.}
+\say{One beat: this is Segment 3 and Section 2.2, Segment 7 stacked, and nothing else. Substitute what you know, clear the fraction, run the routine, answer in a sentence with units. Then stop --- do not get pulled into what the $15$ means physically, that is a forty-second question with a six-minute answer.}
+\end{example}
+\end{optional}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W4_D2.tex, which covered
+%  Sections 2.2, 2.3, 2.4, 2.5. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Three things, and the third one is the real one.
+%
+%  First, today opens with a DEBT again, and it is the same debt shape
+%  as last period: Segment 18 of W3_D2 -- the phone-plan application --
+%  was the thing the cut list said to drop, and it got dropped. It is
+%  Example 156 here, it runs five minutes, and it is worth paying back
+%  on the nose because part (b) of it is the only place in the course so
+%  far where a student has been handed an OUTPUT and asked to work
+%  backwards. That is the whole idea of Section 2.5, so it is not a
+%  leftover, it is a prologue. The numbering is deliberately unchanged:
+%  if Example 156 never got written on the board, calling it 156 again
+%  keeps the students' notes matching yours. If you DID somehow get to
+%  it last period, bump \setcounter{exnum} to 156 and relabel.
+%
+%  Second, there is a 20-minute quiz, and it is at the END. That is the
+%  schedule you have used all term and it works, but it has one failure
+%  mode and today is the day it can bite: if you run five minutes long,
+%  the five minutes come out of the quiz, not out of Section 2.5. Put a
+%  hard stop at 1:45 in your head now.
+%
+%  Third -- and this is the actual problem with today -- three textbook
+%  sections and ten objectives are budgeted into 100 minutes of content.
+%  That is the densest day of the term by a wide margin. It is only
+%  survivable because 2.3 introduces NO new property (it is Segment 17
+%  of last period with harder cleanup in front of it), and because 2.4
+%  and 2.5 are short sections. But it means you cannot teach today the
+%  way you taught last Tuesday. The narration budget is: narrate the
+%  first example of a segment, half-speed the second, and write the
+%  third in silence while the room calls out the steps. If you find
+%  yourself explaining a third example, you are behind.
+%
+%  TEN BOARD BOXES, and two of them are tables (the translation table in
+%  Segment 12 and the three-types table in Segment 6). Budget about 14
+%  minutes of writing across the period, which is more than usual. The
+%  green talkboxes are spoken over a worked example, 20-30 seconds.
+%

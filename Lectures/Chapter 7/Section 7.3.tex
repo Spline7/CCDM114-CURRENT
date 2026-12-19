@@ -1,0 +1,367 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 7.3 -- Adding and Subtracting Rational Expressions with the Same Denominator
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W12_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{7.3}{Adding and Subtracting Rational Expressions with the Same Denominator}
+\lecturetime{45}{37}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{Adding, Same Denominator (Segment 1)}
+\pace{0:09}{0:20}{Subtracting: the Parentheses (Segment 2)}
+\pace{0:20}{0:30}{Opposite Denominators (Segment 3)}
+\pace{0:30}{0:36}{One Pair, Four Operations (Segment 4)}
+\pace{0:36}{0:42}{Pair Practice --- 7.3 (Segment 5)}
+\pace{0:42}{0:45}{Close, and Homework (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Adding and Subtracting with the Same Denominator.}
+
+\begin{cutlist}{8}{37}
+  \item \cut{\textbf{Example \ref{ex:addx}}} in Segment 1 (2 min) --- the common factor $x$.
+  \item \cut{\textbf{Example \ref{ex:subtwoc}}} in Segment 2 (2 min) --- $y$-variable subtraction.
+  \item \cut{\textbf{Example \ref{ex:stopped}}} in Segment 3 (2 min) --- the deck's unfinished one.
+  \item \cut{\textbf{Practice (c)--(d)}} in Segment 5 (2 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Adding, Same Denominator \pnote{never cut}}{9 min}
+
+\begin{defbox}{Adding and Subtracting with the Same Denominator}
+$\df{P}{R}+\df{Q}{R}=\df{P+Q}{R}$ \qquad $\df{P}{R}-\df{Q}{R}=\df{P-Q}{R}$ \qquad \textbf{Keep the denominator.} Never add denominators.\\[5pt]
+\textbf{Subtracting:} put the whole second numerator in \textbf{parentheses} first: \ $\df{P-(Q)}{R}$.\\[3pt]
+\textbf{Then:} combine like terms, \textbf{factor}, and \textbf{simplify} if possible.\\[5pt]
+\textbf{Opposite denominators} ($x-5$ and $5-x$): multiply the top and bottom of one by $-1$ first.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 4, 16 and 28. The parentheses line is not on the deck's slide 16 --- it is on slide 17, as a step. It gets its own line here because it is the most common wrong answer of the half. \textbf{Say the Part II sentence: same denominator --- keep it, parenthesize the second numerator, combine, then factor and simplify.}}
+
+\begin{example}[Add: \ $\df{3x+1}{7}+\df{5x-6}{7}$.]
+\ans{%
+\[
+\frac{3x+1+5x-6}{7}=\mathbf{\frac{8x-5}{7}} \qquad\text{(does not simplify)}
+\]}
+\say{Fully narrated. Deck slides 5--6. Ask: ``what is $\tfrac17+\tfrac27$?'' Nobody says $\tfrac{3}{14}$ with numbers. \textbf{Runner-up wrong answer of Part II}: $\tfrac{8x-5}{14}$. And no, the 7 does not cancel with the 5 or the 8 --- terms.}
+\end{example}
+
+\begin{example}[Add: \ $\df{x^2+1}{x-1}+\df{5x-7}{x-1}$.]
+\ans{%
+\[
+\frac{x^2+1+5x-7}{x-1}=\frac{x^2+5x-6}{x-1}=\frac{(x+6)\cancel{(x-1)}}{\cancel{x-1}}=\mathbf{x+6}
+\]}
+\say{Half speed. Deck slides 7--8. Adding is the easy part; the simplifying at the end is all of 7.1. Students who stop at $\tfrac{x^2+5x-6}{x-1}$ lose credit --- ``if possible, simplify'' is part of the rule.}
+\end{example}
+
+\begin{example}[Add: \ $\df{x^2}{x^2-25}+\df{25-10x}{x^2-25}$.]
+\ans{%
+\[
+\frac{x^2-10x+25}{x^2-25}=\frac{(x-5)\cancel{(x-5)}}{(x+5)\cancel{(x-5)}}=\mathbf{\frac{x-5}{x+5}}
+\]}
+\say{From the room. Deck slides 13--14 (blank in the converted copies). Reorder the numerator by degree before factoring: $x^2-10x+25$ is a perfect square.}
+\end{example}
+
+\youtry{Add: $\df{3x-2}{5}+\df{2x+12}{5}$.
+        \ans{$\df{5x+10}{5}=\df{5(x+2)}{5}=\mathbf{x+2}$.}}
+
+\say{Deck slides 11--12 (blank in the converted copies). One minute. The contrast with the first example: here the 5 \emph{does} cancel, because after factoring it is a factor.}
+
+\begin{optional}
+\begin{example}[Add: \ $\df{x^2-2x}{x^2+3x}+\df{x^2+x}{x^2+3x}$. \cuttable]\label{ex:addx}
+\ans{%
+\[
+\frac{2x^2-x}{x^2+3x}=\frac{\cancel{x}(2x-1)}{\cancel{x}(x+3)}=\mathbf{\frac{2x-1}{x+3}}
+\]}
+\say{From the room, two minutes. Deck slides 9--10. The common factor is $x$ alone.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{2. Subtracting: the Parentheses \pnote{never cut}}{11 min}
+
+\begin{example}[Subtract: \ $\df{x^2-1}{x+2}-\df{5x+13}{x+2}$.]
+\ans{%
+\[
+\begin{aligned}
+&=\frac{x^2-1-(5x+13)}{x+2} &&\text{parentheses first}\\
+&=\frac{x^2-1-5x-13}{x+2} &&\text{the minus hits \emph{both} terms}\\
+&=\frac{x^2-5x-14}{x+2}=\frac{(x-7)\cancel{(x+2)}}{\cancel{x+2}}=\mathbf{x-7}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 17--18. \textbf{The most common wrong answer of Part II}: $x^2-1-5x+13=x^2-5x+12$. Show where it goes: $x^2-5x+12$ does not factor (product 12, sum $-5$: nothing), so the student is stuck --- and that is the hint. \textbf{If the numerator will not factor, check the minus sign before you write ``does not simplify.''} Say the Part II sentence again.}
+\end{example}
+
+\begin{example}[Subtract: \ $\df{3x^2+4x}{x-1}-\df{11x-4}{x-1}$.]
+\ans{%
+\[
+\frac{3x^2+4x-(11x-4)}{x-1}=\frac{3x^2-7x+4}{x-1}=\frac{(3x-4)\cancel{(x-1)}}{\cancel{x-1}}=\mathbf{3x-4}
+\]}
+\say{Half speed. Deck slides 23--24 (blank in the converted copies). Here the second numerator has a \emph{minus} inside, and $-(-4)=+4$. Wrong version: $3x^2-7x-4$, which does not factor nicely --- same hint as before.}
+\end{example}
+
+\begin{example}[Subtract: \ $\df{x^2+6x+2}{x^2+x-6}-\df{2x-1}{x^2+x-6}$.]
+\ans{%
+\[
+\frac{x^2+6x+2-2x+1}{x^2+x-6}=\frac{x^2+4x+3}{x^2+x-6}=\frac{(x+1)\cancel{(x+3)}}{\cancel{(x+3)}(x-2)}=\mathbf{\frac{x+1}{x-2}}
+\]}
+\say{From the room. Deck slides 19--20.}
+\end{example}
+
+\youtry{Subtract: $\df{4x+5}{x+7}-\df{x}{x+7}$.
+        \ans{$\mathbf{\df{3x+5}{x+7}}$. \ Does not simplify --- the 7 and the 5 are terms.}}
+
+\say{Deck slides 21--22 (blank in the converted copies). Thirty seconds. A one-term second numerator needs no parentheses; it is here so nobody cancels the 5's or the 7's.}
+
+\begin{optional}
+\begin{example}[Subtract: \ $\df{y^2+3y-6}{y^2-5y+4}-\df{4y-4-2y^2}{y^2-5y+4}$. \cuttable]\label{ex:subtwoc}
+\ans{%
+\[
+\frac{y^2+3y-6-4y+4+2y^2}{y^2-5y+4}=\frac{3y^2-y-2}{y^2-5y+4}=\frac{(3y+2)\cancel{(y-1)}}{(y-4)\cancel{(y-1)}}=\mathbf{\frac{3y+2}{y-4}}
+\]}
+\say{From the room, two minutes. Deck slides 25--26 (blank in the converted copies). Three terms in the parentheses, three sign changes, and one of them is the $-2y^2$ becoming $+2y^2$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Opposite Denominators \pnote{never cut}}{10 min}
+
+\begin{talkbox}{Multiply by $\frac{-1}{-1}$}
+``$\tfrac{-1}{-1}$ is 1, so multiplying by it changes nothing ---
+except it turns $5-x$ into $x-5$. Do it to the second fraction. The
+shortcut: change the sign in the middle and the sign of the
+denominator together. A plus becomes a minus; a minus becomes a plus.''
+\end{talkbox}
+
+\begin{example}[Add: \ $\df{x^2}{x-5}+\df{4x+5}{5-x}$.]\label{ex:slide28}
+\ans{%
+\[
+\begin{aligned}
+&=\frac{x^2}{x-5}+\frac{(-1)(4x+5)}{(-1)(5-x)}=\frac{x^2}{x-5}+\frac{-4x-5}{x-5} &&\text{multiply by $\tfrac{-1}{-1}$}\\
+&=\frac{x^2-4x-5}{x-5}=\frac{\cancel{(x-5)}(x+1)}{\cancel{x-5}}=\mathbf{x+1}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slide 28 --- the deck poses this one and \emph{never works it}. Point at the last line of the box. Check $x=0$: $\tfrac{0}{-5}+\tfrac{5}{5}=1$, and $x+1=1$ \checkmark.}
+\end{example}
+
+\begin{example}[Subtract: \ $\df{x^2-8x}{x-3}-\df{15}{3-x}$.]
+\ans{%
+\[
+\frac{x^2-8x}{x-3}-\frac{-15}{x-3}=\frac{x^2-8x+15}{x-3}=\frac{\cancel{(x-3)}(x-5)}{\cancel{x-3}}=\mathbf{x-5}
+\]}
+\say{Half speed. Deck slides 29--30. Shortcut version: $-\tfrac{15}{3-x}=+\tfrac{15}{x-3}$. Either way the 15 ends up positive.}
+\end{example}
+
+\begin{example}[Add: \ $\df{x^2}{x-7}+\df{4x+21}{7-x}$.]
+\ans{%
+\[
+\frac{x^2-(4x+21)}{x-7}=\frac{x^2-4x-21}{x-7}=\frac{(x+3)\cancel{(x-7)}}{\cancel{x-7}}=\mathbf{x+3}
+\]}
+\say{From the room. Deck slides 31--32 (blank in the converted copies). An addition turns into a subtraction --- and now it needs the parentheses from Segment 2.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Subtract: \ $\df{7x-x^2}{x^2-2x-9}-\df{5x-3x^2}{9+2x-x^2}$. \cuttable]\label{ex:stopped}
+\ans{%
+\[
+\begin{aligned}
+&=\frac{7x-x^2}{x^2-2x-9}-\frac{3x^2-5x}{x^2-2x-9} &&\text{$9+2x-x^2=-(x^2-2x-9)$}\\
+&=\frac{7x-x^2-3x^2+5x}{x^2-2x-9}=\frac{-4x^2+12x}{x^2-2x-9}\\
+&=\mathbf{\frac{-4x(x-3)}{x^2-2x-9}} &&\text{factor the top to check}
+\end{aligned}
+\]
+Done: $x^2-2x-9$ is prime (product $-9$, sum $-2$: no pair).}
+\say{From the room, two minutes. Deck slides 33--34 (blank in the converted copies). The opposite is hiding: reorder $9+2x-x^2$ by degree to see it. The deck stops at $\tfrac{-4x^2+12x}{x^2-2x-9}$ without factoring --- right answer, but you only know nothing cancels after you factor both.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. One Pair, Four Operations \pnote{never cut}}{6 min}
+
+\begin{example}[Let $A=\df{x^2}{x-3}$ and $B=\df{9}{x-3}$. Find \ (a) $A-B$ \quad (b) $A+B$ \quad (c) $A\cdot B$ \quad (d) $A\div B$.]
+\ans{%
+(a) $\df{x^2-9}{x-3}=\df{(x+3)\cancel{(x-3)}}{\cancel{x-3}}=\mathbf{x+3}$.\\[4pt]
+(b) $\mathbf{\df{x^2+9}{x-3}}$ --- done; $x^2+9$ is a sum of squares, prime.\\[4pt]
+(c) $\mathbf{\df{9x^2}{(x-3)^2}}$ --- multiply straight across; \textbf{do not} keep one copy of $x-3$.\\[4pt]
+(d) $\df{x^2}{x-3}\cdot\df{x-3}{9}=\mathbf{\df{x^2}{9}}$.}
+\say{From the room, one part per pair of students (not in the deck). The point: only adding and subtracting \emph{need} the same denominator; multiplying and dividing do not care. (c) is the trap --- students who just did three additions write $\tfrac{9x^2}{x-3}$. (b) ties back to Example 6.5.15: a sum of squares does not factor, so nothing cancels.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Pair Practice --- 7.3 \pnote{never cut the first half}}{6 min}
+
+\say{Pairs again, same routine: four or five minutes of work, then one on the board. Look for a missing set of parentheses, and for an unsimplified answer. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Add: $\df{x^2+4x}{x+3}+\df{3}{x+3}$.\\
+        \ans{$\df{x^2+4x+3}{x+3}=\df{(x+1)(x+3)}{x+3}=\mathbf{x+1}$.}
+  \item Subtract: $\df{x^2+3x}{x-2}-\df{x+8}{x-2}$.\\
+        \ans{$\df{x^2+3x-x-8}{x-2}=\df{x^2+2x-8}{x-2}=\df{(x+4)(x-2)}{x-2}=\mathbf{x+4}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Add: $\df{x^2}{x-4}+\df{16}{4-x}$. \cuttable\\
+        \ans{$\df{x^2-16}{x-4}=\df{(x+4)(x-4)}{x-4}=\mathbf{x+4}$.}
+  \item Subtract: $\df{x^2+2x}{x^2-9}-\df{x+12}{x^2-9}$. \cuttable\\
+        \ans{$\df{x^2+x-12}{x^2-9}=\df{(x+4)(x-3)}{(x+3)(x-3)}=\mathbf{\df{x+4}{x+3}}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board -- it has the best wrong answers: $\tfrac{x^2+2x+8}{x-2}$, ``does not simplify'' (minus sign on the $x$ but not the 8 --- and it does not factor, which is the clue); $\tfrac{x^2+4x+8}{x-2}$ (added instead of subtracted); $\tfrac{x^2+2x-8}{x-2}$ (right numerator, never factored); and $\tfrac{x^2+2x-8}{2x-4}$ (added the denominators). Ask the room to match each to its slip, then check $x=0$ in the original: $0-\tfrac{8}{-2}=4$, and $x+4=4$ \checkmark.}
+
+%---------------------------------------------------------------
+\segment{6. Close, and Homework}{3 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{Before you cancel anything, factor everything} --- and cancel
+factors, never terms; $a-b$ over $b-a$ is $-1$. \; \textbf{To
+multiply}, factor and cancel across; \textbf{to divide}, flip the
+second one and multiply. \; \textbf{To add or subtract with the same
+denominator}, keep it, parenthesize the second numerator, combine, and
+then factor and simplify.
+\end{talkbox}
+
+\say{Say those three while pointing at the simplifying box and the adding-and-subtracting box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``7.1, 7.2 and 7.3, due \underline{\hspace{5em}}. Factor every numerator and denominator before you cancel. On every subtraction, write the parentheses line, even when it feels obvious.'' (Fill in the due date from your calendar.) If you record the Part III video, tell them where it is on Canvas.}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start 7.4.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}
+
+\segment{V. Section 7.3 --- Adding and Subtracting \vidtag}{video}
+
+\begin{example}[Subtract: \ $\df{3x+4}{x^2-1}-\df{2x+3}{x^2-1}$. \vidtag]
+\ans{%
+\[
+\frac{3x+4-(2x+3)}{x^2-1}=\frac{x+1}{(x+1)(x-1)}=\mathbf{\frac{1}{x-1}}
+\]}
+\say{Video (not in the deck). Without the parentheses you get $\tfrac{x+7}{x^2-1}$, which does not simplify --- and that is the clue. With them, the whole numerator cancels and leaves a 1.}
+\end{example}
+
+\begin{example}[Subtract: \ $\df{2x}{x^2-9}-\df{6}{9-x^2}$. \vidtag]
+\ans{%
+\[
+\frac{2x}{x^2-9}+\frac{6}{x^2-9}=\frac{2x+6}{x^2-9}=\frac{2\cancel{(x+3)}}{\cancel{(x+3)}(x-3)}=\mathbf{\frac{2}{x-3}}
+\]}
+\say{Video (not in the deck). Opposite denominators that are differences of squares: $9-x^2=-(x^2-9)$. The minus in the middle becomes a plus.}
+\end{example}
+
+\begin{example}[Add: \ $\df{x^2}{x+1}+\df{3x}{x+1}+\df{2}{x+1}$. \vidtag]
+\ans{%
+\[
+\frac{x^2+3x+2}{x+1}=\frac{\cancel{(x+1)}(x+2)}{\cancel{x+1}}=\mathbf{x+2}
+\]}
+\say{Video (not in the deck). Three fractions work exactly like two: keep the denominator, add all the numerators.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W12_D1.tex, which covered
+%  Sections 7.1, 7.2, 7.3. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, THE LONG DAY, SHORTER BREAK. This file is the whole period,
+%  125 minutes, with a 5-minute BREAK (W11_D2 had 10). The pacing plan
+%  runs on MINUTES INTO CLASS (+0:00 to +2:05). Budget: 125 minutes
+%  with every blue item, 100 minutes with every blue item cut. Take the
+%  break when Part I ends, not at a fixed time. Part III (purple) is
+%  outside the budget.
+%
+%  Second, A NEW CHAPTER THAT IS MOSTLY THE OLD ONE. Chapter 7 is
+%  fractions whose tops and bottoms are polynomials. Every skill today
+%  is "factor, then do what you did with fractions in grade school."
+%  The W11_D2 strategy box is the engine of every problem; finding
+%  excluded values is literally W11_D2's Part II (set it equal to zero,
+%  factor, split). Part I is 7.1 plus the multiplying half of 7.2.
+%  Part II is the dividing half of 7.2, then 7.3.
+%
+%  Third, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Factor first. Then cancel FACTORS -- never terms."
+%    Part II: "Same denominator: keep it, put the second numerator in
+%              parentheses, combine, then factor and simplify."
+%  Say the Part I sentence in Segment 3, again in Segment 7, and point
+%  at the simplifying box after that. Say the Part II sentence in
+%  Segment 10 and again in Segment 11.
+%  The most common wrong answer in Part I is CANCELING TERMS:
+%  (x+6)/6 = x, or (x^2+2x-24)/(2x-8) "= (x^2-24)/(-8)". Runner-up:
+%  treating x - 2 over 2 - x as 1 instead of -1. Third: excluding the
+%  zeros of the NUMERATOR.
+%  The most common wrong answer in Part II is NOT DISTRIBUTING THE
+%  MINUS over the second numerator: (x^2-1) - (5x+13) written as
+%  x^2 - 1 - 5x + 13. Runner-up: ADDING THE DENOMINATORS,
+%  (3x+1)/7 + (5x-6)/7 = (8x-5)/14. Third: flipping the FIRST fraction
+%  when dividing.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 8 and 14), same
+%  routine as before. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. All three opened in LibreOffice this time (6.6
+%  did not), but the converted copies are WORSE than blank in places:
+%    - 7.1 and 7.2: on the lecture slides, the converted copy replaces
+%      the math with ANOTHER SLIDE'S equation. In 7.1, EVERY equation on
+%      slides 3-23 -- even the rules on slides 14 and 18 -- shows the
+%      fraction from slide 22; 7.2 slides 7-10 show the division problem
+%      from slides 23-24. A student following a
+%      converted copy is looking at the wrong problem, not a blank.
+%    - All three decks: every "Objective #n: Example" slide is an
+%      embedded Word document and comes out BLANK when converted:
+%      7.1 slides 9-12, 24-33, 35-40; 7.2 slides 11-18, 25-30;
+%      7.3 slides 11-14, 21-26, 31-34.
+%    - 7.3's lecture slides (3-10, 16-20, 28-30) convert correctly.
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 7.1 never says "factors, not terms." The simplifying box adds it,
+%      and Example \ref{ex:termsnot} is that warning as a problem.
+%    - 7.1, slides 9-10: (7x-28)/(8x-40). The numerator is zero at 4;
+%      the slide never says 4 is NOT excluded. Say it.
+%    - 7.1, slides 22-23 and 30-33: negative answers appear in up to
+%      three forms. Talkbox in Segment 5.
+%    - 7.1, slides 39-40: "The expression undefined when x = 100" is
+%      missing "is", and the slide never says what x = 100 MEANS.
+%    - 7.2, slides 5-6 and 11-12 multiply the answer out; every other
+%      slide leaves it factored. Both are correct. Decide which you
+%      will accept on the homework and say so (talkbox, Segment 7).
+%    - 7.2 never mentions excluded values in products and quotients;
+%      neither does this file.
+%    - 7.3, slide 28 poses x^2/(x-5) + (4x+5)/(5-x) and NEVER WORKS IT.
+%      This file does: Example \ref{ex:slide28}.
+%    - 7.3, slides 33-34 stop at (-4x^2+12x)/(x^2-2x-9) without
+%      factoring the numerator to check. It does not simplify, but you
+%      only know that after factoring. Example \ref{ex:stopped}.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in this
+%  file are all correct as written.
+%
+%  FOUR BOARD BOXES today: Rational Expressions (Segment 1), Simplifying
+%  (Segment 3), Multiplying and Dividing (Segment 7), and Adding and
+%  Subtracting with the Same Denominator (Segment 10). Leave the
+%  Multiplying and Dividing box up through the break -- its division
+%  line is Segment 9. Budget about 6 minutes of writing.
+%

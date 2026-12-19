@@ -1,0 +1,385 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 5.5 -- Dividing Polynomials
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W10_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{5.5}{Dividing Polynomials}
+\lecturetime{48}{40}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:08}{The Quotient Rule (Segment 1)}
+\pace{0:08}{0:15}{The Zero-Exponent Rule (Segment 2)}
+\pace{0:15}{0:22}{The Quotients-to-Powers Rule (Segment 3)}
+\pace{0:22}{0:31}{Dividing Monomials, and Checking (Segment 4)}
+\pace{0:31}{0:40}{Dividing a Polynomial by a Monomial (Segment 5)}
+\pace{0:40}{0:48}{Pair Practice --- 5.5 (Segment 6)}
+\end{pacingplan}
+
+\colorkey{Two here: Dividing with Exponents and Dividing by a Monomial.}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{Part I is the quotient rule, and what dividing does to every
+piece of a polynomial.} Dividing subtracts the exponents; a
+polynomial divided by a monomial is just one small division per
+term.\\[4pt]
+The single idea that holds the day together: \textbf{dividing
+subtracts the exponents, and the new rules are what happens when the
+subtraction runs out --- land on zero and you get 1; go below zero
+and the base moves across the fraction bar.}\\[4pt]
+\textbf{Part II is negative exponents, then the same rules with
+base 10.} Scientific notation is nothing but the product and
+quotient rules on powers of 10, plus one clean-up step.
+\end{talkbox}
+
+\say{Opening line: ``Last week we multiplied. Today we divide. Before the break: dividing exponents, and dividing a polynomial by a monomial. After the break: what a negative exponent means, and how scientists write very big and very small numbers. Here is the sentence for the whole day: dividing subtracts the exponents --- and today's new rules are just what happens when the subtraction runs out.''}
+
+\begin{cutlist}{8}{40}
+  \item \cut{\textbf{Example \ref{ex:qpow3}}} in Segment 3 (2 min) --- two more quotients to powers.
+  \item \cut{\textbf{Example \ref{ex:notpoly}}} in Segment 5 (3 min) --- a quotient that is not a polynomial.
+  \item \cut{\textbf{Practice (c)--(d)}} in Segment 6 (3 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The Quotient Rule \pnote{never cut}}{8 min}
+
+\begin{defbox}{Dividing with Exponents}
+\textbf{Quotient rule:} \quad $\dfrac{b^m}{b^n}=b^{m-n}$, \ $b\neq 0$\\
+\hspace*{1.5em}same base: keep the base, \textbf{subtract} the exponents (top minus bottom).\\[5pt]
+\textbf{Zero-exponent rule:} \quad $b^0=1$, \ $b\neq 0$\\
+\hspace*{1.5em}anything nonzero to the zero power is \textbf{1} --- not 0.\\[5pt]
+\textbf{Quotients to powers:} \quad $\left(\dfrac{a}{b}\right)^{n}=\dfrac{a^n}{b^n}$, \ $b\neq 0$\\
+\hspace*{1.5em}the power goes to the \textbf{top and the bottom}.
+\end{defbox}
+
+\say{Write only the first line now. Lines two and three go up in Segments 2 and 3. This box stays up through the break.}
+
+\begin{talkbox}{Why Subtract?}
+Write $\dfrac{x^5}{x^2}=\dfrac{x\cdot x\cdot x\cdot x\cdot x}{x\cdot x}$
+and cross out two $x$'s on top and two on the bottom. ``Three $x$'s
+left: $x^3$. Five minus two. \textbf{Multiplying adds the exponents,
+so dividing subtracts them.}'' Then the warning: the bases must
+match. $\dfrac{x^5}{y^2}$ does nothing.
+\end{talkbox}
+
+\begin{example}[Divide using the quotient rule: \ $\dfrac{5^{12}}{5^4}$.]
+\ans{%
+\[
+\frac{5^{12}}{5^4}=5^{12-4}=\mathbf{5^8}
+\]}
+\say{Fully narrated. Deck slides 4--5. Name the two wrong answers: $5^3$ (divided the exponents) and $1^8$ (divided the bases). The base stays 5. Leave it as $5^8$; nobody wants 390{,}625.}
+\end{example}
+
+\begin{example}[Divide using the quotient rule: \ $\dfrac{x^9}{x^2}$.]
+\ans{%
+\[
+\frac{x^9}{x^2}=x^{9-2}=\mathbf{x^7}
+\]}
+\say{Half speed. Deck slides 6--7. Have the room say ``nine minus two'' before you write it.}
+\end{example}
+
+\begin{example}[Divide, then evaluate: \ $\dfrac{(-3)^9}{(-3)^6}$.]
+\ans{%
+\[
+\frac{(-3)^9}{(-3)^6}=(-3)^{9-6}=(-3)^3=\mathbf{-27}
+\]}
+\say{From the room (not in the deck). The base is the whole $(-3)$, parentheses and all. Odd power, negative answer.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The Zero-Exponent Rule \pnote{never cut}}{7 min}
+
+\say{Write the second line of the Dividing-with-Exponents box now.}
+
+\begin{talkbox}{The Sentence, First Time --- the Subtraction Lands on Zero}
+Write $\dfrac{x^4}{x^4}$. ``Anything divided by itself is 1. The
+quotient rule says $x^{4-4}=x^0$. Both are right, so $x^0$
+\emph{has} to be 1.'' Then the sentence: \textbf{dividing subtracts
+the exponents --- and when the subtraction lands on zero, the answer
+is 1, not 0.} Then the only hard part: ask \textbf{what, exactly, is
+raised to the zero?} The exponent touches only what it is touching.
+\end{talkbox}
+
+\begin{example}[Simplify each: \ $5^0$, \ $(2xy)^0$, \ $2xy^0$, \ $-2^0$.]
+\ans{%
+\[
+\begin{aligned}
+5^0&=\mathbf{1} &&\text{the 5 is raised to the 0}\\
+(2xy)^0&=\mathbf{1} &&\text{all of $2xy$ is raised to the 0}\\
+2xy^0&=2x\cdot 1=\mathbf{2x} &&\text{only the $y$}\\
+-2^0&=-(2^0)=-1\cdot 1=\mathbf{-1} &&\text{only the 2}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 10--11. Write all four in a column first, then circle exactly what the 0 touches in each one before writing any answer. The last two are the whole lesson: the 0 does not reach past the thing it sits on.}
+\end{example}
+
+\begin{example}[Simplify each: \ $14^0$, \ $-10^0$, \ $20x^0$.]
+\ans{%
+$14^0=\mathbf{1}$. \qquad $-10^0=-1\cdot 10^0=-1\cdot 1=\mathbf{-1}$. \qquad $20x^0=20\cdot 1=\mathbf{20}$.}
+\say{From the room. Deck slides 12--17. Make the room say what is raised to the 0 first. $20x^0=1$ is the runner-up wrong answer of the day; name it.}
+\end{example}
+
+\youtry{Simplify: $3x^0+(3x)^0$.
+        \ans{$3\cdot 1+1=\mathbf{4}$.}}
+
+\say{Not in the deck. One minute. The two terms look alike and are not: the first is $3\cdot x^0$, the second is $(3x)^0$.}
+
+%---------------------------------------------------------------
+\segment{3. The Quotients-to-Powers Rule \pnote{never cut}}{7 min}
+
+\say{Write the third line of the box now.}
+
+\begin{talkbox}{The Products-to-Powers Rule with a Fraction Bar}
+``In 5.1, $(ab)^n=a^nb^n$: the power goes to every factor. A fraction
+bar does not stop it. The power goes to the top \textbf{and} to the
+bottom.'' And if the top or bottom already has an exponent, that is
+the power rule: \textbf{multiply}.
+\end{talkbox}
+
+\begin{example}[Simplify: \ $\left(\dfrac{2}{x}\right)^3$.]
+\ans{%
+\[
+\left(\frac{2}{x}\right)^3=\frac{2^3}{x^3}=\mathbf{\frac{8}{x^3}}
+\]}
+\say{Fully narrated. Deck slides 20--21. Two wrong answers: $\frac{2}{x^3}$ (forgot the top) and $\frac{6}{x^3}$ ($2\cdot 3$ instead of $2^3$).}
+\end{example}
+
+\begin{example}[Simplify: \ $\left(\dfrac{a^3}{b^5}\right)^2$.]
+\ans{%
+\[
+\left(\frac{a^3}{b^5}\right)^2=\frac{(a^3)^2}{(b^5)^2}=\mathbf{\frac{a^6}{b^{10}}}
+\]}
+\say{Half speed. Deck slides 20--21. Power to a power multiplies: $3\cdot 2$ and $5\cdot 2$. Watch for $a^5/b^7$ (added).}
+\end{example}
+
+\begin{example}[Simplify: \ $\left(\dfrac{5x^4}{y^2}\right)^3$.]
+\ans{%
+\[
+\left(\frac{5x^4}{y^2}\right)^3=\frac{5^3(x^4)^3}{(y^2)^3}=\mathbf{\frac{125x^{12}}{y^6}}
+\]}
+\say{From the room. Deck slides 22--23. Three things get cubed: the 5, the $x^4$, the $y^2$. Watch for $5x^{12}$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify: \ (a) $\left(\dfrac{x}{5}\right)^2$ \quad (b) $\left(\dfrac{2a^{10}}{b^3}\right)^4$. \cuttable]\label{ex:qpow3}
+\ans{%
+(a) $\dfrac{x^2}{5^2}=\mathbf{\dfrac{x^2}{25}}$. \qquad
+(b) $\dfrac{2^4(a^{10})^4}{(b^3)^4}=\mathbf{\dfrac{16a^{40}}{b^{12}}}$.}
+\say{From the room, two minutes. Deck slides 24--27.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Dividing Monomials, and Checking \pnote{never cut}}{9 min}
+
+\begin{defbox}{Dividing by a Monomial}
+\textbf{Monomial $\div$ monomial:} divide the \textbf{coefficients}, then divide the \textbf{variables} --- keep each variable and subtract its exponents, one variable at a time.\\[4pt]
+\textbf{Polynomial $\div$ monomial:} divide \textbf{each term} of the polynomial by the monomial.\\[4pt]
+\[
+\frac{A+B+C}{D}=\frac{A}{D}+\frac{B}{D}+\frac{C}{D}
+\]
+\textbf{Check:} \ divisor $\times$ quotient $=$ dividend.
+\end{defbox}
+
+\say{Write the whole box now; Segment 5 points at the middle line.}
+
+\begin{example}[Divide: \ $\dfrac{5x^7}{10x^3}$.]
+\ans{%
+\[
+\frac{5x^7}{10x^3}=\frac{5}{10}\cdot x^{7-3}=\frac{1}{2}x^4=\mathbf{\frac{x^4}{2}}
+\]}
+\say{Fully narrated. Deck slides 30--31. Physically split it: numbers over numbers, $x$'s over $x$'s. The coefficients are a fraction to \emph{reduce}, not subtract: $\frac{5}{10}=\frac12$, not 2 and not $-5$. Either $\frac12x^4$ or $\frac{x^4}{2}$ is fine.}
+\end{example}
+
+\begin{example}[Divide: \ $\dfrac{6x^5y^3}{2x^3y}$.]
+\ans{%
+\[
+\frac{6x^5y^3}{2x^3y}=\frac{6}{2}\cdot x^{5-3}\cdot y^{3-1}=\mathbf{3x^2y^2}
+\]}
+\say{Half speed. Deck slides 32--33. The $y$ downstairs is $y^1$.}
+\end{example}
+
+\begin{example}[Divide: \ $\dfrac{3x^4}{15x^4}$.]
+\ans{%
+\[
+\frac{3x^4}{15x^4}=\frac{3}{15}\cdot x^{4-4}=\frac15x^0=\frac15\cdot 1=\mathbf{\frac{1}{5}}
+\]}
+\say{From the room. Deck slides 34--35. Segment 2 pays off here: $x^0$ is 1, so the $x$ disappears entirely. Wrong answers to name: $\frac{1}{5x}$ and $0$.}
+\end{example}
+
+\begin{example}[Divide $\dfrac{9x^6y^5}{3xy^2}$, then check the answer by multiplying.]
+\ans{%
+\[
+\frac{9x^6y^5}{3xy^2}=\frac93\cdot x^{6-1}\cdot y^{5-2}=\mathbf{3x^5y^3}
+\]
+Check: \ $(3xy^2)(3x^5y^3)=9x^{1+5}y^{2+3}=9x^6y^5$. \ It matches the dividend.}
+\say{From the room, then do the check yourself. Deck slides 36--40. The check is last week's multiplication run backward: divisor times quotient must give back the top. Students who can check never need to trust their division.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Dividing a Polynomial by a Monomial \pnote{never cut}}{9 min}
+
+\begin{talkbox}{Every Term Gets Its Own Fraction}
+Point at the middle line of the box. ``The denominator divides
+\textbf{every} term on top, exactly the way a number out front
+multiplies every term inside parentheses.'' Check with numbers:
+$\frac{6+4}{2}=5$, and $\frac62+\frac42=3+2=5$. But $\frac62+4=7$
+--- that is what you get when you divide only the first term.
+\end{talkbox}
+
+\begin{example}[Divide: \ $\dfrac{5x^6+2x^4-10x^2}{10x}$.]
+\ans{%
+\[
+\begin{aligned}
+\frac{5x^6+2x^4-10x^2}{10x}&=\frac{5x^6}{10x}+\frac{2x^4}{10x}-\frac{10x^2}{10x}\\
+&=\frac{1}{2}x^{6-1}+\frac{1}{5}x^{4-1}-1x^{2-1}\\
+&=\mathbf{\frac{x^5}{2}+\frac{x^3}{5}-x}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 44--45. Write three fractions, every one with the same $10x$ underneath, before simplifying anything. The last term: $\frac{10x^2}{10x}$ is $x$, coefficient 1.}
+\end{example}
+
+\begin{example}[Divide: \ $\dfrac{-15x^9+6x^5-9x^3}{3x^2}$.]
+\ans{%
+\[
+\begin{aligned}
+\frac{-15x^9+6x^5-9x^3}{3x^2}&=\frac{-15x^9}{3x^2}+\frac{6x^5}{3x^2}-\frac{9x^3}{3x^2}\\
+&=\mathbf{-5x^7+2x^3-3x}
+\end{aligned}
+\]
+Check: \ $3x^2(-5x^7+2x^3-3x)=-15x^9+6x^5-9x^3$.}
+\say{Half speed. Deck slides 46--47. The signs ride along with their terms. Do the check out loud; it takes 20 seconds.}
+\end{example}
+
+\begin{example}[Divide: \ $\dfrac{18x^7y^6-6x^2y^3+60xy^2}{6xy^2}$.]
+\ans{%
+\[
+\begin{aligned}
+&=\frac{18x^7y^6}{6xy^2}-\frac{6x^2y^3}{6xy^2}+\frac{60xy^2}{6xy^2}\\
+&=3x^{6}y^{4}-1x^{1}y^{1}+10x^0y^0\\
+&=\mathbf{3x^6y^4-xy+10}
+\end{aligned}
+\]}
+\say{From the room. Deck slides 48--49. Two traps: the middle term is $-xy$, coefficient $-1$; and the last term is 10, not $10xy^2$ and not 0 --- $x^0$ and $y^0$ are both 1.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Divide: \ $\left(40x^4y^3-20x^3y^2-50x^2y\right)\div\left(10x^3y^3\right)$. \cuttable]\label{ex:notpoly}
+\ans{%
+\[
+\begin{aligned}
+&=\frac{40x^4y^3}{10x^3y^3}-\frac{20x^3y^2}{10x^3y^3}-\frac{50x^2y}{10x^3y^3}\\
+&=\mathbf{4x-\frac{2}{y}-\frac{5}{xy^2}}
+\end{aligned}
+\]}
+\say{From the room. Deck slide 43. This time the bottom has \emph{more} $y$'s than the top, so a variable stays downstairs. Say it out loud: the answer is \textbf{not a polynomial} --- variables in a denominator. The deck does not mention this. Then the cliffhanger: ``The quotient rule would say $y^{2-3}=y^{-1}$. What does a negative exponent mean? After the break.''}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Pair Practice --- 5.5 \pnote{never cut the first half}}{8 min}
+
+\say{Pairs, about five minutes of work, then one problem on the board. Walk the room and look for exactly two things: dividing only the first term, and a term that should be 1 written as 0 or dropped. None of these four is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Divide: $\dfrac{24x^8y^3}{8x^2y^3}$.\\
+        \ans{$3x^{8-2}y^{3-3}=3x^6y^0=\mathbf{3x^6}$.}
+  \item Divide: $\dfrac{12x^5-8x^3+4x^2}{4x^2}$.\\
+        \ans{$\dfrac{12x^5}{4x^2}-\dfrac{8x^3}{4x^2}+\dfrac{4x^2}{4x^2}=\mathbf{3x^3-2x+1}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Simplify: $\left(\dfrac{3x^2}{y^4}\right)^3$. \cuttable\\
+        \ans{$\dfrac{3^3(x^2)^3}{(y^4)^3}=\mathbf{\dfrac{27x^6}{y^{12}}}$.}
+  \item Check your answer to (b) by multiplying. \cuttable\\
+        \ans{$4x^2(3x^3-2x+1)=12x^5-8x^3+4x^2$. \ It matches.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board -- it has the best wrong answers: $3x^3-2x$ (dropped the 1), $3x^3-2x+0$, and $3x^3-8x^3+4x^2$ (divided only the first term). Ask the room to match each to its slip. If you cut (c)--(d), (d) is still worth asking out loud: does $4x^2$ times your answer give back the top?}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W10_D1.tex, which covered
+%  Sections 5.5, 5.7. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, SAME SHAPE AS LAST TIME. This file is the whole two-hour
+%  period. The pacing plan runs on MINUTES INTO CLASS (+0:00 to
+%  +2:00), with a 10-minute BREAK between the two sections. Budget:
+%  120 minutes with everything, 99 minutes with every blue item cut.
+%  Take the break when Part I ends, not at a fixed time.
+%
+%  Second, WE SKIP 5.6. Today is 5.5 and then 5.7. Nothing in this
+%  file uses long division, and nothing should: if a student asks
+%  about dividing by a binomial, that is 5.6, and it is not today.
+%
+%  Third, THE WHOLE DAY IS ONE SENTENCE. Dividing subtracts the
+%  exponents, and the two new rules are just what happens when the
+%  subtraction runs out:
+%       x^5 / x^2 = x^3     -> ordinary quotient rule
+%       x^4 / x^4 = x^0 = 1 -> the subtraction lands on ZERO
+%       x^3 / x^5 = x^-2 = 1/x^2 -> the subtraction goes BELOW zero
+%  Part I (5.5) teaches the first two lines; Part II (5.7) opens with
+%  the third. The single most common wrong answer today is
+%  5^-3 = -125 (or -1/125): a negative exponent does NOT make the
+%  number negative, it MOVES the base across the fraction bar. The
+%  runner-up is 20x^0 = 1. Say the "runs out" sentence in Segment 2,
+%  again in Segment 7, and point at it after that.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 6 and 13),
+%  same routine as last time. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit these:
+%    - 5.7, slides 20-21: slide 20 asks for (2x^4)^3 / (5x^8), but
+%      slide 21 works (2x^2)^3 / (5x^8). The worked one is right for
+%      the problem it solves; Example 347 here uses (2x^2)^3. If a
+%      student did slide 20 as printed, their answer is 8x^4/5, and
+%      it is correct.
+%    - 5.7, slide 42: -3.2 / 5.41 is -0.5915..., not -0.59. The deck
+%      rounds without saying so and writes "=". Example 360(b) uses
+%      "approximately equal".
+%    - 5.7, slide 36: the conversion rule says n is positive for
+%      numbers "great[er] than 10" and negative for numbers between 0
+%      and 1. It never says what happens from 1 up to 10 (n = 0), and
+%      it puts 10 itself nowhere (10 = 1 x 10^1). Say it on Example 355.
+%    - 5.5, slide 43: (40x^4y^3 - 20x^3y^2 - 50x^2y) / (10x^3y^3)
+%      comes out to 4x - 2/y - 5/(xy^2), which is NOT a polynomial.
+%      The deck does not mention this. Example 342 (blue) uses it as
+%      the bridge into 5.7.
+%    - Both decks build most of their math from embedded equation
+%      objects (5.5: slides 37-40 and 46-49; 5.7: slides 6-7, 12-13,
+%      22-23, 33-34, 37-38, 43-48, 54-55). When the decks were
+%      converted to PDF, those equations came out as overlapping,
+%      unreadable glyphs. Students reading a PDF export may see
+%      garbage there. Every one of those problems is an Example in
+%      this file, and its \say line names the slides.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in
+%  this file are all correct as written.
+%
+%  FOUR BOARD BOXES today: Dividing with Exponents (written one line
+%  at a time in Segments 1, 2, 3), Dividing by a Monomial, Negative
+%  Exponents, and Scientific Notation. The Dividing-with-Exponents
+%  box should stay up through the break -- Segment 7 adds to its
+%  idea and points back at it. Budget about 6 minutes of writing.
+%

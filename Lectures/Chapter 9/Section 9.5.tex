@@ -1,0 +1,474 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 9.5 -- Graphs of Quadratic Equations
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W14_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{9.5}{Graphs of Quadratic Equations}
+\lecturetime{55}{45}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{Which Way It Opens; Intercepts (Segment 1)}
+\pace{0:09}{0:17}{The Vertex (Segment 2)}
+\pace{0:17}{0:30}{Graphing the Whole Parabola (Segment 3)}
+\pace{0:30}{0:40}{Maximum and Minimum (Segment 4)}
+\pace{0:40}{0:52}{Pair Practice --- 9.5 (Segment 5)}
+\pace{0:52}{0:55}{Close, and Homework (Segment 6)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Graphing a Parabola \ $y=ax^2+bx+c$.}
+
+\begin{cutlist}{10}{45}
+  \item \cut{\textbf{Example \ref{ex:ball}}} in Segment 4 (2 min) --- the thrown ball.
+  \item \cut{\textbf{Example \ref{ex:irrgraph}}} in Segment 3 (3 min) --- intercepts that are not integers.
+  \item \cut{\textbf{Example \ref{ex:nocross}}} in Segment 1 (2 min) --- a parabola that misses the $x$-axis.
+  \item \cut{\textbf{Practice (e)--(f)}} in Segment 5 (3 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Which Way It Opens; Intercepts \pnote{never cut}}{9 min}
+
+\begin{defbox}{Graphing a Parabola \ $y=ax^2+bx+c$}
+\textbf{1.} \ $a>0$: opens \textbf{up} (vertex is a minimum). \ $a<0$: opens \textbf{down} (vertex is a maximum).\\[3pt]
+\textbf{2.} \ \textbf{Vertex:} \ $x=\df{-b}{2a}$; \ find $y$ by substituting that $x$. \ The axis of symmetry is the vertical line through it.\\[3pt]
+\textbf{3.} \ \textbf{$x$-intercepts:} set $y=0$ and solve (factor or formula). \ There may be none.\\[3pt]
+\textbf{4.} \ \textbf{$y$-intercept:} set $x=0$: \ the point $(0,c)$.\\[3pt]
+\textbf{5.} \ Plot, add the \textbf{mirror point} of the $y$-intercept, connect with a \textbf{smooth} curve --- a bowl, not a V.\\[5pt]
+\textbf{Max/min value} $=$ the $y$-coordinate of the vertex. \ It occurs at $x=-\tfrac{b}{2a}$.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 6, 10, 14, 23, 31 and 42, condensed, in the deck's own order. The mirror point is not in the deck. \textbf{Say the Part II sentence: $a$ says which way it opens; $x=-b/(2a)$ finds the turn; $y=0$ finds where it crosses, $x=0$ where it starts.} Then the bridge: ``Step 3 is the whole first half of today.''}
+
+\begin{example}[For $y=x^2-6x+8$: \ (a) does it open up or down? \ (b) find the $x$-intercepts \ (c) find the $y$-intercept]
+\ans{%
+(a) $a=1>0$: \textbf{opens up}.\\
+(b) $0=x^2-6x+8=(x-4)(x-2)$: \ $x=4$ or $x=2$. \ \textbf{$x$-intercepts 2 and 4}: the points $(2,0)$ and $(4,0)$.\\
+(c) $y=0^2-6(0)+8=8$: \ \textbf{$y$-intercept 8}, the point $(0,8)$.}
+\say{Fully narrated. Deck slides 7--8 and 18--21 (all garbled in the converted copies). An intercept is a \emph{point}; say both coordinates the first time. The $y$-intercept is always $c$ --- the free one.}
+\end{example}
+
+\begin{talkbox}{Which Zero Goes Where}
+``$x$-intercepts live on the $x$-axis, where every point has $y=0$. So to
+find them, you set $y$ to zero. To find the $y$-intercept, set $x$ to
+zero. And the factor $(x-4)$ gives the intercept $+4$: it is the number
+that makes the factor zero.''
+\end{talkbox}
+
+\begin{example}[Same three questions for $y=x^2+2x-8$.]
+\ans{%
+Opens \textbf{up}. \quad $0=(x+4)(x-2)$: \ \textbf{$x$-intercepts $-4$ and 2}. \quad $y=-8$: \ \textbf{$y$-intercept $-8$}.}
+\say{Half speed. Deck slides 11--17. \textbf{Runner-up wrong answer of Part II}: intercepts 4 and $-2$, read straight off the factors.}
+\end{example}
+
+\begin{example}[Same three questions for $y=-x^2+4$.]
+\ans{%
+$a=-1<0$: \textbf{opens down}. \quad $0=-x^2+4$, \ $x^2=4$, \ \textbf{$x=\pm2$}. \quad \textbf{$y$-intercept 4}.}
+\say{From the room (not in the deck). No $x$-term, so the $x$-intercepts are the square root property from Section 9.1, Segment 1. The coefficient of $x^2$ is $-1$, not 1.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Same three questions for $y=x^2+2x+5$. \cuttable]\label{ex:nocross}
+\ans{%
+Opens \textbf{up}. \quad $b^2-4ac=4-20=-16$: \textbf{no $x$-intercepts}. \quad \textbf{$y$-intercept 5}.}
+\say{From the room, two minutes (not in the deck). It is Section 9.3, Segment 2's talkbox equation. No real solution means the bowl sits entirely above the $x$-axis. (Vertex $(-1,4)$, if anyone asks.)}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{2. The Vertex \pnote{never cut}}{8 min}
+
+\begin{example}[Find the vertex of $y=x^2+2x-8$.]
+\ans{%
+\[
+x=\frac{-b}{2a}=\frac{-2}{2(1)}=-1\qquad y=(-1)^2+2(-1)-8=1-2-8=-9\qquad\text{vertex }\mathbf{(-1,-9)}
+\]}
+\say{Fully narrated. Deck slides 24--26. Two steps: the formula gives only $x$; substitute for $y$. Since it opens up, $-9$ is the lowest $y$ on the graph. \textbf{Most common wrong answer of Part II}: $x=\tfrac{b}{2a}=1$, giving $(1,-5)$. Check with the intercepts from Segment 1: $-4$ and 2 are equally far from $-1$.}
+\end{example}
+
+\begin{talkbox}{The Vertex Is Halfway Between the $x$-Intercepts}
+``A parabola is symmetric, so the vertex sits exactly midway between the
+$x$-intercepts: halfway from $-4$ to 2 is $-1$. That is a free check on
+$-\tfrac{b}{2a}$ whenever the intercepts exist.''
+\end{talkbox}
+
+\begin{example}[Find the vertex of $y=x^2-6x+8$.]
+\ans{%
+$x=\df{-(-6)}{2(1)}=3$, \ $y=9-18+8=-1$: \ \textbf{vertex $(3,-1)$}. \quad Halfway between 2 and 4 \checkmark}
+\say{Half speed. Deck slides 27--28 (garbled in the converted copies). $b=-6$, so $-b=+6$.}
+\end{example}
+
+\begin{talkbox}{Square First, Then Multiply by $a$}
+``In $y=-2x^2-8x+10$ at $x=-2$: $(-2)^2=4$, then $-2\cdot4=-8$. Not
+$(-2\cdot-2)^2=16$, and not $-(-2)^2\cdot\ldots$ dropped. Exponents before
+multiplication --- order of operations from the first week.''
+\end{talkbox}
+
+\begin{example}[Find the vertex of $y=-2x^2-8x+10$.]
+\ans{%
+$x=\df{-(-8)}{2(-2)}=\df{8}{-4}=-2$, \ $y=-2(4)-8(-2)+10=-8+16+10=18$: \ \textbf{vertex $(-2,18)$}, a maximum.}
+\say{Half speed. Deck slide 33. Point at the talkbox.}
+\end{example}
+
+\begin{example}[Find the vertex of $y=2x^2-4x+1$.]
+\ans{%
+$x=\df{4}{4}=1$, \ $y=2-4+1=-1$: \ \textbf{vertex $(1,-1)$}.}
+\say{From the room (not in the deck).}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Graphing the Whole Parabola \pnote{never cut}}{13 min}
+
+\say{Draw a grid on the board before the first example (or use the document camera). \textbf{Say the Part II sentence again.} The order is the box's order every time: direction, vertex, $x$-intercepts, $y$-intercept, mirror point, curve.}
+
+\begin{example}[Graph $y=x^2+2x-8$.]
+\withgrid{%
+\ans{%
+\textbf{Up} ($a=1$).\\
+Vertex $(-1,-9)$ (Segment 2).\\
+$x$-intercepts $(-4,0)$, $(2,0)$.\\
+$y$-intercept $(0,-8)$.\\
+Mirror point: $(0,-8)$ is 1 right of the axis $x=-1$, so $(-2,-8)$ is 1 left.}}
+{\parabolagrid{-6}{4}{-10}{8}{1}{%
+  \gaxis{-1}{-10}{18}%
+  \qbezier(-5,7)(-1,-25)(3,7)%
+  \gpt{-1}{-9}\gpt{-4}{0}\gpt{2}{0}\gpt{0}{-8}\gpt{-2}{-8}%
+  \put(-1.5,-9.4){\makebox(0,0)[r]{\tiny$(-1,-9)$}}}}
+\say{Fully narrated. Deck slide 30 --- everything from Segments 1 and 2, assembled. Plot the vertex first and draw the axis of symmetry dashed. Then curve through the points; round at the bottom, never a point.}
+\end{example}
+
+\begin{example}[Graph $y=-2x^2-8x+10$.]
+\withgrid{%
+\ans{%
+\textbf{Down} ($a=-2$).\\
+Vertex $(-2,18)$.\\
+$0=-2(x^2+4x-5)=-2(x+5)(x-1)$: \ $(-5,0)$, $(1,0)$.\\
+$y$-intercept $(0,10)$; mirror point $(-4,10)$.\\
+\emph{Grid: each square up is 2.}}}
+{\parabolagrid{-7}{3}{-8}{10}{2}{%
+  \gaxis{-2}{-8}{18}%
+  \qbezier(-6,-7)(-2,25)(2,-7)%
+  \gpt{-2}{9}\gpt{-5}{0}\gpt{1}{0}\gpt{0}{5}\gpt{-4}{5}%
+  \put(-2.5,9.4){\makebox(0,0)[r]{\tiny$(-2,18)$}}}}
+\say{Half speed. Deck slides 32--36. Factor the $-2$ out first (GCF), then the trinomial. The $y$-values run to 18, so count by 2's up the axis --- say the scale out loud.}
+\end{example}
+
+\begin{talkbox}{A Bowl, Not a V}
+``Three points close together near the vertex and you will want to draw a
+V. A parabola is round at the bottom and gets steeper as it goes out ---
+and it keeps going: put arrows on both ends. Both sides match across the
+dashed line; if your two halves look different, a point is wrong.''
+\end{talkbox}
+
+\begin{example}[Graph $y=x^2+6x+5$.]
+\withgrid{%
+\ans{%
+\textbf{Up}. \ Vertex: $x=\df{-6}{2}=-3$, $y=9-18+5=-4$: $(-3,-4)$.\\
+$0=(x+5)(x+1)$: \ $(-5,0)$, $(-1,0)$.\\
+$y$-intercept $(0,5)$; mirror point $(-6,5)$.}}
+{\parabolagrid{-8}{2}{-6}{13}{1}{%
+  \gaxis{-3}{-6}{19}%
+  \qbezier(-7,12)(-3,-20)(1,12)%
+  \gpt{-3}{-4}\gpt{-5}{0}\gpt{-1}{0}\gpt{0}{5}\gpt{-6}{5}%
+  \put(-3.5,-4.4){\makebox(0,0)[r]{\tiny$(-3,-4)$}}}}
+\say{From the room. Deck slides 37--40 (garbled in the converted copies).}
+\end{example}
+
+\begin{optional}
+\begin{example}[Graph $y=x^2-4x+1$. \cuttable]\label{ex:irrgraph}
+\withgrid{%
+\ans{%
+\textbf{Up}. \ Vertex $(2,-3)$.\\
+$b^2-4ac=16-4=12$: \ $x=\df{4\pm2\sqrt3}{2}=2\pm\sqrt3\approx3.7,\ 0.3$.\\
+$y$-intercept $(0,1)$; mirror point $(4,1)$.}}
+{\parabolagrid{-2}{6}{-4}{7}{1}{%
+  \gaxis{2}{-4}{11}%
+  \qbezier(-1,6)(2,-12)(5,6)%
+  \gpt{2}{-3}\gpt{0.27}{0}\gpt{3.73}{0}\gpt{0}{1}\gpt{4}{1}%
+  \put(2.4,-3.3){\makebox(0,0)[l]{\tiny$(2,-3)$}}}}
+\say{From the room, three minutes (not in the deck). The formula from 9.3 finds intercepts that do not factor; plot them from the decimals.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Maximum and Minimum \pnote{never cut}}{10 min}
+
+\begin{example}[You have 200 feet of fencing to enclose a rectangle along a river; the river side needs no fence. Find the dimensions that maximize the area, and the maximum area.]
+\ans{%
+\[
+\begin{aligned}
+2x+y&=200\ \Rightarrow\ y=200-2x &&\text{two sides $x$, one side $y$}\\
+A(x)&=x(200-2x)=-2x^2+200x &&a=-2<0:\ \text{a maximum}\\
+x&=\frac{-200}{2(-2)}=50 &&\text{vertex}
+\end{aligned}
+\]
+$y=200-2(50)=100$. \ \textbf{50 ft by 100 ft; maximum area $50\cdot100=5000$ square feet.}}
+\say{Fully narrated. Deck slides 43--47. Draw the picture first, with the river. The area formula is a downward parabola, and its vertex is the best rectangle. Check: $A(50)=-2(2500)+10000=5000$ \checkmark.}
+\end{example}
+
+\begin{talkbox}{Which Coordinate Answers the Question?}
+``The vertex has two numbers, and the question wants one of them. `How
+far' or `how wide' or `when' --- that is $x$. `How high,' `how much,'
+`what is the maximum value' --- that is $y$. Read the question again
+before you write the answer.''
+\end{talkbox}
+
+\begin{example}[An archer's arrow follows $y=-0.005x^2+2x+5$, where $y$ is the height in feet and $x$ the horizontal distance in feet. (a) What is the maximum height, and how far from release does it occur? (b) How far does the arrow travel before it hits the ground? (Nearest foot.)]
+\ans{%
+(a) $x=\df{-2}{2(-0.005)}=\df{-2}{-0.01}=200$; \ $y=-0.005(40{,}000)+400+5=205$.\\
+\hspace*{1.4em}\textbf{Maximum height 205 feet, 200 feet from release.}\\[2pt]
+(b) $0=-0.005x^2+2x+5$: \ $b^2-4ac=4+0.1=4.1$, \ $x=\df{-2\pm\sqrt{4.1}}{-0.01}\approx-2$ \ or \ $\approx402$.\\
+\hspace*{1.4em}Reject $-2$ (behind the archer). \ \textbf{About 402 feet.}}
+\say{Half speed, calculator out. Deck slides 48--52 (garbled in the converted copies). Point at the talkbox: (a) asks for both numbers. \textbf{Third most common wrong answer of Part II}: ``maximum height 200.'' (b) is $x$-intercepts --- the formula from 9.3. Slide 52 drops the $-2$ without saying why.}
+\end{example}
+
+\begin{example}[Find the minimum value of $f(x)=x^2-6x+13$, and where it occurs.]
+\ans{%
+$x=\df{6}{2}=3$, \ $f(3)=9-18+13=4$. \quad \textbf{Minimum value 4, at $x=3$.}}
+\say{From the room (not in the deck). ``Minimum value'' means the $y$; ``where'' means the $x$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[A ball thrown upward has height $h=-16t^2+64t+5$ feet after $t$ seconds. When does it reach its maximum height, and what is that height? \cuttable]\label{ex:ball}
+\ans{%
+$t=\df{-64}{2(-16)}=2$ seconds; \ $h=-64+128+5=\mathbf{69}$ \textbf{feet}.}
+\say{From the room, two minutes (not in the deck). Same vertex formula with $t$ in place of $x$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Pair Practice --- 9.5 \pnote{never cut the first half}}{12 min}
+
+\say{Pairs again, same routine: eight minutes of work, then one on the board. The rule for this set: \textbf{find the vertex before anything else, and check it is halfway between the $x$-intercepts}. Look for a missing minus in $-\tfrac{b}{2a}$, and for intercepts read off the factors with the wrong sign. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Graph $y=x^2-4x+3$.\\
+        \withgrid{%
+        \ans{Up. \ Vertex $(2,-1)$.\\ $(x-1)(x-3)$: \ $(1,0)$, $(3,0)$.\\ $y$-intercept $(0,3)$; mirror $(4,3)$.}}
+        {\parabolagrid{-2}{6}{-2}{9}{1}{%
+          \gaxis{2}{-2}{11}%
+          \qbezier(-1,8)(2,-10)(5,8)%
+          \gpt{2}{-1}\gpt{1}{0}\gpt{3}{0}\gpt{0}{3}\gpt{4}{3}}}
+  \item Find the vertex of $y=-x^2+6x-5$. Is it a maximum or a minimum?\\
+        \ans{$x=\tfrac{-6}{-2}=3$, \ $y=-9+18-5=4$: \ $\mathbf{(3,4)}$, \textbf{a maximum} ($a<0$).}
+  \item Find the intercepts of $y=x^2-9$.\\
+        \ans{$x$-intercepts $\mathbf{\pm3}$; \ $y$-intercept $\mathbf{-9}$.}
+  \item Find the maximum or minimum value of $f(x)=-2x^2+8x+1$.\\
+        \ans{$a<0$: maximum. \ $x=\tfrac{-8}{-4}=2$, \ $f(2)=-8+16+1=9$. \ \textbf{Maximum value 9, at $x=2$.}}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=5]
+  \item Vertex and intercepts of $y=x^2+4x+7$. \cuttable\\
+        \ans{Vertex $(-2,3)$; \ $16-28<0$: \textbf{no $x$-intercepts}; \ $y$-intercept 7.}
+  \item Two numbers add to 20. What is the largest their product can be? \cuttable\\
+        \ans{$P=x(20-x)=-x^2+20x$, \ $x=10$: \ \textbf{10 and 10, product 100}.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (a) on the board --- it has the best wrong answers: vertex $(-2,15)$ (used $x=\tfrac{b}{2a}$); $x$-intercepts $-1$ and $-3$ (signs read off the factors); a V drawn through the five points. Ask the room to match each to its slip. Then check the vertex against the intercepts: 2 is halfway between 1 and 3 \checkmark.}
+
+%---------------------------------------------------------------
+\segment{6. Close, and Homework}{3 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{When a square stands alone}, take plus-or-minus its square
+root. \; \textbf{Otherwise}, standard form and the quadratic formula ---
+and reduce only common factors. \; \textbf{The graph of a quadratic} is a
+parabola: $a$ gives its direction, $x=-\tfrac{b}{2a}$ its vertex, and
+$y=0$ its $x$-intercepts --- the solutions from the first half.
+\end{talkbox}
+
+\say{Say those three while pointing at the Quadratic Formula box and the Graphing a Parabola box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``9.1, 9.3 and 9.5, due \underline{\hspace{5em}}. On every quadratic equation, write $a$, $b$ and $c$ before using the formula, and keep the $\pm$. On every graph, label the vertex and all intercepts.'' (Fill in the due date from your calendar.) Tell them the next two class days are review for the final, and to bring questions. If you record the Part III videos, tell them where they are on Canvas --- one per section.}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start review.}
+
+%=====================================================================
+%  PART III -- VIDEO EXTRAS (purple). Not timed. \videofalse drops it.
+%  One page per section = one recording per section.
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 15 minutes of recording]
+
+\say{Six problems, none in the deck. Point to make out loud in every problem: \emph{direction, vertex, intercepts, mirror point} --- and which coordinate the question wants.}
+
+\segment{V. Section 9.5 --- More Parabolas \vidtag}{video}
+
+\begin{example}[Graph $y=-x^2+2x+3$. \vidtag]
+\withgrid{%
+\ans{%
+\textbf{Down}. \ Vertex: $x=\df{-2}{-2}=1$, $y=-1+2+3=4$: $(1,4)$.\\
+$0=-(x^2-2x-3)=-(x-3)(x+1)$: \ $(-1,0)$, $(3,0)$.\\
+$y$-intercept $(0,3)$; mirror $(2,3)$.}}
+{\parabolagrid{-3}{5}{-6}{5}{1}{%
+  \gaxis{1}{-6}{11}%
+  \qbezier(-2,-5)(1,13)(4,-5)%
+  \gpt{1}{4}\gpt{-1}{0}\gpt{3}{0}\gpt{0}{3}\gpt{2}{3}}}
+\say{Video (not in the deck). Factor out $-1$ to find the intercepts.}
+\end{example}
+
+\begin{example}[Find the vertex of $y=3x^2-12x+7$, and the minimum value. \vidtag]
+\ans{%
+$x=\df{12}{6}=2$, \ $y=12-24+7=-5$: \ vertex $(2,-5)$, \ \textbf{minimum value $-5$}.}
+\say{Video (not in the deck).}
+\end{example}
+
+\begin{example}[Find the intercepts of $y=x^2-2x-15$. \vidtag]
+\ans{%
+$(x-5)(x+3)$: \ \textbf{$x$-intercepts 5 and $-3$}; \ \textbf{$y$-intercept $-15$}.}
+\say{Video (not in the deck). Signs: $(x-5)$ gives $+5$.}
+\end{example}
+
+\newpage
+
+\begin{example}[Find the vertex and intercepts of $y=x^2-2x-1$. \vidtag]
+\ans{%
+Vertex $(1,-2)$. \ $4+4=8$: \ $x=\df{2\pm2\sqrt2}{2}=1\pm\sqrt2\approx2.41,\ -0.41$. \ $y$-intercept $-1$.}
+\say{Video (not in the deck). The vertex's $x$, 1, is halfway between $1-\sqrt2$ and $1+\sqrt2$ --- exactly.}
+\end{example}
+
+\begin{example}[You have 100 feet of fencing for a rectangle, all four sides fenced. What dimensions give the largest area? \vidtag]
+\ans{%
+$2x+2y=100$, \ $y=50-x$, \ $A=x(50-x)=-x^2+50x$, \ $x=25$. \quad \textbf{25 ft by 25 ft, area 625 sq ft.}}
+\say{Video (not in the deck). Compare the river problem: no river, so four sides, and the best rectangle is a square.}
+\end{example}
+
+\begin{example}[A ball's height is $h=-16t^2+32t+6$ feet after $t$ seconds. What is its maximum height? \vidtag]
+\ans{%
+$t=\df{-32}{-32}=1$, \ $h=-16+32+6=\mathbf{22}$ \textbf{feet}.}
+\say{Video (not in the deck). The question wants the height, the $y$, not the time.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W14_D2.tex, which covered
+%  Sections 9.1, 9.3, 9.5. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Six things.
+%
+%  First, EVERY SECTION GETS ITS OWN PAGE, same as W13_D2. Section 9.1,
+%  Section 9.3 and Section 9.5 each start on a fresh page, and so does
+%  each section's set of video extras in Part III (V1, V2, V3). The
+%  front matter is on its own page(s) before 9.1 (and vanishes with
+%  \patterfalse).
+%
+%  Second, THE PERIOD IS 120 MINUTES, not 125. Same shape as W13_D2:
+%  the whole period with a 5-minute BREAK. The pacing plan runs on
+%  MINUTES INTO CLASS (+0:00 to +2:00). Budget: 120 minutes with every
+%  blue item, 99 minutes with every blue item cut. Take the break when
+%  Part I ends, not at a fixed time. Part III (purple) is outside the
+%  budget.
+%    Part I  = Sections 9.1 and 9.3: SOLVING quadratic equations.
+%    Part II = Section 9.5: GRAPHING quadratic equations.
+%  Sections 9.2 (completing the square) and 9.4 (complex numbers) are
+%  skipped. That is what makes three sections fit: the quadratic
+%  formula is stated, not derived, and a negative under the radical is
+%  simply "no real solution."
+%
+%  Third, THE BREAK SPLITS SOLVING FROM GRAPHING. Part I finds the x
+%  that makes ax^2 + bx + c = 0. Part II draws every point of
+%  y = ax^2 + bx + c -- and its x-intercepts are exactly Part I's
+%  equation with y = 0. Say that at the start of Segment 8; it is the
+%  reason 9.5 comes after 9.1 and 9.3.
+%
+%  Fourth, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Square alone? Take plus-or-minus the root. Otherwise:
+%              standard form, the formula, and reduce only factors."
+%    Part II: "a says which way it opens; x = -b/(2a) finds the turn;
+%              y = 0 finds where it crosses, x = 0 where it starts."
+%  Say the Part I sentence in Segment 1, again in Segment 4, and point
+%  at the boxes after that. Say the Part II sentence in Segment 8 and
+%  again in Segment 10.
+%  The most common wrong answer in Part I is DROPPING THE PLUS-OR-MINUS:
+%  x^2 = 36 "so x = 6", or (x-5)^2 = 36 "so x = 11".
+%  Runner-up: SIGN ERRORS IN THE FORMULA -- reading a, b, c before the
+%  equation is in standard form, writing -b as -4 when b = -4, or
+%  computing b^2 - 4ac = 16 - 12 when c is negative.
+%  Third: REDUCING A TERM INSTEAD OF A FACTOR -- the same slip as
+%  W13_D2: (-4 +- 2 sqrt14)/4 "= -1 +- 2 sqrt14".
+%  The most common wrong answer in Part II is THE VERTEX WITHOUT ITS
+%  MINUS: x = b/(2a). For y = x^2 + 2x - 8 that gives (1, -5) instead
+%  of (-1, -9). Runner-up: INTERCEPTS WITH THE WRONG SIGN -- reading
+%  (x+4)(x-2) as x-intercepts 4 and -2. Third: ANSWERING WITH THE WRONG
+%  COORDINATE in a max/min problem -- "the maximum height is 200 feet"
+%  when 200 is the horizontal distance and 205 is the height.
+%
+%  Fifth, GRAPHS. 9.5 needs graph paper, so this file draws grids with
+%  LaTeX's built-in picture environment (via pict2e) -- still no TikZ.
+%  The grid and axes are always printed. The parabola, its points and
+%  its axis of symmetry are an ANSWER: dark red with \solutionstrue,
+%  white with \solutionsfalse, so the document-camera copy gets a blank
+%  grid to draw on. Each parabola is one \qbezier, which is an exact
+%  parabola, not an approximation.
+%
+%  Sixth, THE DECKS. All three opened in LibreOffice. As before, the
+%  lecture slides convert correctly and the "Objective #n: Example"
+%  slides are the problem: their problem TEXT is fine, but many of
+%  their EQUATIONS come out as overlapping, unreadable glyphs:
+%      9.1 slides 10-20 (every Objective #1 slide), 28-29 (the
+%          square-root lines) and 36-37 (the two points);
+%      9.3 slides 11-16 (problem lines and the a, b, c lines), 22-23
+%          and 26-28 (the model);
+%      9.5 slides 7-8, 18-21, 27-28, 37-40 and 48-52 (the equation in
+%          the problem line and most first steps).
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 9.1, slide 3: the property is stated for d POSITIVE. x^2 = 0 has
+%      one solution, and x^2 = -9 has no real solution. Talkbox in
+%      Segment 1. (No complex numbers: 9.4 is skipped.)
+%    - 9.1, slide 25: a^2 = 25 -> "a = 5", silently dropping -5. Right
+%      answer, skipped step. Slide 29 does it properly ("Reject
+%      -45.8"). This file writes the +- and then rejects.
+%    - 9.1, slide 35: sqrt40 ~ 6.32 and it stops. sqrt40 = 2 sqrt10.
+%      This file finishes it. Say it -- 8.2 was two days ago.
+%    - 9.3, slides 3-4: "derived using completing the square." That is
+%      9.2, which we skip. Do not promise the derivation.
+%    - 9.3, slides 11-14: 8x^2 + 2x - 1 = 0 factors, (4x-1)(2x+1).
+%      The formula is still fine; say so (Segment 4's talkbox).
+%    - 9.3, slide 19: the 4x^2 - 7 = 0 example ends "x^2 = +- sqrt7/2".
+%      It should be x = +- sqrt7/2. Typo; point it out.
+%    - 9.3, slide 28: "~ 23 or 116". The first root is NEGATIVE,
+%      about -23.5; the minus is lost in the converted copy.
+%    - 9.5, slide 15: "the y-intercepts is -8." Typo; harmless.
+%    - 9.5, slides 3-4: slide 3 says "quadratic equation y = ...",
+%      slide 4 says "quadratic function f(x) = ...". Same parabola;
+%      f(x) and y are interchangeable today.
+%    - 9.5, slide 52: "x ~ -2 or x ~ 402" and the -2 just disappears.
+%      Say why: a negative distance is behind the archer.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line. The worked answers in this file are all
+%  correct as written, and every solution of every equation has been
+%  checked.
+%
+%  THREE BOARD BOXES today: The Square Root Property (Segment 1), The
+%  Quadratic Formula (Segment 4), and Graphing a Parabola (Segment 8).
+%  Erase the Square Root Property box at the break. LEAVE the Quadratic
+%  Formula box up through Part II -- x-intercepts in Segments 8 and 10
+%  and the archer in Segment 11 all need it. Budget about 5 minutes of
+%  writing.
+%

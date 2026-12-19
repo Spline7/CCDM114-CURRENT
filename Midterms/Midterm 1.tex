@@ -37,186 +37,20 @@
 %
 %  Repeats: 1a 3 + 3b 4 + 4c 3 + 5a 4 + 7b 3 + 7d 3 + 8a 6 + 10a 3
 %           + 11a 3 + 12a 3 = 35 points.
-%
-%  THE TOGGLE
-%  ----------
-%      \keyfalse  -> student copy
-%      \keytrue   -> same six pages with answers in dark red
-%
-%  IF IT RUNS LONG
-%  ---------------
-%  Lower \workscale (e.g. 0.9) to shrink every work space at once.
 %=====================================================================
 
 \documentclass[11pt]{article}
+\usepackage{ccdm114exam}   % add "student" to the options for the student copy
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb}
-\IfFileExists{newtxtext.sty}
-  {\usepackage{newtxtext,newtxmath}}
-  {\usepackage{mathptmx}}
+\examtitle{Midterm 1}
+\examchapters{1--4}
+\examdate{October 7, 2026}
+\examtime{120 minutes}
+\exampoints{100}
 
-\usepackage[letterpaper,top=0.75in,bottom=0.45in,left=0.7in,right=0.7in,%
-            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage{needspace}
-\usepackage{tikz}
-
-%---------------------------- toggle ---------------------------------
-\newif\ifkey
-\keytrue        % <-- \keytrue prints the answer key
-
-\definecolor{solred}{HTML}{8B1A1A}
-
-%---------------------------- exam date ------------------------------
-\newcommand{\examdate}{October 7, 2026}
-
-%---------------------------- header ---------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
-\rhead{\footnotesize Page \thepage\ of 6}
-\lfoot{\footnotesize \textbf{\examdate}}
-\rfoot{\footnotesize Chapters 1--4}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-
-%---------------------------- spacing --------------------------------
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\linespread{1.0}
-\abovedisplayskip=4pt \belowdisplayskip=4pt
-\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
-
-%---------------------------- commands -------------------------------
-\newcounter{prob}
-\newcommand{\prob}[2][10]{%
-  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{prob}%
-  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 pts)}\par\nobreak}
-
-% Extra-credit problem: its own counter, prints (+n pts).
-\newcounter{ecprob}
-\newcommand{\ecprob}[2][3]{%
-  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{ecprob}%
-  \noindent\textbf{EC \theecprob.}~#2\hfill\textbf{(+#1 pts)}\par\nobreak}
-
-% Lettered part: \sub{a}{text}{pts}
-\newcommand{\sub}[3]{%
-  \par\vspace{3pt}\noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2\hfill(#3 pts)\par\nobreak}
-
-% Blank work space, in inches.
-\newcommand{\workscale}{1.0}
-\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
-
-% Answer-key overlay: zero height, so it never shifts the layout.
-\newcommand{\key}[1]{%
-  \ifkey
-    \par\nointerlineskip
-    \vbox to 0pt{\vskip 3pt
-      \hbox to \linewidth{%
-        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
-      \vss}%
-    \nointerlineskip
-  \else
-    % empty zero-height box: keeps page breaks identical to the key
-    \par\nointerlineskip\vbox to 0pt{}\nointerlineskip
-  \fi}
-
-% \blk[width]{answer}: rule on the student copy, answer on the key.
-\newcommand{\blk}[2][0.95in]{%
-  \makebox[#1][l]{\ifkey\color{solred}#2\else\rule{#1}{0.4pt}\fi}}
-
-% Circle-one choices: \choice{text} plain, \choicek{text} = the answer
-% (boxed in red on the key, plain on the student copy). \smash keeps the
-% box from adding height, so key and student copy break identically.
-\newcommand{\choice}[1]{#1}
-\newcommand{\choicek}[1]{\ifkey\smash{\fcolorbox{solred}{white}{\textcolor{solred}{#1}}}\else #1\fi}
-
-% \truefalse{true} or \truefalse{false} (from the MATH 1215 midterm).
-\newcommand{\ynbox}[2]{%
-  \makebox[0.6in][c]{%
-    \ifkey\ifnum#1=1
-      \smash{\fcolorbox{solred}{white}{\textcolor{solred}{#2}}}%
-    \else #2\fi
-    \else #2\fi}}
-\newcommand{\truefalse}[1]{%
-  \def\tfarg{#1}\def\tftrue{true}%
-  \hfill\makebox[1.6in][l]{%
-    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
-    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
-  \ignorespaces}
-
-% Indent used for key text so it sits under the parts.
-\newcommand{\ki}{\hspace*{3.0em}}
-
-%---------------------------- number line ----------------------------
-% \nline{extra tikz}: -10..10, ticks every unit, labels every 2
-% (same look as Quiz 3). Key marks go inside \ifkey ... \fi.
-\tikzset{
-  keyline/.style = {line width=1.4pt, solred},
-  keydot/.style  = {solred, fill=solred},
-  keyopen/.style = {solred, fill=white, line width=1.1pt},
-}
-\newcommand{\nline}[1]{%
-  \begin{tikzpicture}[x=0.31in, line cap=round]
-    \draw[latex-latex, line width=0.6pt] (-10.7,0) -- (10.7,0);
-    \foreach \i in {-10,...,10} {\draw[line width=0.5pt] (\i,0.07) -- (\i,-0.07);}
-    \foreach \i in {-10,-8,-6,-4,-2,0,2,4,6,8,10} {
-      \draw[line width=0.6pt] (\i,0.1) -- (\i,-0.1);
-      \node[font=\scriptsize, below=1pt] at (\i,-0.1) {$\i$};
-    }
-    #1
-  \end{tikzpicture}}
-
-%---------------------------- grid -----------------------------------
-% \cgrid{extra tikz}: -5..5 plane, every unit labeled.
-% Key drawing goes inside \ifkey ... \fi.
-\newcommand{\gridunit}{0.26in}
-\newcommand{\cgrid}[1]{%
-  \begin{tikzpicture}[x=\gridunit,y=\gridunit,>=stealth]
-    \draw[gray!55, line width=0.35pt] (-5,-5) grid (5,5);
-    \draw[<->, line width=0.7pt] (-5.6,0) -- (5.6,0) node[right] {\small $x$};
-    \draw[<->, line width=0.7pt] (0,-5.6) -- (0,5.6) node[above] {\small $y$};
-    \foreach \t in {-5,...,-1,1,2,...,5} {
-      \node[font=\scriptsize, below, fill=white, inner sep=0.5pt] at (\t,-0.12) {$\t$};
-      \node[font=\scriptsize, left,  fill=white, inner sep=0.5pt] at (-0.12,\t) {$\t$};
-    }
-    #1
-  \end{tikzpicture}}
-
-% \circled{1}: the circled equation labels used in class.
-\newcommand{\circled}[1]{\tikz[baseline=(c.base)]\node[draw,circle,inner sep=0.9pt,
-  minimum size=1.15em,font=\footnotesize](c){#1};}
-
-% \sys{eq1 cells}{eq2 cells}: circled 1 and 2, then a brace. Each
-% argument is five &-separated cells (ax & sign & by & = & c) so the
-% x's, y's and equals signs line up for elimination.
-\newcommand{\sys}[2]{%
-  \renewcommand{\arraystretch}{1.35}%
-  $\begin{array}{c}\circled{1}\\ \circled{2}\end{array}
-   \left\{\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}#1\\ #2\end{array}\right.$%
-  \renewcommand{\arraystretch}{1.0}}
-
-\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
-
-%=====================================================================
 \begin{document}
 
-%----------------------------- HEADER --------------------------------
-\begin{center}
-  {\LARGE\bfseries Midterm 1}\\[3pt]
-\end{center}
-
-\vspace{8pt}
-\noindent
-\textbf{Name:} \rule{2.6in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
-\textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/100}
-
-\vspace{6pt}
-{\small Show all work. Give exact answers in completely simplified form.
+\instructions{Show all work. Give exact answers in completely simplified form.
 Word-problem answers need units.}
 
 %=========================  PAGE 1  ==================================
@@ -263,9 +97,8 @@ than the other. Find the length of each piece.}{4}
 % [Q3] Problem 2
 \sub{c}{For the equation $5x - 4 = 5(x+3)$, which of the following is true?
 Circle one.}{3}
-\vspace{5pt}
-\hspace*{3.0em}\choice{one solution} \qquad\quad \choice{all real numbers}
-\qquad\quad \choicek{no solution}
+\choices*{\choice{one solution} \qquad\quad \choice{all real numbers}
+\qquad\quad \choicek{no solution}}
 \key{\ki $5x - 4 = 5x + 15 \Rightarrow -4 = 15$, false for every $x$.}
 \work{0.55}
 
@@ -307,19 +140,19 @@ Open circle at $-3$, shade right.}
 \sub{a}{Rewrite it in slope-intercept form.}{2}
 \key{\ki $2y = -3x + 6 \;\Rightarrow\; \mathbf{y = -\tfrac32 x + 3}$}
 \work{0.95}
-\hspace*{3.0em}$y = $ \blk[1.2in]{$-\tfrac32 x + 3$}
+\ki $y = $ \blk[1.2in]{$-\tfrac32 x + 3$}
 \vspace{8pt}
 \sub{b}{State the slope.}{1}
-\vspace{6pt}\hspace*{3.0em}$m = $ \blk[0.9in]{$-\tfrac32$}
+\vspace{6pt}\ki $m = $ \blk[0.9in]{$-\tfrac32$}
 \vspace{8pt}
 \sub{c}{State the $y$-intercept as a point $(0, b)$.}{1}
-\vspace{6pt}\hspace*{3.0em}\blk[1.0in]{$(0,\,3)$}
+\vspace{6pt}\ki \blk[1.0in]{$(0,\,3)$}
 \vspace{8pt}
 \sub{d}{Graph the line. Label the $x$-intercept}{3}
-\hspace*{3.0em}and the $y$-intercept as points.
+\ki and the $y$-intercept as points.
 \vspace{6pt}
 
-\hspace*{3.0em}$x$-int: \blk[0.75in]{$(2,\,0)$} \quad $y$-int: \blk[0.75in]{$(0,\,3)$}
+\ki $x$-int: \blk[0.75in]{$(2,\,0)$} \quad $y$-int: \blk[0.75in]{$(0,\,3)$}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.46\linewidth}
 \vspace{0pt}\centering
@@ -346,9 +179,8 @@ $(-1,\,6)$, in slope-intercept form.}{3}
 % [Q4] Problem 4
 \sub{d}{Are the lines $y = 3x - 1$ and $y = -\tfrac13 x + 2$ parallel,
 perpendicular, or neither? Circle one and explain.}{3}
-\vspace{5pt}
-\hspace*{3.0em}\choice{parallel} \qquad\quad \choicek{perpendicular}
-\qquad\quad \choice{neither}
+\choices*{\choice{parallel} \qquad\quad \choicek{perpendicular}
+\qquad\quad \choice{neither}}
 \key{\ki Slopes $3$ and $-\tfrac13$: not equal, and $3\cdot\left(-\tfrac13\right) = -1$.}
 \work{0.6}
 
@@ -359,7 +191,7 @@ perpendicular, or neither? Circle one and explain.}{3}
 % [SG] Module 7, P1(a) -- same system, now with the brace and labels
 \sub{a}{Write the solution as a point.}{6}
 \vspace{4pt}
-\hspace*{3.0em}\sys{2x & - & y & = & 4}{5x & - & 3y & = & 9}
+\ki \sys{2x & - & y & = & 4}{5x & - & 3y & = & 9}
 \key{\ki Multiply \circled{1} by $-3$: $-6x + 3y = -12$. Add to \circled{2}:
 $-x = -3 \Rightarrow x = 3$. \; Then $2(3) - y = 4 \Rightarrow y = 2$. \quad $\mathbf{(3,\,2)}$\\[2pt]
 \ki \textit{Check in} \circled{2}: $5(3) - 3(2) = 9$ \checkmark}
@@ -367,15 +199,15 @@ $-x = -3 \Rightarrow x = 3$. \; Then $2(3) - y = 4 \Rightarrow y = 2$. \quad $\m
 \hfill Solution: \blk[1.2in]{$(3,\,2)$}\hspace*{0.3in}
 \sub{b}{Show your work, then circle one.}{4}
 \vspace{4pt}
-\hspace*{3.0em}\sys{3x & - & y & = & 2}{-6x & + & 2y & = & 5}
+\ki \sys{3x & - & y & = & 2}{-6x & + & 2y & = & 5}
 \key{\ki Multiply \circled{1} by $2$: $6x - 2y = 4$. Add to \circled{2}:
 $0 = 9$, false. \; Parallel lines.}
 \work{2.2}
-\hspace*{3.0em}\choice{one solution} \qquad\quad \choicek{no solution}
+\ki \choice{one solution} \qquad\quad \choicek{no solution}
 \qquad\quad \choice{infinitely many solutions}
 
 \prob[7]{Write a system of equations and solve. Answer in a sentence with units.}
-\hspace*{1.2em}Jada has 24 bills in her wallet, all fives and tens, worth \$170.
+\si Jada has 24 bills in her wallet, all fives and tens, worth \$170.
 How many of each bill does she have?\par
 \key{\ki Let $f$ = number of \$5 bills, $t$ = number of \$10 bills. \quad
 $f + t = 24$ \qquad $5f + 10t = 170$\\[2pt]
@@ -427,27 +259,22 @@ Check: $2(19) + 2(8) = 54$ \checkmark}
 \textit{The sale price is \$60.}}
 \work{1.7}
 
-\vspace{4pt}
-\begin{center}
-\rule{\linewidth}{0.4pt}\\[3pt]
-{\large\bfseries Extra Credit} \quad {\small(up to 10 points)}\\[-2pt]
-\rule{\linewidth}{0.4pt}
-\end{center}
+\banner{Extra Credit}{(up to 10 points)}
 
 \ecprob[3]{Consider the set
 $\left\{-5,\ -\tfrac23,\ 0,\ 1.25,\ \sqrt{9},\ \sqrt{5},\ \pi\right\}$.
 List the numbers that are:}
 \vspace{10pt}
-\hspace*{1.2em}\makebox[1.0in][l]{integers}\blk[3.0in]{$-5,\ 0,\ \sqrt9$}\par
+\si \makebox[1.0in][l]{integers}\blk[3.0in]{$-5,\ 0,\ \sqrt9$}\par
 \vspace{12pt}
-\hspace*{1.2em}\makebox[1.0in][l]{rational}\blk[3.0in]{$-5,\ -\tfrac23,\ 0,\ 1.25,\ \sqrt9$}\par
+\si \makebox[1.0in][l]{rational}\blk[3.0in]{$-5,\ -\tfrac23,\ 0,\ 1.25,\ \sqrt9$}\par
 \vspace{12pt}
-\hspace*{1.2em}\makebox[1.0in][l]{irrational}\blk[3.0in]{$\sqrt5,\ \pi$}\par
+\si \makebox[1.0in][l]{irrational}\blk[3.0in]{$\sqrt5,\ \pi$}\par
 
 \ecprob[2]{Write the equation of the \textbf{vertical} line through $(5,\,-2)$.
 What is its slope?}
 \vspace{14pt}
-\hspace*{1.2em}Equation: \blk[1.0in]{$x = 5$} \hspace{0.6in}
+\si Equation: \blk[1.0in]{$x = 5$} \hspace{0.6in}
 Slope: \blk[1.0in]{undefined}
 
 \ecprob[2]{A student wrote $36 \div 3 \cdot 4 = 36 \div 12 = 3$. In a complete
@@ -457,12 +284,9 @@ the division comes first:} $12\cdot 4 = \mathbf{48}$.}
 \work{1.25}
 
 \ecprob[3]{Circle \textbf{True} or \textbf{False}. \; \textit{Double-check the negatives!}}
-\vspace{6pt}
-\hspace*{1.2em}(a)\; $-3^2 = 9$ \truefalse{false}\par
-\vspace{9pt}
-\hspace*{1.2em}(b)\; The solution of $2x > -6$ is $x < -3$. \truefalse{false}\par
-\vspace{9pt}
-\hspace*{1.2em}(c)\; The $y$-intercept of $y = 4x - 7$ is $(0,\,-7)$. \truefalse{true}\par
+\tfitem[6pt]{a}{$-3^2 = 9$}{false}
+\tfitem[9pt]{b}{The solution of $2x > -6$ is $x < -3$.}{false}
+\tfitem[9pt]{c}{The $y$-intercept of $y = 4x - 7$ is $(0,\,-7)$.}{true}
 % (a) the square touches only the 3: -3^2 = -9.
 % (b) dividing by a POSITIVE 2: no flip, x > -3.
 

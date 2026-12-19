@@ -1,0 +1,269 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 1.5 -- Addition of Real Numbers
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W2_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{1.5}{Addition of Real Numbers}
+\lecturetime{45}{33}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:02}{Framing: why signed numbers, why now (Segment 1)}
+\optpace{0:02}{0:09}{Addition on the number line (Segment 2)}
+\pace{0:09}{0:17}{The two addition rules (Segment 3)}
+\pace{0:17}{0:23}{Same rules, uglier numbers (Segment 4)}
+\pace{0:23}{0:29}{Identity and inverse properties (Segment 5)}
+\pace{0:29}{0:39}{Using addition to simplify expressions (Segment 6)}
+\pace{0:39}{0:45}{A series of additions, and one application (Segment 7)}
+\end{pacingplan}
+
+\colorkey{Three here: Adding two numbers with the SAME sign, Adding two numbers with DIFFERENT signs, and Two properties of addition.}
+
+\begin{talkbox}{Where the time actually went last class}
+You are running long, so here is the diagnosis, not more content.
+Three habits eat a class period in this course:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Boarding every definition.} Day 2's file had fourteen
+        boxes and you wrote most of them. Today only eight need to go on
+        the board; the other eight are spoken over a worked example.
+  \item \textbf{Re-deriving a rule you already justified.} Justify once,
+        in one sentence, then drill. Section 1.5, Segment 3; Section 1.6, Segment 1 are the only two
+        places today worth a second pass.
+  \item \textbf{Working an example the class could work.} After the
+        second example of any skill, switch to \textbf{You try} and walk
+        the room. It is faster and it tells you whether to move on.
+\end{enumerate}
+A useful physical trick: write the four \textbf{segment stop times} from
+the pacing box in the top corner of the board before class. You will
+glance at them; a phone timer you have to unlock, you will not.
+\end{talkbox}
+
+\say{Opening line: ``Last time we got as far as the associative property. Today we finish 1.4 in the first half hour, and then the rest of the class is one single idea in two costumes --- adding signed numbers, and subtracting signed numbers, which turns out to be adding in a hat. Copy the board, not the slides. If I write it in a box, you write it in a box.''}
+
+\begin{cutlist}{12}{33}
+  \item \cut{\textbf{Segment 2} entirely, Examples \ref{ex:nl1}--\ref{ex:nl3}} (7 min) --- the number-line picture for addition. Big cut, no damage: Segment 3 gives them the rules that actually get used, and they already met the number line in 1.3.
+  \item \cut{\textbf{Example \ref{ex:bank}}} in Segment 7 (3 min) --- the second application. One is enough.
+  \item \cut{\textbf{Example \ref{ex:moreprac}}} in Segment 4 (2 min) --- the fraction and decimal sums. Assign them instead.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Framing: why signed numbers, why now}{2 min}
+
+\say{``Section 1.3 told you the negative numbers exist. Section 1.4 told you how to move things around. Section 1.5 finally tells you how to \emph{compute} with negatives --- and here is the honest reason it matters. On Day 3 we solve $3x + 7 = -5$. The step is `subtract 7 from both sides,' and the right-hand side becomes $-5 - 7$. If you get $-12$, you solve the equation. If you get $2$, you do not. That is the entire stake.'' Write $-5 - 7 = ?$ on the board and leave it up until Section 1.6, Segment 1 answers it.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{2. Addition on the number line \pnote{first thing to cut}}{7 min}
+
+\begin{talkbox}{Using the number line to find $a+b$}
+Start at $a$. If $b$ is positive, move $b$ units \emph{right}. If $b$ is
+negative, move $|b|$ units \emph{left}. If $b$ is $0$, stay put. Where you
+land is the sum.
+\end{talkbox}
+
+\say{This is a picture, not a method --- nobody adds $-347 + 891$ on a number line. Its only job is to make the rules in Segment 3 feel inevitable instead of memorized. Worth seven minutes if you have them, worth zero if you don't.}
+
+\begin{example}[Find $4 + (-7)$ using a number line.]\label{ex:nl1}
+\ans{%
+Start at $4$, move $7$ units left.
+\numline{\nldot{4}{$4$} \nlarrow{4}{-3}{left 7} \nldot{-3}{$-3$}}
+\[
+4 + (-7) = -3
+\]}
+\end{example}
+
+\begin{example}[Find $-1 + (-3)$ using a number line. \cuttable]
+\ans{%
+Start at $-1$, move $3$ units left.
+\numline{\nldot{-1}{$-1$} \nlarrow{-1}{-4}{left 3} \nldot{-4}{$-4$}}
+\[
+-1 + (-3) = -4
+\]}
+\end{example}
+
+\begin{example}[Find $-5 + 3$ using a number line.]\label{ex:nl3}
+\ans{%
+Start at $-5$, move $3$ units right.
+\numline{\nldot{-5}{$-5$} \nlarrow{-5}{-2}{right 3} \nldot{-2}{$-2$}}
+\[
+-5 + 3 = -2
+\]}
+\say{Ask the two questions that turn the picture into the rules, then stop: ``When both moves go the same direction, does the answer get bigger or smaller in size?'' and ``When they fight, who wins?'' Their answers \emph{are} Segment 3. Do not lecture the answers --- collect them.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. The two addition rules \pnote{never cut}}{8 min}
+
+\begin{defbox}{Adding two numbers with the SAME sign}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Add the absolute values.
+  \item Keep the common sign.
+\end{enumerate}
+\vspace{2pt}
+Example: \; $-3 + (-7) = -10$ \quad since $3+7=10$ and both are negative.
+\end{defbox}
+
+\begin{defbox}{Adding two numbers with DIFFERENT signs}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Subtract the smaller absolute value from the greater.
+  \item Keep the sign of the number with the \textbf{greater} absolute value.
+\end{enumerate}
+\vspace{2pt}
+Example: \; $-13 + 7 = -6$ \quad since $13-7=6$ and $-13$ is the bigger one.
+\end{defbox}
+
+\say{These two boxes are the reason the class exists. Board both, with the example line inside each. Then give them the plain-English version, which is the one they will actually use: \textbf{same signs, add and keep the sign; different signs, subtract and the bigger one wins.} Say that sentence three separate times today.}
+
+\begin{example}[Add.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-12 + (-5)$ \hfill \ans{$-17$ \; (same signs: $12+5=17$, both negative)}
+  \item $-10 + 14$ \hfill \ans{$4$ \; (different: $14-10=4$, and $14$ wins)}
+  \item $-10 + (-25)$ \hfill \ans{$-35$}
+  \item $18 + (-6)$ \hfill \ans{$12$}
+  \item $-9 + 9$ \hfill \ans{$0$}
+\end{enumerate}
+\say{Do (a) and (b) yourself out loud, naming which rule you are using. Then make them call out (c), (d), (e) --- do not narrate those three, just write what they say and correct it. That is the pace change.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Same rules, uglier numbers}{6 min}
+
+\begin{example}[Add $-\frac{2}{3} + \frac{1}{6}$ \; and \; $-0.4 + 1.6$.]
+\ans{%
+\[
+-\frac{2}{3} + \frac{1}{6} = -\frac{4}{6} + \frac{1}{6} = -\frac{3}{6} = -\frac{1}{2}
+\qquad
+-0.4 + 1.6 = 1.2
+\]
+Different signs both times: subtract, then take the sign of the bigger one.}
+\say{The point to make in one sentence: the LCD work is unchanged from last week; the \emph{only} new thing is deciding the sign at the end. Do not re-teach the LCD.}
+\end{example}
+
+\begin{optional}
+\begin{example}[More practice. \cuttable]\label{ex:moreprac}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-\frac{3}{4} + \left(-\frac{1}{8}\right)$ \hfill \ans{$-\frac{7}{8}$}
+  \item $2.5 + (-6.1)$ \hfill \ans{$-3.6$}
+  \item $-\frac{5}{6} + \frac{5}{6}$ \hfill \ans{$0$}
+\end{enumerate}
+\end{example}
+\end{optional}
+
+\youtry{$-14 + (-8) = $ \ans{$-22$} \qquad
+        $-7 + 20 = $ \ans{$13$} \qquad
+        $-\frac{1}{2} + \frac{3}{4} = $ \ans{$\frac{1}{4}$}}
+
+%---------------------------------------------------------------
+\segment{5. Identity and inverse properties}{6 min}
+
+\begin{defbox}{Two properties of addition}
+Let $a$ be a real number, a variable, or an expression.
+\[
+\textbf{Identity:}\quad a + 0 = a \qquad 0 + a = a
+\]
+\[
+\textbf{Inverse:}\quad a + (-a) = 0 \qquad (-a) + a = 0
+\]
+$-a$ is called the \textbf{opposite}, or \textbf{additive inverse}, of $a$.
+\end{defbox}
+
+\begin{example}[Name the property, then simplify.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-6 + 6$ \hfill \ans{$0$ --- inverse}
+  \item $0 + 2x$ \hfill \ans{$2x$ --- identity}
+  \item $-3y + 0$ \hfill \ans{$-3y$ --- identity}
+  \item $6x + (-6x)$ \hfill \ans{$0$ --- inverse}
+  \item $(-2y) + 2y$ \hfill \ans{$0$ --- inverse}
+\end{enumerate}
+\end{example}
+
+\begin{talkbox}{The opposite of an opposite}
+$-(-6) = 6$. The opposite of $-6$ is the number you add to $-6$ to get
+zero, and that is $6$. In general $-(-a) = a$.
+\end{talkbox}
+
+\say{Do NOT board that one --- but do put $-(-6) = 6$ by itself on the board and box it, because it is the hinge of the entire next section. Then ask for $-(-x)$ and let them answer $x$. Ten seconds, and you have pre-loaded Section 1.6, Segment 1.}
+
+%---------------------------------------------------------------
+\segment{6. Using addition to simplify expressions}{10 min}
+
+\say{Transition line: ``Everything we just did to numbers now happens to coefficients. The rules do not change. The only thing that changes is that a letter is riding along.''}
+
+\begin{example}[Simplify $-20x + 3x$.]
+\ans{%
+\[
+-20x + 3x = (-20 + 3)x = -17x
+\]
+Distributive property backwards, then the different-signs rule on $-20+3$.}
+\end{example}
+
+\begin{example}[Simplify $3y + (-10y) + (-10z) + 16z$.]
+\ans{%
+\begin{align*}
+3y + (-10y) + (-10z) + 16z &= \bigl[3y + (-10y)\bigr] + \bigl[(-10z) + 16z\bigr]\\
+  &= (3 + (-10))y + ((-10) + 16)z\\
+  &= -7y + 6z
+\end{align*}}
+\say{Name the grouping step as commutative-and-associative, once, in four words. Do not re-derive either property --- they had them last class.}
+\end{example}
+
+\begin{example}[Simplify $5(2x + 3) + (-30x)$.]
+\ans{%
+\begin{align*}
+5(2x+3) + (-30x) &= 10x + 15 + (-30x) && \text{Distribute.}\\
+                 &= \bigl(10 + (-30)\bigr)x + 15\\
+                 &= -20x + 15
+\end{align*}}
+\say{Point at ``1. distribute \quad 2. combine'' in the corner. Same routine as Section 1.4, Segment 6, only now the coefficient arithmetic is signed. That sentence \emph{is} the whole lesson of Section 1.5.}
+\end{example}
+
+\youtry{$-8a + 3a = $ \ans{$-5a$} \qquad
+        $4b + (-9b) + 2 = $ \ans{$-5b + 2$} \qquad
+        $-2(3x+1) + 10x = $ \ans{$4x - 2$}}
+
+%---------------------------------------------------------------
+\segment{7. A series of additions, and one application}{6 min}
+
+\begin{talkbox}{Adding a long string of signed numbers}
+Add all the positives. Add all the negatives. Then add those two results
+--- which is a single different-signs problem. This is legal because
+addition is commutative and associative.
+\end{talkbox}
+
+\begin{example}[Application.] The water level of a reservoir is measured over five months. It rose 2 ft, fell 4 ft, rose 1 ft, fell 5 ft, then rose 3 ft. What was the net change?
+\ans{%
+\[
+2 + (-4) + 1 + (-5) + 3 = (2+1+3) + \bigl((-4)+(-5)\bigr) = 6 + (-9) = -3
+\]
+At the end of five months the water level was down 3 feet.}
+\say{Two things, then move on. First: the answer is a \emph{sentence}, same habit as every application so far. Second: ``down 3 feet'' is what $-3$ \emph{means} --- the sign is carrying information, exactly like the debts and elevations in 1.3.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Application. \cuttable] Your checking account\label{ex:bank} starts at \$120. You deposit \$45, withdraw \$80, withdraw \$60, then deposit \$30. What is the balance?
+\ans{%
+\[
+120 + 45 + (-80) + (-60) + 30 = 195 + (-140) = 55
+\]
+The balance is \$55.}
+\end{example}
+\end{optional}
+
+\vspace{2pt}
+
+\end{document}

@@ -1,0 +1,392 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 6.2 -- Factoring Trinomials Whose Leading Coefficient Is 1
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W10_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{6.2}{Factoring Trinomials Whose Leading Coefficient Is 1}
+\lecturetime{50}{41}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:07}{FOIL Backward: Product $c$, Sum $b$ (Segment 1)}
+\pace{0:07}{0:14}{When $c$ Is Positive (Segment 2)}
+\pace{0:14}{0:22}{When $c$ Is Negative (Segment 3)}
+\pace{0:22}{0:25}{Prime Trinomials (Segment 4)}
+\pace{0:25}{0:30}{Trinomials in Two Variables (Segment 5)}
+\pace{0:30}{0:37}{GCF First, Then the Trinomial (Segment 6)}
+\pace{0:37}{0:45}{Pair Practice --- 6.2 (Segment 7)}
+\pace{0:45}{0:50}{Close, and Homework (Segment 8)}
+\end{pacingplan}
+
+\colorkey{One here: Factoring $x^2+bx+c$.}
+
+\begin{cutlist}{9}{41}
+  \item \cut{\textbf{Example \ref{ex:negc4}}} in Segment 3 (2 min) --- $y^2-6y-27$.
+  \item \cut{\textbf{Example \ref{ex:twovar2}}} in Segment 5 (2 min) --- a second two-variable trinomial.
+  \item \cut{\textbf{Example \ref{ex:gcftri3}}} in Segment 6 (2 min) --- $4x^3-4x^2-24x$.
+  \item \cut{\textbf{Practice (d)--(e)}} in Segment 7 (3 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. FOIL Backward: Product $c$, Sum $b$ \pnote{never cut}}{7 min}
+
+\begin{defbox}{Factoring $x^2+bx+c$}
+Find two integers whose \textbf{product is $c$} and whose \textbf{sum is $b$}. \ Then \quad $x^2+bx+c=(x+\underline{\phantom{m}})(x+\underline{\phantom{m}})$.\\
+\hspace*{1.5em}Why: \ $(x+p)(x+q)=x^2+(p+q)x+pq$.\\[5pt]
+\textbf{If $c>0$:} \ both numbers have the \textbf{same sign as $b$}.\\[5pt]
+\textbf{If $c<0$:} \ one is positive, one negative; the one \textbf{farther from 0} has the sign of $b$.\\[5pt]
+If no pair works, the trinomial is \textbf{prime}. \quad \textbf{Check:} FOIL.
+\end{defbox}
+
+\say{Write the first two lines now. The $c>0$ line goes up in Segment 2, the $c<0$ line in Segment 3, the prime line in Segment 4.}
+
+\begin{talkbox}{The Sentence, Second Time --- Now It Is FOIL}
+Write $(x+3)(x+8)=x^2+8x+3x+24=x^2+11x+24$ and label the pieces.
+``Firsts make $x^2$. Lasts \emph{multiply}: $3\cdot 8=24$. Outer and
+inner \emph{add}: $3+8=11$. \textbf{Factoring is multiplying run
+backward} --- so run this backward: two numbers that multiply to 24
+and add to 11.'' Deck slide 4 says the same thing in the language of
+Outside and Inside products.
+\end{talkbox}
+
+\begin{example}[Factor: \ $x^2+11x+24$.]
+\ans{%
+Two numbers with product $24$ and sum $11$:\qquad
+\pairtable{factors of 24}{%
+  $24,\ 1$ & $25$\\
+  $12,\ 2$ & $14$\\
+  $8,\ 3$ & $11$ \ \checkmark\\
+}
+\[
+x^2+11x+24=\mathbf{(x+3)(x+8)}\qquad\text{Check: } x^2+8x+3x+24=x^2+11x+24.
+\]}
+\say{Fully narrated. Deck slides 5--7. The deck lists all eight pairs, negatives too, and FOILs every one (slide 6). Show slide 6 once as the reason; then say the shortcut: since $b$ and $c$ are both positive, only positive pairs can work, and you only need their \emph{sums}. Stop when you hit 11. $(x+8)(x+3)$ is the same answer (slide 7).}
+\end{example}
+
+\begin{example}[Factor: \ $x^2+5x+6$.]\label{ex:pos5}
+\ans{%
+\pairtable{factors of 6}{%
+  $6,\ 1$ & $7$\\
+  $3,\ 2$ & $5$ \ \checkmark\\
+}
+\qquad $x^2+5x+6=\mathbf{(x+2)(x+3)}$.}
+\say{Half speed. Deck slides 20--21. The deck's table includes $-6,-1$ and $-2,-3$; skip them --- negative pairs add to a negative number, and we need $+5$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. When $c$ Is Positive \pnote{never cut}}{7 min}
+
+\say{Write the $c>0$ line of the box now.}
+
+\begin{talkbox}{Signs Before Numbers}
+``Before you list anything, look at the two signs. Positive $c$
+means the two numbers have the \textbf{same} sign --- a positive
+times a positive, or a negative times a negative. Then $b$ tells you
+which: positive $b$, both positive; negative $b$, both negative.''
+\end{talkbox}
+
+\begin{example}[Factor: \ $x^2-6x+8$.]
+\ans{%
+$c=+8$, so same signs; $b=-6$, so both negative.\qquad
+\pairtable{factors of 8}{%
+  $-8,\ -1$ & $-9$\\
+  $-4,\ -2$ & $-6$ \ \checkmark\\
+}
+\[
+x^2-6x+8=\mathbf{(x-2)(x-4)}\qquad\text{Check: } x^2-4x-2x+8=x^2-6x+8.
+\]}
+\say{Fully narrated. Deck slides 22--23. Say the sign decision out loud \emph{first}, then list only negative pairs. Wrong answer: $(x+2)(x+4)$ --- right numbers, product right, but FOIL gives $+6x$.}
+\end{example}
+
+\begin{example}[Factor: \ $x^2-5x+6$.]
+\ans{%
+Same signs, both negative: \ $(-3)(-2)=6$, \ $-3+(-2)=-5$. \qquad
+$x^2-5x+6=\mathbf{(x-3)(x-2)}$.}
+\say{Half speed. Deck slides 10--14. Compare with Example~\ref{ex:pos5} two minutes ago: same 6, the sign of the middle term flips both signs in the answer. The deck works this one the long way with the full O+I table (slides 12--13).}
+\end{example}
+
+\youtry{Factor: $x^2-10x+21$.
+        \ans{Both negative: $(-3)(-7)=21$, $-3+(-7)=-10$. \ $\mathbf{(x-3)(x-7)}$.}}
+
+\say{Not in the deck. One minute. Ask ``what are the signs?'' before anyone touches a number.}
+
+%---------------------------------------------------------------
+\segment{3. When $c$ Is Negative \pnote{never cut}}{8 min}
+
+\say{Write the $c<0$ line of the box now.}
+
+\begin{talkbox}{Opposite Signs --- the Bigger One Wins}
+``Negative $c$ means one positive and one negative number. When you
+add them, the one farther from zero wins. So the one farther from
+zero has to carry the sign of $b$.'' That is the deck's slide 8, and
+it means you only list \emph{half} the pairs.
+\end{talkbox}
+
+\begin{example}[Factor: \ $a^2+5a-14$.]\label{ex:negc1}
+\ans{%
+$c=-14$: opposite signs; $b=+5$: the larger one is positive.\qquad
+\pairtable{factors of $-14$}{%
+  $14,\ -1$ & $13$\\
+  $7,\ -2$ & $5$ \ \checkmark\\
+}
+\[
+a^2+5a-14=\mathbf{(a+7)(a-2)}
+\]}
+\say{Fully narrated. Deck slides 8--9. The variable is $a$, so $a$ goes first in each factor. Check by FOIL: $a^2-2a+7a-14$.}
+\end{example}
+
+\begin{example}[Factor: \ $x^2-3x-18$.]\label{ex:swap}
+\ans{%
+Opposite signs; $b=-3$, so the larger one is negative.\qquad
+\pairtable{factors of $-18$}{%
+  $-18,\ 1$ & $-17$\\
+  $-9,\ 2$ & $-7$\\
+  $-6,\ 3$ & $-3$ \ \checkmark\\
+}
+\[
+x^2-3x-18=\mathbf{(x-6)(x+3)}\qquad\text{Check: } x^2+3x-6x-18=x^2-3x-18.
+\]}
+\say{Half speed. Deck slides 15--19. The runner-up wrong answer of the day: $(x+6)(x-3)$, which FOILs to $x^2+3x-18$. The numbers are right and the signs are swapped; only the check catches it. Heads up: slide 15 lists the pairs as $18(-1),\ (-18)1,\ 6(-3),\ (-6)3,\ 2(-9),\ (-2)9$, and slide 17 lists $(9)(-2)$, $(-9)(2)$ for the last two. Same pairs.}
+\end{example}
+
+\begin{example}[Factor: \ $x^2+3x-10$.]
+\ans{%
+Opposite signs, larger positive: \ $5\cdot(-2)=-10$, \ $5+(-2)=3$. \qquad
+$x^2+3x-10=\mathbf{(x+5)(x-2)}$.}
+\say{From the room. Deck slides 24--25. Have the room give the sign decision before the numbers.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor: \ $y^2-6y-27$. \cuttable]\label{ex:negc4}
+\ans{%
+Opposite signs, larger negative: \ $(-9)(3)=-27$, \ $-9+3=-6$. \qquad
+$y^2-6y-27=\mathbf{(y-9)(y+3)}$.}
+\say{From the room, two minutes. Deck slides 26--27. The deck gives only the winning pair; make the room list $-27,1$ and $-9,3$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Prime Trinomials \pnote{never cut}}{3 min}
+
+\say{Write the prime line of the box now.}
+
+\begin{example}[Factor, or show the trinomial is prime: \ (a) $x^2+x-7$ \quad (b) $x^2+4x+6$.]
+\ans{%
+(a) Pairs of $-7$: \ $7,-1$ (sum 6) and $-7,1$ (sum $-6$). Neither sums to 1. \ $x^2+x-7$ is \textbf{prime}.\\[4pt]
+(b) Pairs of 6 (both positive): \ $6,1$ (sum 7) and $3,2$ (sum 5). Neither sums to 4. \ $x^2+4x+6$ is \textbf{prime}.}
+\say{Fully narrated on (a), from the room on (b). Deck slides 28--29 for (a); (b) is not in the deck. ``Prime'' is a correct, finished answer --- but only after the list is \emph{complete}. The list is short; there is no excuse for stopping early.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Trinomials in Two Variables \pnote{never cut}}{5 min}
+
+\begin{example}[Factor: \ $x^2-4xy+3y^2$.]
+\ans{%
+Two numbers with product $3$ and sum $-4$: \ $-3$ and $-1$.
+\[
+x^2-4xy+3y^2=\mathbf{(x-3y)(x-y)}\qquad\text{Check: } x^2-xy-3xy+3y^2=x^2-4xy+3y^2.
+\]}
+\say{Fully narrated. Deck slides 30--31. Same search, numbers 3 and $-4$. The $y$ rides along with the numbers: the last terms are $-3y$ and $-y$, because their product must be $3y^2$. Wrong answer: $(x-3)(x-1)$ --- FOIL it and the $y$'s are gone.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor: \ $a^2+2ab-15b^2$. \cuttable]\label{ex:twovar2}
+\ans{%
+Product $-15$, sum $2$: \ $5$ and $-3$. \qquad
+$a^2+2ab-15b^2=\mathbf{(a+5b)(a-3b)}$.}
+\say{From the room, two minutes (not in the deck). Opposite signs, larger positive, and the $b$ rides along.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. GCF First, Then the Trinomial \pnote{never cut}}{7 min}
+
+\begin{talkbox}{Both Halves of the Day, in Order}
+Point at the Factoring-and-the-GCF box from before the break.
+``\textbf{Always look for a GCF first.} Pull it out, and what is left
+in the parentheses is often a trinomial from this half of the day.
+Then check whether anything in the answer can be factored again.
+\textbf{Completely factored} means nothing left can be factored.''
+\end{talkbox}
+
+\begin{example}[Factor completely: \ $2x^3+6x^2-56x$.]
+\ans{%
+\[
+\begin{aligned}
+2x^3+6x^2-56x&=2x(x^2+3x-28) &&\text{GCF first}\\
+&=\mathbf{2x(x-4)(x+7)} &&\text{product $-28$, sum $3$: \ $7$ and $-4$}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 32--33. The leading coefficient is 2, which looks like it is not today's material --- until the GCF comes out. Do not lose the $2x$: it is part of the answer.}
+\end{example}
+
+\begin{example}[Factor completely: \ $-2y^2-10y+28$.]
+\ans{%
+\[
+\begin{aligned}
+-2y^2-10y+28&=-2(y^2+5y-14) &&\text{negative of the GCF; every sign flips}\\
+&=\mathbf{-2(y-2)(y+7)} &&\text{product $-14$, sum $5$: \ $7$ and $-2$}
+\end{aligned}
+\]}
+\say{Half speed. Deck slides 34--35. Section 6.1, Segment 4 and Segment 3 in one problem. The trinomial inside is Example~\ref{ex:negc1}'s, with $y$ instead of $a$.}
+\end{example}
+
+\begin{example}[Factor completely: \ $3x^2+21x+36$.]
+\ans{%
+\[
+3x^2+21x+36=3(x^2+7x+12)=\mathbf{3(x+3)(x+4)}
+\]}
+\say{From the room (not in the deck). Someone will write $(3x+9)(x+4)$. It multiplies out correctly --- but $3x+9$ still has a common factor of 3, so it is not \emph{completely} factored.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $4x^3-4x^2-24x$. \cuttable]\label{ex:gcftri3}
+\ans{%
+\[
+4x^3-4x^2-24x=4x(x^2-x-6)=\mathbf{4x(x-3)(x+2)}
+\]}
+\say{From the room, two minutes (not in the deck). The middle coefficient inside is $-1$: product $-6$, sum $-1$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Pair Practice --- 6.2 \pnote{never cut the first half}}{8 min}
+
+\say{Pairs again, same routine: five minutes of work, then one on the board. This time look for swapped signs in (b), and for a GCF that was never pulled out (or pulled out and then lost) in (c). None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Factor: $x^2-9x+20$.\\
+        \ans{Both negative: $(-4)(-5)=20$, $-4+(-5)=-9$. \ $\mathbf{(x-4)(x-5)}$.}
+  \item Factor: $x^2+2x-24$.\\
+        \ans{Opposite signs, larger positive: $6\cdot(-4)=-24$, $6+(-4)=2$. \ $\mathbf{(x+6)(x-4)}$.}
+  \item Factor completely: $5x^2-10x-40$.\\
+        \ans{$5(x^2-2x-8)=\mathbf{5(x-4)(x+2)}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Factor, or show it is prime: $x^2+3x+5$. \cuttable\\
+        \ans{Pairs of 5: only $5,1$ (sum 6) and $-5,-1$ (sum $-6$). \ \textbf{Prime}.}
+  \item Factor: $x^2-xy-12y^2$. \cuttable\\
+        \ans{Product $-12$, sum $-1$: $-4$ and $3$. \ $\mathbf{(x-4y)(x+3y)}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board -- it has the best wrong answers: $(x-4)(x+2)$ (lost the 5), $5(x+4)(x-2)$ (swapped signs), $5(x^2-2x-8)$ (stopped early), and $(5x-20)(x+2)$ (not completely factored). Ask the room to match each to its slip. If time allows, also (b): FOIL $(x-6)(x+4)$ and watch it give $-2x$.}
+
+%---------------------------------------------------------------
+\segment{8. Close, and Homework}{5 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{Factoring is multiplying run backward} --- and every answer
+is checked by multiplying it forward. \; \textbf{Pull out the GCF
+first}: each term divided by the GCF goes in the parentheses, and a
+term that \emph{is} the GCF leaves a \textbf{1}; grouping is the GCF
+done twice. \; \textbf{To factor $x^2+bx+c$}, decide the signs, then
+find two numbers that multiply to $c$ and add to $b$ --- and if none
+do, the answer is prime.
+\end{talkbox}
+
+\say{Say those three while pointing at the Factoring-and-the-GCF box and the Factoring-$x^2+bx+c$ box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``6.1 and 6.2, due \underline{\hspace{5em}}. One rule on the homework: check every factorization by multiplying it back, and write the check.'' (Fill in the due date from your calendar.)}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start 6.3.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W10_D2.tex, which covered
+%  Sections 6.1, 6.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, A SHORTER DAY. This file is the whole period, but the period
+%  is 100 minutes, not 120. Same shape otherwise: the pacing plan runs
+%  on MINUTES INTO CLASS (+0:00 to +1:40), with a 10-minute BREAK
+%  between the two sections. Budget: 100 minutes with everything,
+%  83 minutes with every blue item cut. Take the break when Part I
+%  ends, not at a fixed time.
+%
+%  Second, A NEW CHAPTER. Chapter 5 was multiplying and dividing
+%  polynomials; Chapter 6 runs it backward. Nothing in this file
+%  uses the ac-method or trinomials with a leading coefficient other
+%  than 1: if a student asks about 2x^2 + 7x + 3, that is 6.3, and it
+%  is not today. (A leading coefficient that is a GCF, like
+%  2x^3 + 6x^2 - 56x, IS today -- Segment 12.)
+%
+%  Third, THE WHOLE DAY IS ONE SENTENCE. Factoring is multiplying run
+%  backward, and you check every factorization by multiplying it
+%  forward again:
+%       3a(a + 2)   = 3a^2 + 6a         -> distributive property (6.1)
+%       (x+3)(x+8)  = x^2 + 11x + 24    -> FOIL (6.2)
+%  Part I runs the distributive property backward (the GCF, then
+%  grouping, which is the GCF twice). Part II runs FOIL backward:
+%  two numbers that MULTIPLY to c and ADD to b. The bridge to W10_D1
+%  is direct: what goes inside the parentheses is each term DIVIDED
+%  by the GCF -- that is 5.5, Segment 5, written as a product.
+%  The single most common wrong answer today is the lost 1:
+%  2xy is a term of 8x^3y^2 - 14x^2y + 2xy, and when it is factored
+%  out it leaves 1, not 0 and not nothing (the same slip as last
+%  class). The runner-up is swapped signs in 6.2:
+%  x^2 - 3x - 18 = (x + 6)(x - 3). Say the "run it backward" sentence
+%  in Segment 1, again in Segment 7, and point at it after that.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 6 and 13),
+%  same routine as last time. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit these:
+%    - Both decks build almost every worked problem out of embedded
+%      Word documents that themselves contain Equation Editor objects.
+%      When the decks were converted (to PDF, and to .pptx), those
+%      objects came out BLANK or WRONG: in 6.1, slides 5-8, 15-22,
+%      26-27 and 38-45 came out empty, and in 6.2, slides 20-35 did.
+%      Worse, some equations came out from the WRONG SLIDE: 6.1,
+%      slide 2 showed the 3a^2x + 6a^2y - 2bx - 4by polynomial from
+%      slide 37 instead of its own 3a^2 + 6a = 3a(a + 2). Opened in
+%      PowerPoint itself the slides should be fine. Every problem on
+%      those slides is an Example in this file, and its \say line
+%      names the slides.
+%    - 6.1, slide 4: the GCF definition talks only about the
+%      variable part ("the smallest power of a variable"). It never
+%      says the number part is the GCF of the coefficients. Say it on
+%      Example \ref{ex:gcfcoef}; the black box has it.
+%    - 6.1, slide 25: says "The GCF is 5x" and then factors out -5x.
+%      Both are right -- 5x is the GCF, -5x is its negative -- but
+%      students read it as a contradiction. Example \ref{ex:neg2}.
+%    - 6.1, slides 34-35: 5x^2 - xy + 15xy - 3y^2 has like terms in
+%      the middle. Grouping needs the four-term form, so do NOT combine
+%      them first. Example \ref{ex:groupmore}(b) (blue) says so.
+%    - 6.2, slides 5-6 list all eight factor pairs of 24 (negatives
+%      too) with their Outside + Inside sums; slide 17 switches to
+%      listing only factor pairs and their sums "to speed things up."
+%      This file teaches the shortcut from the start and uses the
+%      slide-6 table only as the reason the shortcut works. Also:
+%      slide 15 lists the pairs of -18 as 2(-9), (-2)9, and slide 17
+%      as (9)(-2), (-9)(2). Same pairs, different order.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in
+%  this file are all correct as written.
+%
+%  THREE BOARD BOXES today: Factoring and the GCF (written one line at
+%  a time in Segments 1, 2, 3, 4), Factoring by Grouping, and
+%  Factoring x^2 + bx + c (written one line at a time in Segments 7,
+%  8, 9). The GCF box should stay up through the break -- Segment 12
+%  points back at it. Budget about 5 minutes of writing.
+%

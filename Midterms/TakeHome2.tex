@@ -45,111 +45,17 @@
 %=====================================================================
 
 \documentclass[11pt]{article}
+\usepackage[retake]{ccdm114exam}   % add "student" to the options for the student copy
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb}
-\IfFileExists{newtxtext.sty}
-  {\usepackage{newtxtext,newtxmath}}
-  {\usepackage{mathptmx}}
+\examtitle{Midterm 2 Retake}
+\examchapters{5--8}
+\examdate{Fall 2026}
+\examtime{120 minutes}
+\exampoints{112}
 
-\usepackage[letterpaper,top=0.75in,bottom=0.45in,left=0.7in,right=0.7in,%
-            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage{needspace}
-
-%---------------------------- toggle ---------------------------------
-\newif\ifkey
-\keytrue       % <-- \keytrue prints the answer key
-
-\definecolor{solred}{HTML}{8B1A1A}
-
-%---------------------------- exam date ------------------------------
-\newcommand{\examdate}{Fall 2026}
-\newcommand{\examtime}{120 minutes}   % <-- time printed in the footer
-
-%---------------------------- header ---------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
-\chead{\ifnum\value{page}=1 \footnotesize\textbf{Calculator:}\ Scientific \ / \ Graphing \ / \ No\fi}
-\rhead{\footnotesize Page \thepage\ of 6}
-\lfoot{\footnotesize \textbf{\examdate}}
-\cfoot{\ifnum\value{page}=1 \footnotesize\textbf{Time Allowed:}\ \examtime\fi}
-\rfoot{\footnotesize Chapters 5--8}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-
-%---------------------------- spacing --------------------------------
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\linespread{1.0}
-\abovedisplayskip=4pt \belowdisplayskip=4pt
-\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
-
-%---------------------------- commands -------------------------------
-\newcounter{prob}
-\newcommand{\prob}[2][10]{%
-  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{prob}%
-  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 \ifnum#1=1 pt\else pts\fi)}\par\nobreak}
-
-\newcommand{\sub}[3]{%
-  \par\vspace{3pt}\noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2\hfill(#3 pts)\par\nobreak}
-
-\newcommand{\workscale}{1.0}
-\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
-
-\newcommand{\key}[1]{%
-  \ifkey
-    \par\nointerlineskip
-    \vbox to 0pt{\vskip 3pt
-      \hbox to \linewidth{%
-        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
-      \vss}%
-    \nointerlineskip
-  \else
-    \par\nointerlineskip\vbox to 0pt{}\nointerlineskip
-  \fi}
-
-\newcommand{\blk}[2][0.95in]{%
-  \makebox[#1][l]{\ifkey\smash{\color{solred}#2}\else\rule{#1}{0.4pt}\fi}}
-
-\newcommand{\choice}[1]{#1}
-\newcommand{\choicek}[1]{\ifkey\smash{\fcolorbox{solred}{white}{\textcolor{solred}{#1}}}\else #1\fi}
-
-\newcommand{\ynbox}[2]{%
-  \makebox[0.6in][c]{%
-    \ifkey\ifnum#1=1
-      \smash{\fcolorbox{solred}{white}{\textcolor{solred}{#2}}}%
-    \else #2\fi
-    \else #2\fi}}
-\newcommand{\truefalse}[1]{%
-  \def\tfarg{#1}\def\tftrue{true}%
-  \hfill\makebox[1.6in][l]{%
-    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
-    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
-  \ignorespaces}
-
-\newcommand{\ki}{\hspace*{3.0em}}
-
-\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
-
-%=====================================================================
 \begin{document}
 
-\begin{center}
-  {\LARGE\bfseries Midterm 2 Retake}\\[3pt]
-\end{center}
-
-\vspace{4pt}
-\noindent
-\textbf{Name:} \rule{2.6in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
-\textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/112}
-
-\vspace{6pt}
-{\small Show all work. Give exact answers in completely simplified form:
+\instructions{Show all work. Give exact answers in completely simplified form:
 no negative or zero exponents, every expression factored and reduced,
 every radical simplified. Word-problem answers need units. \textbf{Every problem and every lettered part is graded all-or-nothing: no partial credit.}}
 
@@ -159,11 +65,9 @@ every radical simplified. Word-problem answers need units. \textbf{Every problem
 \sub{a}{$(5x^4-3x^2+4x-6)-(x^4-3x^2+4x+2)$}{7}
 \key{\ki Change every sign in the second: $5x^4-3x^2+4x-6-x^4+3x^2-4x-2=\mathbf{4x^4-8}$}
 \work{2.02}
-\hspace*{3.0em}Answer: \blk[1.6in]{$4x^4-8$}
+\answerline[1.6in]{$4x^4-8$}
 \sub{b}{Your answer to part (a) is a: \quad circle one \qquad and its degree is \blk[0.5in]{4}}{3}
-\vspace{5pt}
-\hspace*{3.0em}\choice{monomial} \qquad \choicek{binomial} \qquad \choice{trinomial} \qquad \choice{none of these}
-\vspace{4pt}
+\choices{\choice{monomial} \qquad \choicek{binomial} \qquad \choice{trinomial} \qquad \choice{none of these}}
 
 \prob[10]{Multiply. Simplify completely.}
 \sub{a}{$(4x-3)(3x+5)$}{5}
@@ -226,8 +130,8 @@ and solve it algebraically. Find the length and the width. Include units.}
   \frac{x-2}{(x+4)(x-4)}\cdot\frac{x-4}{x-2}
 \]
 \sub{a}{Find the domain of the product.}{4}
-\hspace*{3.0em}{\small\textit{Hint: find the domain \emph{before} you simplify. Once a factor
-cancels, it is easy to forget it was ever in a denominator.}}
+\hint{Hint: find the domain \emph{before} you simplify. Once a factor
+cancels, it is easy to forget it was ever in a denominator.}
 \key{\ki Each denominator factor $\ne0$: $x\ne-4$, $x\ne4$, $x\ne2$. \
 \textbf{All real numbers except $\mathbf{-4}$, $\mathbf{4}$, and $\mathbf{2}$}}
 \work{2.10}
@@ -260,15 +164,10 @@ cancels, it is easy to forget it was ever in a denominator.}}
 \key{\ki Isolate first: $\sqrt{3x+1}=5$. Square: $3x+1=25$, $3x=24$: \ $\mathbf{x=8}$. \ Check: $\sqrt{25}-2=3$ \checkmark}
 \work{1.75}
 
-\vspace{2pt}
-\begin{center}
-\rule{\linewidth}{0.4pt}\\[3pt]
-{\large\bfseries Challenge Problems} \quad {\small(12 points, counted in the 112)}\\[-2pt]
-\rule{\linewidth}{0.4pt}
-\end{center}
+\banner{Challenge Problems}{(12 points, counted in the 112)}
 
 \prob[2]{Write $0.0000365$ in scientific notation.}
-\vspace{6pt}\hspace*{3.0em}\blk[1.4in]{$3.65\times10^{-5}$}
+\vspace{6pt}\ki \blk[1.4in]{$3.65\times10^{-5}$}
 \vspace{4pt}
 
 \prob[3]{Factor completely using the difference of cubes: \quad $x^3-64$}
@@ -280,14 +179,10 @@ cancels, it is easy to forget it was ever in a denominator.}}
 \work{1.3}
 
 \prob[4]{Circle \textbf{True} or \textbf{False}. \; \textit{Double-check the negatives!}}
-\vspace{2pt}
-\hspace*{1.2em}(a)\; $(x-4)^2=x^2-8x+16$ \truefalse{true}\par
-\vspace{3pt}
-\hspace*{1.2em}(b)\; $4^{-2}$ is a negative number. \truefalse{false}\par
-\vspace{3pt}
-\hspace*{1.2em}(c)\; $x^2-25$ is prime. \truefalse{false}\par
-\vspace{3pt}
-\hspace*{1.2em}(d)\; $\sqrt{9\cdot16}=\sqrt9\cdot\sqrt{16}$ \truefalse{true}\par
+\tfitem[2pt]{a}{$(x-4)^2=x^2-8x+16$}{true}
+\tfitem{b}{$4^{-2}$ is a negative number.}{false}
+\tfitem{c}{$x^2-25$ is prime.}{false}
+\tfitem{d}{$\sqrt{9\cdot16}=\sqrt9\cdot\sqrt{16}$}{true}
 % (a) middle term -2(x)(4) = -8x is there. TRUE.  (b) 4^-2 = 1/16. FALSE.
 % (c) x^2-25 = (x+5)(x-5). FALSE.  (d) sqrt(144) = 12 = 3*4. TRUE.
 

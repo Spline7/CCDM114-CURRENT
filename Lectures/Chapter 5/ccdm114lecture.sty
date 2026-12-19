@@ -1,0 +1,435 @@
+%=====================================================================
+%  ccdm114lecture.sty  --  CCDM 114N Introductory Algebra board notes
+%
+%  One section per file. Every lecture file loads this package and
+%  contains no layout code of its own. Based on the W14_D2 format.
+%
+%  MASTER COPY: Lectures/ccdm114lecture.sty. Each chapter folder holds
+%  an identical copy so every file compiles from its own folder
+%  (Overleaf included). After editing the master, run
+%      Lectures/sync-sty.sh
+%  (or copy it into each "Chapter N" folder by hand).
+%
+%  ---------------------------------------------------------------
+%  PACKAGE OPTIONS  (all independent; any combination compiles)
+%  ---------------------------------------------------------------
+%    tablet       12pt on a 6.5 x 10.4 in page (Galaxy Tab A9+).
+%                 Default: 11pt on US Letter, 0.75 in margins.
+%    nosolutions  Worked answers (dark red) turn white. They keep
+%                 their space, opened up by \boardstretch.
+%    nopatter     Instructor notes turn white: every \say line, every
+%                 green talkbox, the "(optional)"/"(video)" tags. The
+%                 front matter (pacing plan, colors key, cut list) is
+%                 dropped entirely.
+%    camera       Shortcut for nosolutions + nopatter: the
+%                 document-camera copy.
+%    novideo      Drops the purple video extras entirely.
+%
+%  Example:  \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  CAVEAT: white text is invisible but it is still TEXT. Select-all or
+%  a screen reader gets the answers back. Do not post a solutions
+%  copy of graded homework.
+%
+%  ---------------------------------------------------------------
+%  PER-FILE SETUP (in the preamble of each lecture file)
+%  ---------------------------------------------------------------
+%    \lecturesection{9.1}{The Square Root Property}
+%    \lecturetime{27}{21}   % minutes: with every optional item / with
+%                           % every blue item cut
+%    \lecturehasvideo       % only if the file has video extras
+%  The title block prints itself at \begin{document}.
+%
+%  ---------------------------------------------------------------
+%  WHAT GOES IN THE BODY
+%  ---------------------------------------------------------------
+%    \begin{frontmatter} ... \end{frontmatter}
+%        Instructor-only planning pages. Vanish with nopatter.
+%        Inside: \begin{pacingplan} \pace{0:00}{0:08}{...} ...
+%                \end{pacingplan},  \colorkey{...},
+%                \begin{cutlist}{slack}{total} \item ... \end{cutlist}
+%    \segment{1. Title \pnote{never cut}}{8 min}
+%    \begin{defbox}{Title} ... \end{defbox}      write it (black)
+%    \begin{talkbox}{Title} ... \end{talkbox}    say it (green)
+%    \begin{example}[Problem] \ans{answer} \say{patter} \end{example}
+%    \begin{optional} ... \end{optional}         blue, cuttable
+%    \cuttable  \pnote{..}  \youtry{..}
+%    \begin{videoextras}[about 12 minutes of recording]
+%        ... purple problems for a Canvas recording ...
+%    \end{videoextras}
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccdm114lecture}[2026/12/19 CCDM 114N lecture notes]
+
+%---------------------------- options -------------------------------
+\newif\iftablet    \tabletfalse
+\newif\ifsolutions \solutionstrue
+\newif\ifpatter    \pattertrue
+\newif\ifvideo     \videotrue
+\DeclareOption{tablet}{\tablettrue}
+\DeclareOption{nosolutions}{\solutionsfalse}
+\DeclareOption{nopatter}{\patterfalse}
+\DeclareOption{camera}{\solutionsfalse\patterfalse}
+\DeclareOption{novideo}{\videofalse}
+\ProcessOptions\relax
+
+%---------------------------- packages ------------------------------
+\iftablet
+  \RequirePackage[fontsize=12pt]{scrextend}
+\fi
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{newtxtext,newtxmath}   % Times. Must come AFTER amsmath.
+\iftablet
+  \RequirePackage[paperwidth=6.5in,paperheight=10.4in,%
+              top=0.5in,bottom=0.5in,left=0.55in,right=0.55in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\else
+  \RequirePackage[letterpaper,margin=0.75in,%
+              headheight=14pt,headsep=9pt,footskip=20pt]{geometry}
+\fi
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{needspace}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{cancel}
+\RequirePackage{pict2e}    % parabola grids (Chapter 9)
+\RequirePackage{tikz}      % number lines (Chapter 1)
+\RequirePackage{environ}
+
+% Extra line spacing inside a BLANKED answer, so the gap is sized for
+% handwriting. 1.0 = exactly the typeset height. No effect with
+% solutions on.
+\newcommand{\boardstretch}{1.4}
+
+%---------------------------- section label -------------------------
+\newcommand{\sectionnumber}{?.?}
+\newcommand{\sectiontitle}{Untitled}
+\newcommand{\lectureterm}{Fall 2026}
+\newcommand{\lecturesection}[2]{%
+  \renewcommand{\sectionnumber}{#1}\renewcommand{\sectiontitle}{#2}}
+% \lecturehasvideo in the preamble = this file ends with video extras
+\newif\ifhasvideo \hasvideofalse
+\newcommand{\lecturehasvideo}{\hasvideotrue}
+\newcommand{\minutesall}{}
+\newcommand{\minutescut}{}
+\newcommand{\lecturetime}[2]{%
+  \renewcommand{\minutesall}{#1}\renewcommand{\minutescut}{#2}}
+
+%---------------------------- colors --------------------------------
+\definecolor{solred}{HTML}{8B1A1A}
+\definecolor{optblue}{HTML}{123E7A}
+\definecolor{vidpurple}{HTML}{5B2A86}
+\definecolor{hidden}{HTML}{FFFFFF}
+\definecolor{gridgray}{HTML}{C4C4C4}
+\ifpatter
+  \definecolor{talkgreen}{HTML}{1B5E3A}
+\else
+  \colorlet{talkgreen}{hidden}   % green boxes go white, frames and all
+\fi
+
+%---------------------------- header --------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N}}
+\chead{\footnotesize\textbf{Section \sectionnumber}}
+\rhead{\footnotesize Page \thepage}
+\lfoot{\footnotesize Introductory Algebra -- Section \sectionnumber: \sectiontitle}
+\rfoot{\footnotesize \lectureterm}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing -------------------------------
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{itemsep=4pt,topsep=5pt,parsep=0pt}
+\abovedisplayskip=7pt \belowdisplayskip=7pt
+\abovedisplayshortskip=5pt \belowdisplayshortskip=5pt
+
+%---------------------------- title ---------------------------------
+\newcommand{\lecturetimeline}{%
+  \ifx\minutesall\empty\else
+    \par{\small\itshape Whole section: \textbf{\minutesall\ min}%
+    \ifx\minutesall\minutescut
+      .%
+    \else
+      \ with all optional content, \textbf{\minutescut\ min} with every blue item cut.%
+    \fi
+    \ifvideo\ifhasvideo\ Video extras (purple) are not timed.\fi\fi}%
+  \fi}
+\newcommand{\makelecturetitle}{%
+  \begin{center}
+    {\Large\bfseries CCDM 114N -- Introductory Algebra}\\[3pt]
+    {\large\bfseries Section \sectionnumber:} {\large \sectiontitle}%
+    \lecturetimeline
+  \end{center}
+  \vspace{3pt}\hrule\vspace{5pt}}
+\AtBeginDocument{\makelecturetitle}
+
+% Banner that opens the lesson proper, after the front matter.
+\newcommand{\lessonbanner}{%
+  \begin{center}\large\bfseries Section \sectionnumber: \sectiontitle%
+    \ifx\minutesall\empty\else\ (\minutesall\ Minutes)\fi\end{center}
+  \vspace{-2pt}\hrule height 0.8pt\relax}
+
+%---------------------------- front matter --------------------------
+% Instructor-only planning pages. Dropped entirely by nopatter.
+\NewEnviron{frontmatter}{%
+  \ifpatter
+    \BODY
+    \clearpage
+    \lessonbanner
+  \else
+    \vspace{4pt}%
+  \fi}
+
+% Pacing plan:  \pace{0:00}{0:08}{What happens (Segment 1)}
+%               \optpace{...}{...}{...}  for a segment that is all blue
+\newenvironment{pacingplan}{%
+  \begin{defbox}{Pacing Plan --- Minutes into the Section, Not the Wall Clock}
+  \begin{tabular}{@{}rl@{}}}%
+  {\end{tabular}\end{defbox}}
+\newcommand{\pace}[3]{\textbf{+#1--#2} & #3\\}
+\newcommand{\optpace}[3]{\textbf{+#1--#2} & \textcolor{optblue}{#3 --- optional}\\}
+
+% Colors key. #1 = the black boxes to write in this section.
+% \colorkey[video]{...} adds the purple line.
+\newcommand{\colorkey}[2][]{%
+  \begin{defbox}{Reading the Colors and the Boxes}
+  \textcolor{solred}{\textbf{Dark red}} is worked answers --- what you write on the board.\\[2pt]
+  \textcolor{optblue}{\textbf{Dark blue is optional.}} Every blue item can be dropped
+  without breaking anything later in this file.\\[2pt]
+  \ifx&#1&\else
+  \textcolor{vidpurple}{\textbf{Dark purple is video only.}} The last page(s),
+  after the close. Not timed; nothing in class depends on it.\\[3pt]
+  \fi
+  \textbf{Black box} $=$ \textbf{write it.}\ifx&#2&\else\ #2\fi\\[2pt]
+  \textcolor{talkgreen}{\textbf{Green dashed box}} $=$ \textbf{say it, do not write it.}
+  Point at the worked example instead. About 25 seconds each.
+  \end{defbox}}
+
+% Cut list.  \begin{cutlist}{minutes of slack}{minutes with all cut}
+%   \item \cut{\textbf{Example \ref{ex:ball}}} in Segment 4 (2 min) --- ...
+\newcommand{\cut}[1]{\textcolor{optblue}{#1}}
+\newcommand{\cl@slack}{}\newcommand{\cl@total}{}
+\newenvironment{cutlist}[2]{%
+  \renewcommand{\cl@slack}{#1}\renewcommand{\cl@total}{#2}%
+  \begin{defbox}{Cut List, in the Order You Should Cut}
+  \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]}%
+  {\end{enumerate}
+  That is \cl@slack\ minutes of slack: with all of it cut, the section
+  runs \cl@total\ minutes. Anything you cut is a good candidate for the
+  videos.
+  \end{defbox}}
+
+%---------------------------- commands ------------------------------
+% Keep a segment heading off the bottom of a page: start a new page
+% only if less than #1 of the page is left.
+\newcommand{\keepnext}[1]{\par\penalty\z@
+  \begingroup
+    \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+    \ifdim\pagegoal<\maxdimen
+      \ifdim\dimen@ii<#1\relax \newpage\fi
+    \fi
+  \endgroup}
+\newcommand{\segment}[2]{%
+  \keepnext{9\baselineskip}\vspace{16pt}\noindent
+  {\large\bfseries #1}\hfill{\small\bfseries[#2]}%
+  \par\nobreak\vspace{2pt}\hrule\vspace{7pt}%
+}
+
+% A banner on a fresh page.  #1 = banner text, #2 = subtitle.
+\newcommand{\sectionpage}[2]{%
+  \clearpage
+  \begin{center}{\large\bfseries #1}\\[2pt]{\small\itshape #2}\end{center}
+  \vspace{-4pt}\hrule height 0.8pt\vspace{4pt}%
+}
+
+% Smaller banner for a sub-heading on the same page.
+\newcommand{\partline}[1]{%
+  \begin{center}\normalsize\bfseries #1\end{center}\vspace{-8pt}}
+
+% Instructor patter. White (but still spaced) with nopatter.
+\newcommand{\say}[1]{\par\vspace{6pt}%
+  {\small\itshape\ifpatter\else\color{hidden}\fi$\rhd$~#1}\par\vspace{6pt}}
+
+% Short instructor aside inside a segment heading ("never cut" etc.).
+\newcommand{\pnote}[1]{\ifpatter\textnormal{\small(#1)}\fi}
+
+% Worked answer. nosolutions does NOT delete it -- it recolors it
+% white and opens the leading, leaving a correctly sized blank.
+\newcommand{\answercolor}{solred}
+\newcommand{\ans}[1]{%
+  \ifsolutions
+    {\color{\answercolor}#1}%
+  \else
+    \begingroup
+      \renewcommand{\answercolor}{hidden}%
+      \renewcommand{\baselinestretch}{\boardstretch}\selectfont
+      \color{hidden}#1%
+    \endgroup
+  \fi}
+
+\newenvironment{optional}{%
+  \par\begingroup\color{optblue}\renewcommand{\answercolor}{optblue}}%
+  {\par\endgroup}
+
+\newcommand{\cuttable}{\ifpatter\textnormal{\small\textcolor{optblue}{(optional)}}\fi}
+
+% Video extras. Purple text, purple answers.
+\newenvironment{videoextra}{%
+  \par\begingroup\color{vidpurple}\renewcommand{\answercolor}{vidpurple}}%
+  {\par\endgroup}
+\newcommand{\vidtag}{\ifpatter\textnormal{\small\textcolor{vidpurple}{(video)}}\fi}
+
+% The video page(s) at the end of a section. Dropped by novideo.
+% Optional argument: the subtitle, e.g. [about 12 minutes of recording].
+\NewEnviron{videoextras}[1][]{%
+  \ifvideo
+    \begin{videoextra}
+    \sectionpage{Video Extras --- Section \sectionnumber: \sectiontitle}%
+      {Not timed\if\relax\detokenize{#1}\relax\else\ --- #1\fi}
+    \BODY
+    \end{videoextra}
+  \fi}
+
+% WRITE THIS ON THE BOARD -- black frame
+\newtcolorbox{defbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=black,
+  colbacktitle=white,coltitle=black,
+  fonttitle=\bfseries\small,title={#1},
+  titlerule=0.4pt,
+  boxrule=0.6pt,arc=0pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% SAY THIS, DO NOT WRITE IT -- green frame, green text, dashed rule
+\newtcolorbox{talkbox}[1]{%
+  enhanced,breakable,
+  colback=white,colframe=talkgreen,coltext=talkgreen,
+  colbacktitle=white,coltitle=talkgreen,
+  fonttitle=\bfseries\small,
+  title={#1\hfill\normalfont\itshape\scriptsize say -- do not write},
+  titlerule=0.4pt,
+  boxrule=0.5pt,arc=0pt,
+  borderline={0.5pt}{2.5pt}{talkgreen,dashed,opacity=0.35},
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  toptitle=2pt,bottomtitle=2pt,
+  before skip=9pt,after skip=9pt}
+
+% Examples are numbered within the section: Example 9.1.1, 9.1.2, ...
+\newcounter{exnum}
+\renewcommand{\theexnum}{\sectionnumber.\arabic{exnum}}
+\newenvironment{example}[1][]{%
+  \par\vspace{9pt}\refstepcounter{exnum}%
+  \noindent\textbf{Example \theexnum.}~#1\par\nobreak\vspace{4pt}
+  \begingroup\leftskip=1.1em}
+  {\endgroup\par\vspace{6pt}}
+
+\newcommand{\youtry}[1]{\par\vspace{6pt}\textbf{\small You try:}~#1\par\vspace{6pt}}
+
+%---------------------------- math shorthands -----------------------
+\newcommand{\df}[2]{\dfrac{#1}{#2}}
+% "Fails the check" mark, the opposite of \checkmark.
+\newcommand{\fails}{\text{\ \ \textbf{false}}}
+% A side note after a step: x = 3 \rest{reject}
+\newcommand{\rest}[1]{\qquad\text{\small($#1$)}}
+% Zero-product split:  \splitzero{x-3}{x+2}{3}{-2}
+\newcommand{\splitzero}[4]{%
+  #1=0\ \ \text{or}\ \ #2=0\qquad\Longrightarrow\qquad x=#3\ \ \text{or}\ \ x=#4}
+% Factor-pair table (6.2):  \pairtable{factors of 12}{1, 12 & 13\\ ...}
+\newcommand{\pairtable}[2]{%
+  \begin{tabular}[t]{@{}c@{\quad}c@{}}
+  \textbf{#1} & \textbf{sum}\\ \midrule
+  #2
+  \end{tabular}}
+% Trial-and-error table (6.3)
+\newcommand{\trialtable}[1]{%
+  \begin{tabular}[t]{@{}l@{\qquad}l@{}}
+  \textbf{try} & \textbf{Outside $+$ Inside}\\ \midrule
+  #1
+  \end{tabular}}
+
+%---------------------------- number lines (TikZ) -------------------
+% \numline[R]{drawing}  -- a number line from -R to R, labels every 2.
+%   R = 10 (default) or 6. Inside: \nldot{x}{label}, \nlarrow{x1}{x2}{label}.
+\iftablet
+  \newcommand{\nl@unitten}{0.245cm}\newcommand{\nl@unitsix}{0.40cm}
+\else
+  \newcommand{\nl@unitten}{0.33cm}\newcommand{\nl@unitsix}{0.52cm}
+\fi
+\newcommand{\numline}[2][10]{%
+  \begin{center}
+  \ifnum#1=6
+  \begin{tikzpicture}[x=\nl@unitsix,y=1cm]
+    \draw[<->] (-6.4,0) -- (6.4,0);
+    \foreach \i in {-6,...,6} \draw (\i,0.10) -- (\i,-0.10);
+    \foreach \i in {-6,-4,-2,0,2,4,6}
+      \node[below,font=\scriptsize,inner sep=1.5pt] at (\i,-0.10) {$\i$};
+    #2
+  \end{tikzpicture}%
+  \else
+  \begin{tikzpicture}[x=\nl@unitten,y=1cm]
+    \draw[<->] (-10.6,0) -- (10.6,0);
+    \foreach \i in {-10,...,10} \draw (\i,0.09) -- (\i,-0.09);
+    \foreach \i in {-10,-8,-6,-4,-2,0,2,4,6,8,10}
+      \node[below,font=\scriptsize,inner sep=1.5pt] at (\i,-0.09) {$\i$};
+    #2
+  \end{tikzpicture}%
+  \fi
+  \end{center}}
+\newcommand{\nldot}[2]{%
+  \fill[\answercolor] (#1,0) circle (2.1pt);
+  \node[above,font=\scriptsize,text=\answercolor,inner sep=2.5pt]
+       at (#1,0.05) {#2};}
+\newcommand{\nlarrow}[3]{%
+  \draw[->,\answercolor,thick] (#1,0.58) -- (#2,0.58);
+  \node[above,font=\scriptsize,text=\answercolor,inner sep=2pt]
+       at ({(#1+#2)/2},0.58) {#3};}
+
+%---------------------------- graph grids (pict2e) ------------------
+% \parabolagrid{xmin}{xmax}{ymin}{ymax}{label at y = 1}{drawing}
+%   Integers only for the four bounds. One grid square = one unit
+%   across; up, one square = 1 unless #5 says otherwise. The grid,
+%   axes and tick labels always print; #6 is wrapped in \ans, so it
+%   turns white with nosolutions and you draw on a blank grid.
+\newcommand{\parabolagrid}[6]{%
+  \begingroup
+  \setlength{\unitlength}{0.30cm}%
+  \edef\pgW{\the\numexpr#2-(#1)\relax}%
+  \edef\pgH{\the\numexpr#4-(#3)\relax}%
+  \edef\pgNX{\the\numexpr#2-(#1)+1\relax}%
+  \edef\pgNY{\the\numexpr#4-(#3)+1\relax}%
+  \begin{picture}(\pgW,\pgH)(#1,#3)
+    \color{gridgray}\linethickness{0.25pt}%
+    \multiput(#1,#3)(1,0){\pgNX}{\line(0,1){\pgH}}%
+    \multiput(#1,#3)(0,1){\pgNY}{\line(1,0){\pgW}}%
+    \color{black}\linethickness{0.7pt}%
+    \put(#1,0){\vector(1,0){\pgW}}%
+    \put(0,#3){\vector(0,1){\pgH}}%
+    \put(#2,0){\makebox(0,0)[l]{\,\scriptsize$x$}}%
+    \put(0,#4){\makebox(0,0)[b]{\scriptsize$y$\rule[-3pt]{0pt}{0pt}}}%
+    \put(1,-0.25){\makebox(0,0)[t]{\tiny 1}}%
+    \put(-0.25,1){\makebox(0,0)[r]{\tiny #5}}%
+    \ans{\linethickness{1pt}#6}%
+  \end{picture}%
+  \endgroup}
+% A plotted point, and a dashed vertical axis of symmetry.
+\newcommand{\gpt}[2]{\put(#1,#2){\circle*{0.45}}}
+% \gaxis{x}{ymin}{number of half-unit dashes}
+\newcommand{\gaxis}[3]{{\linethickness{0.4pt}\multiput(#1,#2)(0,1){#3}{\line(0,1){0.5}}}}
+% Answer on the left, grid on the right.
+\newcommand{\withgrid}[2]{%
+  \par\noindent
+  \begin{minipage}[c]{0.56\linewidth}#1\end{minipage}\hfill
+  \begin{minipage}[c]{0.40\linewidth}\centering #2\end{minipage}\par}
+
+\endinput

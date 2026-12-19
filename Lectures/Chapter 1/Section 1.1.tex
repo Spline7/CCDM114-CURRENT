@@ -1,0 +1,223 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 1.1 -- Introduction to Algebra: Variables and Mathematical Models
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W1_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{1.1}{Introduction to Algebra: Variables and Mathematical Models}
+\lecturetime{48}{48}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{What algebra is doing (Segment 1)}
+\pace{0:05}{0:09}{Order of operations (Segment 2)}
+\pace{0:09}{0:19}{Evaluating expressions (Segment 3)}
+\pace{0:19}{0:28}{English $\rightarrow$ algebraic expression (Segment 4)}
+\pace{0:28}{0:36}{Is this number a solution? (Segment 5)}
+\pace{0:36}{0:41}{English $\rightarrow$ equation (Segment 6)}
+\pace{0:41}{0:48}{Formulas and mathematical models (Segment 7)}
+\end{pacingplan}
+
+\colorkey{Five here: Three words to write down, PEMDAS --- the order every time, Signal words, Solution of an equation, and Formula / mathematical model.}
+
+\say{Opening line for the day: ``The slides are posted, so we are not going to read them together. We are going to \emph{do} problems. Copy what I put on the board --- that is your study guide.''}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. What algebra is doing}{5 min}
+
+\begin{defbox}{Three words to write down}
+\begin{itemize}[leftmargin=1.3em]
+  \item A \textbf{variable} is a letter that stands for a number we do not know yet, or a number that changes.
+  \item An \textbf{algebraic expression} combines variables and numbers with $+$, $-$, $\times$, $\div$, powers, or roots. \emph{No equal sign.}
+  \item An \textbf{equation} says two expressions are equal. \emph{It has an equal sign.}
+\end{itemize}
+\end{defbox}
+
+\say{Sunscreen example from the slides, told out loud, not written: if you burn in $x$ minutes with no sunscreen, SPF 6 lets you stay out $6x$ minutes. That is all a variable is --- a placeholder for a number you have not measured yet.}
+
+\textbf{Quick sort (do this out loud, students call it out).} Expression or equation?
+\[
+3x+7 \qquad 5x-2=15 \qquad \frac{x+4}{2} \qquad 3(z-1)=4(z+7)
+\]
+\ans{Expression, equation, expression, equation.}
+
+%---------------------------------------------------------------
+\segment{2. Order of operations}{4 min}
+
+\begin{defbox}{PEMDAS --- the order every time}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{P} Grouping symbols first: $(\ )$, $[\ ]$, fraction bars.
+  \item \textbf{E} Exponents.
+  \item \textbf{MD} Multiply and divide, \emph{left to right}.
+  \item \textbf{AS} Add and subtract, \emph{left to right}.
+\end{enumerate}
+\end{defbox}
+
+\say{Stress the ``left to right'' part. $12 \div 3 \times 2$ is $8$, not $2$. This is the single most common place students lose points all semester.}
+
+%---------------------------------------------------------------
+\segment{3. Evaluating expressions}{10 min}
+
+\begin{example}[Evaluate $2(x+6)$ for $x = 10$.]
+\ans{%
+\begin{align*}
+2(x+6) &= 2(10+6) && \text{Replace } x \text{ with } 10.\\
+       &= 2(16)   && \text{Parentheses first.}\\
+       &= 32
+\end{align*}}
+\end{example}
+
+\begin{example}[Evaluate $8 + 2(x-3)^2$ for $x = 6$.]
+\ans{%
+\begin{align*}
+8 + 2(x-3)^2 &= 8 + 2(6-3)^2 && \text{Substitute.}\\
+             &= 8 + 2(3)^2   && \text{Grouping first.}\\
+             &= 8 + 2(9)     && \text{Exponent next.}\\
+             &= 8 + 18       && \text{Multiply.}\\
+             &= 26           && \text{Add.}
+\end{align*}}
+\end{example}
+
+\begin{example}[Evaluate $\dfrac{5x+y}{3y-x}$ for $x = 4$ and $y = 2$.]
+\say{Point out that the fraction bar is a grouping symbol --- top and bottom get simplified completely before you divide.}
+\ans{%
+\[
+\frac{5(4)+2}{3(2)-4} \;=\; \frac{20+2}{6-4} \;=\; \frac{22}{2} \;=\; 11
+\]}
+\end{example}
+
+\youtry{Evaluate $\dfrac{4x-y}{x+y}$ for $x = 5$, $y = 3$. \hfill \ans{$\dfrac{20-3}{5+3} = \dfrac{17}{8}$}}
+
+%---------------------------------------------------------------
+\segment{4. English $\rightarrow$ algebraic expression}{9 min}
+
+\begin{defbox}{Signal words}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Operation} & \textbf{Words that signal it}\\
+\midrule
+Addition       & sum, plus, increased by, more than, total\\
+Subtraction    & difference, minus, decreased by, less than, fewer than\\
+Multiplication & product, times, of, twice, double, per\\
+Division       & quotient, divided by, ratio, per, split evenly\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{defbox}
+
+\say{Big warning: ``less than'' and ``subtracted from'' \textbf{flip the order}. Everything else reads left to right. Put a star next to those two on the board.}
+
+\begin{example}[Let $x$ be the number. Write each phrase as an expression.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item the product of $6$ and a number \hfill \ans{$6x$}
+  \item a number added to $4$ \hfill \ans{$4+x$}
+  \item three times a number, increased by $5$ \hfill \ans{$3x+5$}
+  \item $7$ less than a number \hfill \ans{$x-7$ \quad(\emph{not} $7-x$)}
+  \item twice a number subtracted from $12$ \hfill \ans{$12-2x$}
+  \item the quotient of $15$ and a number \hfill \ans{$\dfrac{15}{x}$}
+\end{enumerate}
+\end{example}
+
+\begin{example}[Word problem.] A rideshare charges a \$2.50 pickup fee plus \$1.75 for each mile driven. Write an expression for the cost of a ride of $m$ miles.
+\ans{%
+\[
+2.50 + 1.75m
+\]
+Then evaluate at $m=12$: \quad $2.50 + 1.75(12) = 2.50 + 21.00 = \$23.50$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Is this number a solution?}{8 min}
+
+\begin{defbox}{Solution of an equation}
+A \textbf{solution} is a value of the variable that makes the equation \emph{true}.\\[2pt]
+\textbf{To check:} substitute the number, simplify each side separately, then compare.
+If the two sides match, it is a solution.
+\end{defbox}
+
+\begin{example}[Is $x = 4$ a solution of $5x - 3 = 17$?]
+\ans{%
+\begin{align*}
+5(4) - 3 &\overset{?}{=} 17\\
+20 - 3   &\overset{?}{=} 17\\
+17       &= 17 \quad \text{True.}
+\end{align*}
+Yes, $4$ is a solution.}
+\end{example}
+
+\begin{example}[Is $x = 3$ a solution of $4x + 2 = 6x - 5$?]
+\say{Emphasize: work the two sides \emph{independently}. Do not move anything across the equal sign --- we are only checking, not solving.}
+\ans{%
+\begin{align*}
+\text{Left: } 4(3)+2 &= 14\\
+\text{Right: } 6(3)-5 &= 13\\
+14 &\ne 13 \quad \text{False.}
+\end{align*}
+No, $3$ is not a solution.}
+\end{example}
+
+\begin{example}[Is $x = 6$ a solution of $9x - 3 = 42$?]
+\ans{$9(6)-3 = 54-3 = 51 \ne 42$. \quad No.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. English $\rightarrow$ equation}{5 min}
+
+\say{Same signal words as before, plus the words that mean ``$=$'': \emph{equals, gives, yields, is, is the same as, will be, results in}.}
+
+\begin{example}[Let $x$ be the number. Write each sentence as an equation.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item The quotient of a number and $6$ is $5$. \hfill \ans{$\dfrac{x}{6} = 5$}
+  \item Seven decreased by twice a number yields $1$. \hfill \ans{$7 - 2x = 1$}
+  \item Five more than three times a number is the same as the number decreased by $11$. \hfill \ans{$3x+5 = x-11$}
+\end{enumerate}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{7. Formulas and mathematical models}{7 min}
+
+\begin{defbox}{Formula / mathematical model}
+A \textbf{formula} is an equation that relates two or more variables.
+A formula together with the meaning of its variables is a \textbf{mathematical model}
+of a real situation. Models are usually \emph{approximate}, not exact.
+\end{defbox}
+
+\begin{example}[Crickets as a thermometer.] One variety of cricket chirps faster as it warms up:
+\[
+T = 0.3n + 40
+\]
+where $n$ is chirps per minute and $T$ is temperature in $^\circ$F.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item You count $50$ chirps in a minute. What is the temperature?
+        \hfill \ans{$T = 0.3(50)+40 = 15+40 = 55^\circ$F}
+  \item You count $100$ chirps in a minute. \hfill \ans{$T = 30+40 = 70^\circ$F}
+\end{enumerate}
+\say{Then ask: if a thermometer reads $53^\circ$ and the model says $55^\circ$, is the model wrong? No --- models trade a little accuracy for a lot of convenience. Good moment to make the point once and move on.}
+\end{example}
+
+\begin{example}[Gym membership.] A gym charges a \$40 one-time sign-up fee plus \$25 per month. Let $m$ be the number of months and $C$ the total cost in dollars.
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Write the model. \hfill \ans{$C = 25m + 40$}
+  \item Find the cost of a $9$-month membership. \hfill \ans{$C = 25(9)+40 = 225+40 = \$265$}
+  \item Answer in a sentence. \hfill \ans{Nine months at this gym costs \$265.}
+\end{enumerate}
+\say{Insist on part (c) every time. ``265'' is not an answer; ``\$265 for nine months'' is. This habit is exactly what MATH 1215 will require of them later.}
+\end{example}
+
+\vspace{2pt}
+
+\end{document}

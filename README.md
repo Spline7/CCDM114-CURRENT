@@ -35,5 +35,3 @@ reference to another section's example stays unambiguous.
 `sh Lectures/sync-sty.sh` to copy it into every chapter folder (each
 chapter keeps its own copy so files compile from their own folder,
 Overleaf included).
-
-Section 4.1 has no file: the old `W6_D2.tex` was empty.

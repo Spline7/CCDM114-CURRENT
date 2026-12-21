@@ -13,6 +13,7 @@
 %    \quizsections{7.1--7.3, 7.6}   % footer, right
 %    \quizdate{November 16, 2026}   % footer, left
 %    \quizpoints{25}                % the "Score: ___/25" line
+%    \quiztime{20 minutes}          % optional; footer, page 1 (default 20 minutes)
 %  The title block prints itself at \begin{document}; the page count
 %  in the header is automatic.
 %
@@ -66,17 +67,21 @@
 \newcommand{\@quizsections}{}
 \newcommand{\@quizdate}{}
 \newcommand{\@quizpoints}{}
+\newcommand{\@quiztime}{20 minutes}
 \newcommand{\quiztitle}[1]{\renewcommand{\@quiztitle}{#1}}
 \newcommand{\quizsections}[1]{\renewcommand{\@quizsections}{#1}}
 \newcommand{\quizdate}[1]{\renewcommand{\@quizdate}{#1}}
 \newcommand{\quizpoints}[1]{\renewcommand{\@quizpoints}{#1}}
+\newcommand{\quiztime}[1]{\renewcommand{\@quiztime}{#1}}
 
 %---------------------------- header ---------------------------------
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
+\chead{\ifnum\value{page}=1 \footnotesize\textbf{Calculator:}\ Scientific \ / \ Graphing \ / \ No\fi}
 \rhead{\footnotesize Page \thepage\ of \pageref{LastPage}}
 \lfoot{\footnotesize \textbf{\@quizdate}}
+\cfoot{\ifnum\value{page}=1 \footnotesize\textbf{Time Allowed:}\ \@quiztime\fi}
 \rfoot{\footnotesize Sections \@quizsections}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}

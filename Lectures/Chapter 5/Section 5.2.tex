@@ -1,0 +1,330 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 5.2 -- Multiplying Polynomials
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W9_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{5.2}{Multiplying Polynomials}
+\lecturetime{58}{45}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:14}{The three exponent rules (Segment 1)}
+\pace{0:14}{0:21}{Multiplying monomials (Segment 2)}
+\pace{0:21}{0:28}{A monomial times a polynomial (Segment 3)}
+\pace{0:28}{0:43}{A polynomial times a polynomial (Segment 4)}
+\pace{0:43}{0:53}{Pair practice --- 5.2 (Segment 5)}
+\pace{0:53}{0:58}{Close, and homework (Segment 6)}
+\end{pacingplan}
+
+\colorkey{Two here: Three rules for exponents and Multiplying polynomials.}
+
+\begin{cutlist}{13}{45}
+  \item \cut{\textbf{Example \ref{ex:vertmult}}} in Segment 4 (3 min) --- multiplying in vertical format.
+  \item \cut{\textbf{Example \ref{ex:negpower}}} in Segment 1 (2 min) --- $[(-5)^7]^3$, the power rule with a negative base.
+  \item \cut{\textbf{Example \ref{ex:twovar}}} in Segment 2 (3 min) --- a two-variable monomial product.
+  \item \cut{\textbf{Practice (d)--(e)}} in Segment 5 (5 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The three exponent rules \pnote{never cut}}{14 min}
+
+\begin{defbox}{Three rules for exponents}
+\textbf{Product rule:} \quad $b^m\cdot b^n=b^{m+n}$\\
+\hspace*{1.5em}same base, multiplied: \textbf{add} the exponents.\\[4pt]
+\textbf{Power rule:} \quad $(b^m)^n=b^{mn}$\\
+\hspace*{1.5em}a power raised to a power: \textbf{multiply} the exponents.\\[4pt]
+\textbf{Products-to-powers rule:} \quad $(ab)^n=a^nb^n$\\
+\hspace*{1.5em}a product raised to a power: \textbf{every factor} gets the power.\\[6pt]
+Seeds: \; $x^3\cdot x^5=x^8$, \quad $2^3\cdot 2^2=2^5$, \quad $(x^2)^5=x^{10}$, \quad $(3^4)^2=3^8$.\\[3pt]
+\textbf{The base never changes.}
+\end{defbox}
+
+\begin{talkbox}{The sentence, second time --- and the base}
+Point back at $4x^2+6x^2=10x^2$, then at $x^3\cdot x^5=x^8$:
+``\textbf{Adding keeps the exponent; multiplying adds the
+exponents.} $x^3\cdot x^5$ is three $x$'s times five $x$'s --- eight
+$x$'s in a row.''\\[4pt]
+Then the base: $2^3\cdot 2^2$ is $2^5$, \textbf{not} $4^5$. You are
+counting twos; you never multiply the bases together. And keep the
+two rules apart: $x^2\cdot x^5$ adds to $x^7$, but $(x^2)^5$
+multiplies to $x^{10}$ --- five copies of $x^2$.
+\end{talkbox}
+
+\begin{example}[Add or multiply? Simplify each: \ (a) $x^3+x^3$ \quad (b) $x^3\cdot x^3$ \quad (c) $(x^3)^3$ \quad (d) $2x^3\cdot 3x^3$]
+\ans{%
+(a) $\mathbf{2x^3}$ \;(adding: keep the exponent) \qquad
+(b) $\mathbf{x^6}$ \;(product rule) \qquad
+(c) $\mathbf{x^9}$ \;(power rule) \qquad
+(d) $\mathbf{6x^6}$}
+\say{Quick-fire from the room, right after the talkbox (not in the deck). Read each one aloud and make the room say ``add'' or ``multiply'' \emph{before} anyone says an answer. (a) and (b) side by side are the whole day in one line. (d) is a preview of Segment 2: coefficients multiply, exponents add.}
+\end{example}
+
+\begin{example}[Multiply using the product rule: \ $2^2\cdot 2^4$.]
+\ans{$2^2\cdot 2^4=2^{2+4}=\mathbf{2^6}$, \; or $64$.}
+\say{Fully narrated, fast. Say it as a count: ``two twos times four twos is six twos.'' Either form of the answer is fine.}
+\end{example}
+
+\begin{example}[Multiply using the product rule: \ $y^4\cdot y^3\cdot y^2$.]
+\ans{$y^4\cdot y^3\cdot y^2=y^{4+3+2}=\mathbf{y^9}$.}
+\say{From the room. Three factors, same base -- the rule just keeps adding.}
+\end{example}
+
+\begin{example}[Simplify using the power rule: \ $(x^9)^{10}$.]
+\ans{$(x^9)^{10}=x^{9\cdot 10}=\mathbf{x^{90}}$.}
+\say{Narrated. Ask the room first: ``add or multiply?'' -- power of a power, so multiply. The wrong answer $x^{19}$ is the product rule used in the wrong place.}
+\end{example}
+
+\begin{optional}
+\begin{example}[{Simplify using the power rule: \ $[(-5)^7]^3$. \cuttable}]\label{ex:negpower}
+\ans{$[(-5)^7]^3=(-5)^{7\cdot 3}=\mathbf{(-5)^{21}}$.}
+\say{From the room. The base is $-5$, parentheses and all, and it stays $-5$. Leave the answer as a power -- nobody wants $(-5)^{21}$ written out.}
+\end{example}
+\end{optional}
+
+\begin{example}[Simplify using the products-to-powers rule: \ $(2x)^4$.]
+\ans{$(2x)^4=2^4x^4=\mathbf{16x^4}$.}
+\say{Narrated. The wrong answer is $2x^4$ -- the 2 is inside the parentheses, so it gets the power too. The deck calls this the ``powers to products rule'' on these slides; it is the \emph{products-to-powers} rule, as slides 18--19 say.}
+\end{example}
+
+\begin{example}[Simplify using the products-to-powers rule: \ $(-4y^2)^3$.]
+\ans{%
+\[
+\begin{aligned}
+(-4y^2)^3 &= (-4)^3(y^2)^3\\
+&= (-4)^3y^{2\cdot 3}\\
+&= \mathbf{-64y^6}
+\end{aligned}
+\]}
+\say{From the room. This one uses two rules: products-to-powers splits it, then the power rule handles $(y^2)^3$. Two traps: $(-4)^3$ is \emph{negative} (odd power), and $(y^2)^3$ is $y^6$, not $y^5$.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Multiplying monomials \pnote{never cut}}{7 min}
+
+\begin{defbox}{Multiplying polynomials}
+\textbf{Monomial $\times$ monomial:} multiply the coefficients; multiply the variables using the product rule (keep the base, add the exponents).\\[4pt]
+\textbf{Monomial $\times$ polynomial:} distribute --- multiply \textbf{each term} of the polynomial by the monomial.\\[4pt]
+\textbf{Polynomial $\times$ polynomial:} multiply \textbf{each term of one} by \textbf{each term of the other}, then combine like terms.
+\end{defbox}
+
+\say{Write the whole box now, all three lines; Segments 3 and 4 just point at the next line. As a seed, say $(3x^2)(5x^7)=(3\cdot 5)(x^2x^7)=15x^9$ out loud while you write the first line -- coefficients multiply, exponents add.}
+
+\begin{example}[Multiply: \ $(-5x^4)(4x^5)$.]
+\ans{$(-5x^4)(4x^5)=(-5\cdot 4)(x^4\cdot x^5)=\mathbf{-20x^9}$.}
+\say{Fully narrated. Physically regroup: numbers together, $x$'s together. Point at the sentence: the coefficients \emph{multiply} ($-5\cdot 4$), the exponents \emph{add} ($4+5$). Name the wrong answer $-20x^{20}$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply: \ $(6x^4y^2)(3x^7y)$. \cuttable]\label{ex:twovar}
+\ans{%
+\[
+\begin{aligned}
+(6x^4y^2)(3x^7y) &= 6\cdot 3\cdot x^4\cdot x^7\cdot y^2\cdot y^1\\
+&= 18x^{4+7}y^{2+1}\\
+&= \mathbf{18x^{11}y^3}
+\end{aligned}
+\]}
+\say{Half speed. Each variable is its own base -- $x$'s with $x$'s, $y$'s with $y$'s. Write the invisible exponent on $y$ as $y^1$ the first time; that is where $y^2$ comes from as a wrong answer.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. A monomial times a polynomial \pnote{never cut}}{7 min}
+
+\begin{example}[Multiply: \ $6x^3(3x^5-5x^2+7)$.]
+\ans{%
+\[
+\begin{aligned}
+6x^3(3x^5-5x^2+7) &= 6x^3\cdot 3x^5-6x^3\cdot 5x^2+6x^3\cdot 7\\
+&= \mathbf{18x^8-30x^5+42x^3}
+\end{aligned}
+\]}
+\say{Fully narrated. Draw the three distribution arrows from $6x^3$ to each term. Each arrow is a Segment~2 problem. The constant $7$ has no $x$, so $6x^3\cdot 7=42x^3$ keeps the $x^3$ as is -- a student will want to write $42x^4$.}
+\end{example}
+
+\begin{example}[Multiply: \ $6x^2(5x^3-2x+3)$.]
+\ans{%
+\[
+\begin{aligned}
+6x^2(5x^3-2x+3) &= 6x^2\cdot 5x^3-6x^2\cdot 2x+6x^2\cdot 3\\
+&= \mathbf{30x^5-12x^3+18x^2}
+\end{aligned}
+\]}
+\say{Half speed. Ask for each arrow separately. $6x^2\cdot 2x$: the $x$ is $x^1$, so $x^{2+1}=x^3$.}
+\end{example}
+
+\youtry{Multiply: $-3x^2(4x^2-5x+2)$.
+        \\ \ans{$-3x^2\cdot 4x^2$ $-\,3x^2(-5x)$ $-\,3x^2\cdot 2$ \;$=\mathbf{-12x^4+15x^3-6x^2}$.}}
+
+\say{Not in the deck. The negative monomial is the point: it flips every sign, exactly like the minus sign in Section 5.1, Segment 3. $-3x^2\cdot(-5x)$ is \emph{plus} $15x^3$.}
+
+%---------------------------------------------------------------
+\segment{4. A polynomial times a polynomial \pnote{never cut}}{15 min}
+
+\begin{talkbox}{Every term meets every term}
+``If neither factor is a monomial, distribute \emph{twice}: every term
+in the first parentheses multiplies every term in the second. Two
+terms times two terms is four products; two times three is six.
+Count your products before you combine --- if you have too few, you
+skipped one.''
+\end{talkbox}
+
+\begin{example}[Multiply: \ $(5x+3)(2x-7)$.]
+\ans{%
+\[
+\begin{aligned}
+(5x+3)(2x-7) &= 5x(2x-7)+3(2x-7)\\
+&= 10x^2-35x+6x-21\\
+&= \mathbf{10x^2-29x-21}
+\end{aligned}
+\]}
+\say{Fully narrated. Draw all four arrows. Show the first line -- splitting it into two Segment~3 problems -- because it is the reason the method works. Then count: four products, then combine the two middle terms. Name the wrong answer $10x^2-21$, which multiplies only first-by-first and last-by-last.}
+\end{example}
+
+\begin{example}[Multiply: \ $(2x+1)(x^2-3x+4)$.]
+\ans{%
+\[
+\begin{aligned}
+(2x+1)(x^2-3x+4) &= 2x(x^2-3x+4)+1(x^2-3x+4)\\
+&= 2x^3-6x^2+8x+x^2-3x+4\\
+&= \mathbf{2x^3-5x^2+5x+4}
+\end{aligned}
+\]
+Six products before combining.}
+\say{Half speed (not in the deck -- the deck has only the binomial-times-binomial example). Before multiplying, ask: ``two terms times three terms -- how many products?'' Write \emph{six} in the margin and tick off each product as it goes down. Then line up like terms to combine.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply the same two polynomials in vertical format. \cuttable]\label{ex:vertmult}
+\ans{%
+Multiply the top row by $1$, then by $2x$ --- shifting one column left --- then add the columns:
+\[
+\begin{array}{rrrr}
+ & x^2 & -\;3x & +\;4\\
+ & & 2x & +\;1\\ \hline
+ & x^2 & -\;3x & +\;4\\
+2x^3 & -\;6x^2 & +\;8x & \\ \hline
+2x^3 & -\;5x^2 & +\;5x & +\;4
+\end{array}
+\]
+Same answer.}
+\say{From the room (not in the deck). It is long multiplication from grade school, with columns for $x^3$, $x^2$, $x$ and constants instead of hundreds, tens and ones. Students who lose track of products in the horizontal form often do better here -- tell them either format is fine.}
+\end{example}
+\end{optional}
+
+\youtry{Multiply: $(x-4)(x^2+4x+16)$.
+        \ans{$x^3+4x^2+16x-4x^2-16x-64=\mathbf{x^3-64}$. \; Six products; four of them cancel in pairs.}}
+
+\say{Not in the deck. Let it run two minutes. When students get $x^3-64$, they will assume they made a mistake -- check it with them and enjoy it. It is a preview of a special product they will see later in the chapter, but do not name it today.}
+
+%---------------------------------------------------------------
+\segment{5. Pair practice --- 5.2 \pnote{never cut the first half}}{10 min}
+
+\say{Pairs again, same routine: six minutes of work, then one on the board. This time look for exponents being multiplied in a product, and for missing products in (c). None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Simplify: $(-3x^4)^2$.\\
+        \ans{$(-3)^2(x^4)^2=\mathbf{9x^8}$.}
+  \item Multiply: $4x^3(2x^2-7x+1)$.\\
+        \ans{$\mathbf{8x^5-28x^4+4x^3}$.}
+  \item Multiply: $(2x-5)(3x+4)$.\\
+        \ans{$6x^2+8x-15x-20=\mathbf{6x^2-7x-20}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Multiply: $(x+3)(x^2-2x+5)$. \cuttable\\
+        \ans{$x^3-2x^2+5x+3x^2-6x+15=\mathbf{x^3+x^2-x+15}$.}
+  \item Simplify: $(-2y)^3\cdot y^2$. \cuttable\\
+        \ans{$-8y^3\cdot y^2=\mathbf{-8y^5}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (a) on the board -- it uses all three rules' ideas in one line, and the wrong answers ($-9x^8$, $9x^6$, $-3x^8$) each point at a different slip. If time allows, also (c), and ask the room to count products first.}
+
+%---------------------------------------------------------------
+\segment{6. Close, and homework}{5 min}
+
+\begin{talkbox}{The three sentences of today}
+\textbf{Adding keeps the exponent; multiplying adds the exponents} ---
+that one sentence settles most of today's mistakes. \; When you
+\textbf{subtract}, the minus sign changes \textbf{every} sign in the
+parentheses, and ``subtract $A$ from $B$'' is $B-A$. \; When you
+\textbf{multiply}, every term meets every term --- count the
+products before you combine.
+\end{talkbox}
+
+\say{Say those three while pointing at the add/subtract box, the exponent-rule box and the multiplication box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``5.1 and 5.2, due next class. One rule: on every subtraction problem, write the add-the-opposite line before you combine anything -- and on every multiplication problem, count your products before you combine.'' (Adjust the due date to your calendar.)}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start 5.3.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W9_D1.tex, which covered
+%  Sections 5.1, 5.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, THIS FILE IS THE WHOLE TWO-HOUR PERIOD, not one block of it.
+%  There is no review or quiz outside this file today. The pacing plan
+%  still runs on MINUTES INTO CLASS (+0:00 to +2:00) rather than the
+%  wall clock, and it includes a 10-minute BREAK between the two
+%  sections. Budget: 120 minutes with everything, 87 minutes with
+%  every blue item cut. Take the break when Part I ends, not at a
+%  fixed time -- if you skip Segment 4, the break simply comes
+%  10 minutes sooner.
+%
+%  Second, TWO SECTIONS, ONE PER HALF, AND A NEW CHAPTER. Chapter 5
+%  starts today. Part I (before the break) is 5.1, adding and
+%  subtracting; Part II (after the break) is 5.2, multiplying. They
+%  are taught side by side on purpose: the mistake students make in
+%  each one is the other section's rule.
+%
+%  Third, ONE SENTENCE carries the whole day:
+%       ADDING KEEPS THE EXPONENT; MULTIPLYING ADDS THE EXPONENTS.
+%  4x^2 + 6x^2 = 10x^2, never 10x^4. x^2 * x^3 = x^5, never x^6.
+%  Almost every wrong answer today is one of those two swapped. Say it
+%  in Segment 2, say it again in Segment 6, and point at it after that.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 5 and 10). With
+%  two hours there is room for the room to work, and those ten minutes
+%  are where you find out whether the sentence stuck. Circulate, then
+%  put one problem on the board. The second half of each practice set
+%  is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit two things:
+%    - 5.2, slides 20-23: the example slides call it the "powers to
+%      products rule." Slides 18-19 name it correctly -- the
+%      PRODUCTS-TO-POWERS rule: a product raised to a power. Same
+%      rule, name backwards. Fix it out loud once.
+%    - 5.2 has only ONE example for multiplying two polynomials
+%      (slide 38, a binomial times a binomial). Segment 9 adds a
+%      binomial times a trinomial, its vertical form, and a You-try.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or below it. The worked answers in this
+%  file are all correct as written.
+%
+%  FOUR BOARD BOXES today: the vocabulary, the add/subtract rule, the
+%  three exponent rules, and the two multiplication rules. The
+%  exponent-rule box should stay up for all of Part II. Budget about
+%  6 minutes of writing.
+%

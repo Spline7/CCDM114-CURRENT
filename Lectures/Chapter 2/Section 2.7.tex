@@ -1,0 +1,422 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 2.7 -- Solving Linear Inequalities
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W5_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{2.7}{Solving Linear Inequalities}
+\lecturetime{55}{50}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:08}{What an inequality is, and graphing it (Segment 1)}
+\pace{0:08}{0:18}{Interval notation (Segment 2)}
+\pace{0:18}{0:28}{The properties --- and the one rule that is different (Segment 3)}
+\pace{0:28}{0:40}{The routine (Segment 4)}
+\pace{0:40}{0:45}{No solution, or all real numbers (Segment 5)}
+\pace{0:45}{0:52}{An application (Segment 6)}
+\pace{0:52}{0:55}{Close, and homework (Segment 7)}
+\end{pacingplan}
+
+\colorkey{Four here: Linear inequality in one variable, Interval notation, Properties of inequalities, and Solving a linear inequality.}
+
+\begin{cutlist}{5}{50}
+  \item \cut{\textbf{Example \ref{ex:ineq3}}} in Segment 4 (3 min) --- the third inequality.
+  \item \cut{\textbf{Example \ref{ex:interval2}}} in Segment 2 (2 min) --- the second interval batch.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. What an inequality is, and graphing it \pnote{never cut}}{8 min}
+
+\begin{defbox}{Linear inequality in one variable}
+An inequality of the form $ax + b < c$ (or $>$, $\le$, $\ge$) is a
+\textbf{linear inequality in one variable}.
+\[
+< \;\text{less than} \qquad > \;\text{greater than} \qquad
+\le \;\text{less than or equal to} \qquad \ge \;\text{greater than or equal to}
+\]
+A \textbf{solution} is any number that makes the inequality true. There
+are usually \textbf{infinitely many}, so we draw them instead of listing
+them. That drawing is the \textbf{graph} of the inequality.\\[5pt]
+On the number line: \; \textbf{shade} every number that works. \;
+A \textbf{square bracket} $[\;]$ means the endpoint \emph{is} included.
+\; A \textbf{parenthesis} $(\;)$ means it is \emph{not}.
+\end{defbox}
+
+\begin{talkbox}{The sentence that reframes the whole section}
+An equation asks ``which number is it?'' and gets one answer. An
+inequality asks ``which numbers work?'' and gets a \emph{stretch of the
+number line}.\\[4pt]
+That is the only conceptual change in Section 2.7, and once they have
+it, the mechanics are Section 2.3 with a different symbol in the
+middle. So say it before you write anything: \textbf{same algebra,
+different kind of answer.}\\[4pt]
+And tell them why the answer gets drawn: you cannot write down every
+number less than $4$, so a picture is not a decoration here, it is the
+only way to say the answer at all.
+\end{talkbox}
+
+\begin{example}[Graph the solutions of $x < 4$.]
+\ans{%
+All real numbers less than $4$. Shade everything to the \emph{left} of
+$4$; put a \textbf{parenthesis} at $4$ because $4$ itself does not
+satisfy $x < 4$; the arrow shows the shading continues forever.}
+\say{Fully narrated, and draw the line before you say anything --- a long line, four tick marks, $4$ labelled. Then the part that makes it stick: ask the room for a number that works. Somebody says $3$. Put a dot on $3$. Ask for another. $0$. Another. $-100$. $3.99$. After the fourth one somebody will say ``all of them over there,'' and \emph{that} is the moment to shade. Do not shade before the room asks you to.\\[4pt]
+Then test the endpoint out loud: is $4 < 4$? No. So $4$ is not a solution, and the parenthesis is how we say so.}
+\end{example}
+
+\begin{example}[Graph the solutions of $-4 \le x < 1$.]
+\ans{%
+All real numbers between $-4$ and $1$, including $-4$ but not
+including $1$. Square bracket at $-4$, parenthesis at $1$, shade
+between them. No arrows --- this one has two ends.}
+\say{Half speed. Read it as \emph{two} statements: $x$ is at least $-4$, \emph{and} $x$ is less than $1$. Then the bracket rule, tested the same way: is $-4 \le -4$? Yes, so $-4$ is in --- square bracket. Is $1 < 1$? No, so $1$ is out --- parenthesis. \textbf{The symbol with the bar under it gets the bracket.} Say that sentence; it is the whole rule and it carries into the next segment.}
+\end{example}
+
+\youtry{Graph $x \ge -2$. \ans{bracket at $-2$, shade right} \qquad
+        Graph $x < 0$. \ans{parenthesis at $0$, shade left} \qquad
+        Graph $1 < x \le 5$. \ans{parenthesis at $1$, bracket at $5$, shade between}}
+
+%---------------------------------------------------------------
+\segment{2. Interval notation \pnote{never cut}}{10 min}
+
+\begin{defbox}{Interval notation}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.26\linewidth}p{0.40\linewidth}@{}}
+\toprule
+\textbf{Inequality} & \textbf{Interval} & \textbf{In words}\\
+\midrule
+$x < a$        & $(-\infty,\, a)$ & everything left of $a$, not $a$\\
+$x \le a$      & $(-\infty,\, a]$ & everything left of $a$, plus $a$\\
+$x > a$        & $(a,\, \infty)$  & everything right of $a$, not $a$\\
+$x \ge a$      & $[a,\, \infty)$  & everything right of $a$, plus $a$\\
+$a < x < b$    & $(a,\, b)$       & strictly between\\
+$a \le x \le b$& $[a,\, b]$       & between, both ends included\\
+\bottomrule
+\end{tabular}\\[5pt]
+\textbf{Smaller number first, always.} \quad \textbf{$\infty$ and
+$-\infty$ always take a parenthesis} --- they are not numbers, so they
+cannot be included.
+\end{defbox}
+
+\begin{talkbox}{Notation, not mathematics --- and say so}
+Nothing new is happening. The same set of numbers now has three names:
+an inequality, a picture, and a pair of symbols with a comma in it. The
+room needs to be able to translate between all three, in any direction,
+and that is genuinely all Segment 2 is.\\[4pt]
+So the technique is mechanical and you should give it to them as a
+recipe: \textbf{write the left end of the shading, a comma, the right
+end of the shading. Copy the bracket or parenthesis straight off the
+picture.} If the shading runs off the left edge, the left end is
+$-\infty$. If it runs off the right edge, the right end is $\infty$.
+The punctuation in the interval is \emph{the same punctuation you
+already drew}.\\[4pt]
+One thing to head off: $(2, 5)$ in this chapter is an interval, not a
+point on a graph. They have seen that notation before and it meant
+something else. Acknowledge the collision in one sentence --- you tell
+them apart by context, everybody does, and it has never actually
+confused anyone past week two.
+\end{talkbox}
+
+\begin{example}[Express in interval notation and graph: \; (a) $x \ge 0$ \quad (b) $x < 5$.]
+\ans{%
+\textbf{(a)} \; $[0,\, \infty)$. \; Bracket at $0$ --- the bar under the
+symbol means $0$ is included --- shade right, arrow.\\[6pt]
+\textbf{(b)} \; $(-\infty,\, 5)$. \; Shade left from $5$, parenthesis at
+$5$; the left end runs forever, so $-\infty$, and infinity never gets a
+bracket.}
+\say{Fully narrated, and do the picture \emph{first} both times, then read the interval off the picture. That order is the whole method. If you write the interval first, they will memorise a lookup table and lose it by Thursday; if you draw first, they can rebuild it every time from something they can see.\\[4pt]
+On (b), the question to ask: why can't we write $[-\infty, 5)$? Because $-\infty$ is not a number and there is nothing there to include. Let somebody say it.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Express in interval notation: \; (a) $-3 < x \le 2$ \quad (b) $x > -1$ \quad (c) $x \le 7$. \cuttable]\label{ex:interval2}
+\ans{%
+\textbf{(a)} \; $(-3,\, 2]$ \qquad \textbf{(b)} \; $(-1,\, \infty)$ \qquad \textbf{(c)} \; $(-\infty,\, 7]$}
+\say{No narration --- take all three from the room in ninety seconds, and make them say the punctuation out loud: ``paren negative three comma two bracket.'' Hearing it said is what fixes it.}
+\end{example}
+\end{optional}
+
+\youtry{$x > 3$: \ans{$(3, \infty)$} \qquad $x \le -2$: \ans{$(-\infty, -2]$} \qquad
+        $0 \le x < 6$: \ans{$[0, 6)$} \qquad $[-5, \infty)$ as an inequality: \ans{$x \ge -5$}}
+
+%---------------------------------------------------------------
+\segment{3. The properties --- and the one rule that is different \pnote{NEVER CUT --- this is the day}}{10 min}
+
+\begin{defbox}{Properties of inequalities}
+\textbf{Addition property.} Adding or subtracting the same quantity on
+both sides gives an equivalent inequality. \emph{The symbol does not
+change.}\\[5pt]
+\textbf{Positive multiplication property.} Multiplying or dividing both
+sides by the same \textbf{positive} quantity gives an equivalent
+inequality. \emph{The symbol does not change.}\\[5pt]
+\textbf{Negative multiplication property.} Multiplying or dividing both
+sides by the same \textbf{negative} quantity gives an equivalent
+inequality \textbf{only if the direction of the symbol is reversed.}
+\[
+\text{If } a < b \text{ and } c \text{ is negative, then } ac > bc.
+\]
+\end{defbox}
+
+\begin{talkbox}{Do not state this rule. Demonstrate it, then state it.}
+This is the one new idea in Section 2.7 and it is the one thing from
+today that will still be costing them points in April. Spend the four
+minutes.\\[4pt]
+Write a true statement the room cannot argue with: \; $10 > 4$. \;
+Ask whether it is true. Yes, obviously.\\[4pt]
+Now multiply both sides by $-2$ and write what you get \emph{without}
+touching the symbol: \; $-20 > -8$. \; Ask whether \emph{that} is true.
+Wait. Somebody will say no. Go to the number line and point: $-20$ is
+to the left of $-8$, so $-20$ is \emph{smaller}. The statement is
+false.\\[4pt]
+So multiplying by a negative broke a true statement. The only way to
+repair it is to turn the symbol around: $-20 < -8$, which is true. Now
+state the rule, and it lands as a conclusion instead of an
+announcement.\\[4pt]
+Then the sentence that prevents the actual error: \textbf{it is the
+number you multiply or divide BY that has to be negative --- not the
+number that happens to be sitting in the problem.} Solving $x - 5 < 3$
+by adding $5$ does not flip anything even though there is a negative in
+it. Solving $-2x < 6$ by dividing by $-2$ does. Put both on the board
+side by side and leave them there for the rest of the period.
+\end{talkbox}
+
+\begin{example}[Solve and graph: $-3x < 15$.]
+\ans{%
+\begin{align*}
+\frac{-3x}{-3} &\;\mathbf{>}\; \frac{15}{-3} && \text{\small Divide by $-3$ and \textbf{reverse} the symbol.}\\
+x &> -5
+\end{align*}
+Solution set $(-5,\, \infty)$. \; Parenthesis at $-5$, shade right.\\[4pt]
+\textbf{Check with a number:} try $x = 0$. \; $-3(0) = 0$, and $0 < 15$. \; True, and $0$ is in the interval. \;
+Try $x = -6$: \; $-3(-6) = 18$, and $18 < 15$ is false --- and $-6$ is correctly outside the interval.}
+\say{Fully narrated, and write the reversal in a different color or draw an arc over the symbol as it turns --- make the flip a physical event on the board rather than a silent edit. Say ``divide by negative three, \emph{and turn the sign around}'' as one phrase, every time, for the rest of the period, until they say it with you.\\[4pt]
+Then do the check, and do not skip it: this is the one place in the course where a wrong answer looks exactly as reasonable as a right one, and substituting a single number catches it instantly. Sell the habit hard here.}
+\end{example}
+
+\begin{example}[Solve and graph: $6 - 3x \le 15$.]
+\ans{%
+\begin{align*}
+-3x &\le 9 && \text{\small Subtract $6$. Symbol unchanged --- this is addition.}\\
+x &\;\mathbf{\ge}\; -3 && \text{\small Divide by $-3$ and \textbf{reverse}.}
+\end{align*}
+Solution set $[-3,\, \infty)$. \; Bracket at $-3$, shade right.}
+\say{Half speed, and this is the example that makes the distinction real: there are \emph{two} steps and only \emph{one} of them flips. Ask before each line whether the symbol turns. Subtracting $6$ --- no, addition never flips. Dividing by $-3$ --- yes. Two lines, two different answers to the same question, and that is the whole point of putting this problem after the last one.}
+\end{example}
+
+\youtry{$-x > 2$ \ans{$x < -2$, \; $(-\infty, -2)$} \qquad
+        $-4x \ge 20$ \ans{$x \le -5$, \; $(-\infty, -5]$} \qquad
+        $2x > -8$ \ans{$x > -4$, \; $(-4, \infty)$ --- \textbf{no flip}}}
+
+%---------------------------------------------------------------
+\segment{4. The routine \pnote{never cut}}{12 min}
+
+\begin{defbox}{Solving a linear inequality}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Simplify} the expression on each side --- distribute, combine like terms.
+  \item \textbf{Collect} variable terms on one side, constants on the other (addition property).
+  \item \textbf{Isolate} the variable (multiplication property). \textbf{Reverse the symbol if you multiply or divide by a negative number.}
+  \item \textbf{Express} the solution set in interval notation and \textbf{graph} it.
+\end{enumerate}
+\end{defbox}
+
+\say{Board this next to the four-step equation routine from Tuesday, and then point at them both at once: steps 1 and 2 are word-for-word identical, step 3 has one clause added to it, and step 4 changed from ``check'' to ``draw it.'' \textbf{One clause.} That is the difference between a whole section on equations and a whole section on inequalities, and seeing the two lists side by side is worth more than anything you can say about it.}
+
+\begin{example}[Solve and graph: $x + 6 < 9$.]
+\ans{%
+\begin{align*}
+x + 6 - 6 &< 9 - 6\\
+x &< 3
+\end{align*}
+Solution set $(-\infty,\, 3)$. \; Parenthesis at $3$, shade left.}
+\say{Fully narrated but fast --- ninety seconds. This one exists to make a point, not to be hard: it is subtraction only, so nothing flips, and the algebra is identical to $x + 6 = 9$ from two weeks ago. Solve that equation next to it and let them see the two solutions differ by one character.}
+\end{example}
+
+\begin{example}[Solve and graph: $2(x - 3) - 1 \le 3(x + 2) - 14$.]
+\ans{%
+\begin{align*}
+2x - 6 - 1 &\le 3x + 6 - 14 && \text{\small Step 1: distribute both sides.}\\
+2x - 7 &\le 3x - 8 && \text{\small Combine on each side.}\\
+-7 &\le x - 8 && \text{\small Step 2: subtract $2x$.}\\
+1 &\le x && \text{\small Add $8$.}
+\end{align*}
+$1 \le x$, which says the same thing as $x \ge 1$. \; Solution set $[1,\, \infty)$. \; Bracket at $1$, shade right.}
+\say{Half speed, and budget four minutes. Two things.\\[4pt]
+First: collecting on the \emph{right} keeps the coefficient positive and means nothing flips --- exactly the choosing rule from last week, and it pays better here than it ever did with equations, because the price of the wrong choice is now a reversed symbol instead of just a minus sign.\\[4pt]
+Second, and this is where the points go: the last line reads $1 \le x$, and they will write the interval as $(-\infty, 1]$ because the $1$ is on the left and the symbol points left. \textbf{Rewrite it as $x \ge 1$ before doing anything else.} Say the rule: turn it around so the variable is on the left, and the symbol turns with it. Then read the interval off that. This is a reading error, not an algebra error, and it is the single most common way to lose these problems.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve and graph: $\dfrac{x}{4} - \dfrac{1}{2} \ge \dfrac{x}{6}$. \cuttable]\label{ex:ineq3}
+\ans{%
+The LCD of $4$, $2$ and $6$ is $12$; $12$ is \textbf{positive}, so nothing reverses.
+\begin{align*}
+12\left(\frac{x}{4}\right) - 12\left(\frac{1}{2}\right) &\ge 12\left(\frac{x}{6}\right)\\
+3x - 6 &\ge 2x\\
+x &\ge 6 && \text{\small Subtract $2x$, add $6$.}
+\end{align*}
+Solution set $[6,\, \infty)$.}
+\say{No narration. Worth keeping only if Segment 3 landed cleanly, and its whole value is the first line: clearing fractions works exactly as it did in 2.3, and because an LCD is always positive, it never flips anything. Students who have just learned the reversal rule start flipping at every multiplication --- this is the example that stops that, so if you cut it, say the sentence anyway.}
+\end{example}
+\end{optional}
+
+\youtry{$3x - 2 > 7$ \ans{$x > 3$, $(3, \infty)$} \qquad
+        $5 - 2x \le 11$ \ans{$x \ge -3$, $[-3, \infty)$} \qquad
+        $4(x + 1) < 2x + 10$ \ans{$x < 3$, $(-\infty, 3)$}}
+
+%---------------------------------------------------------------
+\segment{5. No solution, or all real numbers}{5 min}
+
+\begin{talkbox}{You have already taught this --- point that out}
+This is Section 2.6, Segment 4 from Tuesday with a different symbol, and the reading
+rule is identical: \textbf{when the variable disappears, look at what is
+left and ask whether it is true.}\\[4pt]
+A \textbf{false} statement like $8 > 15$ means no number works:
+$\emptyset$. A \textbf{true} statement like $3 \ge 1$ means every
+number works: $(-\infty, \infty)$.\\[4pt]
+The only genuinely new item is the notation for ``all real numbers,''
+which is now $(-\infty, \infty)$ --- both ends run forever, both ends
+get parentheses. Write it once next to the $\emptyset$ and you are
+done with this segment.
+\end{talkbox}
+
+\begin{example}[Solve: $4(x + 2) > 4x + 15$.]
+\ans{%
+\begin{align*}
+4x + 8 &> 4x + 15 && \text{\small Distribute.}\\
+8 &> 15 && \text{\small Subtract $4x$. \textbf{False.}}
+\end{align*}
+No value of $x$ makes this true. The solution set is $\emptyset$, the empty set.}
+\say{Half speed. The whole segment is one question, asked out loud: ``is eight greater than fifteen?'' No. Then the sentence: there was no $x$ left in that statement, so no choice of $x$ can rescue it --- nothing works. And say it again since it is the second time this week: \textbf{the variable disappearing is information, not a mistake.}}
+\end{example}
+
+\begin{example}[Solve: $3(x + 1) \ge 2x + 1 + x$.]
+\ans{%
+\begin{align*}
+3x + 3 &\ge 3x + 1 && \text{\small Simplify each side.}\\
+3 &\ge 1 && \text{\small Subtract $3x$. \textbf{True.}}
+\end{align*}
+Every real number is a solution. The solution set is $(-\infty,\, \infty)$.}
+\say{No narration. Let the room call it. The only thing to add is the interval: both directions forever, parentheses on both ends because infinity is not a number and never was. Put $\emptyset$ and $(-\infty, \infty)$ side by side on the board --- nothing works, versus everything works --- and leave them up.}
+\end{example}
+
+\youtry{$2(x + 3) < 2x + 1$ \ans{$6 < 1$ false; $\emptyset$} \qquad
+        $5x + 4 \ge 5x - 1$ \ans{$4 \ge -1$ true; $(-\infty, \infty)$}}
+
+%---------------------------------------------------------------
+\segment{6. An application \pnote{cut this one whole if you must cut}}{7 min}
+
+\begin{example}[To earn a B in a course you need a final average of \textbf{at least} $80\%$. Your first three exam grades are $82\%$, $74\%$ and $78\%$. The final exam counts as two grades. What must you score on the final to earn a B?]
+\ans{%
+Let $x =$ your grade on the final exam. The final counts twice, so there
+are five grades in the average.
+\begin{align*}
+\frac{82 + 74 + 78 + 2x}{5} &\ge 80 && \text{\small ``at least $80$'' means $\ge 80$.}\\[3pt]
+\frac{234 + 2x}{5} &\ge 80\\[3pt]
+234 + 2x &\ge 400 && \text{\small Multiply both sides by $5$ --- positive, no reversal.}\\
+2x &\ge 166 && \text{\small Subtract $234$.}\\
+x &\ge 83 && \text{\small Divide by $2$ --- positive, no reversal.}
+\end{align*}
+You must score \textbf{at least $83\%$} on the final to earn a B.\\[4pt]
+\textbf{Check:} with an $83$, the average is $\frac{82 + 74 + 78 + 166}{5} = \frac{400}{5} = 80$. \; Exactly a B.}
+\say{Fully narrated, and protect the time --- this is the best problem in Section 2.7 and it is the only one all day the room has a personal stake in. Three beats.\\[4pt]
+One: ``at least'' is $\ge$. Write the phrase and the symbol next to each other. ``At least'' is $\ge$, ``at most'' is $\le$, ``more than'' is $>$, ``fewer than'' is $<$ --- four phrases, and they are the entire translation table for this section.\\[4pt]
+Two: the final counting as two grades means it appears \emph{twice} in the top and the bottom is \emph{five}, not four. Ask the room for the denominator and wait; this is where the problem is actually lost.\\[4pt]
+Three: the answer is an inequality, so it is a whole range of scores, not one score. ``At least an $83$'' --- and \emph{that} is what an inequality is for. You could not have asked this question two hours ago.}
+\end{example}
+
+\begin{talkbox}{The honest footnote, if somebody raises it}
+The mathematical answer is $x \ge 83$, which is $[83, \infty)$. A
+student will point out that you cannot score $200$ on the final. They
+are right, and the real-world answer is $[83, 100]$.\\[4pt]
+Say that this is the difference between the algebra and the situation,
+that the algebra does not know what a test is, and that reading the
+answer back into the situation is the last step of every word problem
+--- which is exactly what step 5 said on Tuesday. Thirty seconds. Do
+not turn it into a lecture on domain; that is Chapter 4.
+\end{talkbox}
+
+\youtry{A car rental costs \$30 plus \$0.20 per mile. You have \$80. How many miles can you drive?
+        \ans{$30 + 0.20x \le 80 \Rightarrow 0.20x \le 50 \Rightarrow x \le 250$ miles.}}
+
+%---------------------------------------------------------------
+\segment{7. Close, and homework}{3 min}
+
+\begin{talkbox}{The four sentences of today}
+A geometry problem is a word problem with a formula in it --- name the
+unknown, look the formula up, substitute, solve, and answer in the
+right units. \; The angles of any triangle sum to $180^\circ$; a
+complement sums to $90$ and a supplement to $180$. \; An inequality has
+a stretch of the number line for an answer, and interval notation is
+just that picture written down --- bracket for included, parenthesis
+for not, and infinity never gets a bracket. \; And the one rule that is
+new: \textbf{multiply or divide by a negative number and the symbol
+turns around.}
+\end{talkbox}
+
+\say{Say those four while pointing at the four places on the board where they already live --- the formula table, the $180^\circ$ box, the interval table, and the $10 > 4$ / $-20 < -8$ demonstration from Segment 3. Do not write them. Sixty seconds.}
+
+\say{Homework: ``2.6 and 2.7, due Thursday. 2.6 is long and every problem is the same five steps, so do them in a block and do not think too hard --- if you find yourself stuck on one, it is almost always because you have not written down what $x$ is. 2.7 is shorter and I want you to \emph{graph every single one}, even when the problem does not ask you to. Drawing it is how you catch a flipped symbol, and a flipped symbol is the only mistake in this section that looks completely correct on the page.''}
+
+\say{Preview in one sentence, no more: ``Next time is the chapter review and then the unit test, and the two things I will lean on hardest are word problems and that reversal rule --- so if either of those is shaky, that is what office hours are for this week.''}
+
+\say{If you are somehow \emph{ahead} at 1:55, do not start the review. Put four inequalities on the board --- one that flips, one that does not, one with no solution, one true for all reals, unlabelled --- and have the room sort them and write the interval notation for each. It is the highest-value five minutes available and it hits the two things most likely to be shaky.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W5_D1.tex, which covered
+%  Sections 2.5, 2.6, 2.7. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Three things.
+%
+%  First, the debt is bigger than usual and it is not optional. Last
+%  period ended after Segment 13 -- the five-step strategy box went on
+%  the board and nothing was solved with it. That means the room has a
+%  procedure for word problems and has never once watched it work. You
+%  cannot open Section 2.6 in that state, because 2.6 IS the five-step
+%  strategy with a formula sheet stapled to it. So Part 0 is fifteen
+%  minutes and it is the first fifteen minutes. Do not trim it to get
+%  to the new material faster; the new material does not exist without
+%  it.
+%
+%  The one piece of last period's Segment 15 that is NOT repaid in
+%  Part 0 is the soccer-field problem, and that is deliberate: it has
+%  been moved to Segment 5, where it becomes the first example of
+%  Section 2.6. One problem, two debts, no extra clock.
+%
+%  Second, there is no quiz today, which is the only reason 120 minutes
+%  of content fits. IF YOU ARE GIVING ONE ANYWAY, do not shave -- cut
+%  Segment 2 and the entire blue list before you start, and move the
+%  break to 0:50.
+%
+%  Third, and this is the shape of the day: 2.6 contains no new algebra
+%  whatsoever and 2.7 contains exactly one new idea. Those are not the
+%  same kind of easy. 2.6 is easy and long -- five objectives, a pile of
+%  formulas, and the only real risk is that the room decides it is a
+%  memorization unit and stops thinking. 2.7 is short and genuinely new
+%  -- new symbols, new notation, and one rule that reverses everything
+%  they know about the multiplication property. Budget accordingly:
+%  move briskly through 2.6 and spend the saved seconds in Segment 12.
+%
+%  ELEVEN BOARD BOXES, and three of them are tables (the area/perimeter
+%  formulas in Segment 4, the volume formulas in Segment 7, and the
+%  interval-notation table in Segment 11). Budget about 16 minutes of
+%  writing across the period. The green talkboxes are spoken over a
+%  worked example, 20-30 seconds.
+%

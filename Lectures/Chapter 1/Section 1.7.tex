@@ -1,0 +1,464 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 1.7 -- Multiplication and Division of Real Numbers
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W3_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{1.7}{Multiplication and Division of Real Numbers}
+\lecturetime{54}{41}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:03}{Recap: there is no such thing as subtraction (Segment 1)}
+\pace{0:03}{0:09}{Multiplying two real numbers (Segment 2)}
+\pace{0:09}{0:14}{Multiplying more than two numbers (Segment 3)}
+\pace{0:14}{0:18}{Multiplicative inverses (Segment 4)}
+\pace{0:18}{0:24}{The definition of division (Segment 5)}
+\pace{0:24}{0:30}{Dividing real numbers (Segment 6)}
+\pace{0:30}{0:34}{Properties of multiplication (Segment 7)}
+\pace{0:34}{0:39}{Negative signs in front of parentheses, again (Segment 8)}
+\pace{0:39}{0:47}{Simplifying expressions with multiplication (Segment 9)}
+\pace{0:47}{0:51}{Is this number a solution of the equation? (Segment 10)}
+\optpace{0:51}{0:54}{A mathematical model (Segment 11)}
+\end{pacingplan}
+
+\colorkey{Six here: The product of two real numbers, Multiplying more than two numbers, Multiplicative inverse (reciprocal), Definition of division, The quotient of two real numbers, and Four properties of multiplication.}
+
+\begin{talkbox}{What today actually is, in two sentences}
+Section 1.7 is \emph{one} idea --- the sign rules --- wearing three
+costumes: products, reciprocals, quotients. Section 1.8 is \emph{one}
+idea --- a fixed order --- applied to expressions that get uglier and
+uglier.\\[4pt]
+So the failure mode today is not confusion, it is \textbf{repetition
+without escalation}. If you work five multiplication problems that are
+all the same difficulty, you have spent five minutes to teach what two
+minutes would have taught. In each segment, do the first example
+narrating out loud, do the second at speed, then go to \textbf{You try}
+and walk the room. The room is your feedback, and today you cannot
+afford to discover a problem at 1:47.\\[4pt]
+The one place to deliberately slow down is \textbf{Section 1.8, Segment 2},
+$(-b)^n$ versus $-b^n$. It is four characters of difference and it will
+cost them points on the quiz, on the unit test, and in Chapter 5.
+\end{talkbox}
+
+\say{Opening line: ``Two things about today. One: there is a quiz in the last eighteen minutes, on everything from 1.4 through 1.8, and I will start it on time whether or not I am finished talking. Two: everything before the quiz is one sentence long. Multiplying and dividing signed numbers is the same sign rule you already know from adding, and order of operations is a list you follow in order. Copy the board, not the slides. If I write it in a box, you write it in a box.''}
+
+\begin{cutlist}{13}{41}
+  \item \cut{\textbf{Segment 11} entirely, Example \ref{ex:model17}} (3 min) --- the 1.7 application. Section 1.8 has its own model (Section 1.8, Segment 8); one modeling problem in a period is enough.
+  \item \cut{\textbf{Example \ref{ex:simp4}}} in Segment 9 (2 min) --- the two-parenthesis simplification.
+  \item \cut{\textbf{Example \ref{ex:divfrac2}}} in Segment 6 (2 min) --- dividing two fractions.
+  \item \cut{\textbf{Example \ref{ex:fracmult}}} in Segment 2 (2 min) --- fraction and decimal products.
+  \item \cut{\textbf{Example \ref{ex:divfrac}}} in Segment 5 (2 min) --- division by a fraction via the definition.
+  \item \cut{\textbf{Example \ref{ex:evenodd3}}} in Segment 3 (2 min) --- the third counting-negatives problem.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Recap: there is no such thing as subtraction}{3 min}
+
+\say{Three minutes, no more. This is a throwaway --- you are re-lighting the one idea from last class that today's arithmetic rides on, not re-teaching it. Put all three on the board at once, take answers from the room, write what they say, move on. If the room is shaky on the third one, note it and keep going; Segment 8 covers the same move again.}
+
+\begin{example}[Warm-up. Simplify.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $7 - 12$ \hfill \ans{$7 + (-12) = -5$}
+  \item $-4 - (-9)$ \hfill \ans{$-4 + 9 = 5$}
+  \item $3x - (5x - 2)$ \hfill \ans{$3x - 5x + 2 = -2x + 2$}
+\end{enumerate}
+\end{example}
+
+\say{Then the bridge, in one sentence: ``Last class every operation collapsed into addition. Today multiplication and division do \emph{not} collapse into anything --- they get their own sign rule, and it is a shorter rule than the one for addition.''}
+
+%---------------------------------------------------------------
+\segment{2. Multiplying two real numbers \pnote{never cut}}{6 min}
+
+\begin{defbox}{The product of two real numbers}
+\begin{itemize}[leftmargin=1.3em,nosep]
+  \item \textbf{Different signs} $\rightarrow$ multiply the absolute values; the product is \textbf{negative}.
+  \item \textbf{Same signs} $\rightarrow$ multiply the absolute values; the product is \textbf{positive}.
+  \item $a \cdot 0 = 0$ \; and \; $0 \cdot a = 0$, for every real number $a$.
+\end{itemize}
+\end{defbox}
+
+\say{Say the contrast out loud, because it is the thing they will get wrong: ``For \emph{addition}, different signs meant subtract and let the bigger one win. For \emph{multiplication}, you never compare sizes at all --- you just multiply, and then you count signs.'' Two negatives added is negative; two negatives multiplied is positive. Write $-3 + (-5) = -8$ and $(-3)(-5) = 15$ side by side and leave both on the board.}
+
+\begin{example}[Multiply.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $9(5)$ \hfill \ans{$45$ \; (same signs: positive)}
+  \item $-2(-3)$ \hfill \ans{$6$ \; (same signs: positive)}
+  \item $-7(4)$ \hfill \ans{$-28$ \; (different signs: negative)}
+  \item $0(7)$ \hfill \ans{$0$}
+\end{enumerate}
+\say{Do (a) and (b) narrating the rule. Then stop narrating and just take (c) and (d) from the room. That switch is the pace change.}
+\end{example}
+
+\begin{example}[Multiply $-\frac{1}{3}\cdot\frac{4}{7}$ \; and \; $(-12)(-3)$.]
+\ans{%
+\[
+-\frac{1}{3}\cdot\frac{4}{7} = -\frac{1\cdot 4}{3\cdot 7} = -\frac{4}{21}
+\qquad\qquad
+(-12)(-3) = 36
+\]}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply. \cuttable]\label{ex:fracmult}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\left(-\frac{2}{5}\right)\!\left(\frac{15}{4}\right)$ \hfill \ans{$-\dfrac{30}{20} = -\dfrac{3}{2}$}
+  \item $(-0.4)(-2.5)$ \hfill \ans{$1$}
+\end{enumerate}
+\say{One sentence only: the fraction and decimal work is unchanged from last week, and the only new step is deciding the sign at the end. Do not re-teach either.}
+\end{example}
+\end{optional}
+
+\youtry{$(-6)(8) = $ \ans{$-48$} \qquad
+        $(-9)(-4) = $ \ans{$36$} \qquad
+        $-\frac{3}{4}(8) = $ \ans{$-6$}}
+
+%---------------------------------------------------------------
+\segment{3. Multiplying more than two numbers}{5 min}
+
+\begin{defbox}{Multiplying more than two numbers}
+Assume no factor is $0$. Multiply all the absolute values, then:
+\begin{itemize}[leftmargin=1.3em,nosep]
+  \item an \textbf{even} number of negative factors $\rightarrow$ the product is \textbf{positive};
+  \item an \textbf{odd} number of negative factors $\rightarrow$ the product is \textbf{negative}.
+\end{itemize}
+If any factor is $0$, the product is $0$.
+\end{defbox}
+
+\say{Teach the physical move, not the theorem: circle every negative sign in the problem, count the circles, and write the sign of the answer \emph{before} you multiply anything. Do it that way on the board every single time in this segment.}
+
+\begin{example}[Multiply $(-3)(-5)(2)(-7)$.]
+\ans{%
+Three negative factors --- odd --- so the product is negative.
+\[
+3\cdot 5\cdot 2\cdot 7 = 210 \qquad\Longrightarrow\qquad (-3)(-5)(2)(-7) = -210
+\]}
+\end{example}
+
+\begin{example}[Multiply $(-2)(-4)(6)(-1)(-3)$.]
+\ans{%
+Four negative factors --- even --- so the product is positive.
+\[
+2\cdot 4\cdot 6\cdot 1\cdot 3 = 144 \qquad\Longrightarrow\qquad (-2)(-4)(6)(-1)(-3) = 144
+\]}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply. \cuttable]\label{ex:evenodd3}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $(-2)(3)(-1)(4)$ \hfill \ans{$24$ \; (two negatives)}
+  \item $(-1)(-3)(2)(-1)(5)(0)$ \hfill \ans{$0$ \; (a factor is zero --- stop counting)}
+\end{enumerate}
+\end{example}
+\end{optional}
+
+\youtry{$(-1)(-2)(-3) = $ \ans{$-6$} \qquad
+        $(-2)(-2)(-2)(-2) = $ \ans{$16$}}
+
+%---------------------------------------------------------------
+\segment{4. Multiplicative inverses}{4 min}
+
+\begin{defbox}{Multiplicative inverse (reciprocal)}
+If $a \neq 0$, the \textbf{multiplicative inverse} of $a$ is $\dfrac{1}{a}$, because
+\[
+a \cdot \frac{1}{a} = 1 \qquad\qquad \frac{1}{a}\cdot a = 1
+\]
+Two numbers are reciprocals when their product is $\mathbf{1}$.
+\end{defbox}
+
+\begin{talkbox}{How to actually find one}
+Write the number as a fraction, then turn it over. $7 = \frac{7}{1}$, so
+its reciprocal is $\frac{1}{7}$. The sign never changes --- a negative
+number has a negative reciprocal, because only a negative times a
+negative gives a positive $1$. And $0$ has no reciprocal at all, since
+nothing times $0$ is ever $1$.
+\end{talkbox}
+
+\begin{example}[Find the multiplicative inverse.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $7$ \hfill \ans{$\dfrac{1}{7}$, \; since $7\cdot\dfrac{1}{7} = 1$}
+  \item $-\dfrac{7}{13}$ \hfill \ans{$-\dfrac{13}{7}$, \; since $\left(-\dfrac{7}{13}\right)\!\left(-\dfrac{13}{7}\right) = 1$}
+  \item $\dfrac{1}{5}$ \hfill \ans{$5$}
+  \item $-1$ \hfill \ans{$-1$}
+\end{enumerate}
+\say{Part (d) is worth five seconds of surprise: $-1$ is its own reciprocal. So is $1$. Nothing else is. Do not build a lesson on it, but the room enjoys it.}
+\end{example}
+
+\youtry{Reciprocal of $-4$: \ans{$-\frac{1}{4}$} \qquad
+        Reciprocal of $\frac{2}{3}$: \ans{$\frac{3}{2}$}}
+
+%---------------------------------------------------------------
+\segment{5. The definition of division}{6 min}
+
+\begin{defbox}{Definition of division}
+If $a$ and $b$ are real numbers and $b \neq 0$, then
+\[
+a \div b \;=\; \frac{a}{b} \;=\; a \cdot \frac{1}{b}
+\]
+\textbf{To divide by a number, multiply by its reciprocal.}
+\end{defbox}
+
+\say{Frame it exactly the way you framed subtraction last class, because it is the same architectural move: ``Before the break last time I told you there is no such thing as subtraction, only adding the opposite. Here is the sequel: there is no such thing as division, only multiplying by the reciprocal. That is why Segment 4 had to come first.'' That parallel is the reason to teach the definition at all rather than jumping to the sign rule.}
+
+\begin{example}[Use the definition of division to find $-28 \div 7$.]
+\ans{%
+\[
+-28 \div 7 = -28\cdot\frac{1}{7} = -4
+\]}
+\end{example}
+
+\begin{example}[Use the definition of division to find $6 \div \left(-\frac{2}{3}\right)$.]
+\ans{%
+\[
+6 \div \left(-\frac{2}{3}\right) = 6\cdot\left(-\frac{3}{2}\right) = -9
+\]}
+\say{This is the one that earns the definition its keep. Ask why dividing by a number smaller than $1$ made the answer \emph{bigger}. Ten seconds of an answer --- there are nine two-thirds in six --- then move.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Divide $-\frac{2}{3} \div \frac{5}{4}$. \cuttable]\label{ex:divfrac}
+\ans{%
+\[
+-\frac{2}{3}\div\frac{5}{4} = -\frac{2}{3}\cdot\frac{4}{5} = -\frac{8}{15}
+\]}
+\end{example}
+\end{optional}
+
+\youtry{$-45 \div 9 = $ \ans{$-5$} \qquad
+        $\frac{1}{2} \div \left(-\frac{1}{4}\right) = $ \ans{$\frac{1}{2}\cdot(-4) = -2$}}
+
+%---------------------------------------------------------------
+\segment{6. Dividing real numbers}{6 min}
+
+\begin{defbox}{The quotient of two real numbers}
+\begin{itemize}[leftmargin=1.3em,nosep]
+  \item \textbf{Different signs} $\rightarrow$ divide the absolute values; the quotient is \textbf{negative}.
+  \item \textbf{Same signs} $\rightarrow$ divide the absolute values; the quotient is \textbf{positive}.
+  \item $\dfrac{0}{a} = 0$ \; for any $a \neq 0$.
+  \item $\dfrac{a}{0}$ is \textbf{undefined} \; for any $a \neq 0$.
+\end{itemize}
+\end{defbox}
+
+\say{Board this one and then say the payoff sentence: ``Same sign rule as multiplication. Word for word. You do not have a second rule to learn.'' That is the whole segment; everything else here is repetitions.}
+
+\begin{talkbox}{Zero on top versus zero on the bottom}
+$\frac{0}{5} = 0$ because $0 \cdot 5 = 0$ --- there \emph{is} an answer, and
+it is zero. $\frac{5}{0}$ is undefined because no number times $0$ gives
+$5$ --- there is no answer at all. ``Zero'' and ``undefined'' are not
+synonyms, and the difference is which floor the zero is on.
+\end{talkbox}
+
+\begin{example}[Divide.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $\dfrac{-16}{4}$ \hfill \ans{$-4$ \; (different signs)}
+  \item $\dfrac{-12}{-2}$ \hfill \ans{$6$ \; (same signs)}
+  \item $\dfrac{0}{-5}$ \hfill \ans{$0$}
+  \item $\dfrac{-5}{0}$ \hfill \ans{undefined}
+\end{enumerate}
+\end{example}
+
+\begin{optional}
+\begin{example}[Divide $-\frac{3}{8} \div \left(-\frac{9}{4}\right)$. \cuttable]\label{ex:divfrac2}
+\ans{%
+\[
+-\frac{3}{8}\div\left(-\frac{9}{4}\right) = -\frac{3}{8}\cdot\left(-\frac{4}{9}\right) = \frac{12}{72} = \frac{1}{6}
+\]}
+\end{example}
+\end{optional}
+
+\youtry{$\frac{36}{-9} = $ \ans{$-4$} \qquad
+        $\frac{-24}{-6} = $ \ans{$4$} \qquad
+        $\frac{0}{8} = $ \ans{$0$} \qquad
+        $\frac{8}{0} = $ \ans{undefined}}
+
+%---------------------------------------------------------------
+\segment{7. Properties of multiplication}{4 min}
+
+\begin{defbox}{Four properties of multiplication}
+Let $a$ be a real number, a variable, or an expression.
+\[
+\textbf{Identity:}\quad a\cdot 1 = a \qquad 1\cdot a = a
+\]
+\[
+\textbf{Inverse:}\quad a\cdot\frac{1}{a} = 1 \quad (a \neq 0)
+\]
+\[
+\textbf{Multiplication by } \mathbf{-1:}\quad -1\cdot a = -a \qquad a(-1) = -a
+\]
+\[
+\textbf{Double negative:}\quad -(-a) = a
+\]
+\end{defbox}
+
+\say{Do not lecture these. Board the box, then point at the third line and say the only thing that matters about it: ``A minus sign \emph{is} a factor of $-1$. That single fact is what makes the next segment work, and you already used it last class without me naming it.'' The fourth line they met in 1.5 as ``the opposite of an opposite.''}
+
+\begin{example}[Name the property, then simplify.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $1\cdot(-9x)$ \hfill \ans{$-9x$ --- identity}
+  \item $-1\cdot(6y)$ \hfill \ans{$-6y$ --- multiplication by $-1$}
+  \item $-(-12)$ \hfill \ans{$12$ --- double negative}
+  \item $\left(\frac{2}{5}\right)\!\left(\frac{5}{2}\right)$ \hfill \ans{$1$ --- inverse}
+\end{enumerate}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{8. Negative signs in front of parentheses, again}{5 min}
+
+\begin{talkbox}{Why the sign flip is not a trick}
+Last class the rule was ``change the sign of every term inside.'' Now you
+can say \emph{why}: a minus sign in front of parentheses is a factor of
+$-1$, and distributing $-1$ multiplies every term by $-1$, which is
+exactly what changing every sign means. It was the distributive property
+the whole time.
+\end{talkbox}
+
+\say{Say that box while pointing at line three of the box you just boarded in Segment 7. Twenty-five seconds. Do not write it --- the rule itself is already in their notes from last class, and what you are adding today is the justification, not new procedure.}
+
+\begin{example}[Simplify.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-(8x + 7)$ \hfill \ans{$-8x - 7$}
+  \item $-(-6x - 5)$ \hfill \ans{$6x + 5$}
+  \item $-(-5x + 3)$ \hfill \ans{$5x - 3$}
+\end{enumerate}
+\say{Part (b) is the one to slow down on --- both signs flip, and a student who flips only the first gets $6x-5$. Write the wrong answer, ask the room, then cross it out. Same move you made on this rule last class; making it twice on two different days is the point.}
+\end{example}
+
+\youtry{$-(2a - 9b) = $ \ans{$-2a + 9b$} \qquad
+        $-(-m - 1) = $ \ans{$m + 1$}}
+
+%---------------------------------------------------------------
+\segment{9. Simplifying expressions with multiplication \pnote{never cut}}{8 min}
+
+\say{Framing: ``Nothing in this segment is new. It is Day 2's two-step routine --- distribute, then combine --- with signed coefficients. The only reason it is hard is that there are more places to drop a minus sign, and there is no partial credit for a sign.'' Point at ``1. distribute \quad 2. combine'' in the corner of the board; if you erased it, write it again now and leave it up through Section 1.8.}
+
+\begin{example}[Simplify $-7(3x - 4)$.]
+\ans{%
+\[
+-7(3x - 4) = -7(3x) + (-7)(-4) = -21x + 28
+\]}
+\say{Write the middle step. Every time. The students who skip it are the ones who write $-21x - 28$.}
+\end{example}
+
+\begin{example}[Simplify $3(2x - 5) - (4x + 7)$.]
+\ans{%
+\begin{align*}
+3(2x-5) - (4x+7) &= 6x - 15 - 4x - 7 && \text{\small Distribute $3$; distribute the $-1$.}\\
+                 &= (6x - 4x) + (-15 - 7) && \text{\small Group like terms.}\\
+                 &= 2x - 22
+\end{align*}}
+\end{example}
+
+\begin{example}[Simplify $4(3y - 7) - (13y - 2)$.]
+\ans{%
+\begin{align*}
+4(3y-7) - (13y-2) &= 12y - 28 - 13y + 2\\
+                  &= (12y - 13y) + (-28 + 2)\\
+                  &= -y - 26
+\end{align*}}
+\say{The answer is $-y$, not $-1y$ and not $y$. Say the coefficient out loud --- ``negative one $y$, written negative $y$'' --- because on the quiz they will write $y-26$ if they were not listening. This is the highest-value ten seconds in Part I.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify $-2(4a - 3b) - 5(a + b)$. \cuttable]\label{ex:simp4}
+\ans{%
+\[
+-8a + 6b - 5a - 5b = -13a + b
+\]}
+\end{example}
+\end{optional}
+
+\youtry{$-5(2x + 3) + 12x = $ \ans{$2x - 15$} \qquad
+        $8 - 2(3n - 4) = $ \ans{$16 - 6n$}}
+
+%---------------------------------------------------------------
+\segment{10. Is this number a solution of the equation?}{4 min}
+
+\begin{talkbox}{What ``solution'' means}
+An equation is a claim that two expressions are equal. A number is a
+\textbf{solution} if substituting it makes that claim \emph{true}. So
+checking a solution is three steps: substitute, simplify each side
+completely and separately, then compare. You are not solving anything ---
+you are grading a guess.
+\end{talkbox}
+
+\say{Do not board that. Board the three words instead --- \textbf{substitute, simplify, compare} --- and point at them for both examples. The reason this objective is in 1.7 at all is that the arithmetic of substituting a negative is exactly what you just spent forty minutes on.}
+
+\begin{example}[Is $-3$ a solution of $2x - 5 = 8x + 7$?]
+\ans{%
+\begin{align*}
+\text{Left:}\quad & 2(-3) - 5 = -6 - 5 = -11\\
+\text{Right:}\quad & 8(-3) + 7 = -24 + 7 = -17\\
+& -11 \neq -17 \quad\text{\small false}
+\end{align*}
+So $-3$ is \textbf{not} a solution.}
+\say{Keep the two sides physically separate on the board --- a vertical line down the middle. Students who work across the equals sign start ``solving'' and lose the plot.}
+\end{example}
+
+\begin{example}[Is $-2$ a solution of $4 - 3x = 10$?]
+\ans{%
+\[
+4 - 3(-2) = 4 + 6 = 10 \quad\text{\small true}
+\]
+So $-2$ \textbf{is} a solution.}
+\end{example}
+
+\youtry{Is $5$ a solution of $3x - 2 = 13$? \ans{Yes: $15-2=13$.} \qquad
+        Is $-4$ a solution of $-2x + 1 = 9$? \ans{Yes: $8+1=9$.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{11. A mathematical model \pnote{first thing to cut}}{3 min}
+
+\begin{example}[Application.]\label{ex:model17} The percentage of doctorate degrees awarded to men is modeled by $M = -0.6n + 64.4$, where $n$ is the number of years after 1989. What percentage does this model project for 2014?
+\ans{%
+\[
+n = 2014 - 1989 = 25, \qquad M = -0.6(25) + 64.4 = -15 + 64.4 = 49.4
+\]
+The model projects that $49.4\%$ of doctorate degrees will be awarded to men in 2014.}
+\say{Two beats only. First: computing $n$ is a step, and forgetting it is the whole error. Second: the answer is a sentence with a percent sign, same habit as every application so far.}
+\end{example}
+\end{optional}
+
+\vspace{2pt}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W3_D1.tex, which covered
+%  Sections 1.7, 1.8. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Today is a SHORT day on purpose. The period still runs 125 minutes,
+%  but the last 18 of them belong to the quiz, so the content budget is
+%  102 minutes instead of 120. That is nearly a fifth of the class gone,
+%  and both sections still have to land, so the cut list at the bottom
+%  of the front matter is not decoration -- plan to use some of it.
+%
+%  Section 1.7 is eight textbook objectives and Section 1.8 is four, but
+%  the count is misleading. Most of 1.7 is one idea (signs) applied to
+%  three operations, and most of 1.8 is one idea (a fixed order) applied
+%  to progressively uglier expressions. Budget accordingly: the two
+%  places worth real minutes are Segment 9 (simplifying with
+%  multiplication) and Segment 16 (order of operations drill).
+%
+%  NINE BOARD BOXES. Every black \defbox is a rule they need for
+%  Chapter 2, and each is at most five lines. Boarding all nine should
+%  cost about 8 minutes total. That is the number to protect. The green
+%  talkboxes are spoken over a worked example and cost 20-30 seconds
+%  each.
+%

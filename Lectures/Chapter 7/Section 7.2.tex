@@ -1,0 +1,306 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 7.2 -- Multiplying and Dividing Rational Expressions
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W12_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{7.2}{Multiplying and Dividing Rational Expressions}
+\lecturetime{26}{20}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:10}{Multiplying (Segment 1)}
+\pace{0:10}{0:22}{Dividing (Segment 2)}
+\pace{0:22}{0:26}{Pair Practice --- 7.2 (Segment 3)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Multiplying and Dividing Rational Expressions.}
+
+\begin{cutlist}{6}{20}
+  \item \cut{\textbf{Example \ref{ex:twovar}}} in Segment 1 (3 min) --- the two-variable product.
+  \item \cut{\textbf{Example \ref{ex:divpoly}}} in Segment 2 (2 min) --- dividing by a polynomial.
+  \item \cut{\textbf{Practice (c)}} in Segment 3 (1 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Multiplying \pnote{never cut}}{10 min}
+
+\begin{defbox}{Multiplying and Dividing Rational Expressions}
+\textbf{Multiply:} \quad $\df{P}{Q}\cdot\df{R}{S}=\df{PR}{QS}$.\\[3pt]
+\hspace*{1.5em}\textbf{1.} Factor every numerator and denominator completely.\quad
+\textbf{2.} Divide out common factors --- \textbf{top of either with bottom of either}.\\
+\hspace*{1.5em}\textbf{3.} Multiply what is left: tops together, bottoms together.\\[5pt]
+\textbf{Divide:} \quad $\df{P}{Q}\div\df{R}{S}=\df{P}{Q}\cdot\df{S}{R}$. \quad \textbf{Flip the second one only}, then multiply.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3--4 and 20. The division line waits until Segment 2 --- leave the box up through the break. Say the Part I sentence again: factor first, cancel factors.}
+
+\begin{example}[Multiply: \ $\df{x+4}{x-7}\cdot\df{3x-21}{8x+32}$.]
+\ans{%
+\[
+\frac{x+4}{x-7}\cdot\frac{3(x-7)}{8(x+4)}
+=\frac{\cancel{x+4}}{\cancel{x-7}}\cdot\frac{3\cancel{(x-7)}}{8\cancel{(x+4)}}
+=\mathbf{\frac38}
+\]}
+\say{Fully narrated. Deck slides 13--14 (blank in the converted copies). Do \emph{not} multiply first: $(x+4)(3x-21)$ over $(x-7)(8x+32)$ is two FOILs you then have to undo. Cancel \emph{across} the dot: top-left with bottom-right is legal. Every $x$ disappears and the answer is a number --- that is fine.}
+\end{example}
+
+\begin{example}[Multiply: \ $\df{x-5}{x-2}\cdot\df{x^2-4}{9x-45}$.]
+\ans{%
+\[
+\frac{x-5}{x-2}\cdot\frac{(x+2)(x-2)}{9(x-5)}=\mathbf{\frac{x+2}{9}}
+\]}
+\say{Half speed. Deck slides 15--16 (blank in the converted copies).}
+\end{example}
+
+\begin{example}[Multiply: \ $\df{8y+2}{y^2-9}\cdot\df{3-y}{4y^2+y}$.]
+\ans{%
+\[
+\frac{2(4y+1)}{(y+3)(y-3)}\cdot\frac{3-y}{y(4y+1)}
+=\frac{2\,\cancel{(4y+1)}}{(y+3)\cancel{(y-3)}}\cdot\frac{\overset{-1}{\cancel{3-y}}}{y\,\cancel{(4y+1)}}
+=\mathbf{-\frac{2}{y(y+3)}}
+\]}
+\say{From the room. Deck slides 9--10 (the converted copies show a different problem). Opposites across the dot: $3-y$ against $y-3$ leaves $-1$.}
+\end{example}
+
+\youtry{Multiply: $\df{2}{x+7}\cdot\df{x-3}{5}$.
+        \ans{Nothing cancels. \ $\mathbf{\df{2(x-3)}{5(x+7)}}$, \ or $\df{2x-6}{5x+35}$.}}
+
+\say{Deck slides 5--6. One minute.}
+
+\begin{talkbox}{Factored or Multiplied Out?}
+``The deck multiplies out when nothing cancels --- $\tfrac{2x-6}{5x+35}$
+--- and leaves everything else factored. Both are correct. Factored is
+easier to check for canceling.'' Then say which form you will accept
+on the homework (both, presumably).
+\end{talkbox}
+
+\begin{optional}
+\begin{example}[Multiply: \ $\df{2x^2-3xy-2y^2}{3x^2-4xy+y^2}\cdot\df{3x^2-2xy-y^2}{x^2+xy-6y^2}$. \cuttable]\label{ex:twovar}
+\ans{%
+\[
+\frac{(2x+y)\cancel{(x-2y)}}{(3x-y)\cancel{(x-y)}}\cdot\frac{(3x+y)\cancel{(x-y)}}{\cancel{(x-2y)}(x+3y)}
+=\mathbf{\frac{(2x+y)(3x+y)}{(3x-y)(x+3y)}}
+\]}
+\say{From the room, three minutes. Deck slides 7--8 (the converted copies show a different problem). Four trinomials in two variables; each is a 6.2 or 6.3 problem with $y$'s attached. Factor all four before canceling anything.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{2. Dividing \pnote{never cut}}{12 min}
+
+\begin{talkbox}{Flip the Second One}
+``Dividing by a fraction is multiplying by its reciprocal --- same as
+$\tfrac23\div\tfrac45=\tfrac23\cdot\tfrac54$. Flip the one \emph{after}
+the division sign, only that one, then it is Segment 1. Flip first,
+then factor and cancel.'' \textbf{Third most common wrong answer of
+Part II}: flipping the first fraction, or both.
+\end{talkbox}
+
+\begin{example}[Divide: \ $\df{x^2-5x+6}{x+1}\div\df{6-3x}{2x+2}$.]
+\ans{%
+\[
+\begin{aligned}
+&=\frac{x^2-5x+6}{x+1}\cdot\frac{2x+2}{6-3x} &&\text{flip the second, multiply}\\
+&=\frac{\overset{-1}{\cancel{(x-2)}}(x-3)}{\cancel{x+1}}\cdot\frac{2\cancel{(x+1)}}{3\cancel{(2-x)}} &&\text{factor; $x-2$ and $2-x$ are opposites}\\
+&=\mathbf{-\frac{2(x-3)}{3}}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 21--22. Point at the division line of the box. Do not factor and cancel \emph{before} flipping --- canceling is only legal in a product. Equivalent: $\tfrac{-2x+6}{3}$, or $\tfrac{6-2x}{3}$.}
+\end{example}
+
+\begin{example}[Divide: \ $(x+3)\div\df{x-4}{x+7}$.]
+\ans{%
+\[
+\frac{x+3}{1}\cdot\frac{x+7}{x-4}=\mathbf{\frac{(x+3)(x+7)}{x-4}}
+\]}
+\say{Half speed. Deck slides 25--26 (blank in the converted copies). A polynomial is a fraction over 1. Nothing cancels; that is allowed.}
+\end{example}
+
+\begin{example}[Divide: \ $\df{x^2+5x+6}{x^2-25}\div\df{x+2}{x+5}$.]
+\ans{%
+\[
+\frac{(x+3)\cancel{(x+2)}}{\cancel{(x+5)}(x-5)}\cdot\frac{\cancel{x+5}}{\cancel{x+2}}=\mathbf{\frac{x+3}{x-5}}
+\]}
+\say{From the room. Deck slides 27--28 (blank in the converted copies).}
+\end{example}
+
+\begin{optional}
+\begin{example}[Divide: \ $\df{y^2+3y+2}{y^2+1}\div(5y^2+10y)$. \cuttable]\label{ex:divpoly}
+\ans{%
+\[
+\frac{y^2+3y+2}{y^2+1}\cdot\frac{1}{5y^2+10y}=\frac{\cancel{(y+2)}(y+1)}{y^2+1}\cdot\frac{1}{5y\cancel{(y+2)}}=\mathbf{\frac{y+1}{5y(y^2+1)}}
+\]}
+\say{From the room, two minutes. Deck slides 29--30 (blank in the converted copies). This time the polynomial is the divisor, so it flips to $\tfrac{1}{5y^2+10y}$. And $y^2+1$ is a sum of squares: prime, cancels with nothing.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Pair Practice --- 7.2 \pnote{never cut the first half}}{4 min}
+
+\say{Pairs, about three minutes of work, then one on the board. The rule for this set: \textbf{flip the second fraction first, then factor everything, then cancel}. Look for a fraction divided without flipping, and for a canceled term. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Multiply: $\df{x+2}{x-3}\cdot\df{x^2-9}{4x+8}$.\\
+        \ans{$\df{x+2}{x-3}\cdot\df{(x+3)(x-3)}{4(x+2)}=\mathbf{\df{x+3}{4}}$.}
+  \item Divide: $\df{x^2-4}{x+5}\div\df{x+2}{3x+15}$.\\
+        \ans{$\df{(x+2)(x-2)}{x+5}\cdot\df{3(x+5)}{x+2}=\mathbf{3(x-2)}$ \ (or $3x-6$).}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Multiply: $\df{x^2-x-6}{x^2-4}\cdot\df{x-2}{3-x}$. \cuttable\\
+        \ans{$\df{(x-3)(x+2)}{(x+2)(x-2)}\cdot\df{x-2}{3-x}=\df{x-3}{3-x}=\mathbf{-1}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board. The wrong answer to look for is $\tfrac{(x^2-4)(x+2)}{(x+5)(3x+15)}$ --- multiplied straight across without flipping. Ask the room which step was skipped, then finish it the right way. (This set was split out of the old combined 7.1/7.2/7.3 practice; the items are the originals.)}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}
+
+\segment{V. Section 7.2 --- Multiplying and Dividing \vidtag}{video}
+
+\begin{example}[Multiply: \ $\df{5x+5}{7x-7x^2}\cdot\df{2x^2+x-3}{4x^2-9}$. \vidtag]
+\ans{%
+\[
+\frac{5(x+1)}{7x\,\cancel{(1-x)}}\cdot\frac{\cancel{(2x+3)}\overset{-1}{\cancel{(x-1)}}}{\cancel{(2x+3)}(2x-3)}
+=\mathbf{-\frac{5(x+1)}{7x(2x-3)}}
+\]}
+\say{Video. Deck slides 17--18 (blank in the converted copies). Factor $7x-7x^2$ as $7x(1-x)$ --- the GCF with a positive $x$, which leaves $1-x$. Then $1-x$ and $x-1$ are opposites.}
+\end{example}
+
+\begin{example}[Divide: \ $\df{xy-y^2}{x^2+2x+1}\div\df{2x^2+xy-3y^2}{2x^2+5xy+3y^2}$. \vidtag]
+\ans{%
+\[
+\frac{xy-y^2}{x^2+2x+1}\cdot\frac{2x^2+5xy+3y^2}{2x^2+xy-3y^2}
+=\frac{y\cancel{(x-y)}}{(x+1)^2}\cdot\frac{\cancel{(2x+3y)}(x+y)}{\cancel{(2x+3y)}\cancel{(x-y)}}
+=\mathbf{\frac{y(x+y)}{(x+1)^2}}
+\]}
+\say{Video. Deck slides 23--24 (the converted copies show this slide's problem on slides 7--10 too). Flip first. Note that $x^2+2x+1$ has no $y$ at all; that is fine.}
+\end{example}
+
+\begin{example}[Multiply: \ $\df{x^2-9}{x^2+x}\cdot\df{x^2+2x+1}{x^2-2x-3}$. \vidtag]
+\ans{%
+\[
+\frac{(x+3)\cancel{(x-3)}}{x\cancel{(x+1)}}\cdot\frac{\cancel{(x+1)}\cancel{(x+1)}}{\cancel{(x-3)}\cancel{(x+1)}}=\mathbf{\frac{x+3}{x}}
+\]}
+\say{Video (not in the deck). Three cancellations, one of them a repeated factor: $(x+1)^2$ cancels against two separate $(x+1)$'s. Keep count.}
+\end{example}
+
+\begin{example}[Divide: \ $\df{x^3-1}{x^2-1}\div\df{x^2+x+1}{x+1}$. \vidtag]
+\ans{%
+\[
+\frac{\cancel{(x-1)}\cancel{(x^2+x+1)}}{\cancel{(x+1)}\cancel{(x-1)}}\cdot\frac{\cancel{x+1}}{\cancel{x^2+x+1}}=\mathbf{1}
+\]}
+\say{Video (not in the deck). Difference of cubes. Everything cancels and the answer is 1 --- not 0. Same lesson as Example 7.1.9: when everything cancels, a 1 is left.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W12_D1.tex, which covered
+%  Sections 7.1, 7.2, 7.3. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, THE LONG DAY, SHORTER BREAK. This file is the whole period,
+%  125 minutes, with a 5-minute BREAK (W11_D2 had 10). The pacing plan
+%  runs on MINUTES INTO CLASS (+0:00 to +2:05). Budget: 125 minutes
+%  with every blue item, 100 minutes with every blue item cut. Take the
+%  break when Part I ends, not at a fixed time. Part III (purple) is
+%  outside the budget.
+%
+%  Second, A NEW CHAPTER THAT IS MOSTLY THE OLD ONE. Chapter 7 is
+%  fractions whose tops and bottoms are polynomials. Every skill today
+%  is "factor, then do what you did with fractions in grade school."
+%  The W11_D2 strategy box is the engine of every problem; finding
+%  excluded values is literally W11_D2's Part II (set it equal to zero,
+%  factor, split). Part I is 7.1 plus the multiplying half of 7.2.
+%  Part II is the dividing half of 7.2, then 7.3.
+%
+%  Third, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Factor first. Then cancel FACTORS -- never terms."
+%    Part II: "Same denominator: keep it, put the second numerator in
+%              parentheses, combine, then factor and simplify."
+%  Say the Part I sentence in Segment 3, again in Segment 7, and point
+%  at the simplifying box after that. Say the Part II sentence in
+%  Segment 10 and again in Segment 11.
+%  The most common wrong answer in Part I is CANCELING TERMS:
+%  (x+6)/6 = x, or (x^2+2x-24)/(2x-8) "= (x^2-24)/(-8)". Runner-up:
+%  treating x - 2 over 2 - x as 1 instead of -1. Third: excluding the
+%  zeros of the NUMERATOR.
+%  The most common wrong answer in Part II is NOT DISTRIBUTING THE
+%  MINUS over the second numerator: (x^2-1) - (5x+13) written as
+%  x^2 - 1 - 5x + 13. Runner-up: ADDING THE DENOMINATORS,
+%  (3x+1)/7 + (5x-6)/7 = (8x-5)/14. Third: flipping the FIRST fraction
+%  when dividing.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 8 and 14), same
+%  routine as before. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. All three opened in LibreOffice this time (6.6
+%  did not), but the converted copies are WORSE than blank in places:
+%    - 7.1 and 7.2: on the lecture slides, the converted copy replaces
+%      the math with ANOTHER SLIDE'S equation. In 7.1, EVERY equation on
+%      slides 3-23 -- even the rules on slides 14 and 18 -- shows the
+%      fraction from slide 22; 7.2 slides 7-10 show the division problem
+%      from slides 23-24. A student following a
+%      converted copy is looking at the wrong problem, not a blank.
+%    - All three decks: every "Objective #n: Example" slide is an
+%      embedded Word document and comes out BLANK when converted:
+%      7.1 slides 9-12, 24-33, 35-40; 7.2 slides 11-18, 25-30;
+%      7.3 slides 11-14, 21-26, 31-34.
+%    - 7.3's lecture slides (3-10, 16-20, 28-30) convert correctly.
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 7.1 never says "factors, not terms." The simplifying box adds it,
+%      and Example \ref{ex:termsnot} is that warning as a problem.
+%    - 7.1, slides 9-10: (7x-28)/(8x-40). The numerator is zero at 4;
+%      the slide never says 4 is NOT excluded. Say it.
+%    - 7.1, slides 22-23 and 30-33: negative answers appear in up to
+%      three forms. Talkbox in Segment 5.
+%    - 7.1, slides 39-40: "The expression undefined when x = 100" is
+%      missing "is", and the slide never says what x = 100 MEANS.
+%    - 7.2, slides 5-6 and 11-12 multiply the answer out; every other
+%      slide leaves it factored. Both are correct. Decide which you
+%      will accept on the homework and say so (talkbox, Segment 7).
+%    - 7.2 never mentions excluded values in products and quotients;
+%      neither does this file.
+%    - 7.3, slide 28 poses x^2/(x-5) + (4x+5)/(5-x) and NEVER WORKS IT.
+%      This file does: Example \ref{ex:slide28}.
+%    - 7.3, slides 33-34 stop at (-4x^2+12x)/(x^2-2x-9) without
+%      factoring the numerator to check. It does not simplify, but you
+%      only know that after factoring. Example \ref{ex:stopped}.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in this
+%  file are all correct as written.
+%
+%  FOUR BOARD BOXES today: Rational Expressions (Segment 1), Simplifying
+%  (Segment 3), Multiplying and Dividing (Segment 7), and Adding and
+%  Subtracting with the Same Denominator (Segment 10). Leave the
+%  Multiplying and Dividing box up through the break -- its division
+%  line is Segment 9. Budget about 6 minutes of writing.
+%

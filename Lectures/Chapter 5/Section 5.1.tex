@@ -1,0 +1,318 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 5.1 -- Adding and Subtracting Polynomials
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W9_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{5.1}{Adding and Subtracting Polynomials}
+\lecturetime{52}{32}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:08}{The vocabulary of polynomials (Segment 1)}
+\pace{0:08}{0:18}{Adding polynomials (Segment 2)}
+\pace{0:18}{0:32}{Subtracting polynomials (Segment 3)}
+\optpace{0:32}{0:42}{Graphing an equation of degree 2 (Segment 4)}
+\pace{0:42}{0:52}{Pair practice --- 5.1 (Segment 5)}
+\end{pacingplan}
+
+\colorkey{Two here: Polynomials and Adding and subtracting polynomials.}
+
+\begin{talkbox}{What today actually is, in three sentences}
+Chapter 4 is finished; Chapter 5 is about \textbf{polynomials}, and
+today covers the first three operations on them: add, subtract,
+multiply. Each one is a single rule you have already used on
+numbers, applied to terms.\\[4pt]
+The single idea that makes it work: \textbf{adding keeps the
+exponent; multiplying adds the exponents.} $4x^2+6x^2=10x^2$, because
+you are counting how many $x^2$'s you have. $x^2\cdot x^3=x^5$,
+because you are counting how many $x$'s are multiplied together.\\[4pt]
+\textbf{Nothing here is new arithmetic.} Combining like terms,
+distributing, and signs. The skill is knowing which of the two rules
+you are in.
+\end{talkbox}
+
+\say{Opening line: ``New chapter. A polynomial is just a bunch of terms added together, and today we learn to add and subtract them before the break, and multiply them after. There is one sentence that keeps all three straight, and I am going to say it until you are sick of it: adding keeps the exponent, multiplying adds the exponents.''}
+
+\begin{cutlist}{20}{32}
+  \item \cut{\textbf{Segment 4} entirely} (10 min) --- graphing $y=x^2-1$ and $y=4-x^2$ from tables. Nothing later today uses it.
+  \item \cut{\textbf{Example \ref{ex:columns}}} in Segment 3 (3 min) --- subtracting in columns, with the missing $y^2$ term.
+  \item \cut{\textbf{Example \ref{ex:vertical}}} in Segment 2 (2 min) --- the same addition, written vertically.
+  \item \cut{\textbf{Practice (c)--(d)}} in Segment 5 (5 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The vocabulary of polynomials \pnote{never cut}}{8 min}
+
+\begin{defbox}{Polynomials}
+A \textbf{polynomial} is a single term, or a sum of terms, containing variables with \textbf{whole-number exponents}.\\[4pt]
+\textbf{Standard form:} terms written in \textbf{descending powers} of the variable, e.g.\ $5x^3-7x^2+2x-8$.\\[4pt]
+\textbf{Degree of a term} $ax^n$ ($a\neq 0$) is $n$. A nonzero constant has degree $0$; the constant $0$ has no degree.\\[2pt]
+\hspace*{1.5em}$5x^3-7x^2+2x-8$: \; degrees $3,\ 2,\ 1,\ 0$.\\[4pt]
+\textbf{Degree of a polynomial} = the degree of its highest-degree term.\\[4pt]
+\textbf{Monomial} = one term. \quad \textbf{Binomial} = two terms. \quad \textbf{Trinomial} = three terms.
+\end{defbox}
+
+\begin{talkbox}{Two different questions}
+\textbf{The name counts terms; the degree reads exponents.} They are
+separate questions with separate answers --- $8x^4-3x+6$ is a
+trinomial (three terms) of degree 4 (biggest exponent). Students
+mix them up and call it ``a degree-3 polynomial'' because it has
+three terms.\\[4pt]
+And the $x$ in $2x$ has an invisible exponent of $1$; the $-8$ has
+an invisible $x^0$. That is why their degrees are $1$ and $0$.
+\end{talkbox}
+
+\begin{example}[Is $3x^4-2x^3-5x+6$ in standard form? How many terms does it have, and what is its degree?]
+\ans{%
+Yes --- the exponents $4,3,1,0$ go down. \textbf{Four terms}; \textbf{degree 4}.\\[3pt]
+It has no special name: monomial, binomial and trinomial stop at three terms.}
+\say{Fully narrated, one minute. Underline each term and write its degree under it, exactly as in the box. The ``no special name'' line is worth saying -- a student will ask.}
+\end{example}
+
+\begin{example}[Identify the polynomial as a monomial, a binomial, or a trinomial, and give its degree: \ $7x^5-3x^3+8$.]
+\ans{Three terms, highest exponent 5: \; $7x^5-3x^3+8$ is a \textbf{trinomial of degree 5}.}
+\say{Half speed. Ask the two questions separately and out loud: ``How many terms?'' then ``Biggest exponent?''}
+\end{example}
+
+\begin{example}[(a) Write $6x-5+2x^3$ in standard form, then classify it and give its degree. \ (b) Classify $-17$ and give its degree.]
+\ans{%
+(a) $2x^3+6x-5$: a \textbf{trinomial of degree 3}.\\[3pt]
+(b) One term, no variable: a \textbf{monomial of degree 0}.}
+\say{From the room (not in the deck). Part (a) checks that standard form means reordering, not changing anything -- each term keeps its sign as it moves. Part (b) is the box's ``nonzero constant has degree 0'' line, made concrete.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Adding polynomials \pnote{never cut}}{10 min}
+
+\begin{defbox}{Adding and subtracting polynomials}
+\textbf{Like terms} contain exactly the same variables raised to exactly the same powers.\\[3pt]
+\textbf{To combine like terms,} add the coefficients and \textbf{keep the variable part}:\;
+$4x^2+6x^2=(4+6)x^2=10x^2$.\\[5pt]
+\textbf{To add:} remove the parentheses, then combine like terms.\\[3pt]
+\textbf{To subtract:} add the \textbf{opposite} of the polynomial being subtracted --- change the sign of \emph{every} term inside it, then add.
+\end{defbox}
+
+\begin{talkbox}{The sentence, first time}
+Point at $4x^2+6x^2=10x^2$ and say: ``\textbf{Adding keeps the
+exponent.} Four of something plus six of the same something is ten
+of that something. The something does not change.'' Then write the
+wrong answer $10x^4$ and cross it out. That is the single most
+common mistake in 5.1.
+\end{talkbox}
+
+\begin{example}[Add: \ $(-7x^3+6x^2-11x+13)+(19x^3-11x^2+7x-17)$.]\label{ex:add1}
+\ans{%
+Remove parentheses:
+\[
+-7x^3+6x^2-11x+13+19x^3-11x^2+7x-17
+\]
+Rearrange so like terms are adjacent:
+\[
+(-7x^3+19x^3)+(6x^2-11x^2)+(-11x+7x)+(13-17)
+\]
+Combine:\;
+$=\;\mathbf{12x^3-5x^2-4x-4}$.}
+\say{Fully narrated. Before rearranging, have the room mark the like terms -- box the $x^3$'s, circle the $x^2$'s, underline the $x$'s, nothing on the constants. Keep each term's sign attached to it when it moves: the $-11x$ travels as $-11x$, not as $11x$. Fast through the arithmetic.}
+\end{example}
+
+\begin{example}[Add the polynomials: \ $(-11x^3+7x^2-11x-5)+(16x^3-3x^2+3x-15)$.]
+\ans{%
+\[
+\begin{aligned}
+&= -11x^3+7x^2-11x-5+16x^3-3x^2+3x-15\\
+&= (-11x^3+16x^3)+(7x^2-3x^2)+(-11x+3x)+(-5-15)\\
+&= \mathbf{5x^3+4x^2-8x-20}
+\end{aligned}
+\]}
+\say{Half speed. Same three moves. If anyone wants to skip the rearranging line, let them -- but only after they have marked the like terms.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Add the same two polynomials using a vertical format. \cuttable]\label{ex:vertical}
+\ans{%
+Line up like terms in columns, then add each column:
+\[
+\begin{array}{rrrr}
+-11x^3 & +\;7x^2 & -\;11x & -\;5\\
+16x^3 & -\;3x^2 & +\;3x & -\;15\\ \hline
+5x^3 & +\;4x^2 & -\;8x & -\;20
+\end{array}
+\]
+Same answer.}
+\say{From the room, one minute. The only thing to say: each column is one kind of term. This is the format we will use for subtraction in a moment.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Subtracting polynomials \pnote{never cut}}{14 min}
+
+\begin{talkbox}{The minus sign hits every term}
+``A minus sign in front of parentheses is a $-1$ being distributed.
+It changes the sign of \textbf{every} term inside, not just the
+first one.'' Then the second trap, which is about English:
+\textbf{``subtract $A$ from $B$'' means $B-A$.} The thing after
+``from'' goes first. Same as ``subtract 3 from 10'' is $10-3$.
+\end{talkbox}
+
+\begin{example}[Subtract $3x^3-8x^2-5x+6$ from $10x^3-5x^2+7x-2$.]
+\ans{%
+``From'' goes first:
+\begin{align*}
+&(10x^3-5x^2+7x-2)-(3x^3-8x^2-5x+6)\\
+&= 10x^3-5x^2+7x-2-3x^3+8x^2+5x-6 \qquad\text{(add the opposite)}\\
+&= (10x^3-3x^3)+(-5x^2+8x^2)+(7x+5x)+(-2-6)\\
+&= \mathbf{7x^3+3x^2+12x-8}
+\end{align*}}
+\say{Fully narrated. Write the subtraction in the right order \emph{before} anything else and ask the room why that order. Then on the add-the-opposite line, change the four signs one at a time, out loud: ``minus three becomes minus three, minus minus eight becomes plus eight, minus minus five becomes plus five, minus plus six becomes minus six.'' Name the wrong answer: changing only the first sign gives $7x^3-13x^2+2x+4$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Use the method of subtracting in columns to find $(8y^3-10y^2-14y-2)-(5y^3-3y+6)$. \cuttable]\label{ex:columns}
+\ans{%
+Rewrite the second polynomial with every sign changed, and \textbf{leave a gap} where there is no $y^2$ term:
+\[
+\begin{array}{rrrr}
+8y^3 & -\;10y^2 & -\;14y & -\;2\\
+-5y^3 &  & +\;3y & -\;6\\ \hline
+3y^3 & -\;10y^2 & -\;11y & -\;8
+\end{array}
+\]
+$= \mathbf{3y^3-10y^2-11y-8}$.}
+\say{Half speed. Two points. Change the signs \emph{as you copy the bottom row} -- then the column work is plain addition. And the gap: $5y^3-3y+6$ has no $y^2$, so its $-3y$ must go under the $-14y$, not under the $-10y^2$. Misaligned columns are the whole failure mode of this format.}
+\end{example}
+\end{optional}
+
+\youtry{Subtract $4x^2-3x+5$ from $9x^2+x-2$.
+        \ans{$(9x^2+x-2)-(4x^2-3x+5)=9x^2+x-2-4x^2+3x-5=\mathbf{5x^2+4x-7}$.}}
+
+\say{The You-try is not in the deck. Give it two full minutes and walk the room: look for the order (``from'' first) and for the $+3x$.}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{4. Graphing an equation of degree 2 \cuttable}{10 min}
+
+\begin{talkbox}{Bowls}
+``An equation like $y=x^2-1$ is defined by a degree-2 polynomial.
+Its graph is not a line -- it is a bowl, or an upside-down bowl,
+with a mirror-image quality: the left side matches the right. We
+graph it the same way we graphed lines: pick $x$'s, compute
+$y$'s, plot, connect.'' There is no
+figure in this file; sketch it on the board from the table.
+\end{talkbox}
+
+\begin{example}[Graph $y=x^2-1$. Make a table of values using the integers from $-3$ to $3$. \cuttable]\label{ex:graph}
+\ans{%
+\begin{tabular}{@{}rll@{}}
+\toprule
+$x$ & $y=x^2-1$ & $(x,y)$\\
+\midrule
+$-3$ & $(-3)^2-1=8$ & $(-3,8)$\\
+$-2$ & $(-2)^2-1=3$ & $(-2,3)$\\
+$-1$ & $(-1)^2-1=0$ & $(-1,0)$\\
+$0$ & $(0)^2-1=-1$ & $(0,-1)$\\
+$1$ & $(1)^2-1=0$ & $(1,0)$\\
+$2$ & $(2)^2-1=3$ & $(2,3)$\\
+$3$ & $(3)^2-1=8$ & $(3,8)$\\
+\bottomrule
+\end{tabular}\\[5pt]
+Plot the seven points and connect them with a \textbf{smooth curve} --- a U-shape, lowest point $(0,-1)$, symmetric about the $y$-axis.}
+\say{From the room, row by row. The one trap: $(-3)^2=9$, not $-9$ -- the parentheses are why the square is positive. Point at the matching $y$-values ($8,3,0$ on both sides) as the mirror. Tell them to connect with a curve, not with straight segments, and not to put a sharp point at the bottom.}
+\end{example}
+
+\youtry{Graph $y=4-x^2$ from a table, $x=-3$ to $3$. \cuttable
+        \\ \ans{$y$-values: $-5$, $0$, $3$, $4$, $3$, $0$, $-5$. Points $(-3,-5)$, $(-2,0)$, $(-1,3)$, $(0,4)$, $(1,3)$, $(2,0)$, $(3,-5)$. An \textbf{upside-down bowl}, highest point $(0,4)$.}}
+
+\say{Not in the deck. This is the ``inverted bowl'' the slide mentions. The trap is $4-(-3)^2=4-9=-5$: square first, then subtract. Ask the room what made this one open downward -- the minus in front of $x^2$.}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Pair practice --- 5.1 \pnote{never cut the first half}}{10 min}
+
+\say{Pairs, about six minutes of work, then one problem on the board. Walk the room and look for exactly two things: exponents changing when terms are added, and signs left unchanged after a minus. None of these four is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Add: $(4x^2-6x+3)+(-2x^2+x-8)$.\\
+        \ans{$(4x^2-2x^2)+(-6x+x)+(3-8)=\mathbf{2x^2-5x-5}$.}
+  \item Subtract: $(7x^3-2x+5)-(3x^3+4x^2-2x-1)$.\\
+        \ans{$7x^3-2x+5-3x^3-4x^2+2x+1=\mathbf{4x^3-4x^2+6}$. \; The $x$-terms cancel.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Subtract $6y^2-2y+9$ from $2y^2+5y-1$. \cuttable\\
+        \ans{$(2y^2+5y-1)-(6y^2-2y+9)=\mathbf{-4y^2+7y-10}$.}
+  \item Classify your answer to (b) and give its degree. \cuttable\\
+        \ans{$4x^3-4x^2+6$ is a \textbf{trinomial of degree 3}.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board -- it has the best trap. The $x$-terms cancel, and students who did not change the sign of $-2x$ end up with $-4x$. Point out that a zero term is simply not written. If you cut (c)--(d), (d) is still worth asking out loud: the answer to (b) is a trinomial even though both inputs had four terms.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W9_D1.tex, which covered
+%  Sections 5.1, 5.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, THIS FILE IS THE WHOLE TWO-HOUR PERIOD, not one block of it.
+%  There is no review or quiz outside this file today. The pacing plan
+%  still runs on MINUTES INTO CLASS (+0:00 to +2:00) rather than the
+%  wall clock, and it includes a 10-minute BREAK between the two
+%  sections. Budget: 120 minutes with everything, 87 minutes with
+%  every blue item cut. Take the break when Part I ends, not at a
+%  fixed time -- if you skip Segment 4, the break simply comes
+%  10 minutes sooner.
+%
+%  Second, TWO SECTIONS, ONE PER HALF, AND A NEW CHAPTER. Chapter 5
+%  starts today. Part I (before the break) is 5.1, adding and
+%  subtracting; Part II (after the break) is 5.2, multiplying. They
+%  are taught side by side on purpose: the mistake students make in
+%  each one is the other section's rule.
+%
+%  Third, ONE SENTENCE carries the whole day:
+%       ADDING KEEPS THE EXPONENT; MULTIPLYING ADDS THE EXPONENTS.
+%  4x^2 + 6x^2 = 10x^2, never 10x^4. x^2 * x^3 = x^5, never x^6.
+%  Almost every wrong answer today is one of those two swapped. Say it
+%  in Segment 2, say it again in Segment 6, and point at it after that.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 5 and 10). With
+%  two hours there is room for the room to work, and those ten minutes
+%  are where you find out whether the sentence stuck. Circulate, then
+%  put one problem on the board. The second half of each practice set
+%  is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit two things:
+%    - 5.2, slides 20-23: the example slides call it the "powers to
+%      products rule." Slides 18-19 name it correctly -- the
+%      PRODUCTS-TO-POWERS rule: a product raised to a power. Same
+%      rule, name backwards. Fix it out loud once.
+%    - 5.2 has only ONE example for multiplying two polynomials
+%      (slide 38, a binomial times a binomial). Segment 9 adds a
+%      binomial times a trinomial, its vertical form, and a You-try.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or below it. The worked answers in this
+%  file are all correct as written.
+%
+%  FOUR BOARD BOXES today: the vocabulary, the add/subtract rule, the
+%  three exponent rules, and the two multiplication rules. The
+%  exponent-rule box should stay up for all of Part II. Budget about
+%  6 minutes of writing.
+%

@@ -1,0 +1,374 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 2.6 -- Problem Solving in Geometry
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W5_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{2.6}{Problem Solving in Geometry}
+\lecturetime{45}{29}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:02}{What this section is, and the three kinds of unit (Segment 1)}
+\pace{0:02}{0:08}{The formulas (Segment 2)}
+\pace{0:08}{0:18}{Perimeter and area problems (Segment 3)}
+\pace{0:18}{0:26}{Circles (Segment 4)}
+\optpace{0:26}{0:32}{Volume (Segment 5)}
+\pace{0:32}{0:39}{The angles of a triangle (Segment 6)}
+\pace{0:39}{0:45}{Complementary and supplementary angles (Segment 7)}
+\end{pacingplan}
+
+\colorkey{Six here: Three measurements, three kinds of unit, Common formulas for perimeter and area, Circles, Common formulas for volume, Angles of a triangle, and Complements and supplements.}
+
+\begin{talkbox}{What today actually is, in three sentences}
+Last period ended with the five-step strategy box on the board and not
+one problem solved with it. So the room currently owns a procedure it
+has never seen work, which is worse than owning nothing --- and that is
+what Part 0 is for. Fifteen minutes, non-negotiable, first.\\[4pt]
+Then Section 2.6 is that same five-step strategy with a page of
+geometry formulas attached. \textbf{There is no new algebra in 2.6 at
+all.} Say that out loud, because the pile of formulas on the board will
+suggest otherwise and the room will start memorising instead of
+thinking. The formulas are reference material; the strategy is the
+skill.\\[4pt]
+And Section 2.7 has exactly one new idea in it: \textbf{multiply or
+divide an inequality by a negative number and the symbol turns around.}
+Everything else in 2.7 is Section 2.3 with a different symbol in the
+middle. \textbf{Section 2.7, Segment 3 is the most important ten minutes of the
+day} --- it is the only thing on today's board that will still be
+costing them points in Chapter 6. Protect it by moving fast through
+2.6, not by shortening 2.7.
+\end{talkbox}
+
+\say{Opening line: ``Two things. One: on Tuesday I wrote a five-step list for word problems on the board and then the clock ran out and I never showed you it working. That was a bad place to stop and we fix it in the first fifteen minutes. Two: the board is going to say 2.6 and 2.7 today. 2.6 has no new algebra in it whatsoever --- it is Tuesday's five steps with a formula sheet. 2.7 has exactly one new idea in the whole section, and I will tell you when it arrives so you can watch for it.''}
+
+\begin{cutlist}{16}{29}
+  \item \cut{\textbf{Segment 5} entirely, Example \ref{ex:cyl}} (6 min) --- volume. \emph{Say the one-sentence version anyway: volume is cubic units, the formulas are on the page, and every volume problem in the homework is substitution.} This is a whole textbook objective, so cut it knowing that --- but it is the objective with the least algebra in it.
+  \item \cut{\textbf{Example \ref{ex:pizza}}} in Segment 4 (4 min) --- the pizza comparison.
+  \item \cut{\textbf{Example \ref{ex:sail}}} in Segment 3 (3 min) --- the triangular sail.
+  \item \cut{\textbf{Example \ref{ex:supp}}} in Segment 7 (3 min) --- the supplement problem. Keep the complement one.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. What this section is, and the three kinds of unit}{2 min}
+
+\begin{defbox}{Three measurements, three kinds of unit}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.69\linewidth}@{}}
+\toprule
+\textbf{Perimeter} & the distance \emph{around} a figure. A \textbf{length}: feet, meters, miles.\\
+\addlinespace[2pt]
+\textbf{Area} & the space \emph{inside} a flat figure. \textbf{Square} units: ft$^2$, m$^2$.\\
+\addlinespace[2pt]
+\textbf{Volume} & the space \emph{inside} a solid. \textbf{Cubic} units: ft$^3$, m$^3$.\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{Units are the cheapest points in the chapter}
+Two minutes here saves you an argument at the unit test. Perimeter is
+how much fence you buy. Area is how many floor tiles you buy. Volume is
+how much water fits in it.\\[4pt]
+And the exponent tells you which one: a formula with no exponent gives
+a length, a formula with a square in it gives square units, a formula
+with a cube in it gives cubic units. \textbf{An area answer without the
+word ``square'' on it is not finished.} Say that now and then charge
+them for it every time for the rest of the period --- it is a habit you
+can install in one class period and never revisit.
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{2. The formulas \pnote{never cut --- but do not teach them}}{6 min}
+
+\begin{defbox}{Common formulas for perimeter and area}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.30\linewidth}p{0.32\linewidth}@{}}
+\toprule
+\textbf{Figure} & \textbf{Perimeter} & \textbf{Area}\\
+\midrule
+Square, side $s$        & $P = 4s$         & $A = s^2$\\
+Rectangle, $l$ by $w$   & $P = 2l + 2w$    & $A = lw$\\
+Triangle, base $b$, height $h$ & ---        & $A = \dfrac{1}{2}bh$\\
+Trapezoid, bases $a$ and $b$, height $h$ & --- & $A = \dfrac{1}{2}h(a + b)$\\
+Circle, radius $r$      & $C = 2\pi r$ \; (circumference) & $A = \pi r^2$\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\say{Write the table and draw the five shapes next to it freehand, labelled --- twenty seconds of drawing, and it is what makes the letters mean something. Then say the thing that governs the next forty minutes: ``I am not going to teach these and you are not going to memorise them. They are on the formula sheet, they are on the inside cover of your book, and they will be on the board for the test. What you are learning today is what to \emph{do} once you have looked one up.'' Then move.}
+
+\begin{talkbox}{The two that get confused, every single year}
+$A = \pi r^2$ and $C = 2\pi r$. Point at the exponent: the one with the
+square gives \textbf{square} units, so that is the area. The one with no
+exponent gives a \textbf{length}, so that is the distance around. They
+do not have to remember which is which if they read the exponent.\\[4pt]
+And the other one: \textbf{the formulas want the radius, and problems
+are written with the diameter.} Every circle problem in the homework
+hands them a diameter. Halve it first, on its own line, before the
+formula comes out. Write $r = \frac{d}{2}$ in the corner next to the
+circle and leave it there.
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{3. Perimeter and area problems \pnote{never cut the first example}}{10 min}
+
+\begin{example}[A rectangular soccer field is twice as long as it is wide. If the perimeter is $300$ yards, what are its dimensions?]
+\ans{%
+Let $x =$ the width, in yards. Then $2x =$ the length.
+\begin{align*}
+2(2x) + 2(x) &= 300 && \text{\small $P = 2l + 2w$.}\\
+4x + 2x &= 300\\
+6x &= 300\\
+x &= 50
+\end{align*}
+The width is $50$ yards and the length is $2(50) = 100$ yards. \quad \textbf{Check:} $2(100) + 2(50) = 200 + 100 = 300$ yards. \; True.}
+\say{Fully narrated, and open by telling them this is the last piece of Tuesday --- it is a 2.5 problem and a 2.6 problem and you are paying for both with one example. Sketch the rectangle first, four seconds freehand, and label $x$ and $2x$ on it \emph{before} writing anything algebraic. Then the choice that decides the problem: let $x$ be the \emph{width}, the thing the other quantity is described in terms of. If they let $x$ be the length they get $\frac{x}{2}$ for the width and a fraction they did not need. Say the rule plainly: \textbf{$x$ goes on the quantity that everything else is compared to.} And finish by pointing at the question --- it said \emph{dimensions}, plural, so a single number is not an answer.}
+\end{example}
+
+\begin{example}[A rectangle has a width of $10$ inches and a perimeter of $125$ inches. Find the length.]
+\ans{%
+Let $l =$ the length, in inches. There are no other unknowns.
+\begin{align*}
+2l + 2w &= P\\
+2l + 2(10) &= 125 && \text{\small Substitute $w = 10$, $P = 125$.}\\
+2l + 20 &= 125\\
+2l &= 105 && \text{\small Subtract $20$.}\\
+l &= 52.5 && \text{\small Divide by $2$.}
+\end{align*}
+The length is $52.5$ inches. \quad \textbf{Check:} $2(52.5) + 2(10) = 105 + 20 = 125$ inches. \; True.}
+\say{Half speed. Two beats. First, the letter here is $l$, not $x$ --- using the letter the formula already uses is allowed and it is easier, and somebody needs to hear that said. Second, and this is the one worth stopping on: the answer is a \emph{decimal}, and a decimal is a perfectly good length. Students who have only ever seen whole-number answers will go back and hunt for the mistake. There is no mistake; a rectangle can be $52.5$ inches long.}
+\end{example}
+
+\begin{optional}
+\begin{example}[A sailboat has a triangular sail with an area of $24$ square feet and a base $4$ feet long. Find the height of the sail. \cuttable]\label{ex:sail}
+\ans{%
+Let $h =$ the height, in feet.
+\begin{align*}
+A &= \tfrac{1}{2}bh\\
+24 &= \tfrac{1}{2}(4)h && \text{\small Substitute $A = 24$, $b = 4$.}\\
+24 &= 2h\\
+12 &= h
+\end{align*}
+The height of the sail is $12$ feet. \quad \textbf{Check:} $\frac{1}{2}(4)(12) = 24$ square feet. \; True.}
+\say{No narration --- the room supplies the steps. The only worthwhile beat is simplifying $\frac{1}{2}(4)$ to $2$ \emph{before} doing anything else, because the alternative is multiplying both sides by $2$ and it is one more line for no reason. And point at the units one last time: the $24$ was square feet, the answer is plain feet.}
+\end{example}
+\end{optional}
+
+\youtry{A rectangle has length $12$ m and perimeter $38$ m. Find the width. \ans{$w = 7$ m} \qquad
+        A triangle has area $30$ in$^2$ and height $10$ in. Find the base. \ans{$b = 6$ in}}
+
+%---------------------------------------------------------------
+\segment{4. Circles \pnote{never cut}}{8 min}
+
+\begin{defbox}{Circles}
+For a circle of radius $r$: \quad Circumference \; $C = 2\pi r$ \qquad Area \; $A = \pi r^2$\\[4pt]
+The \textbf{diameter} $d$ is twice the radius, so \; $r = \dfrac{d}{2}$.\\[4pt]
+$\pi \approx 3.14$. An answer left in terms of $\pi$ is \textbf{exact}; a decimal answer is an approximation.
+\end{defbox}
+
+\begin{example}[Find the area and the circumference of a circle with a radius of $5$ inches.]
+\ans{%
+\begin{align*}
+A &= \pi r^2 = \pi(5)^2 = 25\pi \approx 78.5 \text{ square inches}\\[3pt]
+C &= 2\pi r = 2\pi(5) = 10\pi \approx 31.4 \text{ inches}
+\end{align*}}
+\say{Fully narrated, and do the area first so the exponent is fresh. The one place to stop: $\pi(5)^2$ is $25\pi$, \emph{not} $(5\pi)^2$ --- the exponent belongs to the $5$ only, which is order of operations from Chapter 1 and the single most common error in this segment. Write the wrong version beside it and cross it out. Then point at the two answers side by side: square inches and plain inches, from the same circle, because one is an area and one is a length.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Which is the better buy: one large pizza with a $16$-inch diameter for \$12.00, or two small pizzas, each with a $10$-inch diameter, for \$12.00? \cuttable]\label{ex:pizza}
+\ans{%
+The prices are equal, so compare areas.\\[3pt]
+Large: $d = 16$, so $r = 8$ and $A = \pi(8)^2 = 64\pi \approx 201$ square inches.\\[3pt]
+One small: $d = 10$, so $r = 5$ and $A = \pi(5)^2 = 25\pi \approx 78.5$ square inches.\\[3pt]
+Two smalls: $2(78.5) = 157$ square inches.\\[3pt]
+$201 > 157$, so \textbf{the large pizza is the better buy}.}
+\begin{talkbox}{Why this problem is worth four minutes}
+Nobody expects this answer. Two ten-inch pizzas sound like more food
+than one sixteen-inch pizza --- $20$ is bigger than $16$ --- and they
+are not, by a lot.\\[4pt]
+The reason is the square. Going from a $10$-inch pizza to a $16$-inch
+pizza multiplies the diameter by $1.6$, but it multiplies the
+\emph{area} by $1.6^2$, which is about $2.6$. Doubling a linear
+dimension quadruples the area. That is the whole idea and it is the
+only thing in Section 2.6 that is genuinely surprising.\\[4pt]
+Ask the room to vote before you compute. Being wrong out loud is what
+makes it stick, and this is the one thing from today that somebody will
+repeat at dinner.
+\end{talkbox}
+\end{example}
+\end{optional}
+
+\youtry{A circle has diameter $12$ ft. Find its exact area and circumference.
+        \ans{$r = 6$; \; $A = 36\pi$ ft$^2$, \; $C = 12\pi$ ft.}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. Volume \cuttable}{6 min}
+
+\begin{defbox}{Common formulas for volume}
+\begin{tabular}{@{}p{0.42\linewidth}p{0.52\linewidth}@{}}
+\toprule
+Cube, edge $s$ & $V = s^3$\\
+Rectangular solid, $l$ by $w$ by $h$ & $V = lwh$\\
+Circular cylinder, radius $r$, height $h$ & $V = \pi r^2 h$\\
+Sphere, radius $r$ & $V = \dfrac{4}{3}\pi r^3$\\
+Cone, radius $r$, height $h$ & $V = \dfrac{1}{3}\pi r^2 h$\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{example}[Find the volume of a cylinder with a height of $4$ feet and a radius of $5$ feet. \cuttable]\label{ex:cyl}
+\ans{%
+\begin{align*}
+V &= \pi r^2 h\\
+&= \pi (5)^2 (4)\\
+&= \pi (25)(4) = 100\pi \approx 314 \text{ cubic feet}
+\end{align*}}
+\say{No narration. Two sentences total. One: every formula in the box has an exponent of three hiding in it somewhere --- $s^3$ obviously, but also $r^2 \cdot h$, which is three lengths multiplied --- and that is why the answer is cubic. Two: the cylinder is just the circle from Segment 4 with a height attached, so $\pi r^2$ is the area of the lid and $h$ is how far up you stack it. Then stop; do not derive the cone.}
+\end{example}
+
+\youtry{Find the volume of a sphere of radius $3$ in. \ans{$V = \frac{4}{3}\pi(27) = 36\pi \approx 113$ in$^3$}}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. The angles of a triangle \pnote{never cut}}{7 min}
+
+\begin{defbox}{Angles of a triangle}
+The sum of the measures of the three angles of \textbf{any} triangle is
+$180^\circ$.
+\end{defbox}
+
+\begin{example}[One angle of a triangle is three times another. The third angle is $10^\circ$ more than the smallest angle. Find the three angles.]
+\ans{%
+Let $x =$ the measure of the first (smallest) angle.\\
+Then $3x =$ the second angle, \; and \; $x + 10 =$ the third angle.
+\begin{align*}
+x + 3x + (x + 10) &= 180 && \text{\small The three angles sum to $180^\circ$.}\\
+5x + 10 &= 180 && \text{\small Combine like terms.}\\
+5x &= 170 && \text{\small Subtract $10$.}\\
+x &= 34 && \text{\small Divide by $5$.}
+\end{align*}
+$x = 34$, \; $3x = 102$, \; $x + 10 = 44$. \; The angles are $34^\circ$, $102^\circ$ and $44^\circ$.\\[3pt]
+\textbf{Check:} $102$ is three times $34$; \; $44$ is $10$ more than $34$; \; $34 + 102 + 44 = 180$. \; True.}
+\say{Fully narrated, and this is the best example in Section 2.6 --- it is the first one all day with \emph{three} unknowns, and step 2 finally earns its place on the list. Do the naming out loud and slowly: which angle gets to be $x$? The one the others are described in terms of, same rule as the soccer field. Then write all three expressions in a column before the equation exists, and point at them: one letter, three quantities.\\[4pt]
+The ending is the part that costs points. $x = 34$ and the problem is not finished --- there are two more numbers to go get. Circle the $x = 34$ and then write the other two \emph{underneath} it so the room sees that the solving step and the answering step are different steps.}
+\end{example}
+
+\youtry{The second angle of a triangle is twice the first, and the third is $20^\circ$ more than the first. Find the angles.
+        \ans{$x + 2x + (x+20) = 180 \Rightarrow 4x = 160 \Rightarrow x = 40$; the angles are $40^\circ$, $80^\circ$, $60^\circ$.}}
+
+%---------------------------------------------------------------
+\segment{7. Complementary and supplementary angles}{6 min}
+
+\begin{defbox}{Complements and supplements}
+Two angles are \textbf{complementary} if their measures sum to $90^\circ$.\\[3pt]
+Two angles are \textbf{supplementary} if their measures sum to $180^\circ$.\\[5pt]
+If an angle measures $x$, then \; its complement is $90 - x$ \; and \; its supplement is $180 - x$.
+\end{defbox}
+
+\begin{talkbox}{Two words, and how to keep them straight}
+There is no trick here worth more than the alphabet: \textbf{C} comes
+before \textbf{S}, and $90$ comes before $180$. Complementary is the
+small one. Say it once and move on --- do not invent a mnemonic, the
+room has enough to carry today.\\[4pt]
+What does deserve a beat is the algebra, and it is the same move they
+have made all week: the complement of $x$ is $90 - x$ because
+$x + (\text{complement}) = 90$, so you subtract. That is one unknown
+expressed in terms of another --- \textbf{step 2 again}, for the third
+time today.
+\end{talkbox}
+
+\begin{example}[Find the measure of an angle that is $12^\circ$ less than its complement.]
+\ans{%
+Let $x =$ the measure of the angle. Then $90 - x =$ its complement.
+\begin{align*}
+x &= (90 - x) - 12 && \text{\small the angle is $12$ less than the complement.}\\
+x &= 90 - x - 12 && \text{\small Remove parentheses.}\\
+x &= 78 - x && \text{\small Combine like terms.}\\
+2x &= 78 && \text{\small Add $x$ to both sides.}\\
+x &= 39 && \text{\small Divide by $2$.}
+\end{align*}
+The angle is $39^\circ$ and its complement is $90 - 39 = 51^\circ$.\\[3pt]
+\textbf{Check:} $39$ is $12$ less than $51$, and $39 + 51 = 90$. \; True.}
+\say{Fully narrated, and build the equation left to right under the English words --- ``the angle'' over $x$, ``is'' over the equal sign, ``$12$ less than its complement'' over $(90 - x) - 12$. That word-stacking is the same technique as the percent formula on Tuesday and they should recognise it.\\[4pt]
+One warning, and it is the same one from the translation table: \textbf{``$12$ less than its complement'' is (complement) $- \, 12$, not $12 - $ (complement).} Test it with a number out loud --- $12$ less than $50$ is $38$ --- and it takes four seconds.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Find the measure of an angle whose supplement is $20^\circ$ more than three times the angle. \cuttable]\label{ex:supp}
+\ans{%
+Let $x =$ the angle. Then $180 - x =$ its supplement.
+\begin{align*}
+180 - x &= 3x + 20\\
+180 &= 4x + 20 && \text{\small Add $x$ to both sides.}\\
+160 &= 4x && \text{\small Subtract $20$.}\\
+40 &= x
+\end{align*}
+The angle is $40^\circ$; its supplement is $140^\circ$. \quad \textbf{Check:} $3(40) + 20 = 140$, and $40 + 140 = 180$. \; True.}
+\say{No narration. Keep it only if Segment 6 ran clean; the one new thing is that the supplement is on the \emph{left} of the equation this time, which bothers nobody who has been paying attention and confirms everybody who has not.}
+\end{example}
+\end{optional}
+
+\youtry{Find the angle that is $30^\circ$ more than its complement. \ans{$x = (90-x) + 30 \Rightarrow x = 60^\circ$} \qquad
+        Find the angle equal to its supplement. \ans{$x = 180 - x \Rightarrow x = 90^\circ$}}
+
+\vspace{2pt}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W5_D1.tex, which covered
+%  Sections 2.5, 2.6, 2.7. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Three things.
+%
+%  First, the debt is bigger than usual and it is not optional. Last
+%  period ended after Segment 13 -- the five-step strategy box went on
+%  the board and nothing was solved with it. That means the room has a
+%  procedure for word problems and has never once watched it work. You
+%  cannot open Section 2.6 in that state, because 2.6 IS the five-step
+%  strategy with a formula sheet stapled to it. So Part 0 is fifteen
+%  minutes and it is the first fifteen minutes. Do not trim it to get
+%  to the new material faster; the new material does not exist without
+%  it.
+%
+%  The one piece of last period's Segment 15 that is NOT repaid in
+%  Part 0 is the soccer-field problem, and that is deliberate: it has
+%  been moved to Segment 5, where it becomes the first example of
+%  Section 2.6. One problem, two debts, no extra clock.
+%
+%  Second, there is no quiz today, which is the only reason 120 minutes
+%  of content fits. IF YOU ARE GIVING ONE ANYWAY, do not shave -- cut
+%  Segment 2 and the entire blue list before you start, and move the
+%  break to 0:50.
+%
+%  Third, and this is the shape of the day: 2.6 contains no new algebra
+%  whatsoever and 2.7 contains exactly one new idea. Those are not the
+%  same kind of easy. 2.6 is easy and long -- five objectives, a pile of
+%  formulas, and the only real risk is that the room decides it is a
+%  memorization unit and stops thinking. 2.7 is short and genuinely new
+%  -- new symbols, new notation, and one rule that reverses everything
+%  they know about the multiplication property. Budget accordingly:
+%  move briskly through 2.6 and spend the saved seconds in Segment 12.
+%
+%  ELEVEN BOARD BOXES, and three of them are tables (the area/perimeter
+%  formulas in Segment 4, the volume formulas in Segment 7, and the
+%  interval-notation table in Segment 11). Budget about 16 minutes of
+%  writing across the period. The green talkboxes are spoken over a
+%  worked example, 20-30 seconds.
+%

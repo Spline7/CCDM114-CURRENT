@@ -34,138 +34,20 @@
 %           EC4 True/false x4                                    +4
 %
 %  Repeats: 2a 5 + 4 7 + 5a 5 + 6a 7 + 9 6 + 10a 4 = 34 points.
-%
-%  THE TOGGLE
-%  ----------
-%      \keyfalse  -> student copy
-%      \keytrue   -> same six pages with answers in dark red
-%
-%  IF IT RUNS LONG
-%  ---------------
-%  Lower \workscale (e.g. 0.9) to shrink every work space at once.
 %=====================================================================
 
 \documentclass[11pt]{article}
+\usepackage{ccdm114exam}   % add "student" to the options for the student copy
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb}
-\IfFileExists{newtxtext.sty}
-  {\usepackage{newtxtext,newtxmath}}
-  {\usepackage{mathptmx}}
+\examtitle{Midterm 2}
+\examchapters{5--8}
+\examdate{November 16, 2026}
+\examtime{120 minutes}
+\exampoints{100}
 
-\usepackage[letterpaper,top=0.75in,bottom=0.45in,left=0.7in,right=0.7in,%
-            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{fancyhdr}
-\usepackage{needspace}
-
-%---------------------------- toggle ---------------------------------
-\newif\ifkey
-\keytrue        % <-- \keytrue prints the answer key
-
-\definecolor{solred}{HTML}{8B1A1A}
-
-%---------------------------- exam date ------------------------------
-\newcommand{\examdate}{November 16, 2026}
-\newcommand{\examtime}{120 minutes}   % <-- time printed in the footer
-
-%---------------------------- header ---------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
-\chead{\ifnum\value{page}=1 \footnotesize\textbf{Calculator:}\ Scientific \ / \ Graphing \ / \ No\fi}
-\rhead{\footnotesize Page \thepage\ of 6}
-\lfoot{\footnotesize \textbf{\examdate}}
-\cfoot{\ifnum\value{page}=1 \footnotesize\textbf{Time Allowed:}\ \examtime\fi}
-\rfoot{\footnotesize Chapters 5--8}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-
-%---------------------------- spacing --------------------------------
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\linespread{1.0}
-\abovedisplayskip=4pt \belowdisplayskip=4pt
-\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
-
-%---------------------------- commands -------------------------------
-\newcounter{prob}
-\newcommand{\prob}[2][10]{%
-  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{prob}%
-  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 pts)}\par\nobreak}
-
-% Extra-credit problem: its own counter, prints (+n pts).
-\newcounter{ecprob}
-\newcommand{\ecprob}[2][3]{%
-  \par\vspace{8pt}\needspace{3\baselineskip}\refstepcounter{ecprob}%
-  \noindent\textbf{EC \theecprob.}~#2\hfill\textbf{(+#1 pts)}\par\nobreak}
-
-% Lettered part: \sub{a}{text}{pts}
-\newcommand{\sub}[3]{%
-  \par\vspace{3pt}\noindent\hspace*{1.2em}\makebox[1.8em][l]{(#1)}#2\hfill(#3 pts)\par\nobreak}
-
-% Blank work space, in inches.
-\newcommand{\workscale}{1.0}
-\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
-
-% Answer-key overlay: zero height, so it never shifts the layout.
-\newcommand{\key}[1]{%
-  \ifkey
-    \par\nointerlineskip
-    \vbox to 0pt{\vskip 3pt
-      \hbox to \linewidth{%
-        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
-      \vss}%
-    \nointerlineskip
-  \else
-    \par\nointerlineskip\vbox to 0pt{}\nointerlineskip
-  \fi}
-
-% \blk[width]{answer}: rule on the student copy, answer on the key.
-% \smash keeps a tall answer from making the key's line taller.
-\newcommand{\blk}[2][0.95in]{%
-  \makebox[#1][l]{\ifkey\smash{\color{solred}#2}\else\rule{#1}{0.4pt}\fi}}
-
-% Circle-one choices: \choice plain, \choicek = the answer.
-\newcommand{\choice}[1]{#1}
-\newcommand{\choicek}[1]{\ifkey\smash{\fcolorbox{solred}{white}{\textcolor{solred}{#1}}}\else #1\fi}
-
-% \truefalse{true} or \truefalse{false}.
-\newcommand{\ynbox}[2]{%
-  \makebox[0.6in][c]{%
-    \ifkey\ifnum#1=1
-      \smash{\fcolorbox{solred}{white}{\textcolor{solred}{#2}}}%
-    \else #2\fi
-    \else #2\fi}}
-\newcommand{\truefalse}[1]{%
-  \def\tfarg{#1}\def\tftrue{true}%
-  \hfill\makebox[1.6in][l]{%
-    \ifx\tfarg\tftrue \ynbox{1}{True}\ynbox{0}{False}%
-    \else             \ynbox{0}{True}\ynbox{1}{False}\fi}%
-  \ignorespaces}
-
-% Indent used for key text so it sits under the parts.
-\newcommand{\ki}{\hspace*{3.0em}}
-
-\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
-
-%=====================================================================
 \begin{document}
 
-%----------------------------- HEADER --------------------------------
-\begin{center}
-  {\LARGE\bfseries Midterm 2}\\[3pt]
-\end{center}
-
-\vspace{8pt}
-\noindent
-\textbf{Name:} \rule{2.6in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
-\textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/100}
-
-\vspace{6pt}
-{\small Show all work. Give exact answers in completely simplified form:
+\instructions{Show all work. Give exact answers in completely simplified form:
 no negative or zero exponents, every expression factored and reduced,
 every radical simplified. Word-problem answers need units.}
 
@@ -175,11 +57,9 @@ every radical simplified. Word-problem answers need units.}
 \sub{a}{$(6x^3+2x^2-5x+4)-(2x^3+2x^2+x-3)$}{7}
 \key{\ki Change every sign in the second: $6x^3+2x^2-5x+4-2x^3-2x^2-x+3=\mathbf{4x^3-6x+7}$}
 \work{2.02}
-\hspace*{3.0em}Answer: \blk[1.6in]{$4x^3-6x+7$}
+\answerline[1.6in]{$4x^3-6x+7$}
 \sub{b}{Your answer to part (a) is a: \quad circle one \qquad and its degree is \blk[0.5in]{3}}{3}
-\vspace{5pt}
-\hspace*{3.0em}\choice{monomial} \qquad \choice{binomial} \qquad \choicek{trinomial} \qquad \choice{none of these}
-\vspace{4pt}
+\choices{\choice{monomial} \qquad \choice{binomial} \qquad \choicek{trinomial} \qquad \choice{none of these}}
 
 \prob[10]{Multiply. Simplify completely.}
 % [SG] Module 2, P1(c)
@@ -246,8 +126,8 @@ and solve it algebraically. Find the length and the width. Include units.}
   \frac{x+3}{(x+5)(x-5)}\cdot\frac{(x-5)(x+3)}{x+3}
 \]
 \sub{a}{Find the domain of the product.}{4}
-\hspace*{3.0em}{\small\textit{Hint: find the domain \emph{before} you simplify. Once a factor
-cancels, it is easy to forget it was ever in a denominator.}}
+\hint{Hint: find the domain \emph{before} you simplify. Once a factor
+cancels, it is easy to forget it was ever in a denominator.}
 \key{\ki Each denominator factor $\ne0$: $x\ne-5$, $x\ne5$, $x\ne-3$. \
 \textbf{All real numbers except $\mathbf{-5}$, $\mathbf{5}$, and $\mathbf{-3}$} \; ($-3$ is the one lost after canceling)}
 \work{2.10}
@@ -281,15 +161,10 @@ cancels, it is easy to forget it was ever in a denominator.}}
 \key{\ki Square: $2x+5=49$, $2x=44$: \ $\mathbf{x=22}$. \ Check: $\sqrt{49}=7$ \checkmark}
 \work{1.75}
 
-\vspace{2pt}
-\begin{center}
-\rule{\linewidth}{0.4pt}\\[3pt]
-{\large\bfseries Extra Credit} \quad {\small(up to 12 points)}\\[-2pt]
-\rule{\linewidth}{0.4pt}
-\end{center}
+\banner{Extra Credit}{(up to 12 points)}
 
 \ecprob[2]{Write $0.00072$ in scientific notation.}
-\vspace{6pt}\hspace*{3.0em}\blk[1.4in]{$7.2\times10^{-4}$}
+\vspace{6pt}\ki \blk[1.4in]{$7.2\times10^{-4}$}
 \vspace{4pt}
 
 \ecprob[3]{Factor completely using the difference of cubes: \quad $x^3-27$}
@@ -301,14 +176,10 @@ cancels, it is easy to forget it was ever in a denominator.}}
 \work{1.3}
 
 \ecprob[4]{Circle \textbf{True} or \textbf{False}. \; \textit{Double-check the negatives!}}
-\vspace{2pt}
-\hspace*{1.2em}(a)\; $(x+5)^2=x^2+25$ \truefalse{false}\par
-\vspace{3pt}
-\hspace*{1.2em}(b)\; $5^{-2}$ is a negative number. \truefalse{false}\par
-\vspace{3pt}
-\hspace*{1.2em}(c)\; $x^2+16$ is prime. \truefalse{true}\par
-\vspace{3pt}
-\hspace*{1.2em}(d)\; $\sqrt{9+16}=\sqrt9+\sqrt{16}$ \truefalse{false}\par
+\tfitem[2pt]{a}{$(x+5)^2=x^2+25$}{false}
+\tfitem{b}{$5^{-2}$ is a negative number.}{false}
+\tfitem{c}{$x^2+16$ is prime.}{true}
+\tfitem{d}{$\sqrt{9+16}=\sqrt9+\sqrt{16}$}{false}
 % (a) the middle term 10x is missing.  (b) 5^-2 = 1/25.
 % (d) sqrt(25) = 5, but 3 + 4 = 7.
 

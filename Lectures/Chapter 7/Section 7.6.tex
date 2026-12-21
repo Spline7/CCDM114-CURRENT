@@ -1,0 +1,490 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 7.6 -- Solving Rational Equations
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W12_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{7.6}{Solving Rational Equations}
+\lecturetime{60}{47}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{Equations versus Expressions (Segment 1)}
+\pace{0:05}{0:14}{A Variable in the Denominator (Segment 2)}
+\pace{0:14}{0:22}{When It Turns Quadratic (Segment 3)}
+\pace{0:22}{0:30}{Binomial Denominators (Segment 4)}
+\pace{0:30}{0:38}{Rejecting a Proposed Solution (Segment 5)}
+\pace{0:38}{0:47}{Factor the Denominators First (Segment 6)}
+\pace{0:47}{0:52}{An Application (Segment 7)}
+\pace{0:52}{1:00}{Pair Practice --- 7.6 (Segment 8)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Solving Rational Equations.}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{A rational equation has an equals sign}, so you may multiply
+both sides by the LCD and the fractions vanish --- but the numbers
+that made a denominator zero are still forbidden at the end.\\[4pt]
+\textbf{A square root asks a question}: what nonnegative number,
+squared, gives this? Higher roots ask the same question with cubes,
+fourth powers, and so on.\\[4pt]
+\textbf{Radicals multiply and divide freely, but never add inside} ---
+it is ``factors, not terms'' from Section 7.1 all over again.
+\end{talkbox}
+
+\say{Opening line: ``Last chapter you learned to add rational expressions by building every fraction up to the LCD. Today there is an equals sign, and the LCD gets a new job: you multiply by it and the fractions disappear. After the break we start Chapter 8 --- square roots --- and the most important rule there is one you already know: you can only split things that are multiplied.''}
+
+\ifpatter\else\vspace{4pt}\fi
+
+\begin{cutlist}{13}{47}
+  \item \cut{\textbf{Example \ref{ex:xsquared}}} in Segment 3 (2 min) --- the LCD is $x^2$.
+  \item \cut{\textbf{Example \ref{ex:crossquad}}} in Segment 4 (3 min) --- cross-multiplying into a quadratic.
+  \item \cut{\textbf{Example \ref{ex:onekept}}} in Segment 6 (3 min) --- one kept, one rejected.
+  \item \cut{\textbf{Example \ref{ex:ninety}}} in Segment 7 (2 min) --- \$2250 million.
+  \item \cut{\textbf{Practice (e)--(f)}} in Segment 8 (3 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Equations versus Expressions \pnote{never cut}}{5 min}
+
+\begin{defbox}{Solving Rational Equations}
+A \textbf{rational equation} has one or more rational expressions \textbf{and an equals sign}: \quad
+$\df{7x-4}{5x}=\df95-\df4x$.\\[5pt]
+\textbf{1.} \ List the \textbf{restrictions}: every value that makes \textbf{any} denominator 0. \ (Factor denominators to see them.)\\[3pt]
+\textbf{2.} \ Multiply \textbf{every term on both sides} by the \textbf{LCD}. The fractions disappear.\\[3pt]
+\textbf{3.} \ Solve the equation that is left (linear or quadratic).\\[3pt]
+\textbf{4.} \ \textbf{Reject} any answer on the restriction list. Check the others in the \textbf{original} equation.\\[5pt]
+\textbf{No equals sign?} Then it is an expression --- you may \textbf{not} multiply by the LCD.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3--5 and 20. The last line is not on any slide, and it is the third most common wrong answer of the half. \textbf{Say the Part I sentence: restrictions first; multiply every term by the LCD; check every answer against the restrictions.}}
+
+\begin{example}[(a) Solve: \ $\df x6=\df16+\df x8$. \qquad (b) Subtract: \ $\df x6-\df x8$.]
+\ans{%
+(a) No variable in a denominator, so \textbf{no restrictions}. LCD $=24$.
+\[
+24\cdot\frac x6=24\cdot\frac16+24\cdot\frac x8\qquad 4x=4+3x\qquad \mathbf{x=4}\qquad \{4\}
+\]
+(b) An expression --- \textbf{build up}, do not clear: \ $\df{4x}{24}-\df{3x}{24}=\mathbf{\df{x}{24}}$.}
+\say{Fully narrated. Part (a) is deck slides 21--22 (garbled in the converted copies); (b) is not in the deck. The point is the contrast. In (a) the equals sign lets you multiply \emph{both sides} by 24. In (b) there is no other side --- multiplying by 24 changes the value. \textbf{Third most common wrong answer of Part I}: (b) $=4x-3x=x$. Check (a): $\tfrac46=\tfrac23$ and $\tfrac16+\tfrac48=\tfrac16+\tfrac12=\tfrac23$ \checkmark.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. A Variable in the Denominator \pnote{never cut}}{9 min}
+
+\begin{example}[Solve: \ $\df{7x-4}{5x}=\df95-\df4x$.]
+\ans{%
+Restriction: $x\ne 0$. \quad LCD $=5x$.
+\[
+\begin{aligned}
+5x\cdot\frac{7x-4}{5x}&=5x\cdot\frac95-5x\cdot\frac4x \rest{x\ne 0} &&\text{multiply \emph{every} term}\\
+7x-4&=9x-20 &&\text{the fractions are gone}\\
+16&=2x\\
+\mathbf{8}&=\mathbf{x} &&\text{8 is not 0: keep it}
+\end{aligned}
+\]
+Check: $\df{56-4}{40}=\df{52}{40}=\df{13}{10}$ \ and \ $\df95-\df48=\df{18}{10}-\df5{10}=\df{13}{10}$ \checkmark \qquad $\{8\}$}
+\say{Fully narrated. Deck slides 6--9. Write the restriction to the right of the equation the moment you write the equation, as the deck does --- it has to be there in Step 4. Do the cancellation out loud: $5x$ over $5x$ is 1; $5x$ over 5 is $x$; $5x$ over $x$ is 5. The check on slide 9 is long; use common denominators of 10 instead.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{5}{2x}=\df{17}{18}-\df{1}{3x}$.]
+\ans{%
+Restriction: $x\ne 0$. \quad LCD $=18x$.
+\[
+18x\cdot\frac{5}{2x}=18x\cdot\frac{17}{18}-18x\cdot\frac{1}{3x}\qquad 45=17x-6\qquad 51=17x\qquad \mathbf{x=3}
+\]
+Check: $\df56$ \ and \ $\df{17}{18}-\df19=\df{15}{18}=\df56$ \checkmark \qquad $\{3\}$}
+\say{Half speed. Deck slides 23--25 (garbled in the converted copies). Finding the LCD: $2x$, 18, $3x$ --- the numbers need 18, the variables need one $x$.}
+\end{example}
+
+\begin{example}[Solve: \ $\df4x=\df{5}{2x}+\df34$.]
+\ans{%
+Restriction: $x\ne 0$. \ LCD $=4x$: \quad $16=10+3x$, \ $6=3x$, \ $\mathbf{x=2}$. \quad Check: $2$ and $\tfrac54+\tfrac34=2$ \checkmark \qquad $\{2\}$}
+\say{From the room (not in the deck). The 16 comes from $4x\cdot\tfrac4x$ --- ask someone to say that out loud.}
+\end{example}
+
+\youtry{Solve: $\df2x+\df13=1$.
+        \ans{$x\ne0$; LCD $3x$: \ $6+x=3x$, \ $\mathbf{x=3}$. \ Check: $\tfrac23+\tfrac13=1$ \checkmark}}
+
+\say{Not in the deck. One minute. The 1 on the right side is a term too: $3x\cdot 1=3x$. This is the first appearance of the \textbf{most common wrong answer of Part I} --- watch for $6+x=1$.}
+
+%---------------------------------------------------------------
+\segment{3. When It Turns Quadratic \pnote{never cut}}{8 min}
+
+\begin{example}[Solve: \ $x+\df6x=-5$.]
+\ans{%
+Restriction: $x\ne 0$. \quad LCD $=x$.
+\[
+\begin{aligned}
+x\cdot x+x\cdot\frac6x&=x(-5) &&\text{every term, even the $-5$}\\
+x^2+6&=-5x\\
+x^2+5x+6&=0 &&\text{standard form: Section 6.6}\\
+(x+3)(x+2)&=0 \qquad x=-3\ \ \text{or}\ \ x=-2
+\end{aligned}
+\]
+Check $-3$: $-3+(-2)=-5$ \checkmark \quad Check $-2$: $-2+(-3)=-5$ \checkmark \qquad $\mathbf{\{-3,-2\}}$}
+\say{Fully narrated. Deck slides 26--28 (garbled in the converted copies). Multiplying by $x$ is legal here because $x\ne0$ is on the restriction list --- that is exactly what the list is for. Contrast with Example 6.6.6: there you must never \emph{divide} by $x$. Once there is an $x^2$, it is last week's five steps.}
+\end{example}
+
+\begin{example}[Solve: \ $x-\df{12}{x}=1$.]
+\ans{%
+$x\ne 0$. \ $x^2-12=x$, \ $x^2-x-12=0$, \ $(x-4)(x+3)=0$. \quad $x=4$ or $x=-3$.\\
+Check: $4-3=1$ \checkmark, \ $-3+4=1$ \checkmark \qquad $\mathbf{\{-3,4\}}$}
+\say{Half speed (not in the deck). Get everything on one side \emph{before} factoring --- someone will try $x(x-1)=12$.}
+\end{example}
+
+\begin{example}[Solve: \ $\df x2+\df4x=3$.]
+\ans{%
+$x\ne0$. \ LCD $2x$: \ $x^2+8=6x$, \ $x^2-6x+8=0$, \ $(x-2)(x-4)=0$. \qquad $\mathbf{\{2,4\}}$\\
+Check: $1+2=3$ \checkmark, \ $2+1=3$ \checkmark}
+\say{From the room (not in the deck).}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $1+\df3x=\df{10}{x^2}$. \cuttable]\label{ex:xsquared}
+\ans{%
+$x\ne0$. \ LCD $=x^2$ (not $x^3$): \ $x^2+3x=10$, \ $(x+5)(x-2)=0$. \qquad $\mathbf{\{-5,2\}}$\\
+Check $-5$: $1-\tfrac35=\tfrac25$ and $\tfrac{10}{25}=\tfrac25$ \checkmark \quad Check 2: $1+\tfrac32=\tfrac52$ and $\tfrac{10}{4}=\tfrac52$ \checkmark}
+\say{From the room, two minutes (not in the deck). The LCD of $x$ and $x^2$ is $x^2$ --- the highest power, same rule as always for an LCD.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Binomial Denominators \pnote{never cut}}{8 min}
+
+\begin{example}[Solve: \ $\df{3x+1}{x-4}=\df{6x+5}{2x-7}$.]
+\ans{%
+Restrictions: $x\ne 4$, \ $x\ne\tfrac72$. \quad LCD $=(x-4)(2x-7)$.
+\[
+\begin{aligned}
+(2x-7)(3x+1)&=(x-4)(6x+5) &&\text{each denominator cancels}\\
+6x^2-19x-7&=6x^2-19x-20 &&\text{FOIL both sides}\\
+-7&=-20 &&\text{\textbf{false}}
+\end{aligned}
+\]
+No proposed solution at all: the solution set is $\mathbf{\varnothing}$.}
+\say{Fully narrated. Deck slides 13--15. \textbf{Slide 14 writes the LCD as $(x-4)(2x+7)$ --- it is $(2x-7)$}; the next line uses the right one. Say so. The $x$'s vanish entirely, and what is left is false: there is nothing to check because nothing was proposed. Hold on to this --- Segment 5 gets $\varnothing$ a different way.}
+\end{example}
+
+\begin{talkbox}{One Fraction Equals One Fraction}
+``When the equation is just one fraction equals one fraction,
+multiplying by the LCD is the same as \emph{cross-multiplying}: top-left
+times bottom-right equals top-right times bottom-left. That shortcut
+works \emph{only} for that shape. The moment there is a third term,
+go back to multiplying every term by the LCD.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $\df{3}{x+1}=\df{2}{x-4}$.]
+\ans{%
+$x\ne-1$, $x\ne4$. \ $3(x-4)=2(x+1)$, \ $3x-12=2x+2$, \ $\mathbf{x=14}$.\\
+Check: $\tfrac{3}{15}=\tfrac15$ and $\tfrac{2}{10}=\tfrac15$ \checkmark \qquad $\{14\}$}
+\say{Half speed (not in the deck). Cross-multiply, then distribute both sides. Restrictions first, even though neither one bites.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $\df{x}{x+2}=\df{3}{x+4}$. \cuttable]\label{ex:crossquad}
+\ans{%
+$x\ne-2$, $x\ne-4$. \ $x(x+4)=3(x+2)$, \ $x^2+4x=3x+6$, \ $x^2+x-6=0$, \ $(x+3)(x-2)=0$. \qquad $\mathbf{\{-3,2\}}$\\
+Check $-3$: $\tfrac{-3}{-1}=3$ and $\tfrac31=3$ \checkmark \quad Check 2: $\tfrac24=\tfrac12$ and $\tfrac36=\tfrac12$ \checkmark}
+\say{From the room, three minutes (not in the deck). Cross-multiplying can produce a quadratic; neither answer is on the restriction list.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Rejecting a Proposed Solution \pnote{never cut}}{8 min}
+
+\begin{example}[Solve: \ $\df{x}{x-3}=\df{3}{x-3}+9$.]
+\ans{%
+Restriction: $x\ne 3$. \quad LCD $=x-3$.
+\[
+\begin{aligned}
+(x-3)\cdot\frac{x}{x-3}&=(x-3)\cdot\frac{3}{x-3}+(x-3)\cdot 9 &&\text{\emph{every} term --- including the 9}\\
+x&=3+9x-27\\
+-8x&=-24 \qquad x=3 &&\text{\textbf{on the restriction list}}
+\end{aligned}
+\]
+$x=3$ makes a denominator 0, so it is \textbf{rejected}. \ The solution set is $\mathbf{\varnothing}$.}
+\say{Fully narrated. Deck slides 29--31 (garbled in the converted copies). Two wrong answers live here. \textbf{The most common wrong answer of Part I}: skipping the 9 --- $x=3+9$, ``$x=12$.'' Check it: $\tfrac{12}{9}=\tfrac43$ but $\tfrac39+9=\tfrac{28}{3}$. \textbf{Runner-up}: doing it right, getting 3, and writing $\{3\}$. Plug 3 into the original: $\tfrac30$. \textbf{Say the Part I sentence again.}}
+\end{example}
+
+\begin{talkbox}{Two Different Ways to Get the Empty Set}
+``In Segment 4 the variable disappeared and we got $-7=-20$: \emph{no}
+answer was ever proposed. Here we got a perfectly good-looking answer,
+$x=3$, and had to throw it out because it divides by zero. Same
+$\varnothing$, different reason. The restriction list is the only thing
+that catches the second kind --- which is why it is Step~1, not
+Step~4.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $\df{x^2}{x-2}=\df{4}{x-2}$.]
+\ans{%
+$x\ne2$. \ $x^2=4$, \ $x^2-4=0$, \ $(x+2)(x-2)=0$, \ $x=-2$ or $x=2$. \quad Reject 2. \qquad $\mathbf{\{-2\}}$\\
+Check $-2$: $\tfrac{4}{-4}=-1$ and $\tfrac{4}{-4}=-1$ \checkmark}
+\say{Half speed (not in the deck). One answer survives, one does not. The answer is $\{-2\}$, not $\varnothing$ and not $\{-2,2\}$.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{3}{x-2}=1+\df{1}{x-2}$.]
+\ans{%
+$x\ne2$. \ $3=(x-2)+1$, \ $\mathbf{x=4}$ --- not on the list. \quad Check: $\tfrac32$ and $1+\tfrac12=\tfrac32$ \checkmark \qquad $\{4\}$}
+\say{From the room (not in the deck). The restriction does not always bite; you still write it.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Factor the Denominators First \pnote{never cut}}{9 min}
+
+\begin{example}[Solve: \ $\df{4x}{x^2-25}=\df{1}{x+5}-\df{2}{x-5}$.]
+\ans{%
+\[
+\frac{4x}{(x+5)(x-5)}=\frac{1}{x+5}-\frac{2}{x-5}\rest{x\ne 5,\ x\ne-5}\qquad\text{LCD }=(x+5)(x-5)
+\]
+\[
+\begin{aligned}
+4x&=(x-5)-2(x+5) &&\text{each fraction keeps what it was missing}\\
+4x&=x-5-2x-10=-x-15\\
+5x&=-15 \qquad \mathbf{x=-3}
+\end{aligned}
+\]
+Check: $\df{-12}{9-25}=\df{-12}{-16}=\df34$ \ and \ $\df12-\df{2}{-8}=\df12+\df14=\df34$ \checkmark \qquad $\{-3\}$}
+\say{Fully narrated. Deck slides 10--12. Factor first: the restrictions and the LCD both come straight out of $(x+5)(x-5)$. The $-2$ must multiply \emph{all} of $(x+5)$ --- the Section 7.3 parentheses again. Slide 12 says it ``checks in the original equation'' and never shows it; this check is worth doing on the board.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{2x-1}{x^2+2x-8}+\df{2}{x+4}=\df{1}{x-2}$.]
+\ans{%
+$x^2+2x-8=(x+4)(x-2)$: \ $x\ne-4$, $x\ne2$. \ LCD $=(x+4)(x-2)$.
+\[
+(2x-1)+2(x-2)=x+4\qquad 4x-5=x+4\qquad 3x=9\qquad \mathbf{x=3}
+\]
+Check: $\df{5}{9+6-8}+\df27=\df57+\df27=1$ \ and \ $\df11=1$ \checkmark \qquad $\{3\}$}
+\say{Half speed. Deck slides 16--19. Slide 19 says ``substitute 3'' and stops. Do the substitution.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{1}{x-2}+\df{1}{x+2}=\df{4}{x^2-4}$.]
+\ans{%
+$x\ne2$, $x\ne-2$. \ $(x+2)+(x-2)=4$, \ $2x=4$, \ $x=2$ --- \textbf{rejected}. \qquad $\mathbf{\varnothing}$}
+\say{From the room (not in the deck). It looks routine and ends in $\varnothing$. Anyone who skipped the restrictions writes $\{2\}$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $\df{x}{x-1}-\df{2}{x+1}=\df{4}{x^2-1}$. \cuttable]\label{ex:onekept}
+\ans{%
+$x\ne\pm1$. \ $x(x+1)-2(x-1)=4$, \ $x^2-x+2=4$, \ $x^2-x-2=0$, \ $(x-2)(x+1)=0$.\\
+$x=2$ \checkmark; \ $x=-1$ \textbf{rejected}. \qquad $\mathbf{\{2\}}$ \qquad Check 2: $\tfrac21-\tfrac23=\tfrac43$ and $\tfrac43$ \checkmark}
+\say{From the room, three minutes (not in the deck). Factoring, a quadratic, and a rejection in one problem --- a good homework-sized example.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. An Application \pnote{never cut}}{5 min}
+
+\begin{example}[The cost $y$, in millions of dollars, to remove $x$ percent of a river's pollutants is $y=\df{250x}{100-x}$. If the government commits \$750 million, what percentage of the pollutants can be removed?]
+\ans{%
+Restriction: $x\ne 100$.
+\[
+\begin{aligned}
+750&=\frac{250x}{100-x} &\qquad 75{,}000-750x&=250x\\
+750(100-x)&=250x &\qquad 75{,}000&=1000x \qquad \mathbf{x=75}
+\end{aligned}
+\]
+\textbf{75\% of the pollutants can be removed.}}
+\say{Narrated. Deck slides 34--36 (garbled in the converted copies). This is \emph{Example 7.1.17 run backwards}: last time we plugged in $x$ and found the cost; now we know the cost and solve for $x$. Slide 36 says funding is ``increased to \$750 million'' --- nothing was being increased; read it as ``commits.'' The restriction $x\ne100$ is the same real-world statement as before: no amount removes it all.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Same river. What percentage can \$2250 million remove? \cuttable]\label{ex:ninety}
+\ans{%
+$2250(100-x)=250x$, \ $225{,}000=2500x$, \ $\mathbf{x=90}$. \quad \textbf{90\%.}}
+\say{From the room, two minutes (not in the deck). Triple the money, and you only get from 75\% to 90\%.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{8. Pair Practice --- 7.6 \pnote{never cut the first half}}{8 min}
+
+\say{Pairs, about five minutes of work, then one problem on the board. The rule for this set: \textbf{restriction list first, written to the right of the equation}. Walk the room and look for exactly two things: a term that did not get multiplied by the LCD, and a rejected value left in the answer. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Solve: $\df1x+\df13=\df12$.\\
+        \ans{$x\ne0$; LCD $6x$: $6+2x=3x$, \ $\mathbf{x=6}$. \ Check: $\tfrac16+\tfrac13=\tfrac12$ \checkmark}
+  \item Solve: $x-\df8x=2$.\\
+        \ans{$x\ne0$: $x^2-2x-8=0$, $(x-4)(x+2)=0$. \ $\mathbf{\{-2,4\}}$.}
+  \item Solve: $\df{x}{x-5}=\df{5}{x-5}+2$.\\
+        \ans{$x\ne5$: $x=5+2(x-5)=2x-5$, so $x=5$ --- rejected. \ $\mathbf{\varnothing}$.}
+  \item Solve: $\df{2}{x+3}=\df{1}{x-1}$.\\
+        \ans{$x\ne-3,1$: $2(x-1)=x+3$, \ $\mathbf{x=5}$. \ Check: $\tfrac28=\tfrac14$ \checkmark}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=5]
+  \item Solve: $\df{3}{x-2}+\df{1}{x+2}=\df{16}{x^2-4}$. \cuttable\\
+        \ans{$x\ne\pm2$: $3(x+2)+(x-2)=16$, $4x+4=16$, \ $\mathbf{x=3}$. \ Check: $3+\tfrac15=\tfrac{16}{5}$ \checkmark}
+  \item Solve: $1-\df4x=-\df{3}{x^2}$. \cuttable\\
+        \ans{$x\ne0$; LCD $x^2$: $x^2-4x+3=0$, $(x-1)(x-3)=0$. \ $\mathbf{\{1,3\}}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board --- it has the best wrong answers: $\{5\}$ (right algebra, forgot the restriction); $x=7$ (never multiplied the 2 by $x-5$: $x=5+2$); and ``$x=5$, so the answer is 5, but it is undefined'' (knows something is wrong, does not know to write $\varnothing$). Ask the room to match each to its slip. Then check 7 in the original to kill it: $\tfrac72$ versus $\tfrac52+2=\tfrac92$.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 15 minutes of recording]
+
+\say{Five problems, none in the deck. Work every one the same way as class: restriction list on the first line, multiply every term by the LCD, check in the original. Point to make out loud in every problem: \emph{the restriction list is written before anything else.}}
+
+\segment{V. Section 7.6 --- More Rational Equations \vidtag}{video}
+
+\begin{example}[Solve: \ $\df{x+1}{3}-\df{x-1}{4}=1$. \vidtag]
+\ans{%
+No variable in a denominator: no restrictions. \ LCD $=12$.
+\[
+4(x+1)-3(x-1)=12\qquad 4x+4-3x+3=12\qquad x+7=12\qquad \mathbf{x=5}
+\]
+Check: $\df63-\df44=2-1=1$ \checkmark \qquad $\{5\}$}
+\say{Video (not in the deck). The $-3$ multiplies \emph{both} terms of $x-1$: $-3x+3$. This is the Section 7.3 parentheses rule turning up inside an equation.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{x+2}{x}=\df{3}{x-2}$. \vidtag]
+\ans{%
+$x\ne0$, $x\ne2$. \ Cross-multiply: $(x+2)(x-2)=3x$, \ $x^2-4=3x$, \ $x^2-3x-4=0$, \ $(x-4)(x+1)=0$.\\
+Check 4: $\tfrac64=\tfrac32$ and $\tfrac32$ \checkmark \quad Check $-1$: $\tfrac{1}{-1}=-1$ and $\tfrac{3}{-3}=-1$ \checkmark \qquad $\mathbf{\{-1,4\}}$}
+\say{Video (not in the deck). One fraction equals one fraction, so cross-multiplying is allowed. $(x+2)(x-2)$ is a difference of squares --- no FOIL needed.}
+\end{example}
+
+\begin{example}[Solve: \ $\df{2x}{x-4}=\df{8}{x-4}+x$. \vidtag]
+\ans{%
+$x\ne4$. \ LCD $=x-4$:
+\[
+2x=8+x(x-4)\qquad 2x=8+x^2-4x\qquad 0=x^2-6x+8=(x-2)(x-4)
+\]
+$x=2$ \checkmark; \ $x=4$ \textbf{rejected}. \qquad $\mathbf{\{2\}}$ \qquad Check 2: $\tfrac{4}{-2}=-2$ and $\tfrac{8}{-2}+2=-2$ \checkmark}
+\say{Video (not in the deck). The lone $x$ on the right must be multiplied by $x-4$ --- skip it and you get $2x=8$, $x=4$, and an empty set that is wrong for the wrong reason.}
+\end{example}
+
+\newpage
+
+\begin{example}[Solve: \ $\df{2}{x-3}-\df{3}{x+3}=\df{12}{x^2-9}$. \vidtag]
+\ans{%
+$x^2-9=(x+3)(x-3)$: \ $x\ne\pm3$. \ LCD $=(x+3)(x-3)$:
+\[
+2(x+3)-3(x-3)=12\qquad 2x+6-3x+9=12\qquad -x+15=12\qquad x=3
+\]
+$x=3$ is on the restriction list: \textbf{rejected}. \qquad $\mathbf{\varnothing}$}
+\say{Video (not in the deck). Factor first to see both restrictions. The minus in front of 3 hits both terms: $-3x+9$. Then the answer we worked for gets thrown out --- the second kind of empty set.}
+\end{example}
+
+\begin{example}[The cost $y$, in millions of dollars, to remove $x$ percent of the pollutants discharged into a river is $y=\df{250x}{100-x}$. What percentage of the pollutants can \$1000 million remove? \vidtag]
+\ans{%
+$x\ne100$. \ $1000(100-x)=250x$, \ $100{,}000=1250x$, \ $\mathbf{x=80}$. \quad \textbf{80\%.}}
+\say{Video (not in the deck). Put it next to class: \$750 million $\to$ 75\%, \$1000 million $\to$ 80\%. A third more money buys five more percentage points.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W12_D2.tex, which covered
+%  Sections 7.6, 8.1, 8.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, EVERY SECTION GETS ITS OWN PAGE. Section 7.6, Section 8.1 and
+%  Section 8.2 each start on a fresh page, and so does each section's
+%  set of video extras in Part III (V1, V2, V3). Three video pages means
+%  three separate recordings, one per section. The front matter is on
+%  its own page(s) before 7.6 (and vanishes with \patterfalse).
+%
+%  Second, THE LONG DAY, SAME SHAPE AS W12_D1. This file is the whole
+%  period, 125 minutes, with a 5-minute BREAK. The pacing plan runs on
+%  MINUTES INTO CLASS (+0:00 to +2:05). Budget: 125 minutes with every
+%  blue item, 100 minutes with every blue item cut. Take the break when
+%  Part I ends, not at a fixed time. Part III (purple) is outside the
+%  budget.
+%    Part I  = Section 7.6, the last section of Chapter 7.
+%    Part II = Sections 8.1 and 8.2, the start of Chapter 8.
+%
+%  Third, A CHAPTER BOUNDARY AT THE BREAK. Part I is the payoff of
+%  Chapter 7: an EQUATION with rational expressions, where the LCD
+%  stops being something you build fractions up to and becomes a
+%  MULTIPLIER that makes the fractions disappear. Part II starts
+%  radicals, which is the W12_D1 lesson in new clothes: the product
+%  rule works for multiplying, never for adding -- "factors, not terms"
+%  again.
+%
+%  Fourth, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Restrictions first. Multiply EVERY term by the LCD.
+%              Check every answer against the restrictions."
+%    Part II: "A radical sign means the nonnegative root. Pull out the
+%              largest perfect power -- and the product rule is for
+%              multiplying, never adding."
+%  Say the Part I sentence in Segment 1, again in Segment 5, and point
+%  at the box after that. Say the Part II sentence in Segment 9 and
+%  again in Segment 14.
+%  The most common wrong answer in Part I is NOT MULTIPLYING EVERY
+%  TERM BY THE LCD -- the lone whole number gets skipped:
+%  x/(x-3) = 3/(x-3) + 9 becomes x = 3 + 9, so "x = 12".
+%  Runner-up: KEEPING A REJECTED VALUE -- the same problem, done
+%  correctly, gives x = 3, and the student writes {3} instead of the
+%  empty set. Third: treating an EXPRESSION like an equation:
+%  x/6 - x/8 "= 4x - 3x = x".
+%  The most common wrong answer in Part II is sqrt(a+b) = sqrt(a) +
+%  sqrt(b): sqrt(36+64) "= 14". Runner-up: pulling out a perfect
+%  square and forgetting to take its root: sqrt(60) "= 4 sqrt(15)".
+%  Third: an even root of a negative written as a negative number:
+%  sqrt(-16) "= -4", fourth-root(-81) "= -3".
+%
+%  Fifth, THE DECKS. All three opened in LibreOffice, and this time the
+%  lecture slides convert correctly. The "Objective #n: Example" slides
+%  are the problem: their problem TEXT is fine, but most of their
+%  EQUATIONS come out as overlapping, unreadable glyphs:
+%      7.6 slides 21-31 and 34-36 (partly);
+%      8.1 slides 7-10, 17-18 and 26-33;
+%      8.2 slides 5-8, 18-25 and 41-44.
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 7.6, slide 14: the LCD is written "(x - 4)(2x + 7)". It is
+%      (x - 4)(2x - 7); the very next line uses the right one. Say it.
+%    - 7.6, slides 12 and 19: "It checks in the original equation" --
+%      but neither slide shows the check. This file does.
+%    - 7.6, slides 15 and 31: both end in the empty set, for DIFFERENT
+%      reasons (a false statement vs. a rejected value). The deck never
+%      puts them side by side. Talkbox in Segment 5.
+%    - 7.6, slide 36: "If government funding is increased to $750
+%      million" -- nothing was being increased. Read it as "commits."
+%    - 8.1, slide 25: "Because 2^4 = 81." It is 16. Say it.
+%    - 8.2, slide 4: poses sqrt(5) * sqrt(4), then works
+%      sqrt(5) * sqrt(2) = sqrt(10). This file works the problem as
+%      posed: Example \ref{ex:deckfour}.
+%    - 8.2, slides 18-19 are labeled "Objective #1"; they are
+%      Objective #2 (simplifying).
+%    - 8.2, slides 12-17, 22-25 and 28-35 use sqrt(x^2) = x without
+%      ever saying the variables are nonnegative. Talkbox in Segment 14.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line. The worked answers in this file are all
+%  correct as written, and every solution of every equation has been
+%  checked in the original equation.
+%
+%  THREE BOARD BOXES today: Solving Rational Equations (Segment 1),
+%  Roots (Segment 9), and Product and Quotient Rules for Radicals
+%  (Segment 13). Leave the Roots box up through Segment 13 -- the
+%  perfect-power list in the third box leans on it. Budget about 5
+%  minutes of writing.
+%

@@ -1,0 +1,212 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 1.6 -- Subtraction of Real Numbers
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W2_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{1.6}{Subtraction of Real Numbers}
+\lecturetime{42}{40}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{The definition of subtraction (Segment 1)}
+\pace{0:09}{0:17}{A series of additions and subtractions (Segment 2)}
+\pace{0:17}{0:22}{Identifying terms when subtraction is involved (Segment 3)}
+\pace{0:22}{0:34}{Simplifying expressions with subtraction (Segment 4)}
+\pace{0:34}{0:39}{One application (Segment 5)}
+\pace{0:39}{0:42}{Close and bridge to Day 3 (Segment 6)}
+\end{pacingplan}
+
+\colorkey{Two here: Definition of subtraction and Subtracting, in three steps.}
+
+\begin{cutlist}{2}{40}
+  \item \cut{\textbf{Example \ref{ex:terms2}}} in Segment 3 (2 min) --- one terms-with-subtraction example is enough.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The definition of subtraction \pnote{never cut}}{9 min}
+
+\say{Open with the promise: ``Here is the good news. There is no such thing as subtraction. There is only adding the opposite. You already know every rule you need --- you learned them before the break. This section is one sentence long, and then it is practice.''}
+
+\begin{defbox}{Definition of subtraction}
+For all real numbers $a$ and $b$:
+\[
+a - b = a + (-b)
+\]
+To subtract $b$ from $a$, \textbf{add the opposite of $b$ to $a$}.
+The result is called the \textbf{difference}.
+\end{defbox}
+
+\begin{defbox}{Subtracting, in three steps}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item Change the subtraction to addition.
+  \item Change the sign of the number being subtracted.
+  \item Add, using the same-signs or different-signs rule.
+\end{enumerate}
+\end{defbox}
+
+\say{The physical move matters more than the words. Every time, draw two little arrows: one under the operation sign, one under the number after it, and flip both. Do it identically on all four examples so it becomes muscle memory. Also: change \emph{both}, or nothing. Changing only one is the error you will see all semester.}
+
+\begin{example}[Subtract $12 - 15$ \; and \; $-3 - (-9)$.]
+\ans{%
+\begin{align*}
+12 - 15 &= 12 + (-15) = -3\\
+-3 - (-9) &= -3 + 9 = 6
+\end{align*}}
+\say{Now go back and erase the question mark on $-5 - 7$ from Section 1.5, Segment 1: $-5 - 7 = -5 + (-7) = -12$. Same signs, add, keep the sign. Closing that loop takes fifteen seconds and it is the single clearest ``this is why we did that'' moment of the day.}
+\end{example}
+
+\begin{example}[Subtract.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-7 - (-2)$ \hfill \ans{$-7 + 2 = -5$}
+  \item $5 - (-2)$ \hfill \ans{$5 + 2 = 7$}
+  \item $-4 - 9$ \hfill \ans{$-4 + (-9) = -13$}
+  \item $0 - 6$ \hfill \ans{$0 + (-6) = -6$}
+\end{enumerate}
+\say{Part (b) is the one worth a full sentence: subtracting a negative moved us \emph{up}. Say ``taking away a debt makes you richer'' and let it sit for two seconds. Do not build a whole metaphor around it.}
+\end{example}
+
+\youtry{$-8 - 3 = $ \ans{$-11$} \qquad
+        $6 - (-11) = $ \ans{$17$} \qquad
+        $-2 - (-2) = $ \ans{$0$}}
+
+%---------------------------------------------------------------
+\segment{2. A series of additions and subtractions}{8 min}
+
+\begin{talkbox}{Simplifying a long string}
+Change every subtraction to adding an opposite. Group and add the
+positives. Group and add the negatives. Combine the two results.
+Same routine as Section 1.5, Segment 7 --- step 1 is the only new part.
+\end{talkbox}
+
+\begin{example}[Simplify $7 + 2 - 12 - (-3)$.]
+\ans{%
+\begin{align*}
+7 + 2 - 12 - (-3) &= 7 + 2 + (-12) + 3 && \text{\small All subtractions become additions.}\\
+                  &= (7 + 2 + 3) + (-12) && \text{\small Group positives, group negatives.}\\
+                  &= 12 + (-12) = 0
+\end{align*}}
+\end{example}
+
+\begin{example}[Simplify $10 - (-12) - 4 - (-3) - 6$.]
+\ans{%
+\begin{align*}
+10 - (-12) - 4 - (-3) - 6 &= 10 + 12 + (-4) + 3 + (-6)\\
+                          &= (10 + 12 + 3) + \bigl((-4)+(-6)\bigr)\\
+                          &= 25 + (-10) = 15
+\end{align*}}
+\say{Make them do the first line as a class before you write anything else --- just the sign flips, nothing more. Four subtractions, four decisions. If that line is right, the rest is arithmetic they already own.}
+\end{example}
+
+\youtry{$-3 - 8 + 5 - (-4) = $ \ans{$-2$} \qquad
+        $15 - 20 - (-6) - 1 = $ \ans{$0$}}
+
+%---------------------------------------------------------------
+\segment{3. Identifying terms when subtraction is involved}{5 min}
+
+\begin{talkbox}{Terms, revisited}
+Terms are separated by \emph{addition}. So before you name the terms of
+an expression, rewrite every subtraction as adding an opposite --- then
+the minus sign belongs to the term, not to the operation.
+\end{talkbox}
+
+\say{This is the callback to Segment 3 of last class, and it is now a \emph{theorem} rather than a piece of advice, because $a-b = a+(-b)$ makes it true. One sentence to say so, then the example.}
+
+\begin{example}[Identify the terms of $9x - 4y - 5$.]
+\ans{%
+\[
+9x - 4y - 5 = 9x + (-4y) + (-5)
+\]
+Three terms: \; $9x$, \; $-4y$, \; $-5$. \; The minus signs travel \emph{with} the terms.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Identify the terms of $-6 - 4a - 7ab$. \cuttable]\label{ex:terms2}
+\ans{%
+\[
+-6 - 4a - 7ab = -6 + (-4a) + (-7ab)
+\]
+Three terms: \; $-6$, \; $-4a$, \; $-7ab$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Simplifying expressions with subtraction}{12 min}
+
+\say{Framing: ``This is the payoff. Every problem in this segment is one you could already do on Day 2 --- the only difference is that the coefficients are now signed. Same two steps: distribute, then combine.'' Point at the corner of the board again.}
+
+\begin{example}[Simplify $-5x + 6y - 2x - 7y$.]
+\ans{%
+\begin{align*}
+-5x + 6y - 2x - 7y &= -5x + 6y + (-2x) + (-7y) && \text{\small Write as addition.}\\
+                   &= \bigl[-5x + (-2x)\bigr] + \bigl[6y + (-7y)\bigr] && \text{\small Rearrange.}\\
+                   &= \bigl[-5 + (-2)\bigr]x + \bigl[6 + (-7)\bigr]y && \text{\small Distributive property.}\\
+                   &= -7x + (-1)y = -7x - y
+\end{align*}}
+\say{Show all five lines exactly once, here, and name each one. Then announce that you are dropping to two lines for the rest of the segment, and do so --- that visible compression is how you teach them the shortcut without them inventing a wrong one.}
+\end{example}
+
+\begin{example}[Simplify $4 - 2x + 9x$ \; and \; $-3x + 10y - 6x - 14y$.]
+\ans{%
+\begin{align*}
+4 - 2x + 9x &= 4 + (-2 + 9)x = 4 + 7x\\
+-3x + 10y - 6x - 14y &= (-3 - 6)x + (10 - 14)y = -9x - 4y
+\end{align*}}
+\end{example}
+
+\begin{example}[The full one, again --- worse signs.] Simplify $3a - (5a + 4b - 6c) + 5b - 3c$.\label{ex:full2}
+\ans{%
+\begin{align*}
+  &\phantom{{}={}} 3a - (5a + 4b - 6c) + 5b - 3c\\
+  &= 3a - 5a - 4b + 6c + 5b - 3c   && \text{\small Distribute the } -1.\\
+  &= (3a - 5a) + (5b - 4b) + (6c - 3c) && \text{\small Group.}\\
+  &= -2a + 1b + 3c\\
+  &= -2a + b + 3c
+\end{align*}}
+\say{Put this side by side with Example~1.4.18 from before the break --- same shape, but the $a$ coefficient goes negative. Ask which step changed. Answer: none of them. That is the point, and it is the last big idea of the day.}
+\end{example}
+
+\youtry{$-6m + 2 - m - 9 = $ \ans{$-7m - 7$} \qquad
+        $7x - (4x - 5) - 12 = $ \ans{$3x - 7$}}
+
+%---------------------------------------------------------------
+\segment{5. One application}{5 min}
+
+\begin{example}[Application.] The peak of Mount Everest is 8848 meters above sea level. The Marianas Trench is 10{,}915 meters below sea level. What is the difference in elevation between them?
+\ans{%
+\[
+8848 - (-10{,}915) = 8848 + 10{,}915 = 19{,}763
+\]
+The difference in elevation is $19{,}763$ meters.}
+\say{Ask \emph{before} you compute: ``Is the answer going to be bigger or smaller than 8848?'' Bigger, and they can feel that from the picture even if the algebra scares them. Then show that $8848 + 10{,}915$ is exactly what the definition of subtraction produces. Difference means subtract --- the sign flip is not optional and it is not a trick.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{6. Close and bridge to Day 3}{3 min}
+
+\begin{talkbox}{The four sentences of today}
+Distribute to every term inside. \; Combine like terms by adding
+coefficients. \; A minus sign in front of parentheses flips every sign
+inside. \; And $a - b = a + (-b)$, always.
+\end{talkbox}
+
+\say{Say those four out loud, slowly, while pointing at the four places on the board where each one lives. Do not write them --- they are already written, four times over, in the worked examples.}
+
+\say{Closing line: ``Next class we solve equations. Every single step of solving an equation is one of those four things. Nothing new gets added on Day 3 --- it just finally gets used for something. If any of the four felt shaky today, that is your homework, and it is genuinely the whole homework.''}
+
+\say{If you are \emph{ahead} of schedule --- unlikely, but plan for it --- do not start 1.7. Spend the extra minutes on Segment 1 with the class calling out sign flips on problems you invent on the spot. Signed arithmetic is the bottleneck for the entire rest of the semester, and repetitions there are never wasted.}
+
+\end{document}

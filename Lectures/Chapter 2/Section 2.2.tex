@@ -1,0 +1,477 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 2.2 -- The Multiplication Property of Equality
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W3_D2.tex, W4_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{2.2}{The Multiplication Property of Equality}
+\lecturetime{56}{47}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:06}{The multiplication property of equality (Segment 1)}
+\pace{0:06}{0:14}{Dividing both sides by the same nonzero number (Segment 2)}
+\pace{0:14}{0:21}{Fractional coefficients (Segment 3)}
+\pace{0:21}{0:26}{Equations of the form $-x = c$ (Segment 4)}
+\pace{0:26}{0:37}{Both properties, in order (Segment 5)}
+\pace{0:37}{0:47}{Simplify first, then both properties (Segment 6)}
+\pace{0:47}{0:52}{A formula application (Segment 7)}
+\pace{0:52}{0:56}{Close, and what Thursday is (Segment 8)}
+\end{pacingplan}
+
+\colorkey{Six here: The multiplication property of equality, Division is included, When the coefficient is a fraction, $-x$ means $-1x$, Which property first, and Solving a linear equation --- the finished routine.}
+
+\begin{cutlist}{9}{47}
+  \item \cut{\textbf{Example \ref{ex:simpboth3}}} in Segment 6 (3 min) --- the third simplify-then-solve.
+  \item \cut{\textbf{Example \ref{ex:bothprops4}}} in Segment 5 (2 min) --- the negative-coefficient one. Only cut this if you have already done Segment 4 well.
+  \item \cut{\textbf{Example \ref{ex:fraccoef3}}} in Segment 3 (2 min) --- the third fractional coefficient.
+  \item \cut{\textbf{Example \ref{ex:decdiv}}} in Segment 2 (2 min) --- the decimal coefficient.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. The multiplication property of equality \pnote{never cut}}{6 min}
+
+\begin{defbox}{The multiplication property of equality}
+The same \textbf{nonzero} real number may multiply \textbf{both sides}
+of an equation without changing the equation's solution set.
+\[
+\text{If } a = b \text{ and } c \neq 0, \quad\text{then}\quad ac = bc.
+\]
+\end{defbox}
+
+\say{Open by pointing at both boxes at once: ``One property per section. That is the whole architecture of this chapter. 2.1 was addition, 2.2 is multiplication, and 2.3 is nothing new at all --- it is just the two of them plus the algebra you already own.''}
+
+\begin{talkbox}{Where the ``nonzero'' comes from}
+Multiplying both sides by $0$ turns any equation on earth into
+$0 = 0$, which is true no matter what $x$ is --- so you would have
+destroyed the information instead of preserving it. That is the one and
+only reason for the restriction, and it is the same reason $\frac{a}{0}$
+was undefined in 1.7.
+\end{talkbox}
+
+\begin{example}[Solve and check $\dfrac{x}{4} = 6$.]
+\ans{%
+\begin{align*}
+\frac{x}{4} &= 6\\
+4\cdot\frac{x}{4} &= 4\cdot 6 && \text{\small Multiply both sides by $4$.}\\
+1x &= 24\\
+x &= 24
+\end{align*}
+\textbf{Check:} $\dfrac{24}{4} = 6$ \; true. \quad The solution set is $\{24\}$.}
+\say{Write the $1x$ line for the same reason you wrote $x + 0$ in Section 2.1, Segment 4 --- it makes visible \emph{why} $4$ was the right multiplier. In 2.1 you were chasing a $0$; here you are chasing a $1$. Say that sentence, it is the cleanest one-line summary of the difference between the two properties.}
+\end{example}
+
+\begin{example}[Solve and check $\dfrac{x}{-3} = 5$.]
+\ans{%
+\[
+-3\cdot\frac{x}{-3} = -3\cdot 5 \quad\Longrightarrow\quad x = -15
+\]
+\textbf{Check:} $\dfrac{-15}{-3} = 5$ \; true. \quad Solution set $\{-15\}$.}
+\say{The multiplier carries its sign. Ten seconds. Multiplying by $3$ here leaves $-x = 15$, which is not an answer --- and hold that thought, because it is Segment 4.}
+\end{example}
+
+\youtry{$\frac{x}{5} = -3 \;\Rightarrow\;$ \ans{$x = -15$} \qquad
+        $\frac{y}{2} = 9 \;\Rightarrow\;$ \ans{$y = 18$} \qquad
+        $\frac{n}{-6} = -4 \;\Rightarrow\;$ \ans{$n = 24$}}
+
+%---------------------------------------------------------------
+\segment{2. Dividing both sides by the same nonzero number \pnote{never cut}}{8 min}
+
+\begin{defbox}{Division is included}
+Because dividing is multiplying by the reciprocal, both sides may be
+\textbf{divided} by the same nonzero number.
+\[
+\text{If } a = b \text{ and } c \neq 0, \quad\text{then}\quad \frac{a}{c} = \frac{b}{c}.
+\]
+\textbf{To solve $ax = b$, divide both sides by $a$ --- sign and all.}
+\end{defbox}
+
+\say{Same speech as Section 2.1, Segment 5, thirty seconds: there is no division property of equality. Dividing by $6$ is multiplying by $\frac{1}{6}$, and it is written separately only because that is how it looks on the homework. This is now the third time this term you have made that move --- subtraction into addition, division into multiplication, and now both of them again inside the properties. Name the pattern; it is one of the few genuinely unifying ideas in the course.}
+
+\begin{example}[Solve and check $6x = 42$.]
+\ans{%
+\begin{align*}
+\frac{6x}{6} &= \frac{42}{6} && \text{\small Divide both sides by $6$.}\\
+1x &= 7\\
+x &= 7
+\end{align*}
+\textbf{Check:} $6(7) = 42$ \; true. \quad Solution set $\{7\}$.}
+\end{example}
+
+\begin{example}[Solve and check $-8x = 56$.]
+\ans{%
+\[
+\frac{-8x}{-8} = \frac{56}{-8} \quad\Longrightarrow\quad x = -7
+\]
+\textbf{Check:} $-8(-7) = 56$ \; true. \quad Solution set $\{-7\}$.}
+\say{This is the highest-value thirty seconds of the segment. Divide by \textbf{negative} eight, not by eight. The students who divide by $8$ get $-x = 7$ and then either stop, or write $x = 7$ and lose the problem. The coefficient of $x$ is $-8$; the sign is part of it, not decoration attached to the front.}
+\end{example}
+
+\begin{example}[Solve and check $-5y = -45$.]
+\ans{%
+\[
+y = \frac{-45}{-5} = 9
+\]
+\textbf{Check:} $-5(9) = -45$ \; true. \quad Solution set $\{9\}$.}
+\say{No narration. Ask for the sign of the answer before anybody computes anything --- negative divided by negative is positive, which is Section 1.7 showing up inside Chapter 2. That callback is worth naming out loud; it is the second time this week the sign rules have surfaced somewhere they were not the topic.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve $0.4x = 3.6$. \cuttable]\label{ex:decdiv}
+\ans{%
+\[
+x = \frac{3.6}{0.4} = 9
+\]}
+\end{example}
+\end{optional}
+
+\youtry{$9x = -72 \;\Rightarrow\;$ \ans{$x = -8$} \qquad
+        $-4n = 20 \;\Rightarrow\;$ \ans{$n = -5$} \qquad
+        $-7t = -63 \;\Rightarrow\;$ \ans{$t = 9$} \qquad
+        $15 = 3a \;\Rightarrow\;$ \ans{$a = 5$}}
+
+%---------------------------------------------------------------
+\segment{3. Fractional coefficients}{7 min}
+
+\begin{defbox}{When the coefficient is a fraction}
+Multiply both sides by the \textbf{reciprocal} of the coefficient.
+\[
+\frac{3}{4}x = 12 \quad\Longrightarrow\quad \frac{4}{3}\cdot\frac{3}{4}x = \frac{4}{3}\cdot 12
+\]
+The reciprocal is chosen for exactly one reason: it turns the
+coefficient into $\mathbf{1}$.
+\end{defbox}
+
+\say{Say why you would not just divide: dividing by $\frac{3}{4}$ is legal and it is more writing, because you would immediately flip it to multiply anyway. Multiplying by the reciprocal is the same move with the flip already done. Point at Section 2.1, Segment 1 of last week's notes if it is still on the board --- reciprocals were taught then for precisely this moment.}
+
+\begin{example}[Solve and check $\dfrac{3}{4}x = 12$.]
+\ans{%
+\begin{align*}
+\frac{4}{3}\cdot\frac{3}{4}x &= \frac{4}{3}\cdot 12\\
+1x &= \frac{48}{3} = 16\\
+x &= 16
+\end{align*}
+\textbf{Check:} $\dfrac{3}{4}(16) = 12$ \; true. \quad Solution set $\{16\}$.}
+\end{example}
+
+\begin{example}[Solve $-\dfrac{2}{5}y = 8$.]
+\ans{%
+\[
+-\frac{5}{2}\cdot\left(-\frac{2}{5}y\right) = -\frac{5}{2}\cdot 8
+\quad\Longrightarrow\quad y = -20
+\]
+\textbf{Check:} $-\dfrac{2}{5}(-20) = 8$ \; true. \quad Solution set $\{-20\}$.}
+\say{The reciprocal of a negative number is negative --- Section 2.1, Segment 1 of last week, verbatim. If somebody multiplies by $\frac{5}{2}$ they get $-y = -20$ and they are stuck one line short. That is the shape of the whole next segment, and it is the third time today the answer has been ``the sign travels with the number.''}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve $\dfrac{5}{6}w = -10$. \cuttable]\label{ex:fraccoef3}
+\ans{%
+\[
+w = \frac{6}{5}\cdot(-10) = -12
+\]}
+\end{example}
+\end{optional}
+
+\youtry{$\frac{2}{3}x = 14 \;\Rightarrow\;$ \ans{$x = 21$} \qquad
+        $\frac{1}{4}m = -3 \;\Rightarrow\;$ \ans{$m = -12$} \qquad
+        $-\frac{3}{7}k = 6 \;\Rightarrow\;$ \ans{$k = -14$}}
+
+%---------------------------------------------------------------
+\segment{4. Equations of the form $-x = c$ \pnote{never cut}}{5 min}
+
+\begin{defbox}{$-x$ means $-1x$}
+$-x = c$ is not solved, because the solution must read
+$x = \text{a number}$. Multiply or divide both sides by $-1$:
+\[
+-x = 9 \quad\Longrightarrow\quad (-1)(-1x) = (-1)(9) \quad\Longrightarrow\quad x = -9
+\]
+\end{defbox}
+
+\say{Pens down for twenty seconds first, the way you did for $(-b)^n$ versus $-b^n$ last week. Then: ``A minus sign in front of a letter is a coefficient of negative one --- you have known that since 1.7, when I told you a minus sign is a factor of $-1$. So $-x = 9$ has a coefficient that is not $1$, which means it is not finished. It is the second-to-last line of the problem, and about a third of this room will hand it in as the last line.''}
+
+\begin{example}[Solve.]\label{ex:negcoef}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $-x = 9$ \hfill \ans{$x = -9$}
+  \item $-y = -13$ \hfill \ans{$y = 13$}
+  \item $12 = -n$ \hfill \ans{$n = -12$}
+  \item $-a = 0$ \hfill \ans{$a = 0$}
+\end{enumerate}
+\say{Part (b) is the one they get wrong: two negatives, and the answer is positive $13$. Part (d) is worth five seconds of surprise --- zero is its own opposite --- but do not build anything on it. Take all four from the room; this segment is short on purpose and the box is doing the work.}
+\end{example}
+
+\youtry{$-w = 4 \;\Rightarrow\;$ \ans{$w = -4$} \qquad
+        $-p = -7 \;\Rightarrow\;$ \ans{$p = 7$} \qquad
+        $-1.5 = -c \;\Rightarrow\;$ \ans{$c = 1.5$}}
+
+%---------------------------------------------------------------
+\segment{5. Both properties, in order \pnote{never cut --- this is the lesson}}{11 min}
+
+\begin{defbox}{Which property first}
+To solve $ax + b = c$:
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Addition property first.} Get the variable term by itself on one side.
+  \item \textbf{Multiplication property second.} Divide by the coefficient to get $x$ alone.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{Why that order and not the other one}
+Look at $4x + 7 = 31$ the way you would look at it under the order of
+operations: to \emph{build} the left side from $x$ you would multiply by
+$4$ first and add $7$ second. To \emph{take it apart} you undo those in
+the reverse order --- subtract the $7$, then divide by the $4$.\\[4pt]
+Undoing runs backwards. That is the whole rule, and it is the last
+appearance of Section 1.8 in this course as anything other than
+arithmetic.
+\end{talkbox}
+
+\say{This is the longest segment of the day and it is the one the period exists for. Rule for yourself, same as last Thursday: narrate the first fully, the second at half speed, then stop narrating and write only ``add,'' ``divide'' in the margin. If you are still explaining the third one, you are behind and the application (Segment 7) is gone.}
+
+\begin{example}[Solve and check $4x + 7 = 31$.]
+\ans{%
+\begin{align*}
+4x + 7 - 7 &= 31 - 7 && \text{\small Addition property: subtract $7$.}\\
+4x &= 24\\
+\frac{4x}{4} &= \frac{24}{4} && \text{\small Multiplication property: divide by $4$.}\\
+x &= 6
+\end{align*}
+\textbf{Check:} $4(6) + 7 = 24 + 7 = 31$ \; true. \quad Solution set $\{6\}$.}
+\say{Before writing anything, ask the room which move comes first and let them argue for ten seconds. Somebody will want to divide everything by $4$ immediately. Do it their way on the side of the board --- $x + \frac{7}{4} = \frac{31}{4}$ --- and let them look at it. It is not wrong, it is just worse. That thirty-second detour buys you the rest of the segment.}
+\end{example}
+
+\begin{example}[Solve and check $5y - 12 = -27$.]
+\ans{%
+\begin{align*}
+5y - 12 + 12 &= -27 + 12 && \text{\small Add $12$.}\\
+5y &= -15\\
+y &= -3 && \text{\small Divide by $5$.}
+\end{align*}
+\textbf{Check:} $5(-3) - 12 = -15 - 12 = -27$ \; true. \quad Solution set $\{-3\}$.}
+\say{Half speed. The signed arithmetic on the right is where the errors will be, not the algebra --- $-27 + 12$ is Section 1.5 and it is the part to say slowly.}
+\end{example}
+
+\begin{example}[Solve and check $2x - 9 = -5x + 12$.]
+\ans{%
+\begin{align*}
+2x - 9 + 5x &= -5x + 12 + 5x && \text{\small Add $5x$: variables to the left.}\\
+7x - 9 &= 12\\
+7x - 9 + 9 &= 12 + 9 && \text{\small Add $9$: numbers to the right.}\\
+7x &= 21\\
+x &= 3 && \text{\small Divide by $7$.}
+\end{align*}
+\textbf{Check:} $2(3) - 9 = -3$ \; and \; $-5(3) + 12 = -3$. \; True. Solution set $\{3\}$.}
+\say{Stop narrating --- margin words only. This is the shape of every problem on Thursday's homework and most of the unit test, so if the room can do this one they are fine. Point out that the addition property got used \emph{twice} before multiplication got used once. The two-step box is really three moves, and the middle one is not new.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve and check $8 - 3n = 23$. \cuttable]\label{ex:bothprops4}
+\ans{%
+\begin{align*}
+-3n &= 15 && \text{\small Subtract $8$.}\\
+n &= -5 && \text{\small Divide by $-3$.}
+\end{align*}
+\textbf{Check:} $8 - 3(-5) = 8 + 15 = 23$ \; true.}
+\say{Worth keeping if Segment 4 felt shaky, because it is that idea inside a real problem: the coefficient is $-3$, sign included, and dividing by $3$ leaves $-n = -5$. Only cut it if the room was solid on $-x = c$.}
+\end{example}
+\end{optional}
+
+\youtry{$3x + 5 = 20 \;\Rightarrow\;$ \ans{$x = 5$} \qquad
+        $6a - 4 = 2a + 12 \;\Rightarrow\;$ \ans{$a = 4$} \qquad
+        $10 - y = 3 \;\Rightarrow\;$ \ans{$y = 7$}}
+
+%---------------------------------------------------------------
+\segment{6. Simplify first, then both properties \pnote{never cut}}{10 min}
+
+\begin{defbox}{Solving a linear equation --- the finished routine}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Simplify} each side separately (distribute, combine like terms).
+  \item \textbf{Collect} variable terms on one side, constants on the other.
+  \item \textbf{Isolate} the variable: divide both sides by the coefficient.
+  \item \textbf{Check} in the \emph{original} equation.
+\end{enumerate}
+\end{defbox}
+
+\say{Erase the Section 2.1, Segment 7 box and write this one in its place, out loud, saying what changed: ``Step 3 is the only new line, and it is the multiplication property. That is the finished list. It does not get longer --- not in 2.3, not in 2.4, not on the final. Copy it.'' Then leave it up for the rest of the period.}
+
+\begin{example}[Solve and check $6 - 3x + 5x = 4 - 4x + 20$.]
+\ans{%
+\begin{align*}
+6 + 2x &= 24 - 4x && \text{\small Step 1: simplify each side.}\\
+6 + 2x + 4x &= 24 - 4x + 4x && \text{\small Step 2: add $4x$.}\\
+6 + 6x &= 24\\
+6x &= 18 && \text{\small Subtract $6$.}\\
+x &= 3 && \text{\small Step 3: divide by $6$.}
+\end{align*}
+\textbf{Check:} \; $6 - 3(3) + 5(3) = 6 - 9 + 15 = 12$ \quad and \quad $4 - 4(3) + 20 = 4 - 12 + 20 = 12$. \; True. Solution set $\{3\}$.}
+\say{Fully narrated, pointing at the numbered step in the corner box as you write each one. This is the first problem of the course that uses every step, so name them by number out loud --- ``that was step one, now step two'' --- and make the structure audible.}
+\end{example}
+
+\begin{example}[Solve and check $5(x - 3) + 2 = 3(x + 1) - 6$.]
+\ans{%
+\begin{align*}
+5x - 15 + 2 &= 3x + 3 - 6 && \text{\small Distribute on both sides.}\\
+5x - 13 &= 3x - 3 && \text{\small Combine on both sides.}\\
+2x - 13 &= -3 && \text{\small Subtract $3x$.}\\
+2x &= 10 && \text{\small Add $13$.}\\
+x &= 5 && \text{\small Divide by $2$.}
+\end{align*}
+\textbf{Check:} \; $5(2) + 2 = 12$ \quad and \quad $3(6) - 6 = 12$. \; True. Solution set $\{5\}$.}
+\say{Half speed, and say the honest thing about where this sits: ``Formally, equations with parentheses on both sides are Section 2.3, which is Thursday. I am showing you one now because there is nothing in it you have not already done --- distributing is Week 1 and the rest is the last twenty minutes.'' Framing it as a preview rather than as new material is the difference between the room feeling ahead and the room feeling behind.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve and check $4(2y + 1) - 3 = 7y + 6$. \cuttable]\label{ex:simpboth3}
+\ans{%
+\[
+8y + 4 - 3 = 7y + 6 \quad\Longrightarrow\quad 8y + 1 = 7y + 6 \quad\Longrightarrow\quad y + 1 = 6 \quad\Longrightarrow\quad y = 5
+\]
+\textbf{Check:} $4(11) - 3 = 41$ \; and \; $7(5) + 6 = 41$. \; True.}
+\say{No narration --- the room supplies every step while you write. Worth noticing out loud that step 3 never happened: the coefficient came out $1$ on its own, so there was nothing to divide by. Not every problem uses every step.}
+\end{example}
+\end{optional}
+
+\youtry{$9 - 2x + 5x = 4 + 8 \;\Rightarrow\;$ \ans{$x = 1$} \qquad
+        $2(n - 4) = 6 \;\Rightarrow\;$ \ans{$n = 7$} \qquad
+        $7b + 3 = 4b - 9 \;\Rightarrow\;$ \ans{$b = -4$}}
+
+%---------------------------------------------------------------
+\segment{7. A formula application \cuttable}{5 min}
+
+\begin{example}[Application.]\label{ex:phone} The monthly cost $C$, in dollars, of a phone plan that includes $x$ gigabytes of data is modeled by
+\[
+C = 12x + 35.
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Find the monthly cost of a plan with 4 gigabytes of data.
+  \item A customer's monthly cost is \$131. How many gigabytes does the plan include?
+\end{enumerate}
+\ans{%
+\textbf{(a)} \; $C = 12(4) + 35 = 48 + 35 = 83$. \; The plan costs \$83 per month.\\[6pt]
+\textbf{(b)}
+\begin{align*}
+131 &= 12x + 35\\
+96 &= 12x && \text{\small Subtract $35$ from both sides.}\\
+8 &= x && \text{\small Divide both sides by $12$.}
+\end{align*}
+The plan includes 8 gigabytes of data.}
+\say{Both parts on the board at once, then ask what is different about them and \emph{wait}. In (a) you are told the input and you evaluate --- that is Chapter 1 and they could have done it in week one. In (b) you are told the \emph{output} and you work backwards --- and until Thursday nobody in this room could do that. Say exactly that sentence out loud. It is the first question this course has asked that they could not have answered before Chapter 2, and hearing you say so is worth more than the arithmetic.}
+\end{example}
+
+\begin{talkbox}{Why this is a prologue and not a leftover}
+Part (b) is Section 2.5 in miniature, forty minutes early. Somebody
+handed you a real question, you turned it into an equation, you solved
+the equation, and you answered the question in a sentence. That is the
+five-step strategy you will board at \textbf{1:23}, and when you get
+there you can point back at this and say ``we already did one.''\\[4pt]
+So do not treat this as clearing a backlog. Treat it as the thing today
+is aiming at, shown once at the start so the room knows where it is
+going.
+\end{talkbox}
+
+\say{Then pivot in one sentence: ``To do that on any problem instead of just the easy ones, I need you to be able to solve \emph{any} linear equation, not just the tidy ones. That is 2.3, and it takes about forty minutes, and there is nothing new in it.''}
+
+%---------------------------------------------------------------
+\segment{8. Close, and what Thursday is}{4 min}
+
+\begin{talkbox}{The four sentences of today}
+An expression gets simplified; an equation gets solved, and solved means
+$x$ alone. \; You may add the same thing to both sides --- number or
+expression --- and you use that to get the variable term by itself. \;
+You may multiply or divide both sides by the same nonzero number, and
+you use that to turn the coefficient into $1$. \; Addition property
+first, multiplication property second, because undoing runs backwards.
+\end{talkbox}
+
+\say{Say those four while pointing at the four places on the board where they already live --- the two property boxes, the corner routine, and the last worked example. Do not write them. Sixty seconds, maximum. Then the four-step box one more time, out loud, and tell them it is the single most useful thing to copy before they leave.}
+
+\say{Homework, and be specific about the trap: ``2.1 and 2.2, both assigned, due Thursday. The 2.2 problems are harder than the 2.1 problems by more than the section numbers suggest, so do not start them at eleven o'clock. And when you get an answer, check it --- every problem in this section can be checked in under thirty seconds, which means there is no such thing as being unsure whether you got one right.''}
+
+\say{Preview in one sentence, no more: ``Thursday is 2.3, which is these same two properties with parentheses and fractions in the way. Zero new properties. All of the new work is cleanup before the properties get used, and you already know how to do the cleanup --- it is distributing.''}
+
+\say{If you are \emph{ahead} of schedule --- possible, but less likely than last period --- do not start 2.3. Go back to Segment 5 and invent problems on the spot, calling on the room one step at a time, alternating who names the move and who does the arithmetic. Two-step equations are the single most repeated skill in the remainder of this course, and there is no such thing as too much of them.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W3_D2.tex, which covered
+%  Sections 1.8, 2.1, 2.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Two things.
+%
+%  First, today opens with a DEBT. Last period ran out of clock in the
+%  middle of Segment 18 -- order of operations with variables -- because
+%  the quiz took the last eighteen minutes on schedule. Part 0 pays that
+%  debt off in eleven minutes and it is NOT optional in spirit, even
+%  though Segment 3 inside it is: substituting a negative number into
+%  x^2 is the single most common way a student loses points in Chapter 2,
+%  and they have not yet practiced it under your eye.
+%
+%  Second, there is no quiz today, so the full 120 minutes of content are
+%  yours. That sounds like relief. It is not, because Sections 2.1 and
+%  2.2 together are seven textbook objectives and the last two segments
+%  are where the whole chapter actually lives. See the pacing plan.
+%
+%  TWELVE BOARD BOXES. More than usual, but they are the shortest boxes
+%  of the term -- most are two lines, and four of them are a single
+%  displayed equation. Boarding all twelve should cost about 10 minutes.
+%  The green talkboxes are spoken over a worked example, 20-30 seconds.
+%
+%=====================================================================
+%  PLANNING NOTES carried over from W4_D2.tex, which covered
+%  Sections 2.2, 2.3, 2.4, 2.5. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Three things, and the third one is the real one.
+%
+%  First, today opens with a DEBT again, and it is the same debt shape
+%  as last period: Segment 18 of W3_D2 -- the phone-plan application --
+%  was the thing the cut list said to drop, and it got dropped. It is
+%  Example 156 here, it runs five minutes, and it is worth paying back
+%  on the nose because part (b) of it is the only place in the course so
+%  far where a student has been handed an OUTPUT and asked to work
+%  backwards. That is the whole idea of Section 2.5, so it is not a
+%  leftover, it is a prologue. The numbering is deliberately unchanged:
+%  if Example 156 never got written on the board, calling it 156 again
+%  keeps the students' notes matching yours. If you DID somehow get to
+%  it last period, bump \setcounter{exnum} to 156 and relabel.
+%
+%  Second, there is a 20-minute quiz, and it is at the END. That is the
+%  schedule you have used all term and it works, but it has one failure
+%  mode and today is the day it can bite: if you run five minutes long,
+%  the five minutes come out of the quiz, not out of Section 2.5. Put a
+%  hard stop at 1:45 in your head now.
+%
+%  Third -- and this is the actual problem with today -- three textbook
+%  sections and ten objectives are budgeted into 100 minutes of content.
+%  That is the densest day of the term by a wide margin. It is only
+%  survivable because 2.3 introduces NO new property (it is Segment 17
+%  of last period with harder cleanup in front of it), and because 2.4
+%  and 2.5 are short sections. But it means you cannot teach today the
+%  way you taught last Tuesday. The narration budget is: narrate the
+%  first example of a segment, half-speed the second, and write the
+%  third in silence while the room calls out the steps. If you find
+%  yourself explaining a third example, you are behind.
+%
+%  TEN BOARD BOXES, and two of them are tables (the translation table in
+%  Segment 12 and the three-types table in Segment 6). Budget about 14
+%  minutes of writing across the period, which is more than usual. The
+%  green talkboxes are spoken over a worked example, 20-30 seconds.
+%

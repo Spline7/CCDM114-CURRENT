@@ -1,0 +1,487 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 8.5 -- Radical Equations
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W13_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{8.5}{Radical Equations}
+\lecturetime{60}{49}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:09}{Isolate, Square, Check (Segment 1)}
+\pace{0:09}{0:19}{Squaring a Binomial Side; Extraneous Solutions (Segment 2)}
+\pace{0:19}{0:26}{A Square Root Is Never Negative (Segment 3)}
+\pace{0:26}{0:35}{Isolate First When Something Is Outside (Segment 4)}
+\pace{0:35}{0:41}{A Radical on Each Side (Segment 5)}
+\pace{0:41}{0:47}{Square-Root Models (Segment 6)}
+\pace{0:47}{0:57}{Pair Practice --- 8.5 (Segment 7)}
+\pace{0:57}{1:00}{Close, and Homework (Segment 8)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Solving Radical Equations.}
+
+\begin{cutlist}{11}{49}
+  \item \cut{\textbf{Example \ref{ex:sixty}}} in Segment 6 (2 min) --- the 60 mph skid.
+  \item \cut{\textbf{Example \ref{ex:cubeeq}}} in Segment 5 (2 min) --- cube-root equations.
+  \item \cut{\textbf{Example \ref{ex:twoxminus}}} in Segment 4 (2 min) --- $\sqrt{2x-1}+2=x$.
+  \item \cut{\textbf{Example \ref{ex:bothkept}}} in Segment 2 (2 min) --- both answers survive.
+  \item \cut{\textbf{Practice (e)--(f)}} in Segment 7 (3 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Isolate, Square, Check \pnote{never cut}}{9 min}
+
+\begin{defbox}{Solving Radical Equations}
+A \textbf{radical equation} has the variable under a radical: \quad $x=6+\sqrt{2x+3}$.\\[5pt]
+\textbf{1.} \ \textbf{Isolate} a radical on one side.\\[3pt]
+\textbf{2.} \ \textbf{Square both sides} --- each \textbf{whole side}: \ $(x-6)^2=x^2-12x+36$, \ \textbf{not} $x^2-36$.\\[3pt]
+\textbf{3.} \ Solve the equation that is left (linear or quadratic).\\[3pt]
+\textbf{4.} \ \textbf{Check every proposed solution in the original equation.} One that fails is \textbf{extraneous}: reject it.\\[5pt]
+\textbf{Shortcut:} an isolated $\sqrt{\phantom{x}}$ equal to a \textbf{negative number} has \textbf{no solution} --- stop.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3--4, plus the ``whole side'' warning in Step 2 and the shortcut, which are not on any slide. \textbf{Say the Part II sentence: isolate the radical; square the whole side; check every answer in the original equation.}}
+
+\begin{example}[Solve: \ $7=5+\sqrt x$.]
+\ans{%
+\[
+\begin{aligned}
+7&=5+\sqrt x\\
+2&=\sqrt x &&\text{isolate: subtract 5}\\
+2^2&=(\sqrt x)^2 &&\text{square both sides}\\
+4&=x
+\end{aligned}
+\]
+Check: $5+\sqrt4=5+2=7$ \checkmark \qquad $\{4\}$}
+\say{Fully narrated. Deck slides 5--7. Squaring undoes a square root: $(\sqrt x)^2=x$. The check is Step 4 every time, even when the answer is obviously fine.}
+\end{example}
+
+\begin{talkbox}{Why the Check Is Not Optional}
+``Squaring is not a reversible step. $x=2$ is true for one number; square
+it and $x^2=4$ is true for two, 2 and $-2$. Squaring can only \emph{add}
+answers, never lose them --- so the extra ones have to be caught by
+checking. In 7.6 we threw answers out because they divided by zero; here we
+throw them out because squaring invented them.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $\sqrt{2x+3}=5$.]
+\ans{%
+Already isolated. \ $2x+3=25$, \ $2x=22$, \ $\mathbf{x=11}$. \quad Check: $\sqrt{25}=5$ \checkmark \qquad $\{11\}$}
+\say{Half speed. Deck slides 15--17 (garbled in the converted copies). Deck slide 3 is the talkbox: $x=2$ squared to $x^2=4$, which has two solutions (factor $x^2-4=0$). Slide 3 writes $x=\pm2$; that notation is Chapter 9.}
+\end{example}
+
+\begin{example}[Solve: \ $\sqrt{x-3}+4=7$.]
+\ans{%
+$\sqrt{x-3}=3$, \ $x-3=9$, \ $\mathbf{x=12}$. \quad Check: $\sqrt9+4=7$ \checkmark \qquad $\{12\}$}
+\say{From the room (not in the deck). Isolate first --- subtract the 4 \emph{before} squaring.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Squaring a Binomial Side; Extraneous Solutions \pnote{never cut}}{10 min}
+
+\begin{example}[Solve: \ $x=6+\sqrt{2x+3}$.]
+\ans{%
+\[
+\begin{aligned}
+x-6&=\sqrt{2x+3} &&\text{isolate: subtract 6}\\
+(x-6)^2&=(\sqrt{2x+3})^2 &&\text{square each whole side}\\
+x^2-12x+36&=2x+3 &&(A-B)^2=A^2-2AB+B^2\\
+x^2-14x+33&=0 &&\text{standard form}\\
+(x-11)(x-3)&=0 \qquad x=11\ \ \text{or}\ \ x=3
+\end{aligned}
+\]
+Check 11: $6+\sqrt{25}=6+5=11$ \checkmark \qquad Check 3: $6+\sqrt9=6+3=9\ne3$ \textbf{false} --- \textbf{extraneous}. \qquad $\mathbf{\{11\}}$}
+\say{Fully narrated. Deck slides 8--11. Point at the box's binomial line: $(x-6)^2$ is $(x-6)(x-6)$. \textbf{Most common wrong answer of Part II}: $x^2-36=2x+3$ (or $x^2+36$) --- squared term by term; it does not factor, which is a hint something went wrong. \textbf{Runner-up}: $\{3,11\}$ --- did not check. Note \emph{why} 3 fails: at $x=3$, the left side $x-6$ is $-3$, and a square root can never equal $-3$. Squaring hid the sign.}
+\end{example}
+
+\begin{talkbox}{Square the Side, Not the Terms}
+``When you square both sides, the left side is \emph{one thing} --- a
+binomial in parentheses --- and you square it the way you squared
+$2+\sqrt3$ before the break: FOIL, middle term and all. Squaring each term
+separately is like multiplying only some terms by the LCD in 7.6. Every
+term, the whole side.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $\sqrt{x+3}+3=x$.]
+\ans{%
+$\sqrt{x+3}=x-3$, \ $x+3=x^2-6x+9$, \ $x^2-7x+6=0$, \ $(x-1)(x-6)=0$.\\
+Check 1: $\sqrt4+3=5\ne1$ \textbf{false}. \quad Check 6: $\sqrt9+3=6$ \checkmark \qquad $\mathbf{\{6\}}$}
+\say{Half speed. Deck slides 24--27 (24--26 garbled in the converted copies). \textbf{Third most common wrong answer of Part II}: squaring before isolating, $(\sqrt{x+3}+3)^2$ written as $x+3+9$. Isolate first and the left side is just $x+3$.}
+\end{example}
+
+\begin{example}[Solve: \ $x=\sqrt{x+7}+5$.]
+\ans{%
+$x-5=\sqrt{x+7}$, \ $x^2-10x+25=x+7$, \ $x^2-11x+18=0$, \ $(x-9)(x-2)=0$.\\
+Check 9: $\sqrt{16}+5=9$ \checkmark \quad Check 2: $\sqrt9+5=8\ne2$ \textbf{false} \qquad $\mathbf{\{9\}}$}
+\say{From the room (not in the deck).}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $\sqrt{5x-4}=x$. \cuttable]\label{ex:bothkept}
+\ans{%
+$5x-4=x^2$, \ $x^2-5x+4=0$, \ $(x-1)(x-4)=0$. \quad Check 1: $\sqrt1=1$ \checkmark \quad Check 4: $\sqrt{16}=4$ \checkmark \qquad $\mathbf{\{1,4\}}$}
+\say{From the room, two minutes (not in the deck). Checking does not mean something always fails. Here both survive.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. A Square Root Is Never Negative \pnote{never cut}}{7 min}
+
+\begin{example}[Solve: \ $\sqrt x+1=0$.]
+\ans{%
+$\sqrt x=-1$. \ A principal square root is never negative: \textbf{no solution}, \ $\mathbf{\varnothing}$.\\[3pt]
+The long way (deck): \ $x=(-1)^2=1$; \ check: $\sqrt1+1=2\ne0$ \textbf{false} --- rejected, $\varnothing$.}
+\say{Fully narrated. Deck slides 21--23 (21--22 garbled in the converted copies). The deck squares, gets 1, and checks; that is fine and gets the same answer. Show both, then point at the shortcut line of the box. The connection to last time: $\sqrt{25}$ means 5, never $-5$.}
+\end{example}
+
+\begin{talkbox}{Isolate First, Then Look at the Sign}
+``The shortcut only works once the radical is \emph{alone}. $\sqrt x+1=0$
+does not look like a problem until you subtract the 1. And it only works
+when the other side is a \emph{number}: in $\sqrt{2x+3}=x-6$ the right side
+might be negative for some $x$ and positive for others --- that is what the
+check sorts out.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $\sqrt{x+5}+7=3$.]
+\ans{%
+$\sqrt{x+5}=-4$ --- negative. \qquad $\mathbf{\varnothing}$}
+\say{Half speed (not in the deck). Anyone who squares gets $x=11$; check it: $\sqrt{16}+7=11\ne3$.}
+\end{example}
+
+\begin{example}[Solve: \ (a) $\sqrt{3x-2}=-5$ \quad (b) $-\sqrt{3x-2}=-5$]
+\ans{%
+(a) $\mathbf{\varnothing}$ \qquad (b) $\sqrt{3x-2}=5$, \ $3x-2=25$, \ $\mathbf{x=9}$. \ Check: $-\sqrt{25}=-5$ \checkmark \qquad $\{9\}$}
+\say{From the room (not in the deck). Same as last time's $-\sqrt{49}$ versus $\sqrt{-49}$: where the minus sits decides everything. In (b), multiply both sides by $-1$ first.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Isolate First When Something Is Outside \pnote{never cut}}{9 min}
+
+\begin{example}[Solve: \ $3x-\sqrt{3x+7}=-5$.]
+\ans{%
+\[
+\begin{aligned}
+-\sqrt{3x+7}&=-5-3x &&\text{subtract $3x$}\\
+\sqrt{3x+7}&=3x+5 &&\text{multiply both sides by $-1$}\\
+3x+7&=9x^2+30x+25 &&(A+B)^2=A^2+2AB+B^2\\
+0&=9x^2+27x+18=9(x^2+3x+2) &&\text{GCF first}\\
+0&=9(x+2)(x+1) \qquad x=-2\ \ \text{or}\ \ x=-1
+\end{aligned}
+\]
+Check $-2$: $-6-\sqrt1=-7\ne-5$ \textbf{false}. \quad Check $-1$: $-3-\sqrt4=-5$ \checkmark \qquad $\mathbf{\{-1\}}$}
+\say{Fully narrated. Deck slides 12--14. \textbf{Slide 12 squares $-\sqrt{3x+7}=-5-3x$ as it stands}; legal, since a negative squared is positive, but it invites sign errors. Make the radical positive first. Factoring out the 9 is last week's GCF step. \textbf{Say the Part II sentence again.}}
+\end{example}
+
+\begin{example}[Solve: \ $2\sqrt{x+1}+1=7$.]
+\ans{%
+$2\sqrt{x+1}=6$, \ $\sqrt{x+1}=3$, \ $x+1=9$, \ $\mathbf{x=8}$. \quad Check: $2\sqrt9+1=7$ \checkmark \qquad $\{8\}$\\[3pt]
+Or square with the 2 still there: \ $(2\sqrt{x+1})^2=6^2$, \ $4(x+1)=36$ --- same answer.}
+\say{Half speed (not in the deck). A coefficient on the radical: divide it away, or square it along with the radical --- $(2\sqrt{x+1})^2=4(x+1)$, not $2(x+1)$. Same rule as $(5\sqrt2)^2=25\cdot2$ in Section 8.3, Segment 4.}
+\end{example}
+
+\begin{example}[Solve: \ $\sqrt{x+2}-x=0$.]
+\ans{%
+$\sqrt{x+2}=x$, \ $x+2=x^2$, \ $x^2-x-2=0$, \ $(x-2)(x+1)=0$.\\
+Check 2: $\sqrt4-2=0$ \checkmark \quad Check $-1$: $\sqrt1+1=2\ne0$ \textbf{false} \qquad $\mathbf{\{2\}}$}
+\say{From the room (not in the deck).}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $\sqrt{2x-1}+2=x$. \cuttable]\label{ex:twoxminus}
+\ans{%
+$\sqrt{2x-1}=x-2$, \ $2x-1=x^2-4x+4$, \ $x^2-6x+5=0$, \ $(x-1)(x-5)=0$.\\
+Check 5: $\sqrt9+2=5$ \checkmark \quad Check 1: $\sqrt1+2=3\ne1$ \textbf{false} \qquad $\mathbf{\{5\}}$}
+\say{From the room, two minutes (not in the deck).}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. A Radical on Each Side \pnote{never cut}}{6 min}
+
+\begin{example}[Solve: \ $\sqrt{x+32}-3\sqrt x=0$.]
+\ans{%
+\[
+\sqrt{x+32}=3\sqrt x\qquad x+32=9x\qquad 32=8x\qquad \mathbf{x=4}
+\]
+Check: $\sqrt{36}-3\sqrt4=6-6=0$ \checkmark \qquad $\{4\}$}
+\say{Fully narrated. Deck slides 18--20 (18--19 garbled in the converted copies). \textbf{Slide 19 says ``isolate each radical''} --- you cannot isolate both; put one on each side. $(3\sqrt x)^2=9x$: square the 3 too.}
+\end{example}
+
+\begin{example}[Solve: \ $\sqrt{5x-1}=\sqrt{x+7}$.]
+\ans{%
+$5x-1=x+7$, \ $4x=8$, \ $\mathbf{x=2}$. \quad Check: $\sqrt9=\sqrt9$ \checkmark \qquad $\{2\}$}
+\say{Half speed (not in the deck). Squaring both sides just removes both radical signs.}
+\end{example}
+
+\begin{example}[Solve: \ $\sqrt{2x-3}=\sqrt{x-5}$.]
+\ans{%
+$2x-3=x-5$, \ $x=-2$. \quad Check: $\sqrt{-7}=\sqrt{-7}$ --- \textbf{not real numbers}. \ Rejected. \qquad $\mathbf{\varnothing}$}
+\say{From the room (not in the deck). A new way to fail the check: the radicand goes negative. Ask the room before revealing.}
+\end{example}
+
+\begin{optional}
+\begin{example}[{Solve: \ (a) $\sqrt[3]{x-4}=2$ \quad (b) $\sqrt[3]{2x+1}=-3$ \cuttable}]\label{ex:cubeeq}
+\ans{%
+(a) Cube both sides: $x-4=8$, \ $\mathbf{x=12}$. \ Check: $\sqrt[3]{8}=2$ \checkmark\\
+(b) $2x+1=-27$, \ $\mathbf{x=-14}$. \ Check: $\sqrt[3]{-27}=-3$ \checkmark}
+\say{From the room, two minutes (not in the deck). Deck slide 3 says radical equations include cube roots and never shows one. Cube to undo a cube root. A cube root \emph{can} be negative, so (b) is fine --- the Segment 3 shortcut is for even roots only.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Square-Root Models \pnote{never cut}}{6 min}
+
+\begin{example}[The formula $H=-2.3\sqrt I+67.6$ models weekly television viewing time $H$, in hours, by annual income $I$, in thousands of dollars. What annual income corresponds to 33.1 hours per week watching TV?]
+\ans{%
+\[
+\begin{aligned}
+33.1&=-2.3\sqrt I+67.6 &\qquad 15&=\sqrt I\\
+-34.5&=-2.3\sqrt I &\qquad 225&=I
+\end{aligned}
+\]
+\textbf{An income of \$225 thousand, or \$225{,}000.} \quad Check: $-2.3(15)+67.6=33.1$ \checkmark}
+\say{Narrated. Deck slides 29--30 (the formula is garbled in the converted copies). Isolate the radical exactly as in Segment 4: subtract 67.6, divide by $-2.3$, then square. Units: $I$ is in \emph{thousands} of dollars.}
+\end{example}
+
+\begin{example}[Police use $f(x)=\sqrt{20x}$ to estimate a car's speed, in miles per hour, from the length $x$, in feet, of its skid marks on dry asphalt. How long are the skid marks of a car going 50 mph?]
+\ans{%
+$50=\sqrt{20x}$, \ $2500=20x$, \ $\mathbf{x=125}$. \quad \textbf{125 feet.} \quad Check: $\sqrt{2500}=50$ \checkmark}
+\say{Half speed (not in the deck). This is \emph{Example 8.1.4 run backwards}: last time we knew the skid and found the speed; now we know the speed and find the skid --- the same move as the river in 7.6.}
+\end{example}
+
+\begin{example}[Same TV model. What annual income corresponds to 40 hours per week?]
+\ans{%
+$40=-2.3\sqrt I+67.6$, \ $-27.6=-2.3\sqrt I$, \ $\sqrt I=12$, \ $I=144$. \quad \textbf{\$144{,}000.}}
+\say{From the room (not in the deck). More TV, less income, according to the model.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Same skid model: how long are the marks at 60 mph? \cuttable]\label{ex:sixty}
+\ans{%
+$3600=20x$, \ $\mathbf{x=180}$ feet.}
+\say{From the room, two minutes (not in the deck). 50 to 60 mph is 20\% faster; 125 to 180 feet is 44\% longer. Speed is a square root of distance, so distance grows like the \emph{square} of speed.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Pair Practice --- 8.5 \pnote{never cut the first half}}{10 min}
+
+\say{Pairs again, same routine: six or seven minutes of work, then one on the board. The rule for this set: \textbf{every proposed solution gets checked in writing}. Look for a side squared term by term, and for an answer set with an unchecked value in it. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Solve: $\sqrt{x-2}=4$.\\
+        \ans{$x-2=16$, \ $\mathbf{x=18}$. \ Check: $\sqrt{16}=4$ \checkmark}
+  \item Solve: $\sqrt{2x+1}+6=3$.\\
+        \ans{$\sqrt{2x+1}=-3$: \ $\mathbf{\varnothing}$.}
+  \item Solve: $\sqrt{x+5}=x-1$.\\
+        \ans{$x+5=x^2-2x+1$, \ $x^2-3x-4=0$, \ $(x-4)(x+1)=0$. \ Check 4: $3=3$ \checkmark; \ $-1$: $2\ne-2$. \ $\mathbf{\{4\}}$.}
+  \item Solve: $\sqrt{3x+1}=\sqrt{x+9}$.\\
+        \ans{$3x+1=x+9$, \ $\mathbf{x=4}$. \ Check: $\sqrt{13}=\sqrt{13}$ \checkmark}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=5]
+  \item Solve: $x-\sqrt{x+1}=5$. \cuttable\\
+        \ans{$\sqrt{x+1}=x-5$, \ $x^2-11x+24=0$, \ $(x-3)(x-8)=0$. \ Check 8: $8-3=5$ \checkmark; \ 3: $3-2=1\ne5$. \ $\mathbf{\{8\}}$.}
+  \item Solve: $3\sqrt x=x$. \cuttable\\
+        \ans{$9x=x^2$, \ $x(x-9)=0$. \ Check 0: $0=0$ \checkmark; \ 9: $9=9$ \checkmark. \ $\mathbf{\{0,9\}}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board --- it has the best wrong answers: $\{-1,4\}$ (right algebra, never checked); $x+5=x^2+1$, which leads to $x^2-x-4=0$ and does not factor (squared term by term); and ``$-1$ fails, so there is no solution'' (one rejection is not all of them). Ask the room to match each to its slip. If (f) comes up: dividing both sides by $x$ loses the 0 --- Example 6.6.6 again.}
+
+%---------------------------------------------------------------
+\segment{8. Close, and Homework}{3 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{Only like radicals combine} --- simplify first to find them ---
+and radical expressions multiply like polynomials. \; \textbf{To
+rationalize}, multiply top and bottom by the radical or by the
+conjugate, and reduce only common factors. \; \textbf{To solve a radical
+equation}, isolate the radical, square the whole side, and \textbf{check
+every answer} --- squaring can invent extraneous ones.
+\end{talkbox}
+
+\say{Say those three while pointing at the Operations box and the Solving Radical Equations box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``8.3, 8.4 and 8.5, due \underline{\hspace{5em}}. On every radical expression, simplify every radical before combining. On every radical equation, write the check for every proposed solution.'' (Fill in the due date from your calendar.) If you record the Part III videos, tell them where they are on Canvas --- one per section.}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start Chapter 9.}
+
+%=====================================================================
+%  PART III -- VIDEO EXTRAS (purple). Not timed. \videofalse drops it.
+%  One page per section = one recording per section.
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 15 minutes of recording]
+
+\say{Six problems, none in the deck. Point to make out loud in every problem: \emph{isolate, square the whole side, check every answer} --- and say which answers survive.}
+
+\segment{V. Section 8.5 --- More Radical Equations \vidtag}{video}
+
+\begin{example}[Solve: \ $\sqrt{4x+5}=7$. \vidtag]
+\ans{%
+$4x+5=49$, \ $4x=44$, \ $\mathbf{x=11}$. \quad Check: $\sqrt{49}=7$ \checkmark \qquad $\{11\}$}
+\say{Video (not in the deck).}
+\end{example}
+
+\begin{example}[Solve: \ $\sqrt{x+6}=x$. \vidtag]
+\ans{%
+$x+6=x^2$, \ $x^2-x-6=0$, \ $(x-3)(x+2)=0$. \quad Check 3: $\sqrt9=3$ \checkmark \quad Check $-2$: $\sqrt4=2\ne-2$ \textbf{false} \qquad $\mathbf{\{3\}}$}
+\say{Video (not in the deck). $-2$ fails because a square root cannot equal a negative number.}
+\end{example}
+
+\begin{example}[Solve: \ $\sqrt{4x-3}-x=0$. \vidtag]
+\ans{%
+$\sqrt{4x-3}=x$, \ $4x-3=x^2$, \ $x^2-4x+3=0$, \ $(x-1)(x-3)=0$.\\
+Check 1: $\sqrt1-1=0$ \checkmark \quad Check 3: $\sqrt9-3=0$ \checkmark \qquad $\mathbf{\{1,3\}}$}
+\say{Video (not in the deck). Both survive --- checking is not the same as rejecting.}
+\end{example}
+
+\newpage
+
+\begin{example}[Solve: \ $\sqrt{x+1}+5=2$. \vidtag]
+\ans{%
+$\sqrt{x+1}=-3$: \ $\mathbf{\varnothing}$.}
+\say{Video (not in the deck). Isolate, see the negative, stop. Then square anyway to show $x=8$ fails: $\sqrt9+5=8\ne2$.}
+\end{example}
+
+\begin{example}[{Solve: \ $\sqrt[3]{x+1}=-2$. \vidtag}]
+\ans{%
+$x+1=-8$, \ $\mathbf{x=-9}$. \quad Check: $\sqrt[3]{-8}=-2$ \checkmark \qquad $\{-9\}$}
+\say{Video (not in the deck). Cube both sides. A cube root of a negative is fine, so a negative right side is no red flag here.}
+\end{example}
+
+\begin{example}[The percentage of bachelor's degrees awarded to women in U.S.\ colleges $t$ years after 1975 is modeled by $P=2.2\sqrt t+45$. In what year does the model give 56\%? \vidtag]
+\ans{%
+$56=2.2\sqrt t+45$, \ $11=2.2\sqrt t$, \ $\sqrt t=5$, \ $t=25$. \quad \textbf{The year 2000.} \quad Check: $2.2(5)+45=56$ \checkmark}
+\say{Video (not in the deck). Section 8.1's model run backwards: last time we plugged in a year; now we solve for it. Remember $t$ counts years after 1975.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W13_D1.tex, which covered
+%  Sections 8.3, 8.4, 8.5. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, EVERY SECTION GETS ITS OWN PAGE, same as W13_D1. Section 8.3,
+%  Section 8.4 and Section 8.5 each start on a fresh page, and so does
+%  each section's set of video extras in Part III (V1, V2, V3). Three
+%  video pages means three separate recordings, one per section. The
+%  front matter is on its own page(s) before 8.3 (and vanishes with
+%  \patterfalse).
+%
+%  Second, THE LONG DAY, SAME SHAPE AS W13_D1. This file is the whole
+%  period, 125 minutes, with a 5-minute BREAK. The pacing plan runs on
+%  MINUTES INTO CLASS (+0:00 to +2:05). Budget: 125 minutes with every
+%  blue item, 100 minutes with every blue item cut. Take the break when
+%  Part I ends, not at a fixed time. Part III (purple) is outside the
+%  budget.
+%    Part I  = Sections 8.3 and 8.4: doing arithmetic with radicals.
+%    Part II = Section 8.5: solving equations with radicals.
+%
+%  Third, THE BREAK SPLITS EXPRESSIONS FROM EQUATIONS -- the same line
+%  W13_D1's Segment 1 drew. Part I is all EXPRESSIONS: you simplify,
+%  and every step must keep the value the same (that is why
+%  rationalizing multiplies by a form of 1). Part II is EQUATIONS:
+%  you may do the same thing to both sides, and the new thing is
+%  SQUARING both sides. Squaring is to 8.5 what multiplying by the LCD
+%  was to 7.6 -- it makes the hard part disappear, and it can produce
+%  answers that have to be thrown out. In 7.6 the bad answers divided
+%  by zero; in 8.5 they come from squaring (2 and -2 have the same
+%  square). Either way: CHECK.
+%
+%  Fourth, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Simplify first; only like radicals combine. Multiply
+%              radicals like polynomials. Rationalize with the radical
+%              itself or with the conjugate."
+%    Part II: "Isolate the radical. Square the whole side. Check every
+%              answer in the original equation."
+%  Say the Part I sentence in Segment 1, again in Segment 5, and point
+%  at the box after that. Say the Part II sentence in Segment 8 and
+%  again in Segment 11.
+%  The most common wrong answer in Part I is ADDING RADICANDS:
+%  sqrt(2) + sqrt(3) "= sqrt(5)", or 5 sqrt(13) + 2 sqrt(13)
+%  "= 7 sqrt(26)". Runner-up: NOT SIMPLIFYING FIRST, and declaring
+%  5 sqrt(27) + sqrt(12) "does not combine". Third: REDUCING A TERM
+%  INSTEAD OF A FACTOR after rationalizing:
+%  12(sqrt7 - sqrt3)/4 "= 3 sqrt7 - sqrt3".
+%  The most common wrong answer in Part II is SQUARING TERM BY TERM:
+%  x - 6 = sqrt(2x+3) squared as x^2 - 36 (or x^2 + 36) = 2x + 3.
+%  Runner-up: KEEPING AN EXTRANEOUS SOLUTION -- writing {3, 11}
+%  instead of {11}. Third: SQUARING BEFORE ISOLATING:
+%  sqrt(x+3) + 3 = x squared as x + 3 + 9 = x^2.
+%
+%  Fifth, THE DECKS. All three opened in LibreOffice. As before, the
+%  lecture slides convert correctly and the "Objective #n: Example"
+%  slides are the problem: their problem TEXT is fine, but many of
+%  their EQUATIONS come out as overlapping, unreadable glyphs:
+%      8.3 slides 9-14, 20-25 and 32-35 (every Objective slide);
+%      8.4 -- none; this deck converts cleanly;
+%      8.5 slides 15-16, 18-19, 21-22, 24-26 (the equation in the
+%          problem line and the first steps) and 29-30 (the formula).
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 8.3, slide 17: sqrt2(sqrt10 - sqrt11) = sqrt20 - sqrt22, and it
+%      stops. sqrt20 = 2 sqrt5. This file finishes it. Say it.
+%    - 8.3, slide 28: "49 + 0 sqrt2 - 2 = 47" is labeled "Add." It is
+%      a subtraction. Harmless; do not dwell.
+%    - 8.3, slide 29: "whenever you multiply two conjugates, your
+%      result will be a real number." Every number today is real. What
+%      it means is: NO RADICAL IS LEFT. Talkbox in Segment 4.
+%    - 8.3, slide 31: (3 + 5sqrt2)(3 - 5sqrt2) jumps straight to
+%      9 - 25 sqrt4, skipping the two middle terms. Fine -- it is
+%      A^2 - B^2 -- but show the middle terms cancel once (Segment 4's
+%      first example does).
+%    - 8.4, slide 3: "an equivalent RATIONAL expression with no
+%      radicals in the denominator." The answer still has a radical
+%      in the numerator; slide 24 correctly says "equivalent
+%      expression." Read slide 3 that way.
+%    - 8.5, slide 3: x = 2 -> x^2 = 4 -> x = +-2 uses the square root
+%      property, which is Chapter 9. Say it as: "x^2 = 4 has two
+%      solutions, 2 and -2 -- factor x^2 - 4 = 0 if you want proof."
+%    - 8.5, slide 12: squares -sqrt(3x+7) = -5 - 3x without first
+%      multiplying by -1. Legal (a negative squared is positive) but
+%      error-prone. This file isolates sqrt(3x+7) = 3x + 5 first.
+%    - 8.5, slide 19: "First, isolate each radical." Two radicals
+%      cannot both be isolated; put ONE on each side.
+%    - 8.5, slides 21-23: sqrt(x) = -1 is squared and checked. You
+%      may stop the moment you see it: a principal square root is
+%      never negative. Talkbox in Segment 10.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line. The worked answers in this file are all
+%  correct as written, and every solution of every equation has been
+%  checked in the original equation.
+%
+%  THREE BOARD BOXES today: Operations with Radicals (Segment 1),
+%  Rationalizing the Denominator (Segment 5), and Solving Radical
+%  Equations (Segment 8). Leave the Operations box up through
+%  Segment 9 -- its square-of-a-binomial line is exactly what
+%  Segment 9 needs. Erase the Rationalizing box at the break. Budget
+%  about 5 minutes of writing.
+%

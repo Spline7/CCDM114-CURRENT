@@ -1,0 +1,159 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  QUIZ 4 : Sections 3.1 - 3.4
+%
+%  * Exactly two pages, so it prints on one sheet double-sided.
+%  * 6 problems, 50 points + 5 extra credit, sized for a 15-minute
+%    quiz. All numbers are small integers -- no calculator needed.
+%      Problem 1 (14 pts + 2 EC)  Sec 3.1/3.3  Two points on a grid:
+%                                    plot, (EC) name the quadrants,
+%                                    draw the line, guess the sign of
+%                                    the slope, then compute it with
+%                                    the slope formula (given)
+%      Problem 2 (6 pts)  Sec 3.1  Which ordered pairs are solutions?
+%      Problem 3 (10 pts) Sec 3.2  Find both intercepts, then graph
+%                                    the line using them (grid given)
+%      Problem 4 (12 pts) Sec 3.4  Two lines in y = mx + b form: slope
+%                                    and y-intercept of each, then
+%                                    parallel or perpendicular
+%      Problem 5 (8 pts)  Sec 3.4  Rewrite standard form in slope-
+%                                    intercept form (y = mx + b given)
+%      Problem 6 (+3 EC)  Sec 3.2  Equation of a horizontal line
+%  Required points: 14+6+10+12+8 = 50.
+%  Extra credit:    +2 (Problem 1b) +3 (Problem 6) = +5.
+%
+%  ADJUSTING THE WORK SPACE
+%  ------------------------
+%  Every problem ends with \work{...}, which is inches of blank room
+%  underneath it. The page is full, so if you add space in one place
+%  take it out of another or you will spill onto a third page.
+%  \workscale scales every one of them at once.
+%
+%  THE COORDINATE GRIDS (Problems 1 and 3)
+%  ---------------------------------------
+%  \cgrid{...} draws a blank rectangular coordinate system from -6 to
+%  6 on both axes, with a light grid line at every unit and labels at
+%  every 2 units. Anything wrapped in \ifkey ... \fi inside the braces
+%  appears only on the key -- that's how the plotted points and lines
+%  show up only in key mode. The optional argument is the size of one
+%  grid square: \cgrid[0.2in]{...} makes a smaller grid.
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114quiz}   % add [student] for the student copy
+
+\quiztitle{Quiz 4}
+\quizsections{3.1--3.4}
+\quizdate{September 30, 2026}
+\quizpoints{50}
+
+\begin{document}
+
+%=====================  PAGE 1 : Sections 3.1 and 3.3  ================
+\probx{(14 pts + 2 extra credit)}{Consider the two points $A(-2,\,-5)$ and $B(3,\,5)$.}
+\vspace{4pt}
+\noindent
+\begin{minipage}[t]{0.53\linewidth}
+\vspace{0pt}
+\begin{enumerate}[label=(\alph*)]
+  \item Plot and label points $A$ and $B$ on the coordinate system at the right. \hfill (4 pts)
+\end{enumerate}
+\vspace{0.35in}
+
+\begin{enumerate}[label=(\alph*),start=2]
+  \item \textbf{Extra Credit:} Name each point's quadrant. \hfill (+2 pts)
+\end{enumerate}
+\vspace{6pt}\hspace*{2.0em}$A$: Quadrant \tblk[0.5in]{III} \qquad $B$: Quadrant \tblk[0.5in]{I}
+\vspace{0.35in}
+
+\begin{enumerate}[label=(\alph*),start=3]
+  \item Using a straightedge (or your best freehand line), draw the line that passes
+        through $A$ and $B$. It doesn't have to be perfect. \hfill (2 pts)
+\end{enumerate}
+\vspace{0.35in}
+
+\begin{enumerate}[label=(\alph*),start=4]
+  \item Is the slope of your line positive or negative? \hfill (2 pts)
+\end{enumerate}
+\vspace{6pt}\hspace*{2.0em}\bubk\ Positive \qquad \bub\ Negative
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}
+\centering
+\cgrid{%
+  \ifkey
+    \draw[keylinearrow] (-2.8,-6.6) -- (3.8,6.6);
+    \fill[keydot] (-2,-5) circle (3pt);
+    \fill[keydot] (3,5)  circle (3pt);
+    \node[keylbl, left=4pt] at (-2,-5) {$A$};
+    \node[keylbl, right=4pt] at (3,5)  {$B$};
+  \fi
+}
+\end{minipage}
+
+\vspace{12pt}
+\begin{enumerate}[label=(\alph*),start=5]
+  \item Now find the slope of the line \textbf{algebraically}, using the slope formula
+        \hfill (6 pts)\\[4pt]
+        \hspace*{1.5in}$m = \dfrac{\text{change in } y}{\text{change in } x} = \dfrac{y_2 - y_1}{x_2 - x_1}$
+        \hfill $m = $ \tblk[0.7in]{$2$}\hspace*{1.2em}
+\end{enumerate}
+\key{\vspace*{4pt}\hspace*{2.0em}$m = \dfrac{5-(-5)}{3-(-2)} = \dfrac{10}{5} = 2$. \; Positive, which agrees with part (d).}
+\work{1.9}
+
+\prob[6]{Determine whether each ordered pair is a solution of the equation $2x + 3y = 12$.}
+% \vspace{2pt}\hspace*{2.0em}Check \textbf{all} that are solutions.\par
+\vspace{6pt}
+\hspace*{3.0em}\cbxk\ $(3,\,2)$ \hspace{4.5in} \cbx\ $(6,\,1)$\par
+\key{\hspace*{2.0em}$(3,2)$: $6 + 6 = 12$ \checkmark \hspace{4.0in}
+$(6,1)$: $12 + 3 = 15 \ne 12$}
+\work{2.2}
+
+\newpage
+%=====================  PAGE 2 : Sections 3.2 - 3.4  ==================
+\probx{(10 pts + 2 extra credit)}{Consider the equation $3x - 2y = 12$.}
+\begin{enumerate}[label=(\alph*)]
+  \item Find the $x$-intercept. \hfill (5 pts)
+\end{enumerate}
+\vspace{4pt}\hspace*{2.0em}$x$-intercept: \tblk[0.8in]{$4$, i.e.\ $(4,0)$}
+\key{\hspace*{2.0em}Let $y = 0$: $3x = 12 \Rightarrow x = 4$.}
+\work{1.3}
+
+\begin{enumerate}[label=(\alph*),start=2]
+  \item Find the $y$-intercept. \hfill (5 pts)
+\end{enumerate}
+\vspace{4pt}\hspace*{2.0em}$y$-intercept: \tblk[0.8in]{$-6$, i.e.\ $(0,-6)$}
+\key{\hspace*{2.0em}Let $x = 0$: $-2y = 12 \Rightarrow y = -6$.}
+\work{1.3}
+
+\begin{enumerate}[label=(\alph*),start=3]
+  \item \textbf{Extra Credit:} Plot both intercepts on the coordinate system on page 1. \hfill (+2 pts)
+\end{enumerate}
+\work{0.3}
+
+\prob[12]{Find the slope and $y$-intercept of each line. Are the lines parallel or perpendicular?}
+\vspace{8pt}\hspace*{2.0em}\makebox[1.3in][l]{$y = 3x - 1$}
+Slope: \tblk[0.7in]{$3$} \;(2 pts) \hspace{0.5in}
+$y$-intercept: \tblk[1.05in]{$-1$, i.e.\ $(0,-1)$} \;(2 pts)\par
+\vspace{10pt}\hspace*{2.0em}\makebox[1.3in][l]{$y = -\dfrac{1}{3}x + 2$}
+Slope: \tblk[0.7in]{$-\tfrac{1}{3}$} \;(2 pts) \hspace{0.5in}
+$y$-intercept: \tblk[1.05in]{$2$, i.e.\ $(0,2)$} \;(2 pts)\par
+\vspace{10pt}\hspace*{2.0em}The lines are: \quad \bub\ Parallel \qquad \bubk\ Perpendicular \hfill (4 pts)\hspace*{1.2em}
+\key{\hspace*{2.0em}Both are already in $y = mx + b$ form. The slopes $3$ and $-\tfrac{1}{3}$ are not
+equal, so the lines are not parallel. Their product is $3 \cdot \left(-\tfrac{1}{3}\right) = -1$,
+so the lines are \textbf{perpendicular}.}
+\work{0.9}
+
+\prob[8]{The equation $\;4x + 2y = 6\;$ is in \textbf{standard form}. Rewrite it in
+\textbf{slope-intercept form}, $\;y = mx + b$.}
+\vspace{6pt}\hspace*{2.0em}$y = $ \tblk[1.2in]{$-2x + 3$}
+\key{\hspace*{2.0em}Subtract $4x$ from both sides: $2y = -4x + 6$. Divide every term by $2$: $y = -2x + 3$.}
+\work{1.6}
+
+\probx{(+2 extra credit)}{\textbf{Extra Credit:} Write the equation of the
+\textbf{horizontal} line that passes through the point $(2,\,-4)$.}
+\vspace{6pt}\hspace*{2.0em}The equation is \tblk[1.0in]{$y = -4$}
+\key{\hspace*{2.0em}Every point on a horizontal line has the same $y$-value, so $y = -4$.}
+\work{0.3}
+
+\end{document}

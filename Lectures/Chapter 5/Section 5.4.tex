@@ -1,0 +1,374 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 5.4 -- Polynomials in Several Variables
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W9_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{5.4}{Polynomials in Several Variables}
+\lecturetime{58}{48}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:07}{Evaluating a polynomial in several variables (Segment 1)}
+\pace{0:07}{0:15}{Degree, in several variables (Segment 2)}
+\pace{0:15}{0:25}{Adding and subtracting (Segment 3)}
+\pace{0:25}{0:33}{Multiplying by a monomial (Segment 4)}
+\pace{0:33}{0:43}{Binomials in several variables (Segment 5)}
+\pace{0:43}{0:53}{Pair practice --- 5.4 (Segment 6)}
+\pace{0:53}{0:58}{Close, and homework (Segment 7)}
+\end{pacingplan}
+
+\colorkey{One here: Polynomials in several variables.}
+
+\begin{cutlist}{10}{48}
+  \item \cut{\textbf{Example \ref{ex:subtract2}}} in Segment 3 (3 min) --- a second two-variable subtraction.
+  \item \cut{\textbf{Example \ref{ex:mono2}}} in Segment 4 (2 min) --- a second monomial product.
+  \item \cut{\textbf{Practice (d)--(e)}} in Segment 6 (5 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Evaluating a polynomial in several variables \pnote{never cut}}{7 min}
+
+\begin{defbox}{Polynomials in several variables}
+A polynomial with two or more variables, e.g.\ $5x^3y+6xy-2x^2y$.\\[4pt]
+\textbf{To evaluate:} substitute each value \textbf{in parentheses}, then follow the order of operations.\\[5pt]
+\textbf{Degree of a term} $ax^ny^m$ is $n+m$ --- \textbf{add the exponents} of all the variables.\\[3pt]
+\textbf{Degree of the polynomial} = the greatest degree of any of its terms.\\[3pt]
+\textbf{Leading term} = the term of greatest degree; its coefficient is the \textbf{leading coefficient}.
+\end{defbox}
+
+\say{Write the whole box now; Segment 2 points at the bottom three lines.}
+
+\begin{example}[Evaluate $5x^3y+6xy-2x^2y$ for $x=3$ and $y=-1$.]
+\ans{%
+\[
+\begin{aligned}
+&5(3)^3(-1)+6(3)(-1)-2(3)^2(-1)\\
+&=5(27)(-1)+6(3)(-1)-2(9)(-1)\\
+&=-135-18+18\\
+&=\mathbf{-135}
+\end{aligned}
+\]}
+\say{Fully narrated. Write the substitution line with empty parentheses first, then fill them in -- every $x$ becomes $(3)$, every $y$ becomes $(-1)$. Exponents before multiplying: $(3)^3=27$. The last term is the trap: $-2(9)(-1)$ is $+18$.}
+\end{example}
+
+\begin{example}[Evaluate $3x^3y+xy^2+5y+6$ for $x=-1$ and $y=5$.]
+\ans{%
+\[
+\begin{aligned}
+&3(-1)^3(5)+(-1)(5)^2+5(5)+6\\
+&=3(-1)(5)+(-1)(25)+5(5)+6\\
+&=-15-25+25+6\\
+&=\mathbf{-9}
+\end{aligned}
+\]}
+\say{Half speed. $(-1)^3=-1$, odd power. In $xy^2$ only the $y$ is squared -- $(-1)(5)^2=-25$, not $(-5)^2=25$.}
+\end{example}
+
+\youtry{Evaluate $x^2y-3xy^2+4$ for $x=-2$ and $y=3$.
+        \ans{$(-2)^2(3)-3(-2)(3)^2+4=12+54+4=\mathbf{70}$.}}
+
+\say{Not in the deck. One minute. $-3(-2)(9)$ is \emph{plus} 54.}
+
+%---------------------------------------------------------------
+\segment{2. Degree, in several variables \pnote{never cut}}{8 min}
+
+\begin{talkbox}{Monday's sentence, one more time}
+``The degree of $x^3y^7$ is $3+7=10$. Why add? Because $x^3y^7$ is
+ten variables multiplied together --- three $x$'s and seven $y$'s.
+\textbf{Multiplying adds the exponents}, and degree just counts the
+variables.'' A plain $x$ is $x^1$; a constant has degree $0$.
+\end{talkbox}
+
+\begin{example}[For $12x^4y-5x^3y^7-x^2+4$, give the coefficient and degree of each term, the degree of the polynomial, the leading term, and the leading coefficient.]
+\ans{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Term & Coefficient & Degree\\
+\midrule
+$12x^4y$ & $12$ & $4+1=5$\\
+$-5x^3y^7$ & $-5$ & $3+7=10$\\
+$-x^2$ & $-1$ & $2+0=2$\\
+$4$ & $4$ & $0+0=0$\\
+\bottomrule
+\end{tabular}\\[5pt]
+Degree of the polynomial: \textbf{10}. Leading term: $\mathbf{-5x^3y^7}$. Leading coefficient: $\mathbf{-5}$.}
+\say{Fully narrated, as a table on the board. Three traps: $12x^4y$ has degree 5, not 4 (the invisible $y^1$); the coefficient of $-x^2$ is $-1$; and the leading term is the \emph{second} term -- with two variables there is no standard order that puts it first.}
+\end{example}
+
+\begin{example}[For $8x^4y^5-7x^3y^2-x^2y-5x+11$, give the coefficient and degree of each term, the degree of the polynomial, the leading term, and the leading coefficient.]
+\ans{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Term & Coefficient & Degree\\
+\midrule
+$8x^4y^5$ & $8$ & $4+5=9$\\
+$-7x^3y^2$ & $-7$ & $3+2=5$\\
+$-x^2y$ & $-1$ & $2+1=3$\\
+$-5x$ & $-5$ & $1$\\
+$11$ & $11$ & $0$\\
+\bottomrule
+\end{tabular}\\[5pt]
+Degree \textbf{9}; leading term $\mathbf{8x^4y^5}$; leading coefficient $\mathbf{8}$.}
+\say{From the room, row by row. The deck (slides 13--14) stops at the degree; the leading term and coefficient are added here because slides 11--12 teach them.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{3. Adding and subtracting \pnote{never cut}}{10 min}
+
+\begin{talkbox}{Monday's box, with one stricter rule}
+``Adding and subtracting work exactly as on Monday --- combine like
+terms; to subtract, change every sign in the second parentheses.''
+Point where Monday's box was.\\[4pt]
+Then the new part: write $x^2y$ and $xy^2$ side by side. ``\textbf{These
+are not like terms.} $x^2y$ is $x\cdot x\cdot y$; $xy^2$ is $x\cdot
+y\cdot y$. Like terms must match in \textbf{every} variable.'' And
+$xy$ and $yx$ \emph{are} like terms --- order does not matter.
+\end{talkbox}
+
+\begin{example}[Add: \ $(-8x^2y-3xy+6)+(10x^2y+5xy-10)$.]
+\ans{%
+\[
+\begin{aligned}
+&=-8x^2y-3xy+6+10x^2y+5xy-10\\
+&=(-8x^2y+10x^2y)+(-3xy+5xy)+(6-10)\\
+&=\mathbf{2x^2y+2xy-4}
+\end{aligned}
+\]}
+\say{Fully narrated. Mark like terms as on Monday: box the $x^2y$'s, circle the $xy$'s, nothing on the constants. The exponents do not change -- adding keeps the exponent.}
+\end{example}
+
+\begin{example}[Subtract: \ $(7x^3-10x^2y+2xy^2-5)-(4x^3-12x^2y-3xy^2+5)$.]
+\ans{%
+\[
+\begin{aligned}
+&=7x^3-10x^2y+2xy^2-5-4x^3+12x^2y+3xy^2-5 \qquad\text{(add the opposite)}\\
+&=(7x^3-4x^3)+(-10x^2y+12x^2y)+(2xy^2+3xy^2)+(-5-5)\\
+&=\mathbf{3x^3+2x^2y+5xy^2-10}
+\end{aligned}
+\]}
+\say{Half speed. Change the four signs out loud, one at a time, exactly as Monday. Then the payoff: the answer has an $x^2y$ term \emph{and} an $xy^2$ term, and they stay separate.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Subtract: \ $(5x^4y^2+6x^3y-7y)-(3x^4y^2-5x^3y-6y+8x)$. \cuttable]\label{ex:subtract2}
+\ans{%
+\[
+\begin{aligned}
+&=5x^4y^2+6x^3y-7y-3x^4y^2+5x^3y+6y-8x\\
+&=(5x^4y^2-3x^4y^2)+(6x^3y+5x^3y)+(-7y+6y)-8x\\
+&=\mathbf{2x^4y^2+11x^3y-y-8x}
+\end{aligned}
+\]}
+\say{From the room. Deck slide 17. Two things: $-7y+6y$ is $-y$, and the $-8x$ has no partner, so it just comes along with its sign changed.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Multiplying by a monomial \pnote{never cut}}{8 min}
+
+\begin{talkbox}{Each variable is its own base}
+``Same as Monday: multiply the coefficients, add the exponents. The
+only new thing is bookkeeping --- $x$'s with $x$'s, $y$'s with
+$y$'s. You never combine an $x$ exponent with a $y$ exponent.''
+\end{talkbox}
+
+\begin{example}[Multiply: \ $(4x^3y^2)(7xy^5)$.]
+\ans{%
+\[
+(4x^3y^2)(7xy^5)=(4\cdot 7)(x^3\cdot x)(y^2\cdot y^5)=\mathbf{28x^4y^7}
+\]}
+\say{Fully narrated. Physically regroup into three parentheses: numbers, $x$'s, $y$'s. The $x$ in $7xy^5$ is $x^1$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply: \ $(6xy^3)(10x^4y^2)$. \cuttable]\label{ex:mono2}
+\ans{%
+\[
+(6\cdot 10)(x\cdot x^4)(y^3\cdot y^2)=60x^{1+4}y^{3+2}=\mathbf{60x^5y^5}
+\]}
+\say{From the room, one minute.}
+\end{example}
+\end{optional}
+
+\begin{example}[Multiply: \ $4x^3y(2x^4y^2+7xy-2)$.]
+\ans{%
+\[
+\begin{aligned}
+4x^3y(2x^4y^2+7xy-2) &= (4x^3y)(2x^4y^2)+(4x^3y)(7xy)-(4x^3y)(2)\\
+&= \mathbf{8x^7y^3+28x^4y^2-8x^3y}
+\end{aligned}
+\]}
+\say{Half speed. Three distribution arrows, as on Monday. Each arrow is the previous example again.}
+\end{example}
+
+\begin{example}[Multiply: \ $6xy^2(10x^4y^5-2x^2y+3)$.]
+\ans{%
+\[
+\begin{aligned}
+&=6xy^2\cdot 10x^4y^5-6xy^2\cdot 2x^2y+6xy^2\cdot 3\\
+&=60x^{1+4}y^{2+5}-12x^{1+2}y^{2+1}+18xy^2\\
+&=\mathbf{60x^5y^7-12x^3y^3+18xy^2}
+\end{aligned}
+\]}
+\say{From the room. The last product: $6xy^2\cdot 3$ keeps $xy^2$ exactly as it is.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Binomials in several variables \pnote{never cut}}{10 min}
+
+\begin{talkbox}{Part I, with bigger terms}
+Point at the special-products box. ``Everything from before the break
+works here. $A$ and $B$ are whole terms --- now they just have two
+letters in them.''
+\end{talkbox}
+
+\begin{example}[Multiply: \ $(7x-6y)(3x-y)$.]
+\ans{%
+\[
+\begin{aligned}
+(7x-6y)(3x-y) &= \underbrace{(7x)(3x)}_{F}+\underbrace{(7x)(-y)}_{O}+\underbrace{(-6y)(3x)}_{I}+\underbrace{(-6y)(-y)}_{L}\\
+&= 21x^2-7xy-18xy+6y^2\\
+&= \mathbf{21x^2-25xy+6y^2}
+\end{aligned}
+\]}
+\say{Fully narrated. No pattern, so FOIL. Two traps: $(-6y)(-y)$ is $+6y^2$, and $-18yx$ is the same as $-18xy$, so it combines with $-7xy$.}
+\end{example}
+
+\begin{example}[Multiply: \ $(6xy^2+5x)(6xy^2-5x)$.]
+\ans{%
+\[
+\underbrace{(6xy^2+5x)(6xy^2-5x)}_{(A+B)(A-B)}=\underbrace{(6xy^2)^2}_{A^2}-\underbrace{(5x)^2}_{B^2}=\mathbf{36x^2y^4-25x^2}
+\]}
+\say{Half speed. Ask the room to name the pattern first. $(6xy^2)^2$ squares every factor -- $36$, $x^2$, $y^4$ -- that is Monday's products-to-powers rule. Point out that $36x^2y^4$ and $25x^2$ are \emph{not} like terms, so the answer stops here.}
+\end{example}
+
+\youtry{Multiply: $(2xy-5)^2$.
+        \ans{$(2xy)^2-2(2xy)(5)+5^2=\mathbf{4x^2y^2-20xy+25}$.}}
+
+\say{Not in the deck -- the 5.4 deck never squares a binomial in two variables. Two minutes. Look for three terms and for $4x^2y^2$, not $2x^2y^2$.}
+
+%---------------------------------------------------------------
+\segment{6. Pair practice --- 5.4 \pnote{never cut the first half}}{10 min}
+
+\say{Pairs again, same routine: six minutes of work, then one on the board. This time look for $x^2y$ and $xy^2$ being combined in (b), and for a missing middle term in (d). None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Evaluate $2x^2y-xy+3y$ for $x=-1$ and $y=4$.\\
+        \ans{$2(-1)^2(4)-(-1)(4)+3(4)=8+4+12=\mathbf{24}$.}
+  \item Subtract: $(3x^2y-4xy^2+5)-(x^2y+2xy^2-6)$.\\
+        \ans{$3x^2y-4xy^2+5-x^2y-2xy^2+6=\mathbf{2x^2y-6xy^2+11}$.}
+  \item Multiply: $(2x+3y)(x-4y)$.\\
+        \ans{$2x^2-8xy+3xy-12y^2=\mathbf{2x^2-5xy-12y^2}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Multiply: $(3x^2y+2)^2$. \cuttable\\
+        \ans{$(3x^2y)^2+2(3x^2y)(2)+2^2=\mathbf{9x^4y^2+12x^2y+4}$.}
+  \item Give the degree of each term of your answer to (b), and the degree of the polynomial. \cuttable\\
+        \ans{$2x^2y$: $2+1=3$; \ $-6xy^2$: $1+2=3$; \ $11$: $0$. \ The polynomial has \textbf{degree 3}.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board -- anyone who treats $x^2y$ and $xy^2$ as like terms ends up with a two-term answer like $-4x^2y+11$. If time allows, also (c), and ask the room which pair of products are like terms. (e) pairs nicely with (b): the two terms that look alike have the same degree but are still not like terms.}
+
+%---------------------------------------------------------------
+\segment{7. Close, and homework}{5 min}
+
+\begin{talkbox}{The three sentences of today}
+\textbf{Every special product is FOIL} --- the middle terms
+\textbf{cancel} for $(A+B)(A-B)$ and \textbf{double} for a square,
+so $(x+10)^2$ is never $x^2+100$. \; In several variables, the
+\textbf{degree} of a term is the \textbf{sum} of its exponents, and
+\textbf{like terms} must match in every variable. \; Everything else
+is Monday: adding keeps the exponent; multiplying adds the
+exponents, one variable at a time.
+\end{talkbox}
+
+\say{Say those three while pointing at the special-products box and the several-variables box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``5.3 and 5.4, due Wednesday the 21st. Quiz 5 is next class and covers 5.1 through 5.4 -- this week's four sections. One rule on the homework: on every square of a binomial, write the three pieces before you simplify.'' (Adjust the due date if your calendar differs.)}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start 5.5.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W9_D2.tex, which covered
+%  Sections 5.3, 5.4. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, SAME SHAPE AS MONDAY. This file is the whole two-hour
+%  period. The pacing plan runs on MINUTES INTO CLASS (+0:00 to
+%  +2:00), with a 10-minute BREAK between the two sections. Budget:
+%  120 minutes with everything, 93 minutes with every blue item cut.
+%  Take the break when Part I ends, not at a fixed time -- if you skip
+%  Segment 5, the break simply comes 5 minutes sooner.
+%
+%  Second, PART I (5.3) IS ONE IDEA. Every special product is just
+%  FOIL, and the formula only tells you what happens to the two
+%  middle terms:
+%       (A+B)(A-B)  -> the middle terms CANCEL  -> two terms
+%       (A+B)^2, (A-B)^2 -> the middle terms DOUBLE -> three terms
+%  The single most common wrong answer today is (x+10)^2 = x^2+100,
+%  which is the sum-and-difference answer used on a square. Say the
+%  cancel/double sentence in Segment 2, again in Segment 3, and point
+%  at it after that.
+%
+%  Third, PART II (5.4) IS MONDAY AGAIN, WITH TWO LETTERS. Adding,
+%  subtracting and multiplying use exactly Monday's boxes. Only two
+%  things are new:
+%    - the DEGREE of a term is the SUM of its exponents
+%      (x^3 y^7 has degree 10) -- the same "multiplying adds the
+%      exponents" sentence, counting every variable;
+%    - LIKE TERMS must match in EVERY variable: x^2 y and x y^2 are
+%      not like terms.
+%  So there are only THREE board boxes today (FOIL, the special
+%  products, and polynomials in several variables). Leave Monday's
+%  add/subtract and multiplication boxes in your head; point back to
+%  them out loud.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 6 and 12),
+%  same routine as Monday. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit three things:
+%    - 5.3, slides 21 and 23: the middle term is written "2 . 10x"
+%      and "2 . 20x". That is 2 times the PRODUCT of the terms
+%      (x times 10 = 10x; 5x times 4 = 20x), not 2 times 20 times x
+%      in some new way. Say it out loud on Example 306.
+%    - 5.3, slides 6-7: the FOIL example (5x+2)(x+7) is built by
+%      animation; a student reading the PDF sees nothing on slide 6.
+%      It is Example 301 here (blue).
+%    - 5.4, slides 11-12 define LEADING TERM and LEADING COEFFICIENT,
+%      but the deck's own practice example (slides 13-14) never asks
+%      for them. Example 316 asks.
+%  The 5.4 deck also never squares a binomial in two variables; the
+%  5.3 deck does it twice ((4x+y)^2 on slide 20, (3x-4y)^2 on slide
+%  27). Those two are Examples 307 and 311 here, and Segment 11 adds
+%  a You-try. Every problem NOT taken from the decks is marked "(not
+%  in the deck)" in its \say line or below it. The worked answers in
+%  this file are all correct as written.
+%
+%  THREE BOARD BOXES today: FOIL, the three special products, and
+%  polynomials in several variables. The special-products box is
+%  written one line at a time (Segments 2, 3, 4) and should stay up
+%  through the break -- Segment 11 points back at it. Budget about
+%  5 minutes of writing.
+%

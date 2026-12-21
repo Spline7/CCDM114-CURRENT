@@ -1,0 +1,412 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 9.1 -- Solving Quadratic Equations by the Square Root Property
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W14_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{9.1}{Solving Quadratic Equations by the Square Root Property}
+\lecturetime{32}{25}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:08}{$x^2=d$ (Segment 1)}
+\pace{0:08}{0:17}{A Squared Binomial Equals a Number (Segment 2)}
+\pace{0:17}{0:27}{Pythagorean Theorem and the Distance Formula (Segment 3)}
+\pace{0:27}{0:32}{Pair Practice --- 9.1 (Segment 4)}
+\end{pacingplan}
+
+\colorkey[video]{One here: The Square Root Property.}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{When a square stands alone}, undo it with a square root --- and
+there are two square roots, so there are two answers.\\[4pt]
+\textbf{When it does not}, put the equation in standard form and use the
+quadratic formula, which solves every quadratic equation, factorable or
+not.\\[4pt]
+\textbf{The graph of} $y=ax^2+bx+c$ is a parabola: $a$ says which way it
+opens, $x=-\tfrac{b}{2a}$ finds the vertex, and the $x$-intercepts are the
+solutions from the first half.
+\end{talkbox}
+
+\say{Opening line: ``Last week you learned to undo a square root by squaring. Today you go the other way --- undo a square with a square root --- and you get a formula that solves \emph{every} quadratic equation, including the ones that never factor. After the break we draw the graph of a quadratic, and you will see that the equations from the first half are asking where that graph crosses the $x$-axis. This is the last new material of the semester.''}
+
+\ifpatter\else\vspace{4pt}\fi
+
+\begin{cutlist}{7}{25}
+  \item \cut{\textbf{Example \ref{ex:ladder}}} in Segment 3 (2 min) --- the ladder.
+  \item \cut{\textbf{Example \ref{ex:onesol}}} in Segment 1 (2 min) --- $9x^2-2=0$ and $3x^2=0$.
+  \item \cut{\textbf{Example \ref{ex:isolatesq}}} in Segment 2 (2 min) --- $(x+6)^2-18=0$.
+  \item \cut{\textbf{Practice (d)}} in Segment 4 (1 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. $x^2=d$ \pnote{never cut}}{8 min}
+
+\begin{defbox}{The Square Root Property}
+If $u^2=d$ and $d>0$, then \ $u=\sqrt d$ \ or \ $u=-\sqrt d$. \quad Short form: \ $u=\pm\sqrt d$. \ \textbf{Two solutions.}\\[3pt]
+\hspace*{1.5em}\textbf{Isolate the square first.} \ $d=0$: one solution, $u=0$. \ $d<0$: \textbf{no real solution}.\\[3pt]
+\hspace*{1.5em}Simplify every radical; rationalize every denominator.\\[5pt]
+\textbf{Pythagorean Theorem:} \ legs $a$, $b$, hypotenuse $c$ (across from the right angle): \ $a^2+b^2=c^2$. \ A length is never negative.\\[5pt]
+\textbf{Distance Formula:} \ $d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$. \quad Square, add, \textbf{then} take the root --- never split it.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3, 22 and 32, condensed, plus the ``isolate first'' and ``$d\le0$'' lines, which are not on any slide. Erase this box at the break. \textbf{Say the Part I sentence: square alone? take plus-or-minus the root; otherwise, standard form, the formula, and reduce only factors.} The second half of it waits for 9.3; say it anyway.}
+
+\begin{example}[Solve: \ (a) $x^2=64$ \quad (b) $x^2=36$]
+\ans{%
+(a) $x=\sqrt{64}$ \ or \ $x=-\sqrt{64}$, \ so $x=8$ or $x=-8$: \ $\mathbf{\{\pm8\}}$ \qquad
+(b) $x=\pm\sqrt{36}=\pm6$: \ $\mathbf{\{\pm6\}}$}
+\say{Fully narrated. (a) is deck slides 4--5; (b) is slides 10--11 (garbled in the converted copies). Write the long form ``or'' once, then the $\pm$. Both answers check: $8^2=64$ and $(-8)^2=64$. \textbf{Most common wrong answer of Part I}: $x=8$ alone.}
+\end{example}
+
+\begin{talkbox}{The Promise from Last Time}
+``Last week, solving radical equations, I said $x^2=4$ has two solutions,
+2 and $-2$, and that the $\pm$ notation was Chapter 9. This is it. The
+$\sqrt{\phantom{x}}$ \emph{symbol} still means only the positive root ---
+$\sqrt{64}$ is 8, never $-8$. The $\pm$ is \emph{you} saying: there are
+two numbers whose square is 64, and I want both.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $4x^2-49=0$.]
+\ans{%
+\[
+\begin{aligned}
+4x^2&=49 &&\text{isolate the square: add 49}\\
+x^2&=\tfrac{49}{4} &&\text{divide by 4}\\
+x&=\pm\sqrt{\tfrac{49}{4}}=\pm\tfrac{7}{2} &&\text{square root property}
+\end{aligned}
+\]
+Check $\tfrac72$: $4\cdot\tfrac{49}{4}-49=0$ \checkmark \ (and $-\tfrac72$ squares to the same thing) \qquad $\mathbf{\{\pm\tfrac72\}}$}
+\say{Half speed. Deck slides 6--7. Same order as isolating a radical last week: get the square alone, \emph{then} undo it. $\sqrt{\tfrac{49}{4}}=\tfrac{\sqrt{49}}{\sqrt4}$ is the quotient rule from 8.2. The deck writes $\pm3.5$; fractions are fine.}
+\end{example}
+
+\begin{example}[Solve: \ (a) $5x^2=15$ \quad (b) $2x^2-7=0$]
+\ans{%
+(a) $x^2=3$, \ $\mathbf{x=\pm\sqrt3}$ \qquad
+(b) $x^2=\tfrac72$, \ $x=\pm\sqrt{\tfrac72}=\pm\df{\sqrt7}{\sqrt2}\cdot\df{\sqrt2}{\sqrt2}=\mathbf{\pm\df{\sqrt{14}}{2}}$}
+\say{From the room. (a) is deck slides 12--13; (b) is slides 14--16 (all garbled in the converted copies). (b) is 8.4 two days ago: no radical left in a denominator.}
+\end{example}
+
+\begin{talkbox}{When the Number Is Zero or Negative}
+``The deck states the property for a \emph{positive} $d$. If $x^2=0$, there
+is only one answer, 0 --- plus zero and minus zero are the same number. If
+$x^2=-9$, no real number works: every real number squared is zero or
+positive. Write \emph{no real solution}. That is the same reason
+$\sqrt{x}=-1$ had no solution last week.''
+\end{talkbox}
+
+\begin{example}[Solve: \ (a) $x^2=50$ \quad (b) $3x^2+12=0$]
+\ans{%
+(a) $x=\pm\sqrt{50}=\mathbf{\pm5\sqrt2}$ \qquad
+(b) $3x^2=-12$, \ $x^2=-4$: \ \textbf{no real solution}}
+\say{From the room (not in the deck). (a): simplify the radical. (b): isolate first, then look at the sign --- exactly the shortcut from Section 8.5, Segment 3.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ (a) $9x^2-2=0$ \quad (b) $3x^2=0$ \cuttable]\label{ex:onesol}
+\ans{%
+(a) $x^2=\tfrac29$, \ $x=\pm\df{\sqrt2}{3}$ \qquad (b) $x^2=0$, \ $\mathbf{x=0}$ --- one solution}
+\say{From the room, two minutes (not in the deck). (a): $\sqrt9=3$, so no rationalizing is needed. (b) is the $d=0$ line of the box.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{2. A Squared Binomial Equals a Number \pnote{never cut}}{9 min}
+
+\begin{example}[Solve: \ $(x-5)^2=36$.]
+\ans{%
+\[
+\begin{aligned}
+x-5&=\sqrt{36}\ \ \text{or}\ \ x-5=-\sqrt{36} &&u=x-5\\
+x-5&=6\ \ \text{or}\ \ x-5=-6\\
+x&=11\ \ \text{or}\ \ x=-1 &&\text{add 5 to both}
+\end{aligned}
+\]
+Check 11: $(6)^2=36$ \checkmark \qquad Check $-1$: $(-6)^2=36$ \checkmark \qquad $\mathbf{\{-1,11\}}$}
+\say{Fully narrated. Deck slides 8--9. The $u$ in the box is the whole $x-5$. Write the two equations separately the first time. \textbf{Most common wrong answer, again}: $\{11\}$. You \emph{can} FOIL instead --- $x^2-10x+25=36$, then $x^2-10x-11=0=(x-11)(x+1)$ --- same answer, more work.}
+\end{example}
+
+\begin{example}[Solve: \ $(x-3)^2=25$.]
+\ans{%
+$x-3=\pm5$, \ so $x=3+5=8$ or $x=3-5=-2$. \qquad $\mathbf{\{-2,8\}}$}
+\say{Half speed. Deck slides 17--18 (garbled in the converted copies).}
+\end{example}
+
+\begin{talkbox}{$2\pm\sqrt7$ Is Two Numbers, and It Is Finished}
+``When the right side is not a perfect square, you cannot do the last
+addition. $2+\sqrt7$ is \emph{not} $2\sqrt7$ --- that is adding unlike
+terms, the like-radicals rule from Section 8.3. $2\pm\sqrt7$ is
+shorthand for two exact numbers, about $4.65$ and $-0.65$.''
+\end{talkbox}
+
+\begin{example}[Solve: \ $(x-2)^2=7$.]
+\ans{%
+$x-2=\pm\sqrt7$, \ $\mathbf{x=2\pm\sqrt7}$. \qquad $\{2+\sqrt7,\ 2-\sqrt7\}$}
+\say{Half speed. Deck slides 19--20 (garbled in the converted copies). Point at the talkbox.}
+\end{example}
+
+\begin{example}[Solve: \ $(2x+1)^2=9$.]
+\ans{%
+$2x+1=3$ \ or \ $2x+1=-3$; \ $2x=2$ or $2x=-4$; \ $\mathbf{x=1}$ or $\mathbf{x=-2}$. \quad Check: $3^2=9$ \checkmark, \ $(-3)^2=9$ \checkmark}
+\say{From the room (not in the deck). Two linear equations to finish; do not let them divide only one of them by 2.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve: \ $(x+6)^2-18=0$. \cuttable]\label{ex:isolatesq}
+\ans{%
+$(x+6)^2=18$, \ $x+6=\pm\sqrt{18}=\pm3\sqrt2$, \ $\mathbf{x=-6\pm3\sqrt2}$}
+\say{From the room, two minutes (not in the deck). Isolate the square first, simplify the radical, and $-6\pm3\sqrt2$ does not combine.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Pythagorean Theorem and the Distance Formula \pnote{never cut}}{10 min}
+
+\begin{example}[A right triangle has a leg of 12 ft and a hypotenuse of 13 ft. Find the other leg, $a$.]
+\ans{%
+$a^2+12^2=13^2$, \ $a^2+144=169$, \ $a^2=25$, \ $a=\pm5$. \ Reject $-5$ (a length). \quad \textbf{5 feet.}}
+\say{Fully narrated. Deck slides 24--25. Sketch the triangle and label $c$ first --- the hypotenuse is across from the right angle. \textbf{Slide 25 writes $a=5$ and silently drops $-5$}; write the $\pm$ and reject out loud, the way slide 29 does.}
+\end{example}
+
+\begin{example}[A rectangle is 20 inches high and its diagonal is 50 inches. Find its width in simplified radical form, then to the nearest tenth.]
+\ans{%
+$w^2+20^2=50^2$, \ $w^2+400=2500$, \ $w^2=2100$, \ $w=\pm\sqrt{2100}=\pm\sqrt{100\cdot21}=\pm10\sqrt{21}$.\\
+Reject the negative. \ \textbf{$10\sqrt{21}$ inches, about 45.8 inches.}}
+\say{Half speed. Deck slides 26--29 (28--29 garbled in the converted copies). The diagonal cuts the rectangle into two right triangles; the diagonal is the hypotenuse.}
+\end{example}
+
+\begin{talkbox}{The Distance Formula Is the Pythagorean Theorem}
+``Plot two points and draw the right triangle under them. The horizontal
+leg is $x_2-x_1$, the vertical leg is $y_2-y_1$, the slanted side is the
+distance. $a^2+b^2=c^2$, solved for $c$, \emph{is} the formula. And the
+root goes over the whole sum: $\sqrt{144+25}$ is $\sqrt{169}=13$, not
+$12+5=17$ --- Example 8.1.1 again.''
+\end{talkbox}
+
+\begin{example}[Find the distance between $(5,8)$ and $(-7,3)$.]
+\ans{%
+\[
+d=\sqrt{(-7-5)^2+(3-8)^2}=\sqrt{(-12)^2+(-5)^2}=\sqrt{144+25}=\sqrt{169}=\mathbf{13}
+\]}
+\say{Narrated. Deck slides 33--34. Label $(x_1,y_1)$ and $(x_2,y_2)$ before substituting. The differences are negative and it does not matter --- they get squared. Either point can be ``first.''}
+\end{example}
+
+\begin{example}[Find the distance between $(-4,-1)$ and $(2,-3)$.]
+\ans{%
+$\sqrt{(2-(-4))^2+(-3-(-1))^2}=\sqrt{6^2+(-2)^2}=\sqrt{40}=\mathbf{2\sqrt{10}\approx6.32}$}
+\say{Half speed. Deck slide 35. \textbf{The slide stops at $\sqrt{40}\approx6.32$}; finish it, $\sqrt{4\cdot10}=2\sqrt{10}$. Subtracting a negative is where this one goes wrong.}
+\end{example}
+
+\begin{example}[Find the distance between $(-4,9)$ and $(1,-3)$.]
+\ans{%
+$\sqrt{(1+4)^2+(-3-9)^2}=\sqrt{25+144}=\sqrt{169}=\mathbf{13}$}
+\say{From the room. Deck slides 36--37 (the points are garbled in the converted copies).}
+\end{example}
+
+\begin{optional}
+\begin{example}[A 10-foot ladder leans against a wall with its base 4 feet out. How high up the wall does it reach? \cuttable]\label{ex:ladder}
+\ans{%
+$h^2+4^2=10^2$, \ $h^2=84$, \ $h=\sqrt{84}=\mathbf{2\sqrt{21}\approx9.2}$ \textbf{feet}}
+\say{From the room, two minutes (not in the deck). The ladder is the hypotenuse.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Pair Practice --- 9.1 \pnote{never cut the first half}}{5 min}
+
+\say{Pairs, about four minutes of work, then one problem on the board. The rule for this set: \textbf{isolate the square, then plus-or-minus}. Walk the room and look for a missing $\pm$. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Solve: $(x+3)^2=20$.\\
+        \ans{$x+3=\pm2\sqrt5$, \ $\mathbf{x=-3\pm2\sqrt5}$.}
+  \item Find the distance between $(1,2)$ and $(4,6)$.\\
+        \ans{$\sqrt{3^2+4^2}=\sqrt{25}=\mathbf{5}$.}
+  \item Solve: $2x^2-18=0$.\\
+        \ans{$x^2=9$, \ $\mathbf{x=\pm3}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item A right triangle has legs 3 and 6. Find the hypotenuse. \cuttable\\
+        \ans{$c^2=45$, \ $c=\mathbf{3\sqrt5\approx6.7}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (a) on the board. The wrong answers are $-3+2\sqrt5$ alone (dropped the $\pm$) and $-3\pm\sqrt{20}$ (never simplified). Ask the room to match each to its slip.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 12 minutes of recording]
+
+\say{Six problems, none in the deck. Point to make out loud in every problem: \emph{isolate the square, then plus-or-minus} --- and simplify every radical.}
+
+\segment{V. Section 9.1 --- More Square Roots and Distances \vidtag}{video}
+
+\begin{example}[Solve: \ $7x^2=35$. \vidtag]
+\ans{%
+$x^2=5$, \ $\mathbf{x=\pm\sqrt5}$}
+\say{Video (not in the deck).}
+\end{example}
+
+\begin{example}[Solve: \ $(x+7)^2=16$. \vidtag]
+\ans{%
+$x+7=\pm4$: \ $x=-3$ or $x=-11$. \qquad $\mathbf{\{-11,-3\}}$}
+\say{Video (not in the deck). Two integer answers; check both.}
+\end{example}
+
+\begin{example}[Solve: \ $(x-4)^2=18$. \vidtag]
+\ans{%
+$x-4=\pm\sqrt{18}=\pm3\sqrt2$, \ $\mathbf{x=4\pm3\sqrt2}$}
+\say{Video (not in the deck). Simplify the radical; the answer does not combine.}
+\end{example}
+
+\newpage
+
+\begin{example}[Solve: \ $3x^2-1=0$. \vidtag]
+\ans{%
+$x^2=\tfrac13$, \ $x=\pm\df{1}{\sqrt3}\cdot\df{\sqrt3}{\sqrt3}=\mathbf{\pm\df{\sqrt3}{3}}$}
+\say{Video (not in the deck). Rationalize, as in 8.4.}
+\end{example}
+
+\begin{example}[A right triangle has legs 5 and 7. Find the hypotenuse, exactly and to the nearest tenth. \vidtag]
+\ans{%
+$c^2=25+49=74$, \ $c=\mathbf{\sqrt{74}\approx8.6}$}
+\say{Video (not in the deck). $\sqrt{74}$ does not simplify: $74=2\cdot37$.}
+\end{example}
+
+\begin{example}[Find the distance between $(2,1)$ and $(6,-3)$. \vidtag]
+\ans{%
+$\sqrt{4^2+(-4)^2}=\sqrt{32}=\mathbf{4\sqrt2\approx5.66}$}
+\say{Video (not in the deck). $\sqrt{16+16}$ is not $4+4$.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W14_D2.tex, which covered
+%  Sections 9.1, 9.3, 9.5. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Six things.
+%
+%  First, EVERY SECTION GETS ITS OWN PAGE, same as W13_D2. Section 9.1,
+%  Section 9.3 and Section 9.5 each start on a fresh page, and so does
+%  each section's set of video extras in Part III (V1, V2, V3). The
+%  front matter is on its own page(s) before 9.1 (and vanishes with
+%  \patterfalse).
+%
+%  Second, THE PERIOD IS 120 MINUTES, not 125. Same shape as W13_D2:
+%  the whole period with a 5-minute BREAK. The pacing plan runs on
+%  MINUTES INTO CLASS (+0:00 to +2:00). Budget: 120 minutes with every
+%  blue item, 99 minutes with every blue item cut. Take the break when
+%  Part I ends, not at a fixed time. Part III (purple) is outside the
+%  budget.
+%    Part I  = Sections 9.1 and 9.3: SOLVING quadratic equations.
+%    Part II = Section 9.5: GRAPHING quadratic equations.
+%  Sections 9.2 (completing the square) and 9.4 (complex numbers) are
+%  skipped. That is what makes three sections fit: the quadratic
+%  formula is stated, not derived, and a negative under the radical is
+%  simply "no real solution."
+%
+%  Third, THE BREAK SPLITS SOLVING FROM GRAPHING. Part I finds the x
+%  that makes ax^2 + bx + c = 0. Part II draws every point of
+%  y = ax^2 + bx + c -- and its x-intercepts are exactly Part I's
+%  equation with y = 0. Say that at the start of Segment 8; it is the
+%  reason 9.5 comes after 9.1 and 9.3.
+%
+%  Fourth, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Square alone? Take plus-or-minus the root. Otherwise:
+%              standard form, the formula, and reduce only factors."
+%    Part II: "a says which way it opens; x = -b/(2a) finds the turn;
+%              y = 0 finds where it crosses, x = 0 where it starts."
+%  Say the Part I sentence in Segment 1, again in Segment 4, and point
+%  at the boxes after that. Say the Part II sentence in Segment 8 and
+%  again in Segment 10.
+%  The most common wrong answer in Part I is DROPPING THE PLUS-OR-MINUS:
+%  x^2 = 36 "so x = 6", or (x-5)^2 = 36 "so x = 11".
+%  Runner-up: SIGN ERRORS IN THE FORMULA -- reading a, b, c before the
+%  equation is in standard form, writing -b as -4 when b = -4, or
+%  computing b^2 - 4ac = 16 - 12 when c is negative.
+%  Third: REDUCING A TERM INSTEAD OF A FACTOR -- the same slip as
+%  W13_D2: (-4 +- 2 sqrt14)/4 "= -1 +- 2 sqrt14".
+%  The most common wrong answer in Part II is THE VERTEX WITHOUT ITS
+%  MINUS: x = b/(2a). For y = x^2 + 2x - 8 that gives (1, -5) instead
+%  of (-1, -9). Runner-up: INTERCEPTS WITH THE WRONG SIGN -- reading
+%  (x+4)(x-2) as x-intercepts 4 and -2. Third: ANSWERING WITH THE WRONG
+%  COORDINATE in a max/min problem -- "the maximum height is 200 feet"
+%  when 200 is the horizontal distance and 205 is the height.
+%
+%  Fifth, GRAPHS. 9.5 needs graph paper, so this file draws grids with
+%  LaTeX's built-in picture environment (via pict2e) -- still no TikZ.
+%  The grid and axes are always printed. The parabola, its points and
+%  its axis of symmetry are an ANSWER: dark red with \solutionstrue,
+%  white with \solutionsfalse, so the document-camera copy gets a blank
+%  grid to draw on. Each parabola is one \qbezier, which is an exact
+%  parabola, not an approximation.
+%
+%  Sixth, THE DECKS. All three opened in LibreOffice. As before, the
+%  lecture slides convert correctly and the "Objective #n: Example"
+%  slides are the problem: their problem TEXT is fine, but many of
+%  their EQUATIONS come out as overlapping, unreadable glyphs:
+%      9.1 slides 10-20 (every Objective #1 slide), 28-29 (the
+%          square-root lines) and 36-37 (the two points);
+%      9.3 slides 11-16 (problem lines and the a, b, c lines), 22-23
+%          and 26-28 (the model);
+%      9.5 slides 7-8, 18-21, 27-28, 37-40 and 48-52 (the equation in
+%          the problem line and most first steps).
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 9.1, slide 3: the property is stated for d POSITIVE. x^2 = 0 has
+%      one solution, and x^2 = -9 has no real solution. Talkbox in
+%      Segment 1. (No complex numbers: 9.4 is skipped.)
+%    - 9.1, slide 25: a^2 = 25 -> "a = 5", silently dropping -5. Right
+%      answer, skipped step. Slide 29 does it properly ("Reject
+%      -45.8"). This file writes the +- and then rejects.
+%    - 9.1, slide 35: sqrt40 ~ 6.32 and it stops. sqrt40 = 2 sqrt10.
+%      This file finishes it. Say it -- 8.2 was two days ago.
+%    - 9.3, slides 3-4: "derived using completing the square." That is
+%      9.2, which we skip. Do not promise the derivation.
+%    - 9.3, slides 11-14: 8x^2 + 2x - 1 = 0 factors, (4x-1)(2x+1).
+%      The formula is still fine; say so (Segment 4's talkbox).
+%    - 9.3, slide 19: the 4x^2 - 7 = 0 example ends "x^2 = +- sqrt7/2".
+%      It should be x = +- sqrt7/2. Typo; point it out.
+%    - 9.3, slide 28: "~ 23 or 116". The first root is NEGATIVE,
+%      about -23.5; the minus is lost in the converted copy.
+%    - 9.5, slide 15: "the y-intercepts is -8." Typo; harmless.
+%    - 9.5, slides 3-4: slide 3 says "quadratic equation y = ...",
+%      slide 4 says "quadratic function f(x) = ...". Same parabola;
+%      f(x) and y are interchangeable today.
+%    - 9.5, slide 52: "x ~ -2 or x ~ 402" and the -2 just disappears.
+%      Say why: a negative distance is behind the archer.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line. The worked answers in this file are all
+%  correct as written, and every solution of every equation has been
+%  checked.
+%
+%  THREE BOARD BOXES today: The Square Root Property (Segment 1), The
+%  Quadratic Formula (Segment 4), and Graphing a Parabola (Segment 8).
+%  Erase the Square Root Property box at the break. LEAVE the Quadratic
+%  Formula box up through Part II -- x-intercepts in Segments 8 and 10
+%  and the archer in Segment 11 all need it. Budget about 5 minutes of
+%  writing.
+%

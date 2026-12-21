@@ -1,0 +1,308 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 2.5 -- An Introduction to Problem Solving
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W4_D2.tex, W5_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{2.5}{An Introduction to Problem Solving}
+\lecturetime{28}{26}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:06}{Translating English into algebra (Segment 1)}
+\pace{0:06}{0:10}{The strategy (Segment 2)}
+\pace{0:10}{0:18}{Number and consecutive-integer problems (Segment 3)}
+\pace{0:18}{0:25}{A percent word problem (Segment 4)}
+\pace{0:25}{0:28}{Close, and what is on the quiz (Segment 5)}
+\end{pacingplan}
+
+\colorkey{Two here: English phrases and algebraic expressions and Strategy for solving word problems.}
+
+\begin{cutlist}{2}{26}
+  \item \cut{\textbf{Example \ref{ex:consecodd2}}} in Segment 3 (2 min) --- three consecutive odd integers.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Translating English into algebra}{6 min}
+
+\begin{defbox}{English phrases and algebraic expressions}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{English} & \textbf{Algebra}\\
+\midrule
+the sum of a number and $4$; $4$ more than a number & $x + 4$\\
+a number increased by $7$ & $x + 7$\\
+$5$ less than a number; a number decreased by $5$ & $x - 5$\\
+the difference between $2$ and a number; $2$ minus a number & $2 - x$\\
+six times a number; the product of $6$ and a number & $6x$\\
+twice a number & $2x$\\
+$25\%$ of a number & $0.25x$\\
+a number divided by $8$; the quotient of a number and $8$ & $\dfrac{x}{8}$\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\begin{talkbox}{The two rows that cost points}
+Addition and multiplication do not care about order, so ``$4$ more than
+a number'' and ``the sum of a number and $4$'' are the same thing.
+\textbf{Subtraction and division do care.}\\[4pt]
+``$5$ less than a number'' is $x - 5$, \emph{not} $5 - x$ --- read it as
+``take a number and knock $5$ off it.'' And ``the difference between $2$
+and a number'' is $2 - x$, because the first number named is the one
+you start from. Two phrases, opposite answers, and the difference is one
+word.\\[4pt]
+Tell them to test any translation with a number they pick themselves.
+``$5$ less than $12$'' is obviously $7$, and only $x - 5$ gives $7$.
+That test takes four seconds and it never fails.
+\end{talkbox}
+
+\begin{example}[Translate into an algebraic expression. Let $x$ be the number.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Five more than a number \hfill \ans{$x + 5$}
+  \item A number decreased by five \hfill \ans{$x - 5$}
+  \item Five times a number \hfill \ans{$5x$}
+  \item A number divided by three \hfill \ans{$\dfrac{x}{3}$}
+  \item Three times the sum of $1$ and twice a number \hfill \ans{$3(1 + 2x)$}
+\end{enumerate}
+\say{Take (a) through (d) from the room at speed. Slow down only on (e), and take it apart backwards: ``twice a number'' is $2x$, ``the sum of $1$ and twice a number'' is $1 + 2x$, and ``three times'' that whole thing needs \textbf{parentheses} or you have written something else. The word ``sum'' is the signal that a parenthesis is coming; point at it in the sentence.}
+\end{example}
+
+\youtry{Seven less than a number: \ans{$x - 7$} \qquad
+        Twice the sum of a number and $4$: \ans{$2(x + 4)$} \qquad
+        $30\%$ of a number: \ans{$0.30x$}}
+
+%---------------------------------------------------------------
+\segment{2. The strategy \pnote{never cut}}{4 min}
+
+\begin{defbox}{Strategy for solving word problems}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Read} the problem until you can say in your own words what is given and what is asked. \textbf{Let $x$ represent one of the unknown quantities.}
+  \item Write expressions for \textbf{any other unknowns} in terms of $x$.
+  \item Write an \textbf{equation} in $x$ that models the conditions of the problem.
+  \item \textbf{Solve} the equation and \textbf{answer the question}.
+  \item \textbf{Check} the answer in the original \textbf{wording} of the problem --- not in the equation you wrote.
+\end{enumerate}
+\end{defbox}
+
+\begin{talkbox}{Where the students actually lose these problems}
+Not in step 3, and not in step 4. They lose them in step 1 and step 4b.
+\\[4pt]
+\textbf{Step 1:} they start writing before they have decided what $x$ is.
+Insist on a written line that says ``\emph{let $x =$ the width of the
+field}'' --- in words, with units, on the paper --- before any equation
+exists. A problem with an undefined $x$ cannot be checked or graded, and
+it usually cannot be finished either.\\[4pt]
+\textbf{Step 4, second half:} they solve for $x$, write $x = 50$, and
+stop --- when the question asked for the \emph{length}, which is $2x$.
+Getting the right value of $x$ and answering the wrong question is the
+single most common way to lose a word problem on the unit test.\\[4pt]
+And step 5 is why the wording matters: checking $6x = 300$ only proves
+your arithmetic. Checking against the sentence ``the perimeter is 300
+yards'' proves you set up the right equation in the first place.
+\end{talkbox}
+
+\say{Board it, then say: ``Five steps, and steps 3 and 4 are the only ones that are algebra. Steps 1, 2 and 5 are reading. If word problems have always been hard for you, it is almost never the algebra --- and that means the fix is a habit, not a talent.'' Then leave the box up next to the four-step routine for the rest of the period.}
+
+%---------------------------------------------------------------
+\segment{3. Number and consecutive-integer problems \pnote{never cut}}{8 min}
+
+\say{Before anything: put the five-step box back on the board, or better, have somebody read it out of their notes while you write it. Then say the honest thing --- ``On Tuesday I gave you this and then we ran out of time, so you have a recipe you have never watched anybody cook with. That is my fault and it takes fifteen minutes to fix.'' Then label every single step in the margin of the next example. Pedantically. That is the entire point of Part 0.}
+
+\begin{example}[Four subtracted from six times a number is $68$. Find the number.]
+\ans{%
+Let $x =$ the number.
+\begin{align*}
+6x - 4 &= 68\\
+6x &= 72 && \text{\small Add $4$ to both sides.}\\
+x &= 12 && \text{\small Divide both sides by $6$.}
+\end{align*}
+The number is $12$. \quad \textbf{Check:} four subtracted from six times $12$ is $72 - 4 = 68$. \; True.}
+\say{Fully narrated, with all five steps numbered in the margin, because this is the easiest word problem in the section and that is exactly why it is the right one to be slow on. Write ``let $x =$ the number'' as a full line before any equation exists. Then translate out loud phrase by phrase: ``six times a number'' is $6x$, ``four subtracted from'' it is $6x - 4$, and ``is'' is the equal sign. Point at the \emph{is} --- it is the only word in the sentence that becomes a symbol instead of an operation.}
+\end{example}
+
+\begin{example}[Page numbers on facing pages of a book are consecutive integers. Two facing pages have $145$ as the sum of their page numbers. What are the page numbers?]
+\ans{%
+Let $x =$ the first page number. Then $x + 1 =$ the second page number.
+\begin{align*}
+x + (x + 1) &= 145\\
+2x + 1 &= 145 && \text{\small Combine like terms.}\\
+2x &= 144\\
+x &= 72
+\end{align*}
+The page numbers are $72$ and $73$. \quad \textbf{Check:} $72 + 73 = 145$, and they are facing pages. \; True.}
+\say{Half speed, and this is the first problem with a real \textbf{step 2}, so name it: one unknown got a letter and the other got an expression built from that letter. Ask why $x + 1$ and not $y$ --- because an equation with two letters in it is not something they can solve, and consecutive means exactly ``one more.'' Then the ending, and it is the whole reason step 4 has two halves: $x = 72$ is \emph{not} the answer. The question asked for page numbers, plural. Getting the right value of $x$ and answering the wrong question is the single most common way to lose a word problem on the unit test.}
+\end{example}
+
+\begin{optional}
+\begin{example}[The sum of three consecutive odd integers is $45$. Find the integers. \cuttable]\label{ex:consecodd2}
+\ans{%
+Let $x =$ the first odd integer. Then $x + 2$ and $x + 4$ are the next two.
+\[
+x + (x + 2) + (x + 4) = 45 \;\Longrightarrow\; 3x + 6 = 45 \;\Longrightarrow\; 3x = 39 \;\Longrightarrow\; x = 13
+\]
+The integers are $13$, $15$ and $17$. \quad \textbf{Check:} $13 + 15 + 17 = 45$. \; True.}
+\say{No narration. The only thing worth saying is the thing everyone gets wrong: consecutive \emph{odd} integers go up by \textbf{two}, not by one --- and so do consecutive \emph{even} integers, which means the two setups are identical and only the starting number differs. Write $x$, $x+2$, $x+4$ once and let them argue about it for ten seconds.}
+\end{example}
+\end{optional}
+
+\youtry{The product of $5$ and a number is $135$: \ans{$5x = 135$, the number is $27$.} \qquad
+        The sum of two consecutive integers is $37$: \ans{$18$ and $19$.}}
+
+%---------------------------------------------------------------
+\segment{4. A percent word problem}{7 min}
+
+\begin{example}[After a $40\%$ price reduction, an exercise machine sold for \$564. What was the price before the reduction?]
+\ans{%
+Let $x =$ the original price, in dollars.
+\begin{align*}
+x - 0.40x &= 564 && \text{\small original price minus the reduction.}\\
+0.60x &= 564 && \text{\small Combine like terms.}\\
+x &= \frac{564}{0.60} = 940
+\end{align*}
+The original price was \$940. \quad \textbf{Check:} $40\%$ of $940$ is $376$, and $940 - 376 = 564$. \; True.}
+\say{Fully narrated --- this is the best problem in Section 2.5 and it is worth five of your fifteen minutes. The line to dwell on is the second one: $x - 0.40x = 0.60x$ because $x$ is $1x$, and $1 - 0.40 = 0.60$. That is combining like terms, from Week 1, and it is the only step here anybody stumbles on. Then the sentence that pays off eight days of work: ``forty percent off means you pay sixty percent, and \emph{that} is why you could not do this problem three weeks ago --- the sixty percent is stuck to the unknown, so there is nothing to compute until you solve for it.''}
+\end{example}
+
+\begin{talkbox}{Close the debt out loud}
+Spend fifteen seconds naming what just happened, because the room will
+not notice on its own: three problems, three completely different
+sentences in English, and the \emph{same five steps} every time. Name
+the unknown in writing. Build the equation. Solve it. Answer the
+question that was asked. Check against the words.\\[4pt]
+Then pivot in one sentence and do not linger: ``Section 2.6 is those
+same five steps, and the only thing it adds is a page of formulas you
+are allowed to look up.''
+\end{talkbox}
+
+\youtry{After a $25\%$ reduction, a jacket sells for \$60. Find the original price.
+        \ans{$x - 0.25x = 60 \Rightarrow 0.75x = 60 \Rightarrow x = \$80$.}}
+
+%---------------------------------------------------------------
+\segment{5. Close, and what is on the quiz}{3 min}
+
+\begin{talkbox}{The four sentences of today}
+Parentheses, fractions and decimals are cleanup inside step one --- the
+routine after the cleanup is the one you already had. \; When the
+variable disappears, read what is left: a false statement means no
+solution, a true statement means every real number. \; Solving a formula
+for a letter is the same two properties, and ``solved'' means that
+letter is alone, not that a number came out. \; A word problem is: name
+the unknown in writing, build the equation, solve it, and then answer
+the question that was actually asked.
+\end{talkbox}
+
+\say{Say those four while pointing at the four places on the board where they already live --- the corner routine, the $\emptyset$ next to the $\{0\}$, the $l = \frac{A}{w}$, and the five-step box. Do not write them. Sixty seconds, hard stop, because the quiz is next and it starts on time.}
+
+\say{Homework, and be specific: ``2.3, 2.4 and 2.5, all three, due Tuesday. That is a lot of problems and they are not evenly hard --- the 2.3 set is long and mechanical, the 2.5 set is short and slow. Do 2.5 first, while today is fresh, and do it with the five-step box next to you. If you do it at midnight on Monday you will skip step one and step five and you will get half of them wrong for reasons that have nothing to do with algebra.''}
+
+\say{Preview in one sentence, no more: ``Tuesday is 2.6, ratio and proportion, which is one new idea and it is a fraction equation --- so it is Section 2.3, Segment 3 of today wearing a hat.''}
+
+\vspace{4pt}
+\begin{center}\rule{0.6\textwidth}{0.4pt}\\[3pt]\textbf{20-MINUTE QUIZ --- Sections 2.1 and 2.2}\\[2pt]{\small\itshape 1:45 -- 2:05}\\[3pt]\rule{0.6\textwidth}{0.4pt}\end{center}
+
+\say{Hand out at \textbf{1:45} regardless of where you are. Say the scope out loud as you pass them out, because somebody will panic: ``2.1 and 2.2 only. Nothing from today is on this. No parentheses, no fractions, no word problems.'' Then the usual: pencil, no phones, work on the page, and if you finish early check by substituting rather than by re-solving --- which is the habit you have been selling them for two weeks and this is the moment it pays.}
+
+\say{If you are somehow \emph{ahead} at 1:40, do not start 2.6 and do not extend the close. Go back to Section 2.3, Segment 5 and put three equations on the board --- one identity, one contradiction, one conditional, unlabelled --- and have the room sort them. It is the shortest high-value review available and it is the objective most likely to be shaky, because it is the only thing today that is genuinely a new idea rather than a new disguise.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W4_D2.tex, which covered
+%  Sections 2.2, 2.3, 2.4, 2.5. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Three things, and the third one is the real one.
+%
+%  First, today opens with a DEBT again, and it is the same debt shape
+%  as last period: Segment 18 of W3_D2 -- the phone-plan application --
+%  was the thing the cut list said to drop, and it got dropped. It is
+%  Example 156 here, it runs five minutes, and it is worth paying back
+%  on the nose because part (b) of it is the only place in the course so
+%  far where a student has been handed an OUTPUT and asked to work
+%  backwards. That is the whole idea of Section 2.5, so it is not a
+%  leftover, it is a prologue. The numbering is deliberately unchanged:
+%  if Example 156 never got written on the board, calling it 156 again
+%  keeps the students' notes matching yours. If you DID somehow get to
+%  it last period, bump \setcounter{exnum} to 156 and relabel.
+%
+%  Second, there is a 20-minute quiz, and it is at the END. That is the
+%  schedule you have used all term and it works, but it has one failure
+%  mode and today is the day it can bite: if you run five minutes long,
+%  the five minutes come out of the quiz, not out of Section 2.5. Put a
+%  hard stop at 1:45 in your head now.
+%
+%  Third -- and this is the actual problem with today -- three textbook
+%  sections and ten objectives are budgeted into 100 minutes of content.
+%  That is the densest day of the term by a wide margin. It is only
+%  survivable because 2.3 introduces NO new property (it is Segment 17
+%  of last period with harder cleanup in front of it), and because 2.4
+%  and 2.5 are short sections. But it means you cannot teach today the
+%  way you taught last Tuesday. The narration budget is: narrate the
+%  first example of a segment, half-speed the second, and write the
+%  third in silence while the room calls out the steps. If you find
+%  yourself explaining a third example, you are behind.
+%
+%  TEN BOARD BOXES, and two of them are tables (the translation table in
+%  Segment 12 and the three-types table in Segment 6). Budget about 14
+%  minutes of writing across the period, which is more than usual. The
+%  green talkboxes are spoken over a worked example, 20-30 seconds.
+%
+%=====================================================================
+%  PLANNING NOTES carried over from W5_D1.tex, which covered
+%  Sections 2.5, 2.6, 2.7. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Three things.
+%
+%  First, the debt is bigger than usual and it is not optional. Last
+%  period ended after Segment 13 -- the five-step strategy box went on
+%  the board and nothing was solved with it. That means the room has a
+%  procedure for word problems and has never once watched it work. You
+%  cannot open Section 2.6 in that state, because 2.6 IS the five-step
+%  strategy with a formula sheet stapled to it. So Part 0 is fifteen
+%  minutes and it is the first fifteen minutes. Do not trim it to get
+%  to the new material faster; the new material does not exist without
+%  it.
+%
+%  The one piece of last period's Segment 15 that is NOT repaid in
+%  Part 0 is the soccer-field problem, and that is deliberate: it has
+%  been moved to Segment 5, where it becomes the first example of
+%  Section 2.6. One problem, two debts, no extra clock.
+%
+%  Second, there is no quiz today, which is the only reason 120 minutes
+%  of content fits. IF YOU ARE GIVING ONE ANYWAY, do not shave -- cut
+%  Segment 2 and the entire blue list before you start, and move the
+%  break to 0:50.
+%
+%  Third, and this is the shape of the day: 2.6 contains no new algebra
+%  whatsoever and 2.7 contains exactly one new idea. Those are not the
+%  same kind of easy. 2.6 is easy and long -- five objectives, a pile of
+%  formulas, and the only real risk is that the room decides it is a
+%  memorization unit and stops thinking. 2.7 is short and genuinely new
+%  -- new symbols, new notation, and one rule that reverses everything
+%  they know about the multiplication property. Budget accordingly:
+%  move briskly through 2.6 and spend the saved seconds in Segment 12.
+%
+%  ELEVEN BOARD BOXES, and three of them are tables (the area/perimeter
+%  formulas in Segment 4, the volume formulas in Segment 7, and the
+%  interval-notation table in Segment 11). Budget about 16 minutes of
+%  writing across the period. The green talkboxes are spoken over a
+%  worked example, 20-30 seconds.
+%

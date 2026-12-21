@@ -1,0 +1,364 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 5.3 -- Special Products
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W9_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{5.3}{Special Products}
+\lecturetime{52}{35}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:11}{FOIL (Segment 1)}
+\pace{0:11}{0:21}{The sum and difference of two terms (Segment 2)}
+\pace{0:21}{0:31}{The square of a binomial sum (Segment 3)}
+\pace{0:31}{0:37}{The square of a binomial difference (Segment 4)}
+\optpace{0:37}{0:42}{Which pattern is it? (Segment 5)}
+\pace{0:42}{0:52}{Pair practice --- 5.3 (Segment 6)}
+\end{pacingplan}
+
+\colorkey{Two here: FOIL: a binomial times a binomial and Three special products.}
+
+\begin{talkbox}{What today actually is, in three sentences}
+\textbf{Part I is Monday's last segment, made fast.} A binomial times
+a binomial is four products; FOIL names them, and three shapes of
+binomial come up so often that we memorize the answer.\\[4pt]
+The single idea that makes the formulas make sense: \textbf{every
+special product is FOIL, and the formula just tells you what the
+middle terms do --- they cancel for $(A+B)(A-B)$, they double for
+$(A+B)^2$ and $(A-B)^2$.}\\[4pt]
+\textbf{Part II is all of Monday again with two letters.} The only
+new words are about degree: a term's degree is the \emph{sum} of its
+exponents.
+\end{talkbox}
+
+\say{Opening line: ``Monday we multiplied any polynomial by any polynomial. Today, before the break, we learn the three products that come up so often they get their own formulas. After the break, we do everything from this week again with two variables instead of one. Here is the sentence for the first half: every special product is FOIL --- the formula just tells you whether the middle terms cancel or double.''}
+
+\begin{cutlist}{17}{35}
+  \item \cut{\textbf{Segment 5} entirely} (5 min) --- the ``which pattern?'' quick-fire. Pair practice covers the same sorting.
+  \item \cut{\textbf{Example \ref{ex:area}}} in Segment 3 (3 min) --- the area picture of $(x+3)^2$.
+  \item \cut{\textbf{Example \ref{ex:foil4}}} in Segment 1 (2 min) --- a fourth FOIL.
+  \item \cut{\textbf{Example \ref{ex:sqdiff3}}} in Segment 4 (2 min) --- $(3x-4y)^2$.
+  \item \cut{\textbf{Practice (c)--(d)}} in Segment 6 (5 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. FOIL \pnote{never cut}}{11 min}
+
+\begin{defbox}{FOIL: a binomial times a binomial}
+\[
+(A+B)(C+D) \;=\; \underbrace{AC}_{\textbf{F}irst} \;+\; \underbrace{AD}_{\textbf{O}utside} \;+\; \underbrace{BC}_{\textbf{I}nside} \;+\; \underbrace{BD}_{\textbf{L}ast}
+\]
+Then combine like terms --- usually the O and the I.\\[3pt]
+\textbf{FOIL is only for a binomial times a binomial.} Anything bigger: every term times every term, as on Monday.
+\end{defbox}
+
+\begin{talkbox}{FOIL is Monday's rule with a name}
+``On Monday: every term meets every term. Two terms times two terms
+is four products. FOIL is just a checklist so you do not miss one of
+the four --- First, Outside, Inside, Last.'' Point at the box. Then
+the warning: FOIL has no letters left for a trinomial. $(2x+1)(x^2-3x+4)$
+from Monday was \emph{six} products; FOIL would find four and stop.
+\end{talkbox}
+
+\begin{example}[Multiply: \ $(4x+3)(5x+1)$.]
+\ans{%
+\[
+\begin{aligned}
+(4x+3)(5x+1) &= \underbrace{4x\cdot 5x}_{F} + \underbrace{4x\cdot 1}_{O} + \underbrace{3\cdot 5x}_{I} + \underbrace{3\cdot 1}_{L}\\
+&= 20x^2+4x+15x+3\\
+&= \mathbf{20x^2+19x+3}
+\end{aligned}
+\]}
+\say{Fully narrated. Draw the four arcs from the deck's picture --- first, outside, inside, last --- and write each letter under its product. Point out that O and I are the like terms here, and they almost always are.}
+\end{example}
+
+\begin{example}[Multiply: \ $(x+5)(x+6)$.]
+\ans{%
+\[
+\begin{aligned}
+(x+5)(x+6) &= x\cdot x + x\cdot 6 + 5\cdot x + 5\cdot 6\\
+&= x^2+6x+5x+30\\
+&= \mathbf{x^2+11x+30}
+\end{aligned}
+\]}
+\say{Half speed. Have the room call out F, O, I, L in order. Plant a seed for Chapter 6: ``11 is $5+6$ and 30 is $5\cdot 6$.'' Do not explain it yet.}
+\end{example}
+
+\begin{example}[Multiply: \ $(7x+5)(4x-3)$.]
+\ans{%
+\[
+\begin{aligned}
+(7x+5)(4x-3) &= 7x\cdot 4x + 7x(-3) + 5\cdot 4x + 5(-3)\\
+&= 28x^2-21x+20x-15\\
+&= \mathbf{28x^2-x-15}
+\end{aligned}
+\]}
+\say{From the room. The sign travels with the 3: the outside product is $7x(-3)$, not $7x\cdot 3$. And $-21x+20x$ is $-1x$, written $-x$; a student will leave the 1 in, which is fine, or drop the term entirely, which is not.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply: \ $(5x+2)(x+7)$. \cuttable]\label{ex:foil4}
+\ans{%
+\[
+\begin{aligned}
+(5x+2)(x+7) &= 5x\cdot x + 5x\cdot 7 + 2\cdot x + 2\cdot 7\\
+&= 5x^2+35x+2x+14\\
+&= \mathbf{5x^2+37x+14}
+\end{aligned}
+\]}
+\say{From the room, one minute. This is the deck's animated example (slides 6--7). Students reading the PDF see a blank slide 6; this is what it builds to.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{2. The sum and difference of two terms \pnote{never cut}}{10 min}
+
+\begin{defbox}{Three special products}
+\textbf{Sum and difference:} \quad $(A+B)(A-B)=A^2-B^2$\\
+\hspace*{1.5em}the first term squared \textbf{minus} the second term squared.\\[5pt]
+\textbf{Square of a sum:} \quad $(A+B)^2=A^2+2AB+B^2$\\
+\hspace*{1.5em}first squared, \textbf{plus twice the product}, last squared.\\[5pt]
+\textbf{Square of a difference:} \quad $(A-B)^2=A^2-2AB+B^2$\\
+\hspace*{1.5em}first squared, \textbf{minus twice the product}, last squared.\\[5pt]
+$A$ and $B$ are whole \textbf{terms} --- $7y$, not $7$; $2a^3$, not $a^3$.
+\end{defbox}
+
+\say{Write only the first line now. Lines two and three go up in Segments 3 and 4. The last line of the box goes up now -- it matters immediately.}
+
+\begin{talkbox}{The sentence, first time --- the middle cancels}
+Do $(A+B)(A-B)$ by FOIL, out loud, while you point: $A^2-AB+AB-B^2$.
+``The outside and the inside are \textbf{opposites}. They cancel.
+That is the whole formula: \textbf{every special product is FOIL ---
+here the middle terms cancel.} So the answer has two terms, and it
+is always a minus.''
+\end{talkbox}
+
+\begin{example}[Multiply $(x+5)(x-5)$ two ways: by FOIL, then by the formula.]
+\ans{%
+FOIL: \quad $x^2-5x+5x-25=\mathbf{x^2-25}$.\\[3pt]
+Formula, with $A=x$, $B=5$: \quad $x^2-5^2=\mathbf{x^2-25}$.}
+\say{Fully narrated (not in the deck). Do the FOIL line first and circle the $-5x+5x$; then the formula line. Same answer, one line shorter. This is the only time today we do a special product both ways --- after this, trust the formula.}
+\end{example}
+
+\begin{example}[Multiply: \ $(7y+8)(7y-8)$.]
+\ans{%
+\[
+(7y+8)(7y-8)=\underbrace{(7y)^2}_{\text{first term squared}}-\underbrace{8^2}_{\text{second term squared}}=\mathbf{49y^2-64}
+\]}
+\say{Half speed. Ask first: ``Same two terms, one plus, one minus?'' -- yes, so it is this formula. The trap is $A=7y$, the whole term: $(7y)^2$ is $49y^2$, not $7y^2$. That is Monday's products-to-powers rule.}
+\end{example}
+
+\begin{example}[Multiply: \ $(2a^3+3)(2a^3-3)$.]
+\ans{%
+\[
+(2a^3+3)(2a^3-3)=(2a^3)^2-3^2=\mathbf{4a^6-9}
+\]}
+\say{From the room. Two of Monday's rules in one term: $(2a^3)^2$ squares the 2 and \emph{multiplies} the exponents. The wrong answers to name are $2a^6$ (forgot to square the 2) and $4a^5$ (added instead of multiplied).}
+\end{example}
+
+\youtry{Multiply: $(3x-10)(3x+10)$.
+        \ans{$(3x)^2-10^2=\mathbf{9x^2-100}$.}}
+
+\say{Not in the deck. The minus comes first this time. Ask the room whether that changes anything -- it does not; multiplication does not care about order, so it is still $A^2-B^2$.}
+
+%---------------------------------------------------------------
+\segment{3. The square of a binomial sum \pnote{never cut}}{10 min}
+
+\say{Write the second line of the special-products box now.}
+
+\begin{talkbox}{The sentence, second time --- the middle doubles}
+Write $(x+10)^2=x^2+100$ on the board and cross it out. ``This is the
+most common wrong answer in this chapter. Check it with numbers:
+$(3+4)^2=49$, but $3^2+4^2=25$. Where did 24 go? It is $2\cdot3\cdot4$
+--- the middle term.''\\[4pt]
+Then: ``Squaring means $(x+10)(x+10)$. FOIL it, and the outside and
+inside are the \emph{same}, $10x$ and $10x$. \textbf{Here the middle
+terms do not cancel --- they double.} So a square of a binomial
+always has \textbf{three} terms.''
+\end{talkbox}
+
+\begin{example}[Multiply: \ $(x+10)^2$.]
+\ans{%
+\[
+(x+10)^2=\underbrace{x^2}_{\text{first squared}}+\underbrace{2\cdot 10x}_{\text{2 $\cdot$ product}}+\underbrace{10^2}_{\text{last squared}}=\mathbf{x^2+20x+100}
+\]
+Check by FOIL: $(x+10)(x+10)=x^2+10x+10x+100$. \;Same.}
+\say{Fully narrated. Say the three pieces as you write them: ``first squared, twice the product, last squared.'' The product of the terms is $x\cdot 10=10x$; twice that is $20x$. Do the FOIL check -- it is the proof the middle doubles.}
+\end{example}
+
+\begin{example}[Multiply: \ $(5x+4)^2$.]
+\ans{%
+\[
+(5x+4)^2=(5x)^2+2(5x)(4)+4^2=\mathbf{25x^2+40x+16}
+\]}
+\say{Half speed. The deck writes the middle term as ``$2\cdot 20x$'' (slide 23). Say it out loud once: 20x is the product of the terms, $5x\cdot 4$, and the 2 doubles it. Writing $2(5x)(4)$, as here, avoids the confusion.}
+\end{example}
+
+\begin{example}[Multiply: \ $(4x+y)^2$.]
+\ans{%
+\[
+(4x+y)^2=(4x)^2+2(4x)(y)+y^2=\mathbf{16x^2+8xy+y^2}
+\]}
+\say{From the room. Two variables -- a preview of Part II. Nothing changes: $A=4x$, $B=y$. Watch for $4x^2$ instead of $16x^2$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Why the middle doubles --- draw $(x+3)^2$ as a square. \cuttable]\label{ex:area}
+\ans{%
+A square with side $x+3$: split each side into $x$ and $3$. The four pieces are\\[3pt]
+\hspace*{1.5em}an $x$-by-$x$ square: $x^2$, \quad two $x$-by-$3$ rectangles: $3x+3x$, \quad a $3$-by-$3$ square: $9$.\\[3pt]
+$(x+3)^2=\mathbf{x^2+6x+9}$. \;The two rectangles \emph{are} the $2AB$.}
+\say{From the room (not in the deck). Sketch it by hand: a big square, one vertical and one horizontal cut, label the sides. Shade the two rectangles. Students who forget the middle term usually remember this picture -- $x^2+9$ is the picture with the two rectangles missing.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. The square of a binomial difference \pnote{never cut}}{6 min}
+
+\say{Write the third line of the box. Point at the difference between lines two and three: only the middle sign changes. The last term is $+B^2$ in both -- a square is never negative.}
+
+\begin{example}[Multiply: \ $(x-9)^2$.]
+\ans{%
+\[
+(x-9)^2=x^2-2\cdot 9x+9^2=\mathbf{x^2-18x+81}
+\]}
+\say{Fully narrated. Name all three wrong answers and where each comes from: $x^2-81$ (sum-and-difference used on a square), $x^2+81$ (forgot the middle), and $x^2-18x-81$ (put the minus on the last term too). The last one is the new trap: $(-9)^2=+81$.}
+\end{example}
+
+\begin{example}[Multiply: \ $(7x-3)^2$.]
+\ans{%
+\[
+(7x-3)^2=(7x)^2-2(7x)(3)+3^2=\mathbf{49x^2-42x+9}
+\]}
+\say{From the room. Ask for the three pieces in order before anyone simplifies.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply: \ $(3x-4y)^2$. \cuttable]\label{ex:sqdiff3}
+\ans{%
+\[
+(3x-4y)^2=(3x)^2-2(3x)(4y)+(4y)^2=\mathbf{9x^2-24xy+16y^2}
+\]}
+\say{From the room, one minute. Deck slide 27. $B=4y$, so the last term is $(4y)^2=16y^2$, not $4y^2$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{5. Which pattern is it? \cuttable}{5 min}
+
+\begin{example}[Name the pattern first, then multiply. \ (a) $(x+6)(x-6)$ \ (b) $(x+6)^2$ \ (c) $(x-6)^2$ \ (d) $(x+6)(x-4)$ \ (e) $(6-x)(6+x)$ \cuttable]
+\ans{%
+(a) sum and difference: $\mathbf{x^2-36}$ \qquad
+(b) square of a sum: $\mathbf{x^2+12x+36}$\\[3pt]
+(c) square of a difference: $\mathbf{x^2-12x+36}$ \qquad
+(d) \textbf{no pattern} --- FOIL: $x^2-4x+6x-24=\mathbf{x^2+2x-24}$\\[3pt]
+(e) sum and difference with $A=6$, $B=x$: $\mathbf{36-x^2}$}
+\say{Quick-fire from the room (not in the deck). Make the room say the pattern \emph{before} anyone says an answer, exactly like Monday's ``add or multiply?'' (a)--(c) side by side are the whole half in one line. (d) is the point: different numbers, no shortcut, FOIL still works. (e): the answer is $36-x^2$, not $x^2-36$ -- $A$ is whatever comes first.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Pair practice --- 5.3 \pnote{never cut the first half}}{10 min}
+
+\say{Pairs, about six minutes of work, then one problem on the board. Walk the room and look for exactly two things: squares written with two terms, and $A$ not squared as a whole term. None of these four is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Multiply: $(3x+2)(x-5)$.\\
+        \ans{$3x^2-15x+2x-10=\mathbf{3x^2-13x-10}$.}
+  \item Multiply: $(2x-7)^2$.\\
+        \ans{$(2x)^2-2(2x)(7)+7^2=\mathbf{4x^2-28x+49}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Multiply: $(5y^3+4)(5y^3-4)$. \cuttable\\
+        \ans{$(5y^3)^2-4^2=\mathbf{25y^6-16}$.}
+  \item Multiply: $(x^2+3)^2$. \cuttable\\
+        \ans{$(x^2)^2+2(x^2)(3)+3^2=\mathbf{x^4+6x^2+9}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board -- it has the best wrong answers: $4x^2-49$, $4x^2+49$, $2x^2-28x+49$, $4x^2-28x-49$. Ask the room to match each one to its slip. If you cut (c)--(d), (d) is still worth asking out loud: $(x^2)^2$ is $x^4$, power rule.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W9_D2.tex, which covered
+%  Sections 5.3, 5.4. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, SAME SHAPE AS MONDAY. This file is the whole two-hour
+%  period. The pacing plan runs on MINUTES INTO CLASS (+0:00 to
+%  +2:00), with a 10-minute BREAK between the two sections. Budget:
+%  120 minutes with everything, 93 minutes with every blue item cut.
+%  Take the break when Part I ends, not at a fixed time -- if you skip
+%  Segment 5, the break simply comes 5 minutes sooner.
+%
+%  Second, PART I (5.3) IS ONE IDEA. Every special product is just
+%  FOIL, and the formula only tells you what happens to the two
+%  middle terms:
+%       (A+B)(A-B)  -> the middle terms CANCEL  -> two terms
+%       (A+B)^2, (A-B)^2 -> the middle terms DOUBLE -> three terms
+%  The single most common wrong answer today is (x+10)^2 = x^2+100,
+%  which is the sum-and-difference answer used on a square. Say the
+%  cancel/double sentence in Segment 2, again in Segment 3, and point
+%  at it after that.
+%
+%  Third, PART II (5.4) IS MONDAY AGAIN, WITH TWO LETTERS. Adding,
+%  subtracting and multiplying use exactly Monday's boxes. Only two
+%  things are new:
+%    - the DEGREE of a term is the SUM of its exponents
+%      (x^3 y^7 has degree 10) -- the same "multiplying adds the
+%      exponents" sentence, counting every variable;
+%    - LIKE TERMS must match in EVERY variable: x^2 y and x y^2 are
+%      not like terms.
+%  So there are only THREE board boxes today (FOIL, the special
+%  products, and polynomials in several variables). Leave Monday's
+%  add/subtract and multiplication boxes in your head; point back to
+%  them out loud.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 6 and 12),
+%  same routine as Monday. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit three things:
+%    - 5.3, slides 21 and 23: the middle term is written "2 . 10x"
+%      and "2 . 20x". That is 2 times the PRODUCT of the terms
+%      (x times 10 = 10x; 5x times 4 = 20x), not 2 times 20 times x
+%      in some new way. Say it out loud on Example 306.
+%    - 5.3, slides 6-7: the FOIL example (5x+2)(x+7) is built by
+%      animation; a student reading the PDF sees nothing on slide 6.
+%      It is Example 301 here (blue).
+%    - 5.4, slides 11-12 define LEADING TERM and LEADING COEFFICIENT,
+%      but the deck's own practice example (slides 13-14) never asks
+%      for them. Example 316 asks.
+%  The 5.4 deck also never squares a binomial in two variables; the
+%  5.3 deck does it twice ((4x+y)^2 on slide 20, (3x-4y)^2 on slide
+%  27). Those two are Examples 307 and 311 here, and Segment 11 adds
+%  a You-try. Every problem NOT taken from the decks is marked "(not
+%  in the deck)" in its \say line or below it. The worked answers in
+%  this file are all correct as written.
+%
+%  THREE BOARD BOXES today: FOIL, the three special products, and
+%  polynomials in several variables. The special-products box is
+%  written one line at a time (Segments 2, 3, 4) and should stay up
+%  through the break -- Segment 11 points back at it. Budget about
+%  5 minutes of writing.
+%

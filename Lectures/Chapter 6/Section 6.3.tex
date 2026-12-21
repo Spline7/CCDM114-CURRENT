@@ -1,0 +1,460 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 6.3 -- Factoring Trinomials Whose Leading Coefficient Is Not 1
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W11_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{6.3}{Factoring Trinomials Whose Leading Coefficient Is Not 1}
+\lecturetime{56}{45}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{Where Last Class Ran Out (Segment 1)}
+\pace{0:04}{0:13}{Trial and Error When $c$ Is Positive (Segment 2)}
+\pace{0:13}{0:24}{Trial and Error When $c$ Is Negative (Segment 3)}
+\pace{0:24}{0:29}{Trinomials in Two Variables (Segment 4)}
+\pace{0:29}{0:40}{Factoring by Grouping: the $ac$ Method (Segment 5)}
+\pace{0:40}{0:48}{GCF First, Then the Trinomial (Segment 6)}
+\pace{0:48}{0:56}{Pair Practice --- 6.3 (Segment 7)}
+\end{pacingplan}
+
+\colorkey{Two here: Factoring $ax^2+bx+c$ by Trial and Error and Factoring $ax^2+bx+c$ by Grouping.}
+
+\begin{talkbox}{What Today Actually Is, in Three Sentences}
+\textbf{Part I is FOIL run backward when the first terms are not both
+$x$.} The leading coefficient gets into the middle term, so either
+try combinations until Outside $+$ Inside is right, or find two
+numbers that multiply to $ac$ and add to $b$ and then group.\\[4pt]
+The single idea that holds the day together: \textbf{factoring is
+multiplying run backward --- and every factorization is checked by
+multiplying it forward again.}\\[4pt]
+\textbf{Part II is the special products run backward.} Learn to see
+squares and cubes; then $A^2-B^2$, $A^2\pm 2AB+B^2$, and $A^3\pm B^3$
+each have a formula, and $A^2+B^2$ is prime.
+\end{talkbox}
+
+\say{Opening line: ``Last class somebody asked about $2x^2+7x+3$ and I said: not today. Today. Before the break: trinomials whose first term is not just $x^2$. After the break: four patterns you will learn to spot on sight. The sentence has not changed: factoring is multiplying run backward --- and you check every answer by multiplying it forward again.''}
+
+\begin{cutlist}{11}{45}
+  \item \cut{\textbf{Example \ref{ex:twovar2}}} in Segment 4 (2 min) --- $2x^2-7xy+3y^2$.
+  \item \cut{\textbf{Example \ref{ex:te4}}} in Segment 2 (2 min) --- $4x^2+12x+5$.
+  \item \cut{\textbf{Example \ref{ex:aone}}} in Segment 5 (2 min) --- $x^2+x-12$ by grouping.
+  \item \cut{\textbf{Example \ref{ex:neglead}}} in Segment 6 (2 min) --- $-2x^2-5x+12$.
+  \item \cut{\textbf{Practice (c)--(d)}} in Segment 7 (3 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Where Last Class Ran Out \pnote{never cut}}{4 min}
+
+\begin{defbox}{Factoring $ax^2+bx+c$ by Trial and Error}
+\textbf{First:} \ factor out the GCF (the \textbf{negative} of the GCF if $a<0$).\\[5pt]
+\textbf{1.} \ \textbf{Firsts:} \ list the pairs of first terms whose product is $ax^2$.\\
+\textbf{2.} \ \textbf{Lasts:} \ list the pairs of last terms whose product is $c$.\\
+\textbf{3.} \ \textbf{Try} combinations until \textbf{Outside $+$ Inside} $= bx$.\\[5pt]
+\textbf{If $c>0$:} \ both last terms have the \textbf{sign of $b$}. \qquad \textbf{If $c<0$:} \ the last terms have \textbf{opposite} signs.\\[5pt]
+\textbf{Shortcuts:} \ no GCF in the trinomial $\Rightarrow$ \textbf{no common factor inside either binomial} --- cross those out.\\
+\hspace*{1.5em}Right size, wrong sign $\Rightarrow$ \textbf{swap the two signs}. \qquad \textbf{Check:} FOIL.
+\end{defbox}
+
+\say{Write only the ``First: factor out the GCF'' line now --- it is Section 6.2, Segment 6, and it is always first. Steps 1--3, the $c>0$ line and the Check line go up in Segment 2; the $c<0$ line and both shortcuts in Segment 3. This box stays up through the break.}
+
+\begin{example}[Multiply $(2x+1)(x+3)$. Then factor $2x^2+7x+3$.]\label{ex:first}
+\ans{%
+\[
+(2x+1)(x+3)=2x^2+\underbrace{6x}_{\text{O}}+\underbrace{x}_{\text{I}}+3=2x^2+7x+3
+\qquad\text{so}\qquad
+2x^2+7x+3=\mathbf{(2x+1)(x+3)}
+\]}
+\say{Fully narrated (not in the deck --- it is the trinomial Section 6.2 put off). Circle the 6. ``The Lasts still multiply to 3. But the middle is not $1+3$ --- the Outside product is $2x\cdot 3$. The 2 out front got into the middle term. That is the whole reason last class's shortcut breaks, and the whole reason today needs a new method.''}
+\end{example}
+
+\begin{talkbox}{Same Sentence, Bigger Pool}
+``Last class there was only one way to make $x^2$: $x$ times $x$. Now
+there may be several ways to make the first term, several ways to
+make the last term, and which goes \emph{where} matters. So there is
+more to try. Two ways to organize the trying: trial and error, which
+is next, and grouping, in Segment 5.''
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{2. Trial and Error When $c$ Is Positive \pnote{never cut}}{9 min}
+
+\say{Write Steps 1--3, the $c>0$ line and the Check line of the box now. The deck's version is slides 4--5.}
+
+\begin{example}[Factor: \ $6x^2+19x+15$.]\label{ex:tefirst}
+\ans{%
+Firsts: \ $(6x)(x)$ or $(3x)(2x)$. \quad Lasts: \ $b,c>0$, so both positive: \ $1\cdot 15$ or $3\cdot 5$, in either order.\\[3pt]
+No GCF, so cross out on sight anything like $(6x+15)$, $(3x+3)$, $(6x+3)$, $(3x+15)$. \ What is left:\\[3pt]
+\trialtable{%
+  $(6x+1)(x+15)$ & $90x+x=91x$\\
+  $(6x+5)(x+3)$  & $18x+5x=23x$\\
+  $(3x+1)(2x+15)$ & $45x+2x=47x$\\
+  $(3x+5)(2x+3)$ & $9x+10x=19x$ \ \checkmark\\
+}
+\[
+6x^2+19x+15=\mathbf{(2x+3)(3x+5)}\qquad\text{Check: } 6x^2+10x+9x+15=6x^2+19x+15.
+\]}
+\say{Fully narrated. Deck slides 11--13. Slide 12's table shows ``some of'' the possibilities, and three of its six rows --- $(x+1)(6x+15)$, $(3x+3)(2x+5)$, $(6x+3)(x+5)$ --- have a common factor inside a binomial. Do not write the shortcut line yet (that is Segment 3); just cross those three out and say ``we will see why in ten minutes.'' Which order you try the rows in does not matter; stop when you hit $19x$.}
+\end{example}
+
+\begin{example}[Factor: \ $5x^2-14x+8$.]
+\ans{%
+$c=+8$, $b=-14$: \ both last terms negative. \quad Firsts: only $(5x)(x)$.\\[3pt]
+\trialtable{%
+  $(5x-1)(x-8)$ & $-40x-x=-41x$\\
+  $(5x-8)(x-1)$ & $-5x-8x=-13x$\\
+  $(5x-2)(x-4)$ & $-20x-2x=-22x$\\
+  $(5x-4)(x-2)$ & $-10x-4x=-14x$ \ \checkmark\\
+}
+\[
+5x^2-14x+8=\mathbf{(5x-4)(x-2)}
+\]}
+\say{Half speed (not in the deck). Same sign rule as Section 6.2: positive $c$, so the signs match, and $b$ says which. New today: $1,8$ and $8,1$ are \emph{different} rows, because the $5x$ multiplies whichever number lands in the other binomial.}
+\end{example}
+
+\youtry{Factor: $3x^2+10x+8$.
+        \ans{$(3x+2)(x+4)$ gives $12x+2x=14x$; \ $(3x+4)(x+2)$ gives $6x+4x=10x$. \ $\mathbf{(3x+4)(x+2)}$.}}
+
+\say{Not in the deck. One minute. The near miss $(3x+2)(x+4)$ is the point: right Firsts, right Lasts, wrong \emph{places}.}
+
+\begin{optional}
+\begin{example}[Factor: \ $4x^2+12x+5$. \cuttable]\label{ex:te4}
+\ans{%
+Firsts: $(4x)(x)$ or $(2x)(2x)$. \quad Lasts: $1\cdot 5$.\qquad
+\trialtable{%
+  $(4x+1)(x+5)$ & $20x+x=21x$\\
+  $(4x+5)(x+1)$ & $4x+5x=9x$\\
+  $(2x+1)(2x+5)$ & $10x+2x=12x$ \ \checkmark\\
+}
+\qquad $\mathbf{(2x+1)(2x+5)}$.}
+\say{From the room, two minutes (not in the deck). Students forget $(2x)(2x)$ is a way to make $4x^2$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Trial and Error When $c$ Is Negative \pnote{never cut}}{11 min}
+
+\say{Write the $c<0$ line and both shortcut lines of the box now.}
+
+\begin{talkbox}{Why the Common-Factor Shortcut Works}
+``If one binomial had a common factor --- say $(2x-4)$, which is
+$2(x-2)$ --- then that 2 would be a factor of the whole product, and
+the trinomial would have had a GCF. We already pulled out the GCF.
+So: no GCF in the trinomial, no common factor inside either
+binomial. Cross those rows out without multiplying.'' That is the
+deck's slide 33.
+\end{talkbox}
+
+\begin{example}[Factor: \ $6x^2-13x-8$.]\label{ex:sixteen}
+\ans{%
+Firsts: $(3x)(2x)$ or $(6x)(x)$. \quad Lasts of $-8$: \ $1(-8)$, \ $-1(8)$, \ $2(-4)$, \ $-2(4)$, in either order.\\[3pt]
+16 possible rows. Cross out every row with $2x\pm 2$, $2x\pm 4$, $2x\pm 8$, $6x\pm 2$, $6x\pm 4$, $6x\pm 8$. \ Four are left:\\[3pt]
+\trialtable{%
+  $(6x+1)(x-8)$ & $-48x+x=-47x$\\
+  $(6x-1)(x+8)$ & $48x-x=47x$\\
+  $(3x+8)(2x-1)$ & $-3x+16x=13x$ \ \ (right size, wrong sign)\\
+  $(3x-8)(2x+1)$ & $3x-16x=-13x$ \ \checkmark\\
+}
+\[
+6x^2-13x-8=\mathbf{(3x-8)(2x+1)}\qquad\text{Check: } 6x^2+3x-16x-8=6x^2-13x-8.
+\]}
+\say{Fully narrated. Deck slides 6--9. Put slide 8 up for ten seconds: 16 rows, and 12 of them --- including $(3x+2)(2x-4)$ --- are rows that slide 33 says ``do not even try.'' Say it before a student does: the deck tries them to show you everything; you do not have to. Then point at the $+13x$ row: \textbf{this is the most common wrong answer of the day}. Its size is right and its sign is wrong, so swap the two signs. Every $c<0$ row comes with a twin whose O$+$I is the negative.}
+\end{example}
+
+\begin{example}[Factor: \ $6x^2+19x-7$.]
+\ans{%
+Lasts of $-7$: \ $1(-7)$ or $-1(7)$, either order. \ None can have a common factor, so all eight rows stay.\\[3pt]
+\trialtable{%
+  $(6x+1)(x-7)$ & $-42x+x=-41x$\\
+  $(6x-7)(x+1)$ & $6x-7x=-x$\\
+  $(3x+1)(2x-7)$ & $-21x+2x=-19x$ \ \ (swap the signs \ldots)\\
+  $(3x-1)(2x+7)$ & $21x-2x=19x$ \ \checkmark\\
+}
+\[
+6x^2+19x-7=\mathbf{(3x-1)(2x+7)}
+\]}
+\say{Half speed. Deck slides 17--22 (garbled in the converted copies). The deck's table has all eight rows; once you hit $-19x$, the swap rule gives the answer in one more step, so four rows is enough on the board. Check by FOIL: $6x^2+21x-2x-7$.}
+\end{example}
+
+\begin{example}[Factor: \ $2x^2-5x-12$.]
+\ans{%
+\[
+(2x-3)(x+4)\to 8x-3x=+5x \ \text{(wrong sign; swap)}\qquad
+2x^2-5x-12=\mathbf{(2x+3)(x-4)}
+\]
+Check: \ $2x^2-8x+3x-12=2x^2-5x-12$.}
+\say{From the room (not in the deck). Let them land on $(2x-3)(x+4)$ first if they will --- then swap.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{4. Trinomials in Two Variables \pnote{never cut}}{5 min}
+
+\begin{example}[Factor: \ $3x^2-13xy+4y^2$.]
+\ans{%
+Firsts: $(3x)(x)$. \quad Lasts of $4y^2$, both negative (since $c>0$, $b<0$): \ $(-y)(-4y)$ or $(-2y)(-2y)$.\\[3pt]
+\trialtable{%
+  $(3x-4y)(x-y)$ & $-3xy-4xy=-7xy$\\
+  $(3x-2y)(x-2y)$ & $-6xy-2xy=-8xy$\\
+  $(3x-y)(x-4y)$ & $-12xy-xy=-13xy$ \ \checkmark\\
+}
+\[
+3x^2-13xy+4y^2=\mathbf{(3x-y)(x-4y)}
+\]}
+\say{Fully narrated. Deck slides 23--27 (garbled in the converted copies). Same as Section 6.2, Segment 5: the $y$ rides along with the numbers. Check: $3x^2-12xy-xy+4y^2$. Wrong answer: $(3x-1)(x-4)$ --- FOIL it and the $y$'s are gone.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor: \ $2x^2-7xy+3y^2$. \cuttable]\label{ex:twovar2}
+\ans{%
+$(2x-3y)(x-y)\to -2xy-3xy=-5xy$; \quad $(2x-y)(x-3y)\to -6xy-xy=-7xy$ \checkmark. \qquad $\mathbf{(2x-y)(x-3y)}$.}
+\say{From the room, two minutes (not in the deck).}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. Factoring by Grouping: the $ac$ Method \pnote{never cut}}{11 min}
+
+\begin{defbox}{Factoring $ax^2+bx+c$ by Grouping}
+\textbf{1.} \ Multiply the leading coefficient and the constant: \ $ac$.\\[3pt]
+\textbf{2.} \ Find two integers whose \textbf{product is $ac$} and whose \textbf{sum is $b$}.\\[3pt]
+\textbf{3.} \ \textbf{Rewrite the middle term} $bx$ as a sum, using those two integers.\\[3pt]
+\textbf{4.} \ \textbf{Factor by grouping.} \ (If the third term is negative, factor a negative out of the second group.)
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slide 29, plus last class's rule in parentheses.}
+
+\begin{talkbox}{Last Class's Search, With $ac$ in Place of $c$}
+``Step 2 is exactly Section 6.2's search --- multiply to something, add
+to $b$ --- except the something is $ac$ instead of $c$. Then instead
+of writing the answer down, you split the middle term into two pieces
+and finish with 6.1's grouping. No guessing: if no pair works, the
+trinomial is prime.'' Point back at Example~\ref{ex:first}:
+$2x^2+7x+3$ has $ac=6$, and $6+1=7$ --- the $6x+x$ we circled.
+\end{talkbox}
+
+\begin{example}[Factor by grouping: \ $3x^2-x-10$.]
+\ans{%
+$ac=3(-10)=-30$. \ Product $-30$, sum $-1$:\qquad
+\pairtable{factors of $-30$}{%
+  $-30,\ 1$ & $-29$\\
+  $-15,\ 2$ & $-13$\\
+  $-10,\ 3$ & $-7$\\
+  $-6,\ 5$ & $-1$ \ \checkmark\\
+}
+\[
+\begin{aligned}
+3x^2-x-10&=3x^2+5x-6x-10 &&\text{split the middle term}\\
+&=x(3x+5)-2(3x+5) &&\text{GCF of each group; $-2$, not $2$}\\
+&=\mathbf{(3x+5)(x-2)} &&\text{common binomial}
+\end{aligned}
+\]
+Check: \ $3x^2-6x+5x-10=3x^2-x-10$.}
+\say{Fully narrated. Deck slides 34--35 (garbled in the converted copies). Say the step name on every line, pointing at the box. Then ask: what if we had written $-6x+5x$ instead? Do it: $3x(x-2)+5(x-2)=(x-2)(3x+5)$. Same answer --- the order of the split does not matter.}
+\end{example}
+
+\begin{example}[Factor by grouping: \ $8x^2-10x+3$.]
+\ans{%
+$ac=24$; product $24$, sum $-10$: \ $-4$ and $-6$.
+\[
+8x^2-4x-6x+3=4x(2x-1)-3(2x-1)=\mathbf{(2x-1)(4x-3)}
+\]}
+\say{Half speed. Deck slides 36--37. The trap is the second group, $-6x+3$: factor out $-3$, not $3$, so the parentheses match --- last class's Example 6.1.17. Wrong answer: $4x(2x-1)-3(2x+1)$; multiply back and the constant is $-3$, not $+3$.}
+\end{example}
+
+\begin{example}[Factor by grouping: \ $5x^2+14xy-3y^2$.]
+\ans{%
+$ac=5(-3)=-15$; product $-15$, sum $14$: \ $15$ and $-1$.
+\[
+5x^2+15xy-xy-3y^2=5x(x+3y)-y(x+3y)=\mathbf{(x+3y)(5x-y)}
+\]}
+\say{From the room (not in the deck). Callback to Example 6.1.18(b), if you taught it: there we were \emph{handed} $5x^2-xy+15xy-3y^2$ and told not to combine the middle. Now you know where those four terms came from. Watch the $-y(x+3y)$: the lost 1 lives here --- the term is $-xy$, so what comes out is $-y$, and $x+3y$ is what is left.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor by grouping: \ $x^2+x-12$. \cuttable]\label{ex:aone}
+\ans{%
+$ac=1(-12)=-12$; sum $1$: \ $4$ and $-3$. \quad
+$x^2+4x-3x-12=x(x+4)-3(x+4)=\mathbf{(x+4)(x-3)}$.}
+\say{From the room, two minutes. Deck slides 30--32 --- this is the deck's only fully worked grouping example, and its leading coefficient is 1. Students ask why. Answer: when $a=1$, $ac=c$, so Step 2 \emph{is} Section 6.2's search, and grouping is one extra step you could skip. The method works for every $a$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. GCF First, Then the Trinomial \pnote{never cut}}{8 min}
+
+\begin{talkbox}{The Box's First Line, Used}
+Point at the ``First'' line of the trial-and-error box. ``\textbf{Always
+look for a GCF first.} Two reasons. The numbers get smaller, so
+there is less to try. And sometimes what is left has leading
+coefficient 1, and you are back in last class.'' Deck slide 33,
+point 1.
+\end{talkbox}
+
+\begin{example}[Factor completely: \ $10y^5-17y^4+3y^3$.]
+\ans{%
+\[
+\begin{aligned}
+10y^5-17y^4+3y^3&=y^3(10y^2-17y+3) &&\text{GCF first}\\
+&=y^3(10y^2-15y-2y+3) &&ac=30:\ -15,\,-2\\
+&=y^3\bigl[5y(2y-3)-1(2y-3)\bigr]\\
+&=\mathbf{y^3(5y-1)(2y-3)}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 14--16, which do it by trial and error (four rows; the winner is $(5y-1)(2y-3)$ at $-17y$). Grouping is shown here to give both methods one problem in common. The $-1(2y-3)$ is the lost 1 again --- last class's Example 6.1.9. Do not lose the $y^3$; it is part of the answer.}
+\end{example}
+
+\begin{example}[Factor completely: \ $4y^3+12y^2-72y$.]
+\ans{%
+\[
+4y^3+12y^2-72y=4y(y^2+3y-18)=\mathbf{4y(y+6)(y-3)}\qquad\text{product $-18$, sum $3$: \ $6$ and $-3$}
+\]}
+\say{Half speed. Deck slide 10. After the GCF comes out, the leading coefficient is 1: this is a Section 6.2 problem in disguise.}
+\end{example}
+
+\begin{example}[Factor completely: \ $5y^4+13y^3+6y^2$.]
+\ans{%
+\[
+5y^4+13y^3+6y^2=y^2(5y^2+13y+6)=\mathbf{y^2(5y+3)(y+2)}
+\]}
+\say{From the room. Deck slides 38--39 (garbled in the converted copies). By grouping: $ac=30$, so $10$ and $3$: $5y(y+2)+3(y+2)$.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $-2x^2-5x+12$. \cuttable]\label{ex:neglead}
+\ans{%
+\[
+-2x^2-5x+12=-1(2x^2+5x-12)=\mathbf{-(2x-3)(x+4)}
+\]}
+\say{From the room, two minutes (not in the deck). Section 6.1, Segment 4: negative leading coefficient, so pull out $-1$ and flip every sign. Check: $(2x-3)(x+4)=2x^2+5x-12$. Wrong answer: $-(2x+3)(x-4)$, which is $-(2x^2-5x-12)$ --- one flip too many.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{7. Pair Practice --- 6.3 \pnote{never cut the first half}}{8 min}
+
+\say{Pairs, about five minutes of work, then one problem on the board. Let each pair choose trial and error or grouping. Walk the room and look for exactly two things: swapped signs, and a grouping that stops at a sum of two products. None of these four is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Factor: $3x^2+7x+2$.\\
+        \ans{$(3x+2)(x+1)\to 5x$; \ $(3x+1)(x+2)\to 6x+x=7x$. \ $\mathbf{(3x+1)(x+2)}$.}
+  \item Factor: $4x^2-4x-15$.\\
+        \ans{$ac=-60$; product $-60$, sum $-4$: $-10$ and $6$. \ $4x^2-10x+6x-15=2x(2x-5)+3(2x-5)=\mathbf{(2x-5)(2x+3)}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=3]
+  \item Factor completely: $6x^3+15x^2-9x$. \cuttable\\
+        \ans{$3x(2x^2+5x-3)=\mathbf{3x(2x-1)(x+3)}$.}
+  \item Factor: $6x^2-7xy-3y^2$. \cuttable\\
+        \ans{$ac=-18$; sum $-7$: $-9$ and $2$. \ $3x(2x-3y)+y(2x-3y)=\mathbf{(2x-3y)(3x+y)}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (b) on the board -- it has the best wrong answers: $(2x+5)(2x-3)$ (swapped signs; FOIL gives $+4x$), $(4x-5)(x+3)$ (right Firsts and Lasts, wrong places; gives $+7x$), $2x(2x-5)+3(2x-5)$ (stopped early --- a sum, not a product; Example 6.1.2(c)), and $(2x-5)(2x-3)$ (forgot $c$ is negative). Ask the room to match each to its slip.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W11_D1.tex, which covered
+%  Sections 6.3, 6.4. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, BACK TO THE LONG DAY. This file is the whole period, and
+%  the period is 120 minutes again. Same shape as last time: the
+%  pacing plan runs on MINUTES INTO CLASS (+0:00 to +2:00), with a
+%  10-minute BREAK between the two sections. Budget: 120 minutes with
+%  everything, 97 minutes with every blue item cut. Take the break
+%  when Part I ends, not at a fixed time.
+%
+%  Second, THE LAST TWO FACTORING SECTIONS BEFORE THE STRATEGY.
+%  6.3 finishes trinomials (leading coefficient not 1 -- the
+%  2x^2 + 7x + 3 that W10_D2 deferred). 6.4 is pattern recognition:
+%  difference of squares, perfect square trinomials, sum and
+%  difference of cubes. If a student asks "how do I know which method
+%  to use?", that is 6.5, and it is not today. Today's answer is
+%  only: GCF first, then look at what is left.
+%
+%  Third, THE SENTENCE HAS NOT CHANGED. Factoring is multiplying run
+%  backward, and you check every factorization by multiplying it
+%  forward again:
+%       (2x+1)(x+3)  = 2x^2 + 7x + 3       -> FOIL, firsts not x.x (6.3)
+%       (x+5)(x-5)   = x^2 - 25            -> special products, 5.3 (6.4)
+%  Part I is FOIL run backward when the leading coefficient is not 1.
+%  Trial and error is the W10_D2 search with a bigger pool; grouping
+%  is the W10_D2 search with ac in place of c, followed by the 6.1
+%  grouping move. Part II is the 5.3 special products run backward.
+%  The single most common wrong answer today is SWAPPED SIGNS:
+%  6x^2 - 13x - 8 = (3x + 8)(2x - 1), which FOILs to +13x. Right
+%  size, wrong sign -- swap the two signs. The runner-up is
+%  FACTORING A SUM OF SQUARES: x^2 + 25 = (x + 5)(x - 5) or (x + 5)^2.
+%  It is prime. Third place is STOPPING EARLY: 2x(9x^2 - 1).
+%  Say the "run it backward" sentence in Segment 1, again in
+%  Segment 8, and point at it after that.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 7 and 13),
+%  same routine as last time. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit these:
+%    - Same problem as last time, worse. Every "Objective #n: Example"
+%      slide is an embedded Word document full of Equation Editor
+%      objects. When the decks were converted (to PDF, and to .pptx),
+%      those slides came out GARBLED -- overlapping, unreadable
+%      glyphs -- or blank: in 6.3, slides 17-27 and 34-39; in 6.4,
+%      slides 14-23, 29-34 and 40-45. In the converted .pptx of 6.3,
+%      every one of those slides points at the SAME (broken) embedded
+%      object, so none of them shows its own problem. Opened in
+%      PowerPoint itself the slides should be fine. The slides that
+%      use bare equation objects (6.3, slides 10-16 and 30-32; 6.4,
+%      slides 9-13, 28 and 39) converted correctly. Every problem on
+%      the broken slides is an Example in this file, and its \say line
+%      names the slides.
+%    - 6.3, slide 8 vs. slide 33: slide 8's trial table for
+%      6x^2 - 13x - 8 lists 16 factorizations, and 12 of them have a
+%      common factor inside one binomial -- (3x + 2)(2x - 4), for one.
+%      Slide 33 then says "do not even try" (2x - 4)(3x + 2). This file
+%      teaches the slide-33 rule FIRST and uses it to shrink the table
+%      to four rows. Example \ref{ex:sixteen}.
+%    - 6.3, slide 12: same thing on a smaller scale, and labeled
+%      "some of the possible factorizations." Three of its six rows
+%      fail the slide-33 rule. Example \ref{ex:tefirst}.
+%    - 6.3, slides 30-32: the grouping method is demonstrated on
+%      x^2 + x - 12, whose leading coefficient is 1. Correct, but
+%      students ask why. Example \ref{ex:aone} (blue) says why.
+%    - 6.4 never states that a SUM of two squares is prime, but slides
+%      11-12 and 22-23 leave x^2 + 1 and 9x^2 + 4 unfactored without a
+%      word. The talkbox in Segment 9 says it.
+%    - 6.4, slide 28: writes 25y^2 = (-5y)^2 and calls the middle term
+%      "twice the product of 4x and -5y," then writes the next line in
+%      A^2 - 2AB + B^2 form with B = 5y. Both choices of B give the
+%      right answer, but the slide uses both at once. Example
+%      \ref{ex:pstslide} (blue).
+%    - 6.4, slide 13: leaves (x + 3)(x + 3)(x - 3). This file writes
+%      (x + 3)^2 (x - 3). Same answer. Example \ref{ex:groupdos} (blue).
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in
+%  this file are all correct as written.
+%
+%  THREE BOARD BOXES today: Factoring ax^2 + bx + c by Trial and
+%  Error (written one line at a time in Segments 1, 2, 3),
+%  Factoring ax^2 + bx + c by Grouping (Segment 5), and Factoring
+%  Special Forms (written one line at a time in Segments 9, 11, 12).
+%  The trial-and-error box should stay up through the break -- its
+%  first line (GCF first) is used again in Segments 10 and 13.
+%  Budget about 5 minutes of writing.
+%

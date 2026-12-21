@@ -1,0 +1,429 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 2.1 -- The Addition Property of Equality
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W3_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{2.1}{The Addition Property of Equality}
+\lecturetime{52}{43}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:05}{Expression versus equation (Segment 1)}
+\pace{0:05}{0:11}{Linear equations in one variable (Segment 2)}
+\pace{0:11}{0:16}{Solutions and solution sets (Segment 3)}
+\pace{0:16}{0:23}{The addition property of equality (Segment 4)}
+\pace{0:23}{0:29}{Subtracting the same number from both sides (Segment 5)}
+\pace{0:29}{0:38}{Variable terms on both sides (Segment 6)}
+\pace{0:38}{0:48}{Simplify each side first (Segment 7)}
+\optpace{0:48}{0:52}{A formula application (Segment 8)}
+\end{pacingplan}
+
+\colorkey{Six here: Two different objects, two different jobs, Definition of a linear equation in one variable, Solution and solution set, The addition property of equality, Subtraction is included, and Solving a linear equation --- the routine so far.}
+
+\begin{talkbox}{What today actually is, in two sentences}
+For seven class days everything has been \emph{simplify}: you were handed
+an expression and you made it shorter. Today the verb changes to
+\emph{solve}: you are handed a sentence that is either true or false
+depending on one unknown number, and your job is to find the number that
+makes it true.\\[4pt]
+That is the sentence to open with, and it is worth thirty seconds,
+because the students who struggle in Chapter 2 are almost never
+struggling with the arithmetic --- they are struggling because nobody
+ever told them the goal changed. They keep trying to make the equation
+\emph{shorter} instead of trying to get $x$ \emph{alone}.\\[4pt]
+The structural risk today is the opposite of last period's. Last period
+the risk was repetition without escalation. Today the risk is that 2.1
+and 2.2 are each so easy in isolation --- one property apiece, and the
+answer falls out in a single move --- that you arrive at \textbf{Section 2.2, Segment
+5} with forty minutes gone and discover that a room which can do
+$x - 9 = 13$ and can do $4x = 24$ cannot do $4x - 9 = 15$. Combining the
+two properties is the actual lesson. Everything before Section 2.2, Segment 5 is
+setup for it.
+\end{talkbox}
+
+\say{Opening line: ``Three things. One: I owe you the last ten minutes of Thursday, so we start there and we are done with Chapter 1 by 0:11. Two: quizzes come back at the door, look at the number, do not look at the problems until tonight --- I will not spend class time on them today. Three: starting at 0:11 the verb changes. Every single thing you have done in this course so far has been \emph{simplify}. From today until December it is \emph{solve}. Same arithmetic, brand new goal.''}
+
+\begin{cutlist}{9}{43}
+  \item \cut{\textbf{Segment 8} entirely, Example \ref{ex:model21}} (4 min) --- the 2.1 application. Section 2.2, Segment 7 has a better one. \emph{Say the last sentence of it anyway; it costs nothing and it sets up 2.2.}
+  \item \cut{\textbf{Example \ref{ex:simpadd3}}} in Segment 7 (2 min) --- the third collect-and-solve.
+  \item \cut{\textbf{Example \ref{ex:fracadd}}} in Segment 5 (2 min) --- adding a fraction to both sides.
+  \item \cut{\textbf{Part (e) of Example \ref{ex:islinear}}} in Segment 2 (1 min) --- the variable-in-the-denominator case.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Expression versus equation \pnote{never cut --- this is the pivot}}{5 min}
+
+\begin{defbox}{Two different objects, two different jobs}
+An \textbf{expression} has no equal sign. You \textbf{simplify} it, and
+the answer is another expression.
+\[
+7x - 3(x + 2) \;=\; 4x - 6
+\]
+An \textbf{equation} says two expressions are equal. You \textbf{solve}
+it, and the answer is a \textbf{number}.
+\[
+7x - 3 = 2x + 12 \qquad\Longrightarrow\qquad x = 3
+\]
+\end{defbox}
+
+\begin{talkbox}{Why this box is worth five minutes}
+An equation is a \emph{claim}, and like any claim it is either true or
+false. $x + 5 = 12$ is false when $x$ is $2$ and true when $x$ is $7$.
+Solving means hunting for every number that makes the claim true.\\[4pt]
+So an expression is a \emph{thing} and an equation is a \emph{sentence}
+about things. That is why ``simplify $4x = 12$'' is not a question
+anybody can answer, and why ``solve $4x + 3$'' is not either. Students
+who blur the two will spend all of Chapter 2 doing legal operations
+toward no particular goal.
+\end{talkbox}
+
+\begin{example}[Expression or equation? If it is an expression, simplify it.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $9y - 4(y - 3)$ \hfill \ans{Expression. $9y - 4y + 12 = 5y + 12$}
+  \item $9y - 4 = y + 12$ \hfill \ans{Equation --- solve it, do not simplify it.}
+  \item $-6 = 5 - n$ \hfill \ans{Equation.}
+  \item $5(2m + 1) - 3m$ \hfill \ans{Expression. $10m + 5 - 3m = 7m + 5$}
+\end{enumerate}
+\say{Take all four from the room in under ninety seconds. The one to slow down on is (c): the equal sign is what makes it an equation, and it does not care that the letter is on the right or that the left side is a bare number. Some of them are looking for ``$x$ first'' as the signal.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Linear equations in one variable}{6 min}
+
+\begin{defbox}{Definition of a linear equation in one variable}
+A \textbf{linear equation in one variable $x$} is an equation that can be
+written in the form
+\[
+ax + b = c, \qquad a,\,b,\,c \text{ real numbers}, \quad a \neq 0.
+\]
+Linear equations are \textbf{first-degree} equations: the variable
+appears to the first power only, and never in a denominator or inside
+absolute value bars.
+\end{defbox}
+
+\say{Board the box, then say the practical version, which is the one they will actually use: ``The variable has an exponent of one. Not two, not three, not a square root, not underneath a fraction bar, not inside absolute value bars. If it is anything other than plain $x$ to the first power, it is not linear, and every technique in this chapter is off the table.''}
+
+\begin{example}[Is the equation linear in one variable? Why or why not?]\label{ex:islinear}
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $5x - 7 = 3$ \hfill \ans{Linear. $a = 5$, $b = -7$, $c = 3$.}
+  \item $x^2 + 3x = 10$ \hfill \ans{Not linear --- second degree.}
+  \item $|x - 4| = 6$ \hfill \ans{Not linear --- absolute value bars around the variable.}
+  \item $x = -9$ \hfill \ans{Linear. It can be written $1x + 0 = -9$, so $a = 1$, $b = 0$, $c = -9$.}
+  \item \textcolor{optblue}{$\dfrac{3}{x} + 1 = 8$ \cuttable} \hfill \ans{\textcolor{optblue}{Not linear --- the variable is in a denominator.}}
+\end{enumerate}
+\say{Part (d) is the one worth naming. It looks like an answer rather than an equation, which is exactly the point: the goal of every problem in this chapter is to turn the equation you were given into an equation that looks like (d). Say that sentence now and repeat it in Section 2.2, Segment 4.}
+\end{example}
+
+\youtry{$2x + 5 = 0$: \ans{linear} \qquad
+        $x^3 = 8$: \ans{not linear} \qquad
+        $7 - x = 4x$: \ans{linear}}
+
+%---------------------------------------------------------------
+\segment{3. Solutions and solution sets}{5 min}
+
+\begin{defbox}{Solution and solution set}
+A number is a \textbf{solution} of an equation if substituting it makes
+the equation \textbf{true}.\\[3pt]
+The \textbf{solution set} is the set of all solutions, written in braces.
+\[
+\text{If } 4 \text{ is the only solution, the solution set is } \{4\}.
+\]
+\end{defbox}
+
+\say{Point back at Thursday's three words --- \textbf{substitute, simplify, compare} --- and say that nothing about checking has changed since 1.7. What is new is only the notation. Then be explicit about the braces, because it is the first new symbol of the chapter: ``The braces are not decoration and they are not parentheses. They mean \emph{set}, and a set is just a list of everything that works. Today every list has exactly one thing in it. In 2.3 you will meet equations whose list is empty and equations whose list is everything, so I want the habit now.''}
+
+\begin{example}[Is $4$ a solution of $3x - 5 = x + 3$?]
+\ans{%
+\begin{align*}
+\text{Left:}\quad & 3(4) - 5 = 12 - 5 = 7\\
+\text{Right:}\quad & 4 + 3 = 7\\
+& 7 = 7 \quad\text{\small true}
+\end{align*}
+Yes. The solution set is $\{4\}$.}
+\say{Vertical line down the middle of the board, same as 1.7. The two sides are simplified separately and they never touch until the last line.}
+\end{example}
+
+\begin{example}[Is $-2$ a solution of $6 - 2x = 3x + 4$?]
+\ans{%
+\begin{align*}
+\text{Left:}\quad & 6 - 2(-2) = 6 + 4 = 10\\
+\text{Right:}\quad & 3(-2) + 4 = -6 + 4 = -2\\
+& 10 \neq -2 \quad\text{\small false}
+\end{align*}
+No, $-2$ is not a solution.}
+\end{example}
+
+\youtry{Is $-3$ a solution of $5x + 1 = 2x - 8$? \ans{Yes: $-14 = -14$.} \qquad
+        Is $6$ a solution of $4 - x = x - 8$? \ans{Yes: $-2 = -2$.}}
+
+%---------------------------------------------------------------
+\segment{4. The addition property of equality \pnote{never cut}}{7 min}
+
+\begin{defbox}{The addition property of equality}
+The same real number (or algebraic expression) may be added to
+\textbf{both sides} of an equation without changing the equation's
+solution set.
+\[
+\text{If } a = b, \quad\text{then}\quad a + c = b + c.
+\]
+\end{defbox}
+
+\begin{talkbox}{Why you are allowed to do this}
+An equation is a claim that two things are equal. If they really are
+equal, and you do the identical thing to both of them, they are still
+equal --- so the numbers that made the claim true before still make it
+true now, and no new ones have snuck in.\\[4pt]
+The whole game of Chapter 2 is: do legal things to both sides until the
+equation reads $x = \text{something}$. That is it. There is no trick
+coming later.
+\end{talkbox}
+
+\say{If you want the balance-scale image, use it here and use it once --- twenty seconds, hands out flat, add the same weight to both palms. Do not draw it, do not extend it, and above all do not use it again in Section 2.2, Segment 1, because the scale story makes multiplication look mysterious and it will cost you more than it gives.}
+
+\begin{example}[Solve and check $x - 9 = 13$.]
+\ans{%
+\begin{align*}
+x - 9 &= 13\\
+x - 9 + 9 &= 13 + 9 && \text{\small Add $9$ to both sides.}\\
+x + 0 &= 22\\
+x &= 22
+\end{align*}
+\textbf{Check:} $22 - 9 = 13$ \; true. \quad The solution set is $\{22\}$.}
+\say{Write the $x + 0$ line. It looks like a waste of chalk and it is the most important line on the board: it is the visible reason $9$ was the number to add and not $8$ or $-9$. You are adding the opposite of the term that is stuck to $x$, which is Section 1.5 doing its job. Drop this line after Segment 6, not before.}
+\end{example}
+
+\begin{example}[Solve and check $-6 = m - 14$.]\label{ex:leftright}
+\ans{%
+\begin{align*}
+-6 &= m - 14\\
+-6 + 14 &= m - 14 + 14 && \text{\small Add $14$ to both sides.}\\
+8 &= m
+\end{align*}
+\textbf{Check:} $-6 = 8 - 14$ \; true. \quad The solution set is $\{8\}$.}
+\say{Deliberately put the variable on the right. Somebody will ask whether $8 = m$ counts as an answer. Yes: an equation reads the same in both directions, and $8 = m$ and $m = 8$ are the same sentence. Do not make a rule out of flipping it --- make them comfortable that both are finished.}
+\end{example}
+
+\youtry{$x - 7 = -2 \;\Rightarrow\;$ \ans{$x = 5$} \qquad
+        $n - 12 = -20 \;\Rightarrow\;$ \ans{$n = -8$} \qquad
+        $-5 = t - 5 \;\Rightarrow\;$ \ans{$t = 0$}}
+
+%---------------------------------------------------------------
+\segment{5. Subtracting the same number from both sides}{6 min}
+
+\begin{defbox}{Subtraction is included}
+Because subtracting is adding the opposite, the same number may also be
+\textbf{subtracted} from both sides.
+\[
+\text{If } a = b, \quad\text{then}\quad a - c = b - c.
+\]
+\end{defbox}
+
+\say{Thirty seconds, and frame it as \emph{not} a second rule: ``There is no subtraction property of equality. There is one property, and subtracting five from both sides is adding negative five to both sides. I am writing it separately because that is how it looks in your book and on your homework, not because it is new.'' Same architectural point you made about subtraction in 1.6 and division in 1.7.}
+
+\begin{example}[Solve and check $x + 8 = 5$.]
+\ans{%
+\begin{align*}
+x + 8 - 8 &= 5 - 8 && \text{\small Subtract $8$ from both sides.}\\
+x &= -3
+\end{align*}
+\textbf{Check:} $-3 + 8 = 5$ \; true. \quad The solution set is $\{-3\}$.}
+\end{example}
+
+\begin{example}[Solve and check $z + 34 = 21$.]
+\ans{%
+\begin{align*}
+z + 34 - 34 &= 21 - 34\\
+z &= -13
+\end{align*}
+\textbf{Check:} $-13 + 34 = 21$ \; true. \quad The solution set is $\{-13\}$.}
+\say{At speed --- no narration. The only thing worth a word is that the right side needed signed arithmetic, which is last week, not this week.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve $w + \frac{3}{8} = -\frac{1}{4}$. \cuttable]\label{ex:fracadd}
+\ans{%
+\[
+w = -\frac{1}{4} - \frac{3}{8} = -\frac{2}{8} - \frac{3}{8} = -\frac{5}{8}
+\]}
+\say{If you keep this, say the framing before you touch it: the equation-solving is one step and the fraction arithmetic is four. That ratio is the whole difficulty of the problem, and it is 1.2 arithmetic, not 2.1 algebra. Naming that out loud stops them from concluding they do not understand the addition property.}
+\end{example}
+\end{optional}
+
+\youtry{$y + 15 = 4 \;\Rightarrow\;$ \ans{$y = -11$} \qquad
+        $c + 2.6 = 1.1 \;\Rightarrow\;$ \ans{$c = -1.5$} \qquad
+        $a + 9 = 9 \;\Rightarrow\;$ \ans{$a = 0$}}
+
+%---------------------------------------------------------------
+\segment{6. Variable terms on both sides \pnote{never cut}}{9 min}
+
+\begin{talkbox}{The property applies to expressions, not just numbers}
+Read the box in Segment 4 again --- it says ``the same real number
+\textbf{or algebraic expression}.'' So you can add $-4x$ to both sides
+exactly the way you added $9$. Nothing new is being introduced here; a
+piece of the original rule is finally being used.\\[4pt]
+And now the goal gets one word longer. It is no longer just ``get $x$
+alone.'' It is: \textbf{all the variable terms on one side, all the
+plain numbers on the other.} Which side you choose is up to you.
+\end{talkbox}
+
+\say{Say the choosing rule out loud and then use it consistently for the rest of the day, because if you choose randomly they will conclude it is random: \textbf{move the smaller variable term.} It keeps the surviving coefficient positive, and a positive coefficient prevents about half the sign errors in Section 2.2, Segment 5.}
+
+\begin{example}[Solve and check $9x = 8x + 5$.]
+\ans{%
+\begin{align*}
+9x - 8x &= 8x + 5 - 8x && \text{\small Subtract $8x$ from both sides.}\\
+x &= 5
+\end{align*}
+\textbf{Check:} $9(5) = 45$ \; and \; $8(5) + 5 = 45$. \; True. Solution set $\{5\}$.}
+\say{Fully narrated. Ask \emph{why} $8x$ and not $9x$ before you write anything --- because $8x$ is the smaller one, so what survives is $+1x$ instead of $-1x$. That is the choosing rule in its first real use.}
+\end{example}
+
+\begin{example}[Solve and check $12y + 3 = 13y$.]
+\ans{%
+\begin{align*}
+12y + 3 - 12y &= 13y - 12y && \text{\small Subtract $12y$ from both sides.}\\
+3 &= y
+\end{align*}
+\textbf{Check:} $12(3) + 3 = 39$ \; and \; $13(3) = 39$. \; True. Solution set $\{3\}$.}
+\say{Half speed. Here the smaller variable term is on the left, so the variable ends up on the right, and that is fine --- callback to Example \ref{ex:leftright} if you did the $-6 = m - 14$ one. Resist the urge to flip it around for tidiness; you want them to believe the answer is finished.}
+\end{example}
+
+\begin{example}[Solve and check $6n - 4 = 5n + 9$.]
+\ans{%
+\begin{align*}
+6n - 4 - 5n &= 5n + 9 - 5n && \text{\small Subtract $5n$: variables to the left.}\\
+n - 4 &= 9\\
+n - 4 + 4 &= 9 + 4 && \text{\small Add $4$: numbers to the right.}\\
+n &= 13
+\end{align*}
+\textbf{Check:} $6(13) - 4 = 74$ \; and \; $5(13) + 9 = 74$. \; True. Solution set $\{13\}$.}
+\say{Stop narrating; write the step names in the margin only. This is the first two-move problem of the course and it is the whole segment --- the two moves are the two halves of the goal sentence, in that order. Ask the room whether the order could have been reversed. It could. Do it their way on the side of the board if somebody insists, get the same $13$, and then say you will keep doing variables-first for consistency.}
+\end{example}
+
+\youtry{$7a = 6a - 11 \;\Rightarrow\;$ \ans{$a = -11$} \qquad
+        $4x + 9 = 5x \;\Rightarrow\;$ \ans{$9 = x$} \qquad
+        $3m - 8 = 2m - 1 \;\Rightarrow\;$ \ans{$m = 7$}}
+
+%---------------------------------------------------------------
+\segment{7. Simplify each side first \pnote{never cut}}{10 min}
+
+\begin{defbox}{Solving a linear equation --- the routine so far}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Simplify} each side separately.
+  \item \textbf{Collect} variable terms on one side, constant terms on the other.
+  \item Read off the solution.
+  \item \textbf{Check} in the \emph{original} equation.
+\end{enumerate}
+\end{defbox}
+
+\say{This box goes in the corner of the board and stays there for the rest of the period, the way ``distribute, combine'' lived there last week. In Section 2.2, Segment 6 you will add one more step between 2 and 3 and the list will be finished for the whole chapter. Tell them that now so the box does not look like it is going to keep growing forever.}
+
+\say{Step 4 is the one they will skip, so give them the reason rather than the instruction: checking is not busywork and it is not for me --- it is the only step in mathematics that tells you whether you were right without asking anybody. You will never have that in any other subject. Then check every single example in this segment, out loud, even when it is obvious.}
+
+\begin{example}[Solve and check $8 + 4x - 5x = 3 - 2x + 11$.]
+\ans{%
+\begin{align*}
+8 + 4x - 5x &= 3 - 2x + 11\\
+8 - x &= 14 - 2x && \text{\small Step 1: simplify each side.}\\
+8 - x + 2x &= 14 - 2x + 2x && \text{\small Step 2: add $2x$ to both sides.}\\
+8 + x &= 14\\
+8 + x - 8 &= 14 - 8 && \text{\small Subtract $8$ from both sides.}\\
+x &= 6
+\end{align*}
+\textbf{Check:} \; $8 + 4(6) - 5(6) = 8 + 24 - 30 = 2$ \quad and \quad $3 - 2(6) + 11 = 3 - 12 + 11 = 2$. \; True. Solution set $\{6\}$.}
+\say{Fully narrated, and take your time on the very first line. The instinct in the room will be to start moving things across the equal sign immediately; the discipline is that nothing crosses until both sides are as short as they can be. Write ``step 1'' and ``step 2'' in the margin and point at the box in the corner as you do.}
+\end{example}
+
+\begin{example}[Solve and check $3(x - 2) - 2x = 7$.]
+\ans{%
+\begin{align*}
+3x - 6 - 2x &= 7 && \text{\small Distribute --- this is part of step 1.}\\
+x - 6 &= 7 && \text{\small Combine like terms.}\\
+x &= 13
+\end{align*}
+\textbf{Check:} \; $3(13 - 2) - 2(13) = 3(11) - 26 = 33 - 26 = 7$. \; True. Solution set $\{13\}$.}
+\say{Half speed. The point to name is that ``simplify each side'' includes distributing --- it is not a new step, it is the same step you have been doing since 1.4. That framing is what makes Section 2.3 feel like nothing new when you get there Thursday.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve and check $-2(x - 4) + 3x = 15$. \cuttable]\label{ex:simpadd3}
+\ans{%
+\[
+-2x + 8 + 3x = 15 \quad\Longrightarrow\quad x + 8 = 15 \quad\Longrightarrow\quad x = 7
+\]
+\textbf{Check:} $-2(3) + 21 = -6 + 21 = 15$. \; True.}
+\say{No narration at all --- write only the answer as the room calls out steps. The negative in front of the parentheses is the only wrinkle and they met it twice last week.}
+\end{example}
+\end{optional}
+
+\youtry{$6 + 2x - x = 9 \;\Rightarrow\;$ \ans{$x = 3$} \qquad
+        $4(n + 1) - 3n = 10 \;\Rightarrow\;$ \ans{$n = 6$} \qquad
+        $5y - 7 = 4y + 2 - y + y \;\Rightarrow\;$ \ans{$y = 9$}}
+
+%---------------------------------------------------------------
+\begin{optional}
+\segment{8. A formula application \pnote{first thing to cut}}{4 min}
+
+\begin{example}[Application.]\label{ex:model21} The height $H$, in inches, of a certain sunflower $t$ weeks after planting is modeled by
+\[
+H + 14 = 9t.
+\]
+Find the height of the plant 6 weeks after planting.
+\ans{%
+\begin{align*}
+H + 14 &= 9(6) && \text{\small Substitute } t = 6.\\
+H + 14 &= 54\\
+H &= 40 && \text{\small Subtract $14$ from both sides.}
+\end{align*}
+Six weeks after planting, the sunflower is 40 inches tall.}
+\say{Two beats. First: substitute the thing you know, \emph{then} solve --- students try to solve the formula in the abstract and stall. Second: the sentence answer with units, same habit as every application since 1.4.}
+\end{example}
+
+\say{Then the bridge into the break, which is the real reason this segment exists. Ask: ``When will it be 58 inches tall?'' Let them set it up --- $58 + 14 = 9t$, so $72 = 9t$ --- and then stop. ``And that is where 2.1 runs out. I can get to $72 = 9t$ and I cannot finish, because everything I know how to do is add and subtract, and this needs something else. Five-minute break. When you come back I will give you the something else, and then you can answer your own question.'' \textbf{If you cut this whole segment, still say that last exchange} --- it costs forty seconds and it is the best setup for 2.2 available.}
+\end{optional}
+
+\vspace{2pt}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W3_D2.tex, which covered
+%  Sections 1.8, 2.1, 2.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Two things.
+%
+%  First, today opens with a DEBT. Last period ran out of clock in the
+%  middle of Segment 18 -- order of operations with variables -- because
+%  the quiz took the last eighteen minutes on schedule. Part 0 pays that
+%  debt off in eleven minutes and it is NOT optional in spirit, even
+%  though Segment 3 inside it is: substituting a negative number into
+%  x^2 is the single most common way a student loses points in Chapter 2,
+%  and they have not yet practiced it under your eye.
+%
+%  Second, there is no quiz today, so the full 120 minutes of content are
+%  yours. That sounds like relief. It is not, because Sections 2.1 and
+%  2.2 together are seven textbook objectives and the last two segments
+%  are where the whole chapter actually lives. See the pacing plan.
+%
+%  TWELVE BOARD BOXES. More than usual, but they are the shortest boxes
+%  of the term -- most are two lines, and four of them are a single
+%  displayed equation. Boarding all twelve should cost about 10 minutes.
+%  The green talkboxes are spoken over a worked example, 20-30 seconds.
+%

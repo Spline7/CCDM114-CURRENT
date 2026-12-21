@@ -1,0 +1,426 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 6.4 -- Factoring Special Forms
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W11_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{6.4}{Factoring Special Forms}
+\lecturetime{54}{42}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{Special Products Run Backward (Segment 1)}
+\pace{0:04}{0:13}{The Difference of Two Squares (Segment 2)}
+\pace{0:13}{0:21}{Factoring Completely (Segment 3)}
+\pace{0:21}{0:29}{Perfect Square Trinomials (Segment 4)}
+\pace{0:29}{0:40}{The Sum and Difference of Two Cubes (Segment 5)}
+\pace{0:40}{0:49}{Pair Practice --- 6.4 (Segment 6)}
+\pace{0:49}{0:54}{Close, and Homework (Segment 7)}
+\end{pacingplan}
+
+\colorkey{One here: Factoring Special Forms.}
+
+\begin{cutlist}{12}{42}
+  \item \cut{\textbf{Example \ref{ex:cubes4}}} in Segment 5 (2 min) --- $x^3y^3+64$.
+  \item \cut{\textbf{Example \ref{ex:pstslide}}} in Segment 4 (2 min) --- $16x^2-40xy+25y^2$.
+  \item \cut{\textbf{Example \ref{ex:dos4}}} in Segment 2 (2 min) --- $25x^4-9y^6$.
+  \item \cut{\textbf{Example \ref{ex:groupdos}}} in Segment 3 (3 min) --- $x^3+3x^2-9x-27$.
+  \item \cut{\textbf{Practice (d)--(e)}} in Segment 6 (3 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Special Products Run Backward \pnote{never cut}}{4 min}
+
+\begin{talkbox}{The Sentence, Second Time --- Now It Is Section 5.3}
+Write $(x+5)(x-5)=x^2-25$ and $(x+5)^2=x^2+10x+25$. ``You
+multiplied these in 5.3 with formulas, not FOIL. \textbf{Factoring
+is multiplying run backward} --- so if you can recognize the
+\emph{answer} of a special product, you can write down its factors
+without trying anything.'' Deck slides 5--6 and 26--27 make the same
+point with arrows.
+\end{talkbox}
+
+\begin{example}[Which are perfect squares? Which are perfect cubes? \ (a) $49x^2$ \quad (b) $8x^3$ \quad (c) $64x^6$ \quad (d) $9y^5$ \quad (e) $27y^9$]
+\ans{%
+(a) square: $(7x)^2$. \quad
+(b) cube: $(2x)^3$. \quad
+(c) \textbf{both}: $(8x^3)^2$ and $(4x^2)^3$. \quad
+(d) neither: odd exponent, and 9 is not a cube. \quad
+(e) cube: $(3y^3)^3$.\\[3pt]
+Squares: $1,4,9,16,25,36,49,64,81,100,121,144$; \ even exponents. \quad Cubes: $1,8,27,64,125,216,1000$; \ exponents divisible by 3.}
+\say{From the room (not in the deck), two minutes. Write the two lists of numbers in a corner of the board and leave them. To take the square root of $x^{10}$, halve the exponent; for a cube root, divide it by 3.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. The Difference of Two Squares \pnote{never cut}}{9 min}
+
+\begin{defbox}{Factoring Special Forms}
+\textbf{Difference of two squares:} \ $A^2-B^2=(A+B)(A-B)$. \qquad A \textbf{sum} of two squares $A^2+B^2$ is \textbf{prime}.\\[5pt]
+\textbf{Perfect square trinomials:} \ $A^2+2AB+B^2=(A+B)^2$, \qquad $A^2-2AB+B^2=(A-B)^2$.\\[5pt]
+\textbf{Sum of two cubes:} \ $A^3+B^3=(A+B)(A^2-AB+B^2)$.\\
+\textbf{Difference of two cubes:} \ $A^3-B^3=(A-B)(A^2+AB+B^2)$.\\
+\hspace*{1.5em}The trinomial factor in a cube factorization does \textbf{not} factor further.\\[5pt]
+\textbf{Always:} GCF first; then check whether any factor factors again.
+\end{defbox}
+
+\say{Write only the difference-of-squares line now (deck slide 4). The perfect-square line goes up in Segment 4, the cubes lines in Segment 5, the ``Always'' line in Segment 3.}
+
+\begin{example}[Factor: \ $x^2-81$.]
+\ans{%
+\[
+x^2-81=x^2-9^2=\mathbf{(x+9)(x-9)}\qquad\text{Check: } x^2-9x+9x-81=x^2-81.
+\]}
+\say{Fully narrated. Deck slides 14--15 (garbled in the converted copies). Point at the check: the Outside and Inside cancel. ``There is a middle term --- it is $0x$. Section 6.2's way works too: two numbers that multiply to $-81$ and add to $0$. They are $9$ and $-9$. The formula is just faster.''}
+\end{example}
+
+\begin{example}[Factor: \ $36x^2-25$.]
+\ans{%
+\[
+36x^2-25=(6x)^2-5^2=\mathbf{(6x+5)(6x-5)}
+\]}
+\say{Half speed. Deck slides 16--17. Name $A$ and $B$ out loud before writing the answer: $A=6x$, $B=5$. Wrong answer: $(36x+25)(36x-25)$ --- $A$ is the thing being squared, not the square.}
+\end{example}
+
+\begin{example}[Factor: \ $25-4x^{10}$.]
+\ans{%
+\[
+25-4x^{10}=5^2-(2x^5)^2=\mathbf{(5+2x^5)(5-2x^5)}
+\]}
+\say{From the room. Deck slides 18--19. The number is first this time; $A=5$, $B=2x^5$. Watch for $2x^{10}$ inside the parentheses (did not halve the exponent) and for $(5-2x^5)^2$.}
+\end{example}
+
+\begin{talkbox}{A Sum of Squares Is Prime}
+Write $x^2+25$. ``Is this $(x+5)(x-5)$? Multiply it: $x^2-25$. Is it
+$(x+5)^2$? That has a $10x$. Last class's search: multiply to $+25$,
+add to $0$ --- two numbers with the same sign never add to 0. So
+$x^2+25$ is \textbf{prime}.'' The deck relies on this without ever
+saying it: slides 11--12 and 22--23 leave $x^2+1$ and $9x^2+4$
+alone.
+\end{talkbox}
+
+\youtry{Factor, or say it is prime: (a) $x^2+49$ \quad (b) $9x^2-4y^2$.
+        \ans{(a) \textbf{Prime}. \quad (b) $(3x)^2-(2y)^2=\mathbf{(3x+2y)(3x-2y)}$.}}
+
+\say{One minute. (a) is not in the deck; (b) is deck slides 5--6.}
+
+\begin{optional}
+\begin{example}[Factor: \ $25x^4-9y^6$. \cuttable]\label{ex:dos4}
+\ans{%
+\[
+25x^4-9y^6=(5x^2)^2-(3y^3)^2=\mathbf{(5x^2+3y^3)(5x^2-3y^3)}
+\]}
+\say{From the room, two minutes. Deck slide 9. Halve every exponent.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Factoring Completely \pnote{never cut}}{8 min}
+
+\say{Write the ``Always'' line of the special-forms box now. Point at the trial-and-error box's first line while you do.}
+
+\begin{example}[Factor completely: \ $18x^3-2x$.]
+\ans{%
+\[
+\begin{aligned}
+18x^3-2x&=2x(9x^2-1) &&\text{GCF first}\\
+&=2x\bigl[(3x)^2-1^2\bigr]\\
+&=\mathbf{2x(3x+1)(3x-1)} &&\text{difference of squares}
+\end{aligned}
+\]}
+\say{Fully narrated. Deck slides 20--21. Third-place wrong answer of the day: $2x(9x^2-1)$, stopped early. Also watch the GCF step: $2x$ leaves $-1$, not $0$ --- the lost 1, for the third class in a row. And $18x^3-2x$ is not itself a difference of squares; 18 is not a perfect square. The GCF is what makes it one.}
+\end{example}
+
+\begin{example}[Factor completely: \ $81x^4-16$.]
+\ans{%
+\[
+\begin{aligned}
+81x^4-16&=(9x^2)^2-4^2=(9x^2+4)(9x^2-4)\\
+&=\mathbf{(9x^2+4)(3x+2)(3x-2)} &&\text{$9x^2-4$ factors again; $9x^2+4$ is prime}
+\end{aligned}
+\]}
+\say{Half speed. Deck slides 22--23 (and the same shape as $x^4-1$ on slides 11--12). Two factors look alike; only the minus one factors. Point back at the sum-of-squares talkbox.}
+\end{example}
+
+\begin{example}[Factor completely: \ $3x^2-75$.]
+\ans{%
+\[
+3x^2-75=3(x^2-25)=\mathbf{3(x+5)(x-5)}
+\]}
+\say{From the room. Deck slides 7--8. Someone will write $(3x+15)(x-5)$: it multiplies out correctly, but $3x+15$ has a common factor of 3. Same lesson as GCF-first in Section 6.2.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor completely: \ $x^3+3x^2-9x-27$. \cuttable]\label{ex:groupdos}
+\ans{%
+\[
+\begin{aligned}
+x^3+3x^2-9x-27&=x^2(x+3)-9(x+3) &&\text{grouping}\\
+&=(x+3)(x^2-9)\\
+&=(x+3)(x+3)(x-3)=\mathbf{(x+3)^2(x-3)}
+\end{aligned}
+\]}
+\say{From the room, three minutes. Deck slide 13, which stops at $(x+3)(x+3)(x-3)$; the exponent form is the same answer. 6.1 and 6.4 in one problem --- and the place where students stop at $(x+3)(x^2-9)$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Perfect Square Trinomials \pnote{never cut}}{8 min}
+
+\say{Write the perfect-square line of the special-forms box now (deck slide 25).}
+
+\begin{talkbox}{Three Checks Before You Use the Formula}
+``First term a perfect square? Last term a perfect square --- and
+\emph{positive}? Middle term exactly $2$ times $A$ times $B$? All
+three yes: the answer is $(A\pm B)^2$, with the sign of the middle
+term. Any no: it is not a perfect square trinomial, so use
+Section 6.3, Segment 2, 3 or 5.''
+\end{talkbox}
+
+\begin{example}[Factor: \ $x^2+14x+49$.]
+\ans{%
+\[
+x^2+14x+49=x^2+2\cdot x\cdot 7+7^2=\mathbf{(x+7)^2}
+\]}
+\say{Fully narrated. Deck slides 29--30. Run the three checks out loud: $x^2$ yes, $49=7^2$ yes, $2\cdot x\cdot 7=14x$ yes. Then the Section 6.2 cross-check: $7\cdot 7=49$, $7+7=14$. Wrong answer: $(x+7)(x-7)$; and in the other direction, $(x+7)^2=x^2+49$, the 5.3 slip.}
+\end{example}
+
+\begin{example}[Factor: \ $16x^2-56x+49$.]
+\ans{%
+\[
+16x^2-56x+49=(4x)^2-2\cdot 4x\cdot 7+7^2=\mathbf{(4x-7)^2}
+\]}
+\say{Half speed. Deck slides 31--32. Middle check: $2\cdot 4x\cdot 7=56x$, and its sign is minus, so $(A-B)^2$.}
+\end{example}
+
+\begin{example}[Factor: \ $4x^2+12xy+9y^2$.]
+\ans{%
+$(2x)^2+2\cdot 2x\cdot 3y+(3y)^2=\mathbf{(2x+3y)^2}$.}
+\say{From the room. Deck slides 33--34.}
+\end{example}
+
+\begin{example}[Is it a perfect square trinomial? Factor it either way. \ (a) $x^2+10x+16$ \quad (b) $9x^2-12x+4$ \quad (c) $x^2+6x-9$.]
+\ans{%
+(a) No: $16=4^2$, but $2\cdot x\cdot 4=8x\ne 10x$. \ Product 16, sum 10: \ $\mathbf{(x+2)(x+8)}$.\\[3pt]
+(b) Yes: $(3x)^2-2\cdot 3x\cdot 2+2^2=\mathbf{(3x-2)^2}$.\\[3pt]
+(c) No: $-9$ is not a square. \ Product $-9$, sum 6: $9,-1$ (8); $-9,1$ ($-8$); $3,-3$ (0). \ \textbf{Prime}.}
+\say{From the room (not in the deck). Ninety seconds. The point of (a) and (c): a perfect square on the ends is not enough.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor: \ $16x^2-40xy+25y^2$. \cuttable]\label{ex:pstslide}
+\ans{%
+\[
+16x^2-40xy+25y^2=(4x)^2-2\cdot 4x\cdot 5y+(5y)^2=\mathbf{(4x-5y)^2}
+\]}
+\say{From the room, two minutes. Deck slide 28, which writes $25y^2=(-5y)^2$ and ``twice the product of $4x$ and $-5y$,'' then uses $A^2-2AB+B^2$ with $B=5y$. Either choice of $B$ works --- with $B=-5y$ it is $(A+B)^2=(4x+(-5y))^2$ --- but pick one. Take $B$ positive and let the formula carry the sign.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{5. The Sum and Difference of Two Cubes \pnote{never cut}}{11 min}
+
+\say{Write both cubes lines of the special-forms box now, and the ``does not factor further'' line (deck slide 36).}
+
+\begin{talkbox}{Same, Opposite, Always Positive}
+Point at the signs in each formula. ``The binomial has the
+\textbf{same} sign as the original. The middle of the trinomial has
+the \textbf{opposite} sign. The last term is \textbf{always
+positive}.'' Deck slide 36 labels the first two ``Same Signs'' and
+``Opposite Signs.'' And the middle term is $AB$ --- \emph{not}
+$2AB$. That is why the trinomial is not a perfect square and does
+not factor.
+\end{talkbox}
+
+\begin{example}[Multiply $(x+2)(x^2-2x+4)$.]
+\ans{%
+\[
+x^3-2x^2+4x+2x^2-4x+8=\mathbf{x^3+8}
+\]}
+\say{Fully narrated, one minute. Deck slide 37 factors $x^3+8$; multiplying it first is not in the deck. Strike out the pairs that cancel. ``This is why the formula looks so odd: it is built so that everything in the middle cancels. And it is how you check every answer in this segment.''}
+\end{example}
+
+\begin{example}[Factor: \ $x^3+27$.]
+\ans{%
+\[
+x^3+27=x^3+3^3=(x+3)(x^2-x\cdot 3+3^2)=\mathbf{(x+3)(x^2-3x+9)}
+\]}
+\say{Fully narrated. Deck slides 40--41 (garbled in the converted copies). $A=x$, $B=3$, then fill in the formula slot by slot. Wrong answers: $(x+3)^3$; $(x+3)(x^2+3x+9)$ (the opposite sign); $(x+3)(x^2-6x+9)$ (used $2AB$).}
+\end{example}
+
+\begin{example}[Factor: \ $1-y^3$.]
+\ans{%
+\[
+1-y^3=1^3-y^3=(1-y)(1^2+1\cdot y+y^2)=\mathbf{(1-y)(1+y+y^2)}
+\]}
+\say{Half speed. Deck slides 42--43. A difference, so minus in the binomial, plus in the middle. 1 is a perfect cube --- students skip right past it. (Deck slide 38 works $8y^3-27=(2y-3)(4y^2+6y+9)$ the same way.)}
+\end{example}
+
+\begin{example}[Factor: \ $125x^3+8$.]
+\ans{%
+\[
+125x^3+8=(5x)^3+2^3=(5x+2)\bigl[(5x)^2-(5x)(2)+2^2\bigr]=\mathbf{(5x+2)(25x^2-10x+4)}
+\]}
+\say{From the room. Deck slides 44--45. The slip: $5x^2$ in place of $(5x)^2=25x^2$. Write the brackets with $A$ and $B$ in parentheses first, then simplify.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Factor: \ $x^3y^3+64$. \cuttable]\label{ex:cubes4}
+\ans{%
+\[
+x^3y^3+64=(xy)^3+4^3=\mathbf{(xy+4)(x^2y^2-4xy+16)}
+\]}
+\say{From the room, two minutes. Deck slide 39. $A=xy$.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{6. Pair Practice --- 6.4 \pnote{never cut the first half}}{9 min}
+
+\say{Pairs again, same routine: six minutes of work, then one on the board. This time look for a GCF that was never pulled out in (b), and for the wrong middle sign in (c). None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Factor: $49x^2-16$.\\
+        \ans{$(7x)^2-4^2=\mathbf{(7x+4)(7x-4)}$.}
+  \item Factor completely: $2x^3-50x$.\\
+        \ans{$2x(x^2-25)=\mathbf{2x(x+5)(x-5)}$.}
+  \item Factor: $x^3-64$.\\
+        \ans{$x^3-4^3=\mathbf{(x-4)(x^2+4x+16)}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Factor: $9x^2+30x+25$. \cuttable\\
+        \ans{$(3x)^2+2\cdot 3x\cdot 5+5^2=\mathbf{(3x+5)^2}$.}
+  \item Factor completely: $x^4-81$. \cuttable\\
+        \ans{$(x^2+9)(x^2-9)=\mathbf{(x^2+9)(x+3)(x-3)}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board -- it has the best wrong answers: $(x-4)^3$ (cubed the binomial), $(x-4)(x^2-4x+16)$ (wrong middle sign), $(x-4)(x^2+8x+16)$ (used $2AB$), and $(x-4)(x+4)$ (treated it as a difference of squares). Ask the room to match each to its slip, then multiply the right answer back to $x^3-64$. If time allows, also (b): $2x(x^2-25)$ is the stopped-early answer.}
+
+%---------------------------------------------------------------
+\segment{7. Close, and Homework}{5 min}
+
+\begin{talkbox}{The Three Sentences of Today}
+\textbf{Factoring is multiplying run backward} --- and every answer
+is checked by multiplying it forward. \; \textbf{To factor
+$ax^2+bx+c$}, pull out the GCF, then either try Firsts and Lasts
+until Outside $+$ Inside is $bx$ (right size, wrong sign: swap the
+signs), or find two numbers that multiply to $ac$ and add to $b$ and
+group. \; \textbf{Special forms}: $A^2-B^2$, $A^2\pm 2AB+B^2$, and
+$A^3\pm B^3$ each have a formula; $A^2+B^2$ is prime, and so is the
+trinomial in a cube factorization.
+\end{talkbox}
+
+\say{Say those three while pointing at the trial-and-error box and the special-forms box. Do not write them. Under a minute. Then take questions on the practice sets with what is left.}
+
+\say{Homework: ``6.3 and 6.4, due \underline{\hspace{5em}}. Same rule as last time: check every factorization by multiplying it back, and write the check.'' (Fill in the due date from your calendar.)}
+
+\say{If you finish early, start the homework in pairs while you are still in the room to answer questions. Do not start 6.5.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W11_D1.tex, which covered
+%  Sections 6.3, 6.4. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, BACK TO THE LONG DAY. This file is the whole period, and
+%  the period is 120 minutes again. Same shape as last time: the
+%  pacing plan runs on MINUTES INTO CLASS (+0:00 to +2:00), with a
+%  10-minute BREAK between the two sections. Budget: 120 minutes with
+%  everything, 97 minutes with every blue item cut. Take the break
+%  when Part I ends, not at a fixed time.
+%
+%  Second, THE LAST TWO FACTORING SECTIONS BEFORE THE STRATEGY.
+%  6.3 finishes trinomials (leading coefficient not 1 -- the
+%  2x^2 + 7x + 3 that W10_D2 deferred). 6.4 is pattern recognition:
+%  difference of squares, perfect square trinomials, sum and
+%  difference of cubes. If a student asks "how do I know which method
+%  to use?", that is 6.5, and it is not today. Today's answer is
+%  only: GCF first, then look at what is left.
+%
+%  Third, THE SENTENCE HAS NOT CHANGED. Factoring is multiplying run
+%  backward, and you check every factorization by multiplying it
+%  forward again:
+%       (2x+1)(x+3)  = 2x^2 + 7x + 3       -> FOIL, firsts not x.x (6.3)
+%       (x+5)(x-5)   = x^2 - 25            -> special products, 5.3 (6.4)
+%  Part I is FOIL run backward when the leading coefficient is not 1.
+%  Trial and error is the W10_D2 search with a bigger pool; grouping
+%  is the W10_D2 search with ac in place of c, followed by the 6.1
+%  grouping move. Part II is the 5.3 special products run backward.
+%  The single most common wrong answer today is SWAPPED SIGNS:
+%  6x^2 - 13x - 8 = (3x + 8)(2x - 1), which FOILs to +13x. Right
+%  size, wrong sign -- swap the two signs. The runner-up is
+%  FACTORING A SUM OF SQUARES: x^2 + 25 = (x + 5)(x - 5) or (x + 5)^2.
+%  It is prime. Third place is STOPPING EARLY: 2x(9x^2 - 1).
+%  Say the "run it backward" sentence in Segment 1, again in
+%  Segment 8, and point at it after that.
+%
+%  Fourth, EACH HALF ENDS WITH PAIR PRACTICE (Segments 7 and 13),
+%  same routine as last time. The second half of each set is blue.
+%
+%  Fifth, THE DECKS. Students who follow along will hit these:
+%    - Same problem as last time, worse. Every "Objective #n: Example"
+%      slide is an embedded Word document full of Equation Editor
+%      objects. When the decks were converted (to PDF, and to .pptx),
+%      those slides came out GARBLED -- overlapping, unreadable
+%      glyphs -- or blank: in 6.3, slides 17-27 and 34-39; in 6.4,
+%      slides 14-23, 29-34 and 40-45. In the converted .pptx of 6.3,
+%      every one of those slides points at the SAME (broken) embedded
+%      object, so none of them shows its own problem. Opened in
+%      PowerPoint itself the slides should be fine. The slides that
+%      use bare equation objects (6.3, slides 10-16 and 30-32; 6.4,
+%      slides 9-13, 28 and 39) converted correctly. Every problem on
+%      the broken slides is an Example in this file, and its \say line
+%      names the slides.
+%    - 6.3, slide 8 vs. slide 33: slide 8's trial table for
+%      6x^2 - 13x - 8 lists 16 factorizations, and 12 of them have a
+%      common factor inside one binomial -- (3x + 2)(2x - 4), for one.
+%      Slide 33 then says "do not even try" (2x - 4)(3x + 2). This file
+%      teaches the slide-33 rule FIRST and uses it to shrink the table
+%      to four rows. Example \ref{ex:sixteen}.
+%    - 6.3, slide 12: same thing on a smaller scale, and labeled
+%      "some of the possible factorizations." Three of its six rows
+%      fail the slide-33 rule. Example \ref{ex:tefirst}.
+%    - 6.3, slides 30-32: the grouping method is demonstrated on
+%      x^2 + x - 12, whose leading coefficient is 1. Correct, but
+%      students ask why. Example \ref{ex:aone} (blue) says why.
+%    - 6.4 never states that a SUM of two squares is prime, but slides
+%      11-12 and 22-23 leave x^2 + 1 and 9x^2 + 4 unfactored without a
+%      word. The talkbox in Segment 9 says it.
+%    - 6.4, slide 28: writes 25y^2 = (-5y)^2 and calls the middle term
+%      "twice the product of 4x and -5y," then writes the next line in
+%      A^2 - 2AB + B^2 form with B = 5y. Both choices of B give the
+%      right answer, but the slide uses both at once. Example
+%      \ref{ex:pstslide} (blue).
+%    - 6.4, slide 13: leaves (x + 3)(x + 3)(x - 3). This file writes
+%      (x + 3)^2 (x - 3). Same answer. Example \ref{ex:groupdos} (blue).
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line or just below it. The worked answers in
+%  this file are all correct as written.
+%
+%  THREE BOARD BOXES today: Factoring ax^2 + bx + c by Trial and
+%  Error (written one line at a time in Segments 1, 2, 3),
+%  Factoring ax^2 + bx + c by Grouping (Segment 5), and Factoring
+%  Special Forms (written one line at a time in Segments 9, 11, 12).
+%  The trial-and-error box should stay up through the break -- its
+%  first line (GCF first) is used again in Segments 10 and 13.
+%  Budget about 5 minutes of writing.
+%

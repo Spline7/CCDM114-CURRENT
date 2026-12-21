@@ -1,0 +1,298 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 1.4 -- Basic Rules of Algebra
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W2_D1.tex, W2_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{1.4}{Basic Rules of Algebra}
+\lecturetime{48}{42}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:07}{The vocabulary of an expression (Segment 1)}
+\pace{0:07}{0:11}{Commutative property (Segment 2)}
+\pace{0:11}{0:16}{Associative property (Segment 3)}
+\pace{0:16}{0:25}{Distributive property (Segment 4)}
+\pace{0:25}{0:33}{Combining like terms (Segment 5)}
+\pace{0:33}{0:40}{Distribute, then combine (Segment 6)}
+\pace{0:40}{0:48}{The minus sign in front of parentheses (Segment 7)}
+\end{pacingplan}
+
+\colorkey{Six here: Four words, Commutative: order does not matter, Associative: grouping does not matter, Distributive property, Combining like terms, and A minus sign in front of parentheses.}
+
+\begin{cutlist}{6}{42}
+  \item \cut{\textbf{Example \ref{ex:fracdist}}} in Segment 4 (2 min) --- the fraction distribution. Nice callback, not load-bearing.
+  \item \cut{\textbf{Example \ref{ex:xsq}}} in Segment 5 (2 min) --- the $x^2$ vs.\ $x$ like-terms problem.
+  \item \cut{\textbf{Example \ref{ex:twoparen}}} in Segment 6 (2 min) --- keep the two-parenthesis one, drop this.
+\end{cutlist}
+
+\end{frontmatter}
+
+\say{Framing: ``Everything before the break was naming things. Everything after the break is a skill you will use in every single class for the rest of the semester. If you sleep through one part of today, do not let it be this one.''}
+%---------------------------------------------------------------
+\segment{1. The vocabulary of an expression}{7 min}
+
+\begin{defbox}{Four words}
+\begin{itemize}[leftmargin=1.3em]
+  \item The \textbf{terms} of an algebraic expression are the parts separated by \emph{addition}.
+  \item The \textbf{coefficient} of a term is its numerical part.
+  \item A \textbf{constant term} is a term with no variable.
+  \item \textbf{Like terms} have \emph{exactly} the same variable part.
+\end{itemize}
+\end{defbox}
+
+\say{Critical move, and it is worth a full minute: terms are separated by \emph{addition}, so rewrite every subtraction as adding a negative before you name the terms. $7x - 3y$ is $7x + (-3y)$. If they skip this they will lose the minus signs in Segment 7.}
+
+\begin{example}[Use the expression $7x - 3y + 2x + 8$.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item Rewrite it as a sum. \hfill \ans{$7x + (-3y) + 2x + 8$}
+  \item How many terms are there? \hfill \ans{Four: $7x$, \ $-3y$, \ $2x$, \ $8$}
+  \item Name the coefficient of each term. \hfill \ans{$7$, \ $-3$, \ $2$; \ the $8$ is a constant}
+  \item What is the constant term? \hfill \ans{$8$}
+  \item Which terms are like terms? \hfill \ans{$7x$ and $2x$}
+\end{enumerate}
+\end{example}
+
+\begin{example}[Are these like terms?]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $5x$ and $8x$ \hfill \ans{Yes.}
+  \item $2y$ and $7y$ \hfill \ans{Yes.}
+  \item $2x$ and $3y$ \hfill \ans{No --- different letters.}
+  \item $5x^2$ and $3x$ \hfill \ans{No --- same letter, different exponent.}
+  \item $4ab$ and $9ba$ \hfill \ans{Yes --- $ab$ and $ba$ are the same variable part.}
+\end{enumerate}
+\say{Part (d) is the one that matters. ``Same letter'' is not the test; ``same variable part, exponents and all'' is the test.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Commutative property}{4 min}
+
+\begin{defbox}{Commutative: order does not matter}
+For any real numbers, variables, or expressions $a$ and $b$:
+\[
+a + b = b + a \qquad\qquad ab = ba
+\]
+Changing the \emph{order} does not change the sum or the product.
+\end{defbox}
+
+\begin{example}[Write an equivalent expression using a commutative property.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $x + 14$ \hfill \ans{$14 + x$}
+  \item $7y$ \hfill \ans{$y \cdot 7$}
+  \item $4 + 9x$ \hfill \ans{$9x + 4$}
+\end{enumerate}
+\end{example}
+
+\say{Then the warning, on the board: \textbf{subtraction and division are NOT commutative.} $7-3 = 4$ but $3-7 = -4$. $\frac{10}{2}=5$ but $\frac{2}{10}=\frac{1}{5}$. This is exactly why we rewrite subtraction as adding a negative --- once it is addition, we \emph{are} allowed to move it.}
+
+%---------------------------------------------------------------
+\segment{3. Associative property}{5 min}
+
+\begin{defbox}{Associative: grouping does not matter}
+For any real numbers, variables, or expressions $a$, $b$, $c$:
+\[
+(a+b)+c = a+(b+c) \qquad\qquad (ab)c = a(bc)
+\]
+Changing the \emph{grouping} does not change the sum or the product.
+\end{defbox}
+
+\say{One sentence to separate them: commutative moves things \emph{past each other}; associative moves the \emph{parentheses}. Write those five words on the board.}
+
+\begin{example}[Simplify $6(5x)$.]
+\ans{%
+\[
+6(5x) = (6\cdot 5)x = 30x
+\]
+Associative property of multiplication.}
+\end{example}
+
+\begin{example}[Simplify $8 + (x + 4)$.]
+\ans{%
+\begin{align*}
+8 + (x+4) &= 8 + (4+x) && \text{Commutative --- swap inside.}\\
+          &= (8+4) + x && \text{Associative --- regroup.}\\
+          &= 12 + x
+\end{align*}}
+\say{This is the first problem where they use two properties in one line. Name each step out loud as you write it; that naming is what shows up on the homework.}
+\end{example}
+
+\youtry{$-3(7y) = $ \ans{$-21y$} \qquad $10 + (5 + a) = $ \ans{$15 + a$}}
+
+%---------------------------------------------------------------
+\segment{4. Distributive property}{9 min}
+
+\begin{defbox}{Distributive property}
+For any real numbers, variables, or expressions $a$, $b$, $c$:
+\[
+a(b+c) = ab + ac \qquad\qquad a(b+c+d) = ab+ac+ad
+\]
+The outside factor multiplies \textbf{every} term inside.
+\end{defbox}
+
+\say{Draw the arrows from the outside factor to each inside term. Then say the rule they must not break, once, loudly: ``$7(x+3) = 7x+3$'' is the most common wrong answer in this chapter. Write that wrong answer on the board and cross it out.}
+
+\begin{example}[Multiply $5(x+3)$ and $6(4y+7)$.]
+\ans{$5(x+3) = 5x + 15$ \qquad $6(4y+7) = 24y + 42$}
+\end{example}
+
+\begin{example}[Multiply $-4(2x - 5)$.]
+\say{Slow down for this one. Rewrite it as $-4\bigl(2x + (-5)\bigr)$ on the board \emph{first}. The sign of the second term is where they lose it --- and this is exactly the move they will need in Segment 7 and again in Section 1.6.}
+\ans{%
+\[
+-4(2x-5) = -4(2x) + (-4)(-5) = -8x + 20
+\]}
+\end{example}
+
+\begin{optional}
+\begin{example}[Multiply $\frac{2}{3}(6x + 9)$. \cuttable]\label{ex:fracdist}
+\ans{$\dfrac{2}{3}(6x+9) = \dfrac{2}{3}(6x) + \dfrac{2}{3}(9) = 4x + 6$}
+\say{Callback to last class: this is the same fraction multiplication, now with a letter attached. Worth ten seconds to say out loud, not worth two minutes to belabor.}
+\end{example}
+\end{optional}
+
+\begin{example}[Multiply $3(2x + 4y + 5)$.]
+\ans{$6x + 12y + 15$}
+\end{example}
+
+\youtry{$8(3a - 2) = $ \ans{$24a - 16$} \qquad $-2(5m + 7) = $ \ans{$-10m - 14$}}
+
+%---------------------------------------------------------------
+\segment{5. Combining like terms}{8 min}
+
+\begin{defbox}{Combining like terms}
+Add or subtract the \textbf{coefficients}; keep the variable part \textbf{exactly as it is}.
+\[
+7x + 3x = (7+3)x = 10x
+\]
+Unlike terms do not combine. $2x + 3y$ is already simplified.
+\end{defbox}
+
+\say{Justify it once and only once: it is the distributive property read backwards. Say that sentence, point at the box you just wrote in Segment 4, and start drilling. This segment is repetitions, not theory.}
+
+\begin{example}[Combine.]
+\begin{enumerate}[label=(\alph*),leftmargin=1.9em]
+  \item $7x + 3x$ \hfill \ans{$10x$}
+  \item $9a - 4a$ \hfill \ans{$5a$}
+  \item $12y - 15y$ \hfill \ans{$-3y$}
+  \item $x + x$ \hfill \ans{$2x$ \; (the coefficient of $x$ is $1$)}
+\end{enumerate}
+\end{example}
+
+\begin{example}[Simplify $2x + 8 + 5x + 7$ \; and \; $3y + 2x + 4x + 7y$.]
+\ans{%
+\begin{align*}
+2x + 8 + 5x + 7 &= (2x + 5x) + (8+7) = 7x + 15\\
+3y + 2x + 4x + 7y &= (2x + 4x) + (3y + 7y) = 6x + 10y
+\end{align*}}
+\say{Ask whether $6x + 10y$ simplifies further. Let someone say $16xy$, then kill it: different variable parts, not like terms. Twenty seconds. Better to hear that wrong answer now than on the quiz.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify $5x^2 + 3x - x^2 + x$. \cuttable]\label{ex:xsq}
+\ans{%
+\[
+(5x^2 - x^2) + (3x + x) = 4x^2 + 4x
+\]
+$x^2$ terms and $x$ terms are \emph{not} like terms.}
+\end{example}
+\end{optional}
+
+\youtry{$12b - 5 - 7b + 9 = $ \ans{$5b + 4$} \qquad
+        $4m + 9n - m - 2n = $ \ans{$3m + 7n$}}
+
+%---------------------------------------------------------------
+\segment{6. Distribute, then combine}{7 min}
+
+\begin{talkbox}{The two-step routine}
+Remove \emph{every} set of parentheses with the distributive property.
+\emph{Then} combine like terms. In that order, every time --- if you
+combine first you will combine a term that was still trapped inside
+parentheses.
+\end{talkbox}
+
+\say{Do not board that box. Write ``1. distribute \quad 2. combine'' in the corner of the board and leave it there for the rest of the period; you will point at it four more times today.}
+
+\begin{example}[Simplify $3(2x+5) - 7$.]
+\ans{%
+\begin{align*}
+3(2x+5) - 7 &= 6x + 15 - 7 && \text{Distribute.}\\
+            &= 6x + 8      && \text{Combine.}
+\end{align*}}
+\end{example}
+
+\begin{example}[Simplify $7(4x + 3) + 5(2x + 1)$.]
+\ans{%
+\[
+28x + 21 + 10x + 5 = 38x + 26
+\]}
+\end{example}
+
+\begin{optional}
+\begin{example}[Simplify $3(2a+4b) + 2(2a+3b)$. \cuttable]\label{ex:twoparen}
+\ans{%
+\[
+6a + 12b + 4a + 6b = 10a + 18b
+\]}
+\end{example}
+\end{optional}
+
+\youtry{$4(3x+2) + 9 = $ \ans{$12x + 17$} \qquad
+        $2(5y+1) + 3(y+4) = $ \ans{$13y + 14$}}
+
+%---------------------------------------------------------------
+\segment{7. The minus sign in front of parentheses \pnote{never cut}}{8 min}
+
+\say{Announce it: ``This is the single most common place people lose points in Chapter 2. Pens down for thirty seconds and just watch the first one.'' Pens actually down --- it buys you their eyes and costs you nothing.}
+
+\begin{defbox}{A minus sign in front of parentheses}
+A minus sign in front of a grouping symbol means $\mathbf{-1}$ times the group:
+\[
+-(b+c) = -1(b+c) = -b - c
+\]
+\textbf{In practice: change the sign of every term inside.}
+\end{defbox}
+
+\begin{example}[Simplify $-(3x - 7)$ \; and \; $8x - (2x + 5)$.]
+\ans{%
+\begin{align*}
+-(3x-7) &= -3x + 7 && \text{Both signs flipped.}\\
+8x - (2x+5) &= 8x - 2x - 5 = 6x - 5
+\end{align*}}
+\say{The wrong answer to expect on the second one is $8x - 2x + 5 = 6x + 5$. Write both answers side by side, ask the room which is right \emph{before} you say, then circle the correct one. This is the highest-value thirty seconds in Part I.}
+\end{example}
+
+\begin{example}[Simplify $10 - 4(y - 3)$.]
+\ans{%
+\begin{align*}
+10 - 4(y-3) &= 10 - 4y + 12 && \text{Distribute } -4.\\
+            &= 22 - 4y
+\end{align*}}
+\say{Watch for the student who does $10-4$ first and gets $6(y-3)$. Order of operations: multiplication before subtraction. One sentence, then move on --- do not turn it into a PEMDAS review.}
+\end{example}
+
+\begin{example}[The full one.] Simplify $3a - (2a + 4b - 6c) + 6b - 3c$.\label{ex:full1}
+\ans{%
+\begin{align*}
+  &\phantom{{}={}} 3a - (2a+4b-6c) + 6b - 3c\\
+  &= 3a - 2a - 4b + 6c + 6b - 3c    && \text{\small Distribute.}\\
+  &= (3a-2a) + (6b-4b) + (6c-3c)    && \text{\small Group.}\\
+  &= 1a + 2b + 3c = a + 2b + 3c
+\end{align*}}
+\say{Do not skip the $1a \rightarrow a$ line. It reinforces that the coefficient of a bare variable is $1$. Flag it out loud: ``We will do this exact problem again after the break with worse signs.'' That is Example~1.6.9, and telling them now makes it land later.}
+\end{example}
+
+\youtry{$5x - (3x - 8) = $ \ans{$2x + 8$} \qquad
+        $9 - 2(4m + 1) = $ \ans{$7 - 8m$}}
+
+\end{document}

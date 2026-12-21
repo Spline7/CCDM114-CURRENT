@@ -1,0 +1,299 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 8.1 -- Finding Roots
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W12_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{8.1}{Finding Roots}
+\lecturetime{25}{21}   % minutes: everything / every blue item cut
+\lecturehasvideo
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:08}{Square Roots (Segment 1)}
+\pace{0:08}{0:13}{Models with Square Roots (Segment 2)}
+\pace{0:13}{0:16}{Decimal Approximations (Segment 3)}
+\pace{0:16}{0:22}{Higher Roots (Segment 4)}
+\pace{0:22}{0:25}{Pair Practice --- 8.1 (Segment 5)}
+\end{pacingplan}
+
+\colorkey[video]{One here: Roots.}
+
+\begin{cutlist}{4}{21}
+  \item \cut{\textbf{Example \ref{ex:eighty}}} in Segment 2 (2 min) --- the 80-foot skid.
+  \item \cut{\textbf{Example \ref{ex:fifty}}} in Segment 3 (1 min) --- $\sqrt{50}$ by estimate.
+  \item \cut{\textbf{Practice (d)}} in Segment 5 (1 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Square Roots \pnote{never cut}}{8 min}
+
+\begin{defbox}{Roots}
+$\sqrt{a}=b$ \ means \ $b^2=a$ \ \textbf{and} $b\ge 0$. \quad $\sqrt{a}$ is the \textbf{principal} (nonnegative) square root.\\[3pt]
+\hspace*{1.5em}$\sqrt{\phantom{a}}$ is the \textbf{radical sign}; what is under it is the \textbf{radicand}. \ $\sqrt{25}=5$, \ $-\sqrt{25}=-5$, \ $\sqrt{-25}$ is \textbf{not a real number}.\\[5pt]
+$\sqrt[n]{a}=b$ \ means \ $b^n=a$. \quad $n$ is the \textbf{index} (for square roots, 2, not written).\\[3pt]
+\hspace*{1.5em}\textbf{Odd index:} any radicand; the root has the radicand's sign. \quad $\sqrt[3]{-8}=-2$.\\[2pt]
+\hspace*{1.5em}\textbf{Even index:} radicand must be $\ge 0$. \quad $\sqrt[4]{-16}$ is not a real number.
+\end{defbox}
+
+\say{Write the whole box now; it is the deck's slides 3--5, 20--21 and 23, condensed. Leave it up through Section 8.2, Segment 1. \textbf{Say the Part II sentence: a radical sign means the nonnegative root; pull out the largest perfect power; the product rule is for multiplying, never adding.} The second half of the sentence waits for 8.2; say it anyway.}
+
+\begin{example}[Evaluate: \ (a) $\sqrt{81}$ \quad (b) $\sqrt{\tfrac{1}{25}}$ \quad (c) $\sqrt{36+64}$ \quad (d) $\sqrt{36}+\sqrt{64}$]
+\ans{%
+(a) $\mathbf{9}$ \qquad
+(b) $\mathbf{\tfrac15}$, because $\left(\tfrac15\right)^2=\tfrac1{25}$ \qquad
+(c) $\sqrt{100}=\mathbf{10}$ \qquad
+(d) $6+8=\mathbf{14}$}
+\say{Fully narrated. Deck slides 7--10 (garbled in the converted copies). (c) and (d) are the whole point: \textbf{$10\ne 14$}. Do what is under the radical first --- it is a grouping symbol, like parentheses. \textbf{Most common wrong answer of Part II}: (c) $=14$. Plant it now; it comes back in 8.2.}
+\end{example}
+
+\begin{example}[Evaluate: \ (a) $\sqrt{-16}$ \quad (b) $\sqrt{144+25}$ \quad (c) $\sqrt{144}+\sqrt{25}$]
+\ans{%
+(a) \textbf{Not a real number} \qquad (b) $\sqrt{169}=\mathbf{13}$ \qquad (c) $12+5=\mathbf{17}$}
+\say{Half speed. Deck slide 6. (a): ask ``what number times itself is $-16$?'' $4\cdot4=16$, $(-4)(-4)=16$. Nothing works. \textbf{Third most common wrong answer of Part II}: $-4$.}
+\end{example}
+
+\begin{talkbox}{Two Square Roots, One Symbol}
+``25 has two square roots, 5 and $-5$. The symbol $\sqrt{25}$ means only
+the nonnegative one: $\sqrt{25}=5$, never $\pm5$. If you want the
+negative one, put the minus \emph{outside}: $-\sqrt{25}=-5$. A minus
+outside is fine; a minus inside a square root is not a real number.''
+\end{talkbox}
+
+\begin{example}[Evaluate: \ (a) $-\sqrt{49}$ \quad (b) $\sqrt{-49}$ \quad (c) $\sqrt{\tfrac{9}{49}}$]
+\ans{%
+(a) $\mathbf{-7}$ \qquad (b) \textbf{Not a real number} \qquad (c) $\mathbf{\tfrac37}$}
+\say{From the room (not in the deck). (a) and (b) differ only in where the minus sits.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{2. Models with Square Roots \pnote{never cut}}{5 min}
+
+\begin{example}[Police use $f(x)=\sqrt{20x}$ to estimate a car's speed $f(x)$, in miles per hour, from the length $x$, in feet, of its skid marks on dry asphalt. The skid marks are 45 feet long and the speed limit is 35 mph. Should the officer believe the driver was not speeding?]
+\ans{%
+$f(45)=\sqrt{20\cdot 45}=\sqrt{900}=\mathbf{30}$ mph. \quad \textbf{Yes} --- 30 is under the 35 mph limit.}
+\say{Narrated. Deck slides 12--13. Multiply under the radical first, then take the root. Say ``the model estimates'' --- it is a model, not a radar gun.}
+\end{example}
+
+\begin{example}[Evaporation from a lake, in inches per day, is $E=\df{w}{20\sqrt a}$, where $a$ is the area in square miles and $w$ the wind speed in mph. Find $E$ for a 4-square-mile lake on a day with a 20 mph wind.]
+\ans{%
+$E=\df{20}{20\sqrt4}=\df{20}{40}=\mathbf{\tfrac12}$. \quad \textbf{Half an inch per day.}}
+\say{Half speed. Deck slides 14--15. $20\sqrt4$ is $20\cdot 2$, not $\sqrt{80}$ --- the 20 is outside the radical.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Same skid formula: the marks are 80 feet long. Speeding? \cuttable]\label{ex:eighty}
+\ans{%
+$\sqrt{20\cdot80}=\sqrt{1600}=\mathbf{40}$ mph. \quad \textbf{Yes, speeding} (40 $>$ 35).}
+\say{From the room, two minutes (not in the deck). 80 feet is not quite twice 45, and the speed is not twice 30 either --- square roots grow slowly.}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{3. Decimal Approximations \pnote{never cut}}{3 min}
+
+\begin{example}[The percentage of bachelor's degrees awarded to women in U.S. colleges $t$ years after 1975 is modeled by $P=2.2\sqrt t+45$. Find the percentage for 1995, to the nearest percent.]
+\ans{%
+$t=1995-1975=20$. \quad $P=2.2\sqrt{20}+45\approx 2.2(4.472)+45\approx 9.84+45=54.84$. \quad \textbf{About 55\%.}}
+\say{Narrated. Deck slides 17--18 (garbled in the converted copies). $\sqrt{20}$ is \emph{irrational} --- 20 is not a perfect square, so the decimal never ends or repeats. Sanity check before the calculator: $16<20<25$, so $\sqrt{20}$ is between 4 and 5. Round only at the very end.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Between which two whole numbers is $\sqrt{50}$? Then approximate it. \cuttable]\label{ex:fifty}
+\ans{%
+$49<50<64$, so between \textbf{7 and 8} (very close to 7). \quad $\sqrt{50}\approx\mathbf{7.07}$.}
+\say{From the room, one minute (not in the deck).}
+\end{example}
+\end{optional}
+
+%---------------------------------------------------------------
+\segment{4. Higher Roots \pnote{never cut}}{6 min}
+
+\begin{example}[{Find: \ $\sqrt[3]{8}$, \ $\sqrt[3]{-8}$, \ $\sqrt[4]{16}$, \ $-\sqrt[4]{16}$, \ $\sqrt{-36}$.}]
+\ans{%
+$\sqrt[3]{8}=\mathbf{2}$ ($2^3=8$) \quad
+$\sqrt[3]{-8}=\mathbf{-2}$ ($(-2)^3=-8$) \quad
+$\sqrt[4]{16}=\mathbf{2}$ ($2^4=16$) \quad
+$-\sqrt[4]{16}=\mathbf{-2}$ \quad
+$\sqrt{-36}$: \textbf{not real}}
+\say{Fully narrated. Deck slides 24--25. \textbf{Slide 25 says ``Because $2^4=81$'' --- it is 16.} Say so. Point at the odd/even lines of the box: a cube root of a negative is fine; a fourth root of a negative is not; a minus \emph{outside} the fourth root is fine.}
+\end{example}
+
+\begin{example}[{Find, or say it is not a real number: \ (a) $\sqrt[3]{-125}$ \quad (b) $\sqrt[5]{-1}$ \quad (c) $\sqrt[8]{-1}$}]
+\ans{%
+(a) $\mathbf{-5}$ \qquad (b) $\mathbf{-1}$ \qquad (c) \textbf{Not a real number} (even index, negative radicand)}
+\say{Half speed. Deck slides 22--23. (b) and (c) have the same radicand; only the index changes the answer.}
+\end{example}
+
+\begin{example}[{Find, or say it is not a real number: \ (a) $\sqrt[3]{1}$ \ (b) $\sqrt[3]{-27}$ \ (c) $\sqrt[3]{\tfrac{1}{125}}$ \ (d) $\sqrt[4]{81}$ \ (e) $\sqrt[4]{-81}$ \ (f) $-\sqrt[4]{81}$ \ (g) $\sqrt[5]{-\tfrac{1}{32}}$}]
+\ans{%
+(a) $\mathbf{1}$ \quad (b) $\mathbf{-3}$ \quad (c) $\mathbf{\tfrac15}$ \quad (d) $\mathbf{3}$ \quad (e) \textbf{not real} \quad (f) $\mathbf{-3}$ \quad (g) $\mathbf{-\tfrac12}$}
+\say{From the room, rapid fire. Deck slides 26--33 (garbled in the converted copies). Ask for the reason with each answer: ``because $3^4=81$,'' ``because $\left(-\tfrac12\right)^5=-\tfrac1{32}$.'' (e) versus (f) is the payoff.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Pair Practice --- 8.1 \pnote{never cut the first half}}{3 min}
+
+\say{Pairs, about two minutes of work, then one on the board. Look for a negative sign lost on a cube root, and for $-\sqrt{\phantom{x}}$ read as ``no real number.'' Item (a) is from the original combined 8.1/8.2 set; (b)--(d) were added when that set was split.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Find: $\sqrt[3]{-64}$.\\
+        \ans{$\mathbf{-4}$, because $(-4)^3=-64$.}
+  \item Find: $-\sqrt{\df{49}{100}}$.\\
+        \ans{$\mathbf{-\df{7}{10}}$ --- the minus is outside the radical, so it is a real number.}
+  \item $\sqrt{30}$ lies between which two consecutive integers? Then approximate it to two decimal places.\\
+        \ans{$25<30<36$, so between $\mathbf{5}$ \textbf{and} $\mathbf{6}$; \ $\sqrt{30}\approx\mathbf{5.48}$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Find: $\sqrt[4]{81}$ and $\sqrt[4]{-81}$. \cuttable\\
+        \ans{$\mathbf{3}$; \ $\sqrt[4]{-81}$ is \textbf{not a real number} (even root of a negative).}
+\end{enumerate}
+\end{optional}
+
+\say{Put (a) on the board. The wrong answers are $4$ (lost the sign) and ``not a real number'' (treated an odd root like a square root). Check by cubing: $(-4)^3=-64$ \checkmark.}
+
+%=====================================================================
+%  VIDEO EXTRAS (purple). Not timed. Dropped by the novideo option.
+%=====================================================================
+\begin{videoextras}[about 10 minutes of recording]
+
+\say{Four problems, none in the deck. Point to make out loud in every problem: \emph{say the reason} --- ``because $\ldots$ squared (cubed) is $\ldots$.''}
+
+\segment{V. Section 8.1 --- More Roots \vidtag}{video}
+
+\begin{example}[Evaluate: \ (a) $\sqrt{0.49}$ \quad (b) $-\sqrt{\tfrac{9}{64}}$ \quad (c) $\sqrt{25-16}$ \quad (d) $\sqrt{25}-\sqrt{16}$ \vidtag]
+\ans{%
+(a) $\mathbf{0.7}$, because $0.7^2=0.49$ \qquad (b) $\mathbf{-\tfrac38}$ \qquad (c) $\sqrt9=\mathbf{3}$ \qquad (d) $5-4=\mathbf{1}$}
+\say{Video (not in the deck). (c) versus (d) is class's $\sqrt{36+64}$ versus $\sqrt{36}+\sqrt{64}$, with subtraction: the radical does not split over a minus sign either.}
+\end{example}
+
+\begin{example}[{Find, or say it is not a real number: \ (a) $\sqrt[3]{-\tfrac18}$ \quad (b) $\sqrt[6]{64}$ \quad (c) $\sqrt[6]{-64}$ \quad (d) $\sqrt[3]{0.001}$ \vidtag}]
+\ans{%
+(a) $\mathbf{-\tfrac12}$ \qquad (b) $\mathbf{2}$, because $2^6=64$ \qquad (c) \textbf{Not a real number} (even index) \qquad (d) $\mathbf{0.1}$}
+\say{Video (not in the deck). (b) and (c): same radicand size, but the sign and the even index decide everything.}
+\end{example}
+
+\begin{example}[Police use $f(x)=\sqrt{20x}$ to estimate a car's speed $f(x)$, in miles per hour, from the length $x$, in feet, of its skid marks on dry asphalt. Find the speed for marks of 5, 20 and 80 feet. What happens to the speed when the length is multiplied by 4? \vidtag]
+\ans{%
+$f(5)=\sqrt{100}=\mathbf{10}$, \ $f(20)=\sqrt{400}=\mathbf{20}$, \ $f(80)=\sqrt{1600}=\mathbf{40}$ mph.\\
+Multiplying the length by 4 \textbf{doubles} the speed, because $\sqrt4=2$.}
+\say{Video (not in the deck). This is the product rule in disguise: $\sqrt{20\cdot4x}=\sqrt4\cdot\sqrt{20x}=2\sqrt{20x}$ --- a preview of 8.2.}
+\end{example}
+
+\begin{example}[Use $P=2.2\sqrt t+45$ (percentage of bachelor's degrees awarded to women, $t$ years after 1975) for the year 2015, to the nearest percent. \vidtag]
+\ans{%
+$t=40$. \ $P=2.2\sqrt{40}+45\approx2.2(6.325)+45\approx13.91+45=58.91$. \quad \textbf{About 59\%.}}
+\say{Video (not in the deck). $36<40<49$, so $\sqrt{40}$ is between 6 and 7 --- check that before trusting the calculator. Round only at the end.}
+\end{example}
+
+\end{videoextras}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W12_D2.tex, which covered
+%  Sections 7.6, 8.1, 8.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Five things.
+%
+%  First, EVERY SECTION GETS ITS OWN PAGE. Section 7.6, Section 8.1 and
+%  Section 8.2 each start on a fresh page, and so does each section's
+%  set of video extras in Part III (V1, V2, V3). Three video pages means
+%  three separate recordings, one per section. The front matter is on
+%  its own page(s) before 7.6 (and vanishes with \patterfalse).
+%
+%  Second, THE LONG DAY, SAME SHAPE AS W12_D1. This file is the whole
+%  period, 125 minutes, with a 5-minute BREAK. The pacing plan runs on
+%  MINUTES INTO CLASS (+0:00 to +2:05). Budget: 125 minutes with every
+%  blue item, 100 minutes with every blue item cut. Take the break when
+%  Part I ends, not at a fixed time. Part III (purple) is outside the
+%  budget.
+%    Part I  = Section 7.6, the last section of Chapter 7.
+%    Part II = Sections 8.1 and 8.2, the start of Chapter 8.
+%
+%  Third, A CHAPTER BOUNDARY AT THE BREAK. Part I is the payoff of
+%  Chapter 7: an EQUATION with rational expressions, where the LCD
+%  stops being something you build fractions up to and becomes a
+%  MULTIPLIER that makes the fractions disappear. Part II starts
+%  radicals, which is the W12_D1 lesson in new clothes: the product
+%  rule works for multiplying, never for adding -- "factors, not terms"
+%  again.
+%
+%  Fourth, TWO SENTENCES TODAY, ONE PER HALF.
+%    Part I:  "Restrictions first. Multiply EVERY term by the LCD.
+%              Check every answer against the restrictions."
+%    Part II: "A radical sign means the nonnegative root. Pull out the
+%              largest perfect power -- and the product rule is for
+%              multiplying, never adding."
+%  Say the Part I sentence in Segment 1, again in Segment 5, and point
+%  at the box after that. Say the Part II sentence in Segment 9 and
+%  again in Segment 14.
+%  The most common wrong answer in Part I is NOT MULTIPLYING EVERY
+%  TERM BY THE LCD -- the lone whole number gets skipped:
+%  x/(x-3) = 3/(x-3) + 9 becomes x = 3 + 9, so "x = 12".
+%  Runner-up: KEEPING A REJECTED VALUE -- the same problem, done
+%  correctly, gives x = 3, and the student writes {3} instead of the
+%  empty set. Third: treating an EXPRESSION like an equation:
+%  x/6 - x/8 "= 4x - 3x = x".
+%  The most common wrong answer in Part II is sqrt(a+b) = sqrt(a) +
+%  sqrt(b): sqrt(36+64) "= 14". Runner-up: pulling out a perfect
+%  square and forgetting to take its root: sqrt(60) "= 4 sqrt(15)".
+%  Third: an even root of a negative written as a negative number:
+%  sqrt(-16) "= -4", fourth-root(-81) "= -3".
+%
+%  Fifth, THE DECKS. All three opened in LibreOffice, and this time the
+%  lecture slides convert correctly. The "Objective #n: Example" slides
+%  are the problem: their problem TEXT is fine, but most of their
+%  EQUATIONS come out as overlapping, unreadable glyphs:
+%      7.6 slides 21-31 and 34-36 (partly);
+%      8.1 slides 7-10, 17-18 and 26-33;
+%      8.2 slides 5-8, 18-25 and 41-44.
+%  Opened in PowerPoint itself, all three should be fine. Every problem
+%  on those slides is an Example in this file, and its \say line names
+%  the slides.
+%  Content notes:
+%    - 7.6, slide 14: the LCD is written "(x - 4)(2x + 7)". It is
+%      (x - 4)(2x - 7); the very next line uses the right one. Say it.
+%    - 7.6, slides 12 and 19: "It checks in the original equation" --
+%      but neither slide shows the check. This file does.
+%    - 7.6, slides 15 and 31: both end in the empty set, for DIFFERENT
+%      reasons (a false statement vs. a rejected value). The deck never
+%      puts them side by side. Talkbox in Segment 5.
+%    - 7.6, slide 36: "If government funding is increased to $750
+%      million" -- nothing was being increased. Read it as "commits."
+%    - 8.1, slide 25: "Because 2^4 = 81." It is 16. Say it.
+%    - 8.2, slide 4: poses sqrt(5) * sqrt(4), then works
+%      sqrt(5) * sqrt(2) = sqrt(10). This file works the problem as
+%      posed: Example \ref{ex:deckfour}.
+%    - 8.2, slides 18-19 are labeled "Objective #1"; they are
+%      Objective #2 (simplifying).
+%    - 8.2, slides 12-17, 22-25 and 28-35 use sqrt(x^2) = x without
+%      ever saying the variables are nonnegative. Talkbox in Segment 14.
+%  Every problem NOT taken from the decks is marked "(not in the
+%  deck)" in its \say line. The worked answers in this file are all
+%  correct as written, and every solution of every equation has been
+%  checked in the original equation.
+%
+%  THREE BOARD BOXES today: Solving Rational Equations (Segment 1),
+%  Roots (Segment 9), and Product and Quotient Rules for Radicals
+%  (Segment 13). Leave the Roots box up through Segment 13 -- the
+%  perfect-power list in the third box leans on it. Budget about 5
+%  minutes of writing.
+%

@@ -1,0 +1,432 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 3.2 -- Graphing Linear Equations Using Intercepts
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W5_D2.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{3.2}{Graphing Linear Equations Using Intercepts}
+\lecturetime{55}{44}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:07}{Standard form, and what an intercept is (Segment 1)}
+\pace{0:07}{0:13}{Reading intercepts off a graph (Segment 2)}
+\pace{0:13}{0:27}{Graphing with intercepts (Segment 3)}
+\pace{0:27}{0:34}{When the intercepts collapse: $Ax + By = 0$ (Segment 4)}
+\pace{0:34}{0:47}{Horizontal and vertical lines (Segment 5)}
+\pace{0:47}{0:52}{Which method, and when (Segment 6)}
+\pace{0:52}{0:55}{Close, and homework (Segment 7)}
+\end{pacingplan}
+
+\colorkey{Five here: Standard form of the equation of a line, Intercepts, Using intercepts to graph $Ax + By = C$, Horizontal and vertical lines, and Choosing a method.}
+
+\begin{cutlist}{11}{44}
+  \item \cut{\textbf{Example \ref{ex:int2}}} in Segment 3 (5 min) --- the second intercept graph, $-2x + 4y = 12$. Keep the first.
+  \item \cut{\textbf{Example \ref{ex:findint}}} in Segment 3 (3 min) --- intercepts of $4x - 3y = 12$ with no graph.
+  \item \cut{\textbf{Example \ref{ex:hv3}}} in Segment 5 (3 min) --- the two lines on one grid. \emph{This is the last thing you cut, and if you cut it, still draw the crossing point in ten seconds freehand.}
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. Standard form, and what an intercept is}{7 min}
+
+\begin{defbox}{Standard form of the equation of a line}
+Every equation that can be written
+\[
+Ax + By = C \qquad (A \text{ and } B \text{ not both zero})
+\]
+has a \textbf{straight line} for its graph. This is the \textbf{standard
+form} of the equation of a line.
+\end{defbox}
+
+\begin{defbox}{Intercepts}
+The \textbf{$x$-intercept} is where the graph crosses the $x$-axis.
+There, the \textbf{$y$-coordinate is $0$}: the point is $(a, 0)$.\\[5pt]
+The \textbf{$y$-intercept} is where the graph crosses the $y$-axis.
+There, the \textbf{$x$-coordinate is $0$}: the point is $(0, b)$.\\[5pt]
+\textbf{To find the $x$-intercept, let $y = 0$. \; To find the
+$y$-intercept, let $x = 0$.}
+\end{defbox}
+
+\begin{talkbox}{The rule sounds backwards. Give them the reason, not the rule.}
+``To find the $x$-intercept, set $y$ to zero'' is the single most
+mis-remembered instruction in Chapter 3, because it names one letter
+and then tells you to do something to the other one.\\[4pt]
+So do not hand it to them as a rule. Hand them the picture from
+Section 3.1, Segment 3: \textbf{crossing the $x$-axis means your height is zero.}
+Height is $y$. So $y = 0$. They already agreed to this forty minutes
+ago about the point $(-3, 0)$ --- point back at it if it is still on
+the board.\\[4pt]
+Then say the general version once and let it do the work for the rest
+of the period: \textbf{the intercept is named for the axis you are
+standing on, and standing on an axis means the other coordinate is
+zero.}
+\end{talkbox}
+
+\begin{talkbox}{The number-versus-point collision --- head it off now}
+Your textbook says ``the $x$-intercept is $-3$'' --- a single number.
+It also says the graph passes through $(-3, 0)$ --- a point. Those are
+the same fact said two ways, and students who meet both without warning
+assume they have missed something.\\[4pt]
+Say it once: \textbf{the intercept is the number; the point is where
+you put your pencil.} You will see both in the homework and both are
+correct.\\[4pt]
+And then adopt a habit for the rest of the period: whenever you write
+an intercept as a number, \emph{say} the point out loud. ``The
+$x$-intercept is four --- the line goes through four comma zero.''
+Thirty seconds of discipline that prevents the error where they plot
+$-3$ on the wrong axis.
+\end{talkbox}
+
+\say{Last thing before examples, and it frames the rest of Part II honestly: Section 3.2 is not a new idea. It is a \textbf{shortcut} for Section 3.1, Segment 7 --- instead of picking $x$-values at random, pick the two that make the arithmetic trivial, because a zero wipes out a whole term. And like every shortcut it has cases where it does not work, and you will see both of them today. Promise them that now; it makes Segments 4 and 5 land as the payoff of a promise instead of as exceptions.}
+
+%---------------------------------------------------------------
+\segment{2. Reading intercepts off a graph}{6 min}
+
+\begin{example}[Identify the $x$- and $y$-intercepts of each graph. \; (a) a line crossing the axes at $(-3, 0)$ and $(0, 5)$. \quad (b) a line passing through the origin.]
+\ans{%
+\textbf{(a)} The graph crosses the $x$-axis at $(-3, 0)$, so the
+$x$-intercept is $\mathbf{-3}$.\\
+It crosses the $y$-axis at $(0, 5)$, so the $y$-intercept is
+$\mathbf{5}$.\\[6pt]
+\textbf{(b)} The graph crosses both axes at the same place, the origin
+$(0, 0)$.\\
+The $x$-intercept is $\mathbf{0}$ and the $y$-intercept is
+$\mathbf{0}$.}
+\say{Fully narrated but brisk --- five minutes for both, and draw each grid fresh. Part (a) is pure reading and the room will be fine.\\[4pt]
+Part (b) is the one you are actually here for, and it is a plant: it is the first time the two intercepts have been the same point, they will find it faintly suspicious, and in twelve minutes it is going to break the method in Segment 4. Do not explain that yet. Just get them to say ``both zero'' out loud so that when Segment 4 arrives they have already seen it happen once and it reads as familiar rather than as a trick.}
+\end{example}
+
+\youtry{A line crosses the $x$-axis at $(2,0)$ and the $y$-axis at $(0,-6)$. Name both intercepts.
+        \ans{$x$-intercept $2$; \; $y$-intercept $-6$.}}
+
+%---------------------------------------------------------------
+\segment{3. Graphing with intercepts \pnote{never cut}}{14 min}
+
+\begin{defbox}{Using intercepts to graph $Ax + By = C$}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item \textbf{Find the $x$-intercept.} Let $y = 0$ and solve for $x$.
+  \item \textbf{Find the $y$-intercept.} Let $x = 0$ and solve for $y$.
+  \item \textbf{Find a checkpoint} --- a third ordered-pair solution. Pick any convenient $x$ and solve for $y$.
+  \item \textbf{Graph} by drawing a line through the \textbf{three} points.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Graph $3x + 4y = 12$ using intercepts.]
+\ans{%
+\textbf{1. $x$-intercept.} Let $y = 0$:
+\begin{align*}
+3x + 4(0) &= 12\\
+3x &= 12\\
+x &= 4
+\end{align*}
+The $x$-intercept is $4$; the line passes through $(4, 0)$.\\[5pt]
+\textbf{2. $y$-intercept.} Let $x = 0$:
+\begin{align*}
+3(0) + 4y &= 12\\
+4y &= 12\\
+y &= 3
+\end{align*}
+The $y$-intercept is $3$; the line passes through $(0, 3)$.\\[5pt]
+\textbf{3. Checkpoint.} Let $x = 2$:
+\[
+3(2) + 4y = 12 \;\Longrightarrow\; 6 + 4y = 12 \;\Longrightarrow\; 4y = 6 \;\Longrightarrow\; y = 1.5
+\]
+The checkpoint is $(2, 1.5)$.\\[5pt]
+\textbf{4.} Plot $(4,0)$, $(0,3)$ and $(2, 1.5)$. They line up. Draw the
+line, falling left to right, arrowheads on both ends.}
+\say{Fully narrated, five minutes, and the thing to sell is how little work steps 1 and 2 are. Circle the $4(0)$ and say it: that whole term is gone, so what is left is a one-step equation. \textbf{That is the entire reason this section exists} --- zero is the most convenient number you can substitute, and there are exactly two places to put it.\\[4pt]
+Then say the point out loud both times, as promised in Segment 1. ``The $x$-intercept is four --- four comma zero.'' ``The $y$-intercept is three --- zero comma three.'' Every time.\\[4pt]
+One caution on the checkpoint: $(2, 1.5)$ has a decimal in it and that is fine --- it gets plotted halfway between two grid lines and nobody is harmed. If it bothers the room, remind them that the checkpoint exists to be looked at, not to be beautiful.}
+\end{example}
+
+\begin{talkbox}{Why step 3 is not optional busywork}
+The checkpoint is the same idea as the third point in Section 3.1, Segment 7 and it
+is the same idea as substituting back in Chapter 2: \textbf{free
+verification, built into the method.}\\[4pt]
+Two points always determine a line. That is exactly the problem ---
+they determine a line whether or not your arithmetic was right, and a
+wrong line looks precisely as convincing as a right one. The
+checkpoint is the only thing standing between a sign error and a
+confidently drawn wrong answer.\\[4pt]
+And say what to do when it fails, because otherwise they will fudge
+it: \textbf{if the checkpoint is not on the line, one of your three
+points is wrong.} Recompute all three. Do not draw the line through
+the two that agree and ignore the third --- the third might be the
+right one.
+\end{talkbox}
+
+\begin{optional}
+\begin{example}[Graph $-2x + 4y = 12$ using intercepts. \cuttable]\label{ex:int2}
+\ans{%
+\textbf{$x$-intercept}, let $y = 0$: \; $-2x + 4(0) = 12 \Rightarrow -2x = 12 \Rightarrow x = -6$. \; Point $(-6, 0)$.\\[5pt]
+\textbf{$y$-intercept}, let $x = 0$: \; $-2(0) + 4y = 12 \Rightarrow 4y = 12 \Rightarrow y = 3$. \; Point $(0, 3)$.\\[5pt]
+\textbf{Checkpoint}, let $x = 1$ (\emph{not} $-6$, which is already the $x$-intercept):
+\[
+-2(1) + 4y = 12 \;\Longrightarrow\; -2 + 4y = 12 \;\Longrightarrow\; 4y = 14 \;\Longrightarrow\; y = \tfrac{14}{4} = 3.5
+\]
+The checkpoint is $(1, 3.5)$.\\[5pt]
+Plot $(-6,0)$, $(0,3)$, $(1, 3.5)$; they line up. Draw the line, rising
+left to right.}
+\say{Half speed. Two beats and they are both small.\\[4pt]
+First, dividing by $-2$ gives a \emph{negative} intercept, which means the line crosses the $x$-axis on the left. Nothing is wrong. Some students treat a negative intercept as an error signal; say once that it is not.\\[4pt]
+Second, the checkpoint is $x = 1$ and the textbook is explicit about why: do not pick the value that is already your $x$-intercept, because then you have computed the same point twice and checked nothing. Any \emph{other} value is fine.}
+\end{example}
+
+\begin{example}[Find the $x$- and $y$-intercepts of $4x - 3y = 12$. Do not graph. \cuttable]\label{ex:findint}
+\ans{%
+$y = 0$: \; $4x - 3(0) = 12 \Rightarrow 4x = 12 \Rightarrow x = 3$. \; The $x$-intercept is $3$.\\[4pt]
+$x = 0$: \; $4(0) - 3y = 12 \Rightarrow -3y = 12 \Rightarrow y = -4$. \; The $y$-intercept is $-4$.}
+\say{No narration --- ninety seconds, taken from the room. Its only job is to separate the \emph{finding} from the \emph{graphing}, because a fair number of homework problems ask only for the intercepts and students who have only ever seen them inside a graphing problem do extra work for no credit.}
+\end{example}
+\end{optional}
+
+\youtry{Graph $x + 2y = 4$ using intercepts. \ans{$x$-int $4$: $(4,0)$; \; $y$-int $2$: $(0,2)$; \; checkpoint $x=2$: $(2,1)$.} \qquad
+        Find both intercepts of $5x - 2y = 10$. \ans{$x$-int $2$; \; $y$-int $-5$.}}
+
+%---------------------------------------------------------------
+\segment{4. When the intercepts collapse: $Ax + By = 0$}{7 min}
+
+\begin{example}[Graph $x + 3y = 0$.]
+\ans{%
+\textbf{$x$-intercept}, let $y = 0$: \; $x + 3(0) = 0 \Rightarrow x = 0$. \; Point $(0, 0)$.\\[4pt]
+\textbf{$y$-intercept}, let $x = 0$: \; $0 + 3y = 0 \Rightarrow y = 0$. \; Point $(0, 0)$.\\[5pt]
+\textbf{Both intercepts are the same point}, the origin. One point is
+not enough to draw a line, so find two more.\\[5pt]
+Let $y = -1$: \; $x + 3(-1) = 0 \Rightarrow x - 3 = 0 \Rightarrow x = 3$. \; Point $(3, -1)$.\\[4pt]
+Let $y = 1$: \; $x + 3(1) = 0 \Rightarrow x + 3 = 0 \Rightarrow x = -3$. \; Point $(-3, 1)$.\\[5pt]
+Plot $(0,0)$, $(3,-1)$ and $(-3,1)$ and draw the line --- through the
+origin, falling left to right.}
+\say{Fully narrated, and do steps 1 and 2 \emph{fully} even though you know where they are going. The room needs to watch the method produce the same point twice; being told it happens is not the same experience.\\[4pt]
+Then stop and ask what went wrong. The honest answer is \textbf{nothing went wrong} --- the method did exactly what it promised and the answer it gave is correct. The line really does cross both axes at the origin. It is just that ``the two intercepts'' turned out to be one point, and one point does not determine a line.\\[4pt]
+Then the repair, and notice it is not a new technique: go back to Section 3.1, Segment 7 and plot points. Here it is easier to pick $y$ and solve for $x$, which is allowed and which nobody will think of unless you say so.}
+\end{example}
+
+\begin{talkbox}{The tell, and the one sentence to keep if you are out of time}
+\textbf{If $C = 0$ --- if the right-hand side is zero --- the line
+passes through the origin and the intercept method gives you one point
+instead of two.} That is the whole segment in a sentence. If the clock
+has beaten you, say exactly that and move to Segment 5; it is worth
+more than a rushed Segment 5 is.\\[4pt]
+If you do have the time, the fifteen seconds to add is why they should
+care: this is the first method all semester that has a case where it
+does not deliver what it advertises. Recognizing that a procedure has
+hit its limit --- and knowing which older, slower procedure to fall
+back to --- is a more durable skill than either procedure. Say it
+plainly and do not make a speech of it.
+\end{talkbox}
+
+\youtry{Graph $2x - y = 0$.
+        \ans{Both intercepts are $(0,0)$. Let $x = 1$: $y = 2$, point $(1,2)$. Let $x = -1$: $y = -2$, point $(-1,-2)$. Rising line through the origin.}}
+
+%---------------------------------------------------------------
+\segment{5. Horizontal and vertical lines \pnote{NEVER CUT --- this is the day}}{13 min}
+
+\begin{defbox}{Horizontal and vertical lines}
+\textbf{Horizontal line:} \quad $y = b$.\\
+Every point has $y$-coordinate $b$; $x$ can be anything.
+The $y$-intercept is $b$. There is \textbf{no $x$-intercept} (unless $b = 0$).\\[6pt]
+\textbf{Vertical line:} \quad $x = a$.\\
+Every point has $x$-coordinate $a$; $y$ can be anything.
+The $x$-intercept is $a$. There is \textbf{no $y$-intercept} (unless $a = 0$).
+\end{defbox}
+
+\begin{talkbox}{Do not state this rule. Build the table, then state it.}
+This is the highest-error item in Chapter 3 and you have thirteen
+minutes. Spend them.\\[4pt]
+\textbf{The error and why it happens.} Students see $y = 3$, think
+``$y$ is the vertical axis,'' and draw a vertical line. The reasoning
+is fluent and it is exactly backwards, which is why telling them the
+answer does not fix it --- they will re-derive the wrong version under
+pressure on the test.\\[4pt]
+\textbf{The fix is the table, every time.} Do not announce
+``$y = 3$ is horizontal.'' Ask instead: name me a point where $y = 3$.
+Somebody says $(0,3)$. Another. $(1,3)$. Another. $(-2,3)$. Write them
+in a column. Plot them. \emph{The room will see the line before you
+say the word,} and a conclusion they reached is worth ten of a rule you
+announced.\\[4pt]
+\textbf{Then give them the reading that generalises.} The equation says
+what is \textbf{pinned} and leaves everything else \textbf{free}, and
+\textbf{the line runs in the direction of the free variable.} $y = 3$
+pins $y$ and frees $x$; $x$ runs across; the line is horizontal.
+$x = 5$ pins $x$ and frees $y$; $y$ runs up and down; the line is
+vertical.\\[4pt]
+\textbf{And the fallback, which is the real gift:} ``If you are ever
+unsure on the test, do not guess and do not try to remember me saying
+this. Write down three points and plot them. Ten seconds, and it
+cannot be argued with.'' Say that sentence. It is the one that
+actually survives to April.
+\end{talkbox}
+
+\begin{example}[Graph the linear equation $y = -4$.]
+\ans{%
+Every solution has $y = -4$, and $x$ may be anything. Choose
+$x = -3, 1, 6$:
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$x$ & $y$ & $(x, y)$\\
+\midrule
+$-3$ & $-4$ & $(-3, -4)$\\
+$1$  & $-4$ & $(1, -4)$\\
+$6$  & $-4$ & $(6, -4)$\\
+\bottomrule
+\end{tabular}\\[5pt]
+The three points lie on a \textbf{horizontal} line four units below the
+$x$-axis. $y$-intercept $-4$; \textbf{no $x$-intercept} --- the line
+never touches the $x$-axis.}
+\say{Fully narrated, four minutes, and run it exactly as the talkbox says: take the three points from the room before you draw anything. Do not say the word ``horizontal'' until after the third dot is on the board.\\[4pt]
+Then the intercept sentence, and this is where 3.2 closes its own loop: ask for the $x$-intercept. There isn't one. A horizontal line four units down never crosses the $x$-axis, so the intercept method from Segment 3 \emph{cannot graph this equation} --- it would return one intercept and nothing else. That is the second failure case you promised them before the break. Point back at Segment 4 and say ``that is two,'' and then say that these two are the whole list.}
+\end{example}
+
+\begin{example}[Graph the linear equation $x = 5$.]
+\ans{%
+Every solution has $x = 5$, and $y$ may be anything. Choose
+$y = -3, 1, 5$:
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$x$ & $y$ & $(x, y)$\\
+\midrule
+$5$ & $-3$ & $(5, -3)$\\
+$5$ & $1$  & $(5, 1)$\\
+$5$ & $5$  & $(5, 5)$\\
+\bottomrule
+\end{tabular}\\[5pt]
+The three points lie on a \textbf{vertical} line five units right of the
+$y$-axis. $x$-intercept $5$; \textbf{no $y$-intercept}.}
+\say{Half speed, and make them do the table again rather than reasoning by analogy from the last one --- analogy is exactly the faculty that produces the error.\\[4pt]
+One beat worth thirty seconds, for the students who want a reason rather than a procedure: put both equations in standard form. $y = -4$ is $0x + 1y = -4$, and $x = 5$ is $1x + 0y = 5$. Both really are $Ax + By = C$; one of the coefficients is just zero. And the coefficient that is zero belongs to the variable that is \textbf{free}, which is the variable whose axis the line runs along. That is the same rule as the talkbox, arriving as algebra instead of as a picture, and for a certain kind of student it is the version that sticks.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Graph $y = 3$ and $x = -2$ on the same coordinate system. Where do they cross? \cuttable]\label{ex:hv3}
+\ans{%
+$y = 3$: \; points $(-2, 3)$, $(0, 3)$, $(1, 3)$ --- a horizontal line
+three units above the $x$-axis.\\[4pt]
+$x = -2$: \; points $(-2, 3)$, $(-2, 0)$, $(-2, -2)$ --- a vertical line
+two units left of the $y$-axis.\\[4pt]
+They cross at $\mathbf{(-2, 3)}$ --- the one point that satisfies both
+equations at once.}
+\say{No narration; ninety seconds. Its value is entirely in the last line and in the fact that both lines are on one grid where they cannot be confused with each other. And the crossing point is a system of two equations with one solution, which is Chapter 5 --- say the word ``later'' and nothing else.}
+\end{example}
+\end{optional}
+
+\youtry{Graph $y = 1$. \ans{horizontal, one unit up; no $x$-intercept} \qquad
+        Graph $x = -3$. \ans{vertical, three units left; no $y$-intercept} \qquad
+        Graph $y = 0$. \ans{that \emph{is} the $x$-axis}}
+
+%---------------------------------------------------------------
+\segment{6. Which method, and when}{5 min}
+
+\begin{defbox}{Choosing a method}
+\begin{tabular}{@{}p{0.34\linewidth}p{0.60\linewidth}@{}}
+\toprule
+\textbf{The equation looks like} & \textbf{Do this}\\
+\midrule
+$y = $ something with $x$ \newline (e.g.\ $y = 2x + 1$)
+  & \textbf{Plot points.} $y$ is already alone, so a table is fast. Section 3.1.\\
+\addlinespace[3pt]
+$Ax + By = C$, with $C \ne 0$ \newline (e.g.\ $3x + 4y = 12$)
+  & \textbf{Use intercepts.} Let $y = 0$, then $x = 0$, then a checkpoint. Section 3.2.\\
+\addlinespace[3pt]
+$Ax + By = 0$ \newline (e.g.\ $x + 3y = 0$)
+  & Intercepts \textbf{collapse to the origin}. Plot two extra points.\\
+\addlinespace[3pt]
+$y = $ a number \newline (e.g.\ $y = -4$)
+  & \textbf{Horizontal line.} No table needed --- you already know the picture.\\
+\addlinespace[3pt]
+$x = $ a number \newline (e.g.\ $x = 5$)
+  & \textbf{Vertical line.}\\
+\bottomrule
+\end{tabular}
+\end{defbox}
+
+\say{Board this table and then say the only thing that matters about it: \textbf{every one of these is the same method.} Find some solutions, plot them, draw the line. The rows differ only in which solutions are cheapest to find --- and in the last two rows they are so cheap you can skip the arithmetic entirely.\\[4pt]
+Then be honest about the homework, because it will save you an email: the exercise sets do not tell them which row they are in. They have to look at the equation and decide, and \emph{that} is the skill this table is for. Sixty seconds --- give the room four equations off the top of your head and have them call out the row, no work, just the row.}
+
+%---------------------------------------------------------------
+\segment{7. Close, and homework}{3 min}
+
+\begin{talkbox}{The four sentences of today}
+An answer is a \textbf{pair} now, there are infinitely many of them, and
+that is why the answer to the whole question is a \textbf{picture}.
+\; Plot across first and then up or down, and a \textbf{zero in the
+pair puts you on an axis}. \; To find an intercept, \textbf{set the
+other variable to zero} --- and plot \textbf{three} points, never two,
+because the third one is the only thing that catches a mistake.
+\; And the one that costs the most points: \textbf{$y =$ a number is
+\emph{horizontal}, $x =$ a number is \emph{vertical}}, and three rows
+of a table settles it in ten seconds.
+\end{talkbox}
+
+\say{Say those four while pointing at the four places on the board where they already live --- the big labelled grid from Section 3.1, Segment 2, the points $C(-3,0)$ and $D(0,-3)$, the three-point graph in Segment 3, and the two tables from Segment 5. Do not write them. Sixty seconds.}
+
+\say{Homework: ``3.1 and 3.2, due Thursday. Three rules. One: use a straightedge and label both axes --- a freehand line through three correct points can still be marked wrong, and that is a terrible way to lose a point. Two: \emph{always plot the third point}, on every single problem, even the ones that only ask for two. It takes ten seconds and it is the only error-catching you get. Three: when an equation is just a letter equal to a number, build the little three-row table before you draw anything, every time, even once you are sure. Especially once you are sure.''}
+
+\say{Preview in one sentence, no more: ``Next time all our lines get a number attached to them that says how steep they are and which way they tilt --- that number is called slope, and it is the idea the rest of Chapter 3 is built on.''}
+
+\say{If you are somehow \emph{ahead} at 1:55, do not start 3.3. Put four equations on the board unlabelled --- $y = 2x - 1$, \; $2x + 5y = 10$, \; $x = -4$, \; $3x - y = 0$ --- and have the room sort them into the four rows of the Segment 6 table and say what the graph looks like, without doing any arithmetic. It is the highest-value five minutes available and it rehearses the one decision the homework will actually ask them to make.}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W5_D2.tex, which covered
+%  Sections 3.1, 3.2. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Four things.
+%
+%  First, there is no debt. The unit test closed Chapter 2 and nothing
+%  is carried over. That is the good news and it is also the trap --
+%  see the third item.
+%
+%  Second, this is a NEW CHAPTER and it is the first genuinely new
+%  object since Week 1. For four weeks an answer has been a number.
+%  Starting today an answer is a PAIR, and the answer to a whole
+%  question is a PICTURE. That is a bigger jump than the page count
+%  suggests, and it is why Segments 2-7 are slower than the amount of
+%  arithmetic in them would justify. Do not read the light algebra as
+%  permission to move fast.
+%
+%  Third, and this is the shape of the day: 3.1 is long and comfortable
+%  and 3.2 is short with one nasty item at the very end. Section 3.1 is
+%  six objectives of plotting and substituting, all of it pleasant, none
+%  of it hard. Section 3.2 is three objectives, and the third one --
+%  horizontal and vertical lines -- is four slides of material with the
+%  highest error rate anywhere in Chapter 3.
+%
+%    THE FAILURE MODE OF THIS LESSON IS PREDICTABLE: you enjoy 3.1,
+%    the room enjoys 3.1, you arrive at Segment 13 with five minutes
+%    left, and "y = 3 is a horizontal line" gets said once instead of
+%    demonstrated. Then a third of the class writes a vertical line on
+%    the test. Segment 13 is twelve minutes and it is LAST, which means
+%    it is the segment the clock eats. Protect it by cutting forward
+%    out of 3.1 -- the cut list is ordered for exactly this.
+%
+%  Fourth: 3.2 is not a new method so much as a shortcut for the method
+%  in 3.1, and it fails in two specific cases (a line through the
+%  origin, and a horizontal or vertical line). Both failures are on the
+%  board today -- Segments 12 and 13. A student who knows the shortcut
+%  and not its two failures is worse off than one who plots points every
+%  time. Say that out loud in Segment 9.
+%
+%  TEN BOARD BOXES, one of which is a table (the method-selection table
+%  in Segment 14). Budget about 13 minutes of writing across the period.
+%  The green talkboxes are spoken over a worked example, 20-30 seconds.
+%
+%  BRING A STRAIGHTEDGE. You are about to spend two hours telling them
+%  their lines have to be straight.
+%

@@ -1,0 +1,225 @@
+%=====================================================================
+%  ccdm114quiz.sty  --  CCDM 114N Introductory Algebra quizzes
+%
+%  Layout for every quiz, based on the Quiz 7 format. The quiz files
+%  hold only content.
+%
+%  PACKAGE OPTIONS
+%    student   Student copy. Default is the answer key. Answers sit in
+%              zero-height boxes, so both versions break identically.
+%
+%  PREAMBLE SETUP (in each quiz file)
+%    \quiztitle{Quiz 7 \,(Take-Home)}
+%    \quizsections{7.1--7.3, 7.6}   % footer, right
+%    \quizdate{November 16, 2026}   % footer, left
+%    \quizpoints{25}                % the "Score: ___/25" line
+%  The title block prints itself at \begin{document}; the page count
+%  in the header is automatic.
+%
+%  BODY COMMANDS
+%    \prob[pts]{lead-in}         numbered problem, "(pts pts)" tag
+%    \probx{tag}{lead-in}        numbered problem, any tag text
+%    \sub{a}{prompt}{tag}        lettered sub-question
+%    \subec{b}{prompt}{pts}      extra-credit sub-question
+%    \prompt{...}                an indented un-lettered prompt line
+%    \ans[width]{label}{answer}  answer line under a sub-question
+%    \key{...}                   answer-key overlay
+%    \work{inches}               blank work space (\workscale scales all)
+%    \blk[width]{answer}         fill-in blank (\tblk: grows with a tall answer)
+%    \aline{...}                 an indented line at answer depth
+%    \ai  \si                    indents: answer depth (2.6em), part (1em)
+%    \bub \bubk                  answer bubbles (\bubk = correct)
+%    \cbx \cbxk                  check boxes  (\cbxk = correct)
+%    \twoparts \threeparts \fourparts   (a)(b)(c)(d) on one line
+%    \bl \bls                    plain blank rules
+%    \nline{tikz}                number line -10..10 (Quiz 3)
+%    \cgrid[unit]{tikz}          coordinate grid -6..6 (Quiz 4)
+%=====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccdm114quiz}[2026/12/19 CCDM 114N quizzes]
+
+\newif\ifkey \keytrue
+\DeclareOption{student}{\keyfalse}
+\DeclareOption{key}{\keytrue}
+\ProcessOptions\relax
+
+%---------------------------- packages -------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb}
+\IfFileExists{newtxtext.sty}
+  {\RequirePackage{newtxtext,newtxmath}}
+  {\RequirePackage{mathptmx}}
+\RequirePackage[letterpaper,top=0.5in,bottom=0.45in,left=0.7in,right=0.7in,%
+            headheight=14pt,headsep=8pt,footskip=16pt]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{needspace}
+\RequirePackage{lastpage}
+\RequirePackage{tikz}
+
+\definecolor{solred}{HTML}{8B1A1A}
+
+%---------------------------- quiz data ------------------------------
+\newcommand{\@quiztitle}{Quiz}
+\newcommand{\@quizsections}{}
+\newcommand{\@quizdate}{}
+\newcommand{\@quizpoints}{}
+\newcommand{\quiztitle}[1]{\renewcommand{\@quiztitle}{#1}}
+\newcommand{\quizsections}[1]{\renewcommand{\@quizsections}{#1}}
+\newcommand{\quizdate}[1]{\renewcommand{\@quizdate}{#1}}
+\newcommand{\quizpoints}[1]{\renewcommand{\@quizpoints}{#1}}
+
+%---------------------------- header ---------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\textbf{CCDM 114N: Introductory Algebra}}
+\rhead{\footnotesize Page \thepage\ of \pageref{LastPage}}
+\lfoot{\footnotesize \textbf{\@quizdate}}
+\rfoot{\footnotesize Sections \@quizsections}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%---------------------------- spacing --------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\abovedisplayskip=4pt \belowdisplayskip=4pt
+\abovedisplayshortskip=3pt \belowdisplayshortskip=3pt
+\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=2.0em}
+
+%---------------------------- title block ----------------------------
+\newcommand{\makequiztitle}{%
+  \begin{center}
+    {\Large\bfseries \@quiztitle}\\[2pt]
+  \end{center}
+  \vspace{4pt}
+  \noindent
+  \textbf{Name:} \rule{2.8in}{0.4pt} \hfill \textbf{Class \#:} \rule{0.5in}{0.4pt} \hfill
+  \textbf{Section:} \rule{0.5in}{0.4pt} \hfill \textbf{Score:} \rule{0.5in}{0.4pt}\textbf{/\@quizpoints}\par
+  \vspace{6pt}}
+\AtBeginDocument{\makequiztitle}
+
+%---------------------------- problems -------------------------------
+% Numbered problem. The argument is the LEAD-IN LINE only, so that the
+% point tag rides on the same line. Multi-part lists go after the call.
+\newcounter{prob}
+\newcommand{\prob}[2][5]{%
+  \par\vspace{5pt}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{(#1 pts)}\par\nobreak}
+
+% Same numbering as \prob, but the point tag is raw text.
+\newcommand{\probx}[2]{%
+  \par\vspace{5pt}\refstepcounter{prob}%
+  \noindent\textbf{\theprob.}~#2\hfill\textbf{#1}\par\nobreak}
+
+% Sub-question:  \sub{letter}{prompt}{point tag}
+\newcommand{\sub}[3]{%
+  \par\vspace{3pt}\hspace*{1.0em}\textbf{(#1)}~#2\hfill #3\par\nobreak}
+
+% Extra-credit sub-question: same as \sub, with the tag in bold.
+\newcommand{\subec}[3]{%
+  \sub{#1}{\textbf{Extra Credit:} #2}{\textbf{(+#3 EC)}}}
+
+% An indented prompt with no letter.
+\newcommand{\prompt}[1]{\par\vspace{3pt}\hspace*{1.0em}#1\par\nobreak}
+
+% Blank work space, in inches.
+\newcommand{\workscale}{1.0}
+\newcommand{\work}[1]{\par\vspace{\workscale\dimexpr#1in\relax}}
+
+% Answer-key overlay: zero height, so it never shifts the layout.
+% The \par and both \nointerlineskip's fire in BOTH modes, so the
+% student copy is exactly as tall as the key.
+\newcommand{\key}[1]{%
+  \par\nointerlineskip
+  \ifkey
+    \vbox to 0pt{\vskip 3pt
+      \hbox to \linewidth{%
+        \begin{minipage}[t]{\linewidth}\color{solred}\small #1\end{minipage}\hss}%
+      \vss}%
+  \fi
+  \nointerlineskip}
+
+% \blk[width]{answer}: a rule on the student copy, the answer (smashed,
+% so tall math cannot change the line height) on the key.
+\newcommand{\blk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\smash{\color{solred}#2}\else\rule{#1}{0.4pt}\fi}}
+
+% \tblk[width]{answer}: the same blank, NOT smashed -- a tall answer
+% makes the key's line taller. Quizzes 1-5 were laid out with this one.
+\newcommand{\tblk}[2][0.95in]{%
+  \makebox[#1][l]{\ifkey\color{solred}#2\else\rule{#1}{0.4pt}\fi}}
+
+% Indents: \ai = answer depth, \si = sub-question depth.
+\newcommand{\ai}{\hspace*{2.6em}}
+\newcommand{\si}{\hspace*{1.0em}}
+% A line at answer depth, with a little air above.
+\newcommand{\aline}[1]{\par\vspace{4pt}\ai #1}
+
+% Answer line under a sub-question:  \ans[width]{label}{answer}
+% The \vphantom strut makes every answer line tall enough for a
+% built-up fraction in both versions.
+\newcommand{\ans}[3][1.8in]{%
+  \vspace{4pt}\hspace*{2.6em}$\vphantom{\dfrac{x^2}{x_2}}$#2~\blk[#1]{#3}}
+
+% Answer bubbles: \bub empty; \bubk = the correct one (star on the key).
+\newcommand{\bub}{\makebox[0.9em][c]{$\bigcirc$}}
+\newcommand{\bubk}{\makebox[0.9em][c]{\ifkey\textcolor{solred}{$\bigstar$}\else$\bigcirc$\fi}}
+
+% Check boxes: \cbx empty; \cbxk = the correct one (crossed on the key).
+\newcommand{\cbx}{\makebox[1em][c]{$\square$}}
+\newcommand{\cbxk}{\makebox[1em][c]{\ifkey\textcolor{solred}{$\boxtimes$}\else$\square$\fi}}
+
+% Plain blank rules.
+\newcommand{\bl}{\rule{0.95in}{0.4pt}}
+\newcommand{\bls}{\rule{0.6in}{0.4pt}}
+
+% Short parts on one line.
+\newcommand{\twoparts}[2]{\par\vspace{3pt}%
+  \hspace*{1.6em}\makebox[0.46\linewidth][l]{(a)\;\,#1}(b)\;\,#2\par}
+\newcommand{\threeparts}[3]{\par\vspace{3pt}%
+  \hspace*{1.2em}(a)\;\,#1 \hfill (b)\;\,#2 \hfill (c)\;\,#3 \hspace*{1.2em}\par}
+\newcommand{\fourparts}[4]{\par\vspace{3pt}%
+  \hspace*{0.8em}(a)\;\,#1 \hfill (b)\;\,#2 \hfill (c)\;\,#3 \hfill (d)\;\,#4 \hspace*{0.8em}\par}
+
+%---------------------------- pictures (TikZ) ------------------------
+% Key-only marks: wrap them in \ifkey ... \fi.
+\tikzset{
+  keyline/.style      = {line width=1.4pt, solred},
+  keylinearrow/.style = {line width=1.2pt, solred, latex-latex},
+  keydot/.style       = {solred, fill=solred},
+  keyopen/.style      = {solred, fill=white, line width=1.1pt},
+  keylbl/.style       = {solred, font=\scriptsize\bfseries, fill=white, inner sep=1pt},
+}
+
+% \nline{extra drawing}: number line -10..10, ticks every 2.
+\newcommand{\nline}[1]{%
+  \begin{tikzpicture}[x=0.33in, line cap=round]
+    \draw[-latex, line width=0.6pt] (-10.6,0) -- (10.6,0);
+    \foreach \i in {-10,-8,-6,-4,-2,0,2,4,6,8,10} {
+      \draw[line width=0.6pt] (\i,0.09) -- (\i,-0.09);
+      \node[font=\scriptsize, below=1pt] at (\i,-0.09) {$\i$};
+    }
+    #1
+  \end{tikzpicture}}
+
+% \cgrid[unit]{extra drawing}: blank coordinate plane -6..6.
+\newcommand{\cgrid}[2][0.225in]{%
+  \begin{tikzpicture}[x=#1, y=#1, line cap=round]
+    \draw[black!35, line width=0.35pt, step=1] (-6,-6) grid (6,6);
+    \draw[-latex, line width=0.7pt] (-6.5,0) -- (6.7,0)
+         node[right, font=\scriptsize] {$x$};
+    \draw[-latex, line width=0.7pt] (0,-6.5) -- (0,6.7)
+         node[above, font=\scriptsize] {$y$};
+    \foreach \i in {-6,-4,-2,2,4,6} {
+      \draw[line width=0.6pt] (\i,0.15) -- (\i,-0.15);
+      \draw[line width=0.6pt] (0.15,\i) -- (-0.15,\i);
+      \node[font=\tiny, below=1pt, fill=white, inner sep=0.6pt] at (\i,-0.15) {$\i$};
+      \node[font=\tiny, left=1pt,  fill=white, inner sep=0.6pt] at (-0.15,\i) {$\i$};
+    }
+    #2
+  \end{tikzpicture}}
+
+\endinput

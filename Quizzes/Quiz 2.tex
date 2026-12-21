@@ -1,0 +1,79 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  QUIZ 2 : Sections 1.6 - 2.1
+%
+%  * Exactly two pages, so it prints on one sheet double-sided.
+%  * 6 problems, 100 points, sized for a 10-minute quiz.
+%  * Several items from the bank are folded into single problems:
+%      Problem 1 = the three signed multiply/divide items
+%      Problem 2 = the exponent item and the order-of-operations item
+%      Problem 4 = both linear/nonlinear items
+%      Problems 5-6 = both addition-property items
+%
+%  ADJUSTING THE WORK SPACE
+%  ------------------------
+%  Every problem ends with \work{...}, which is inches of blank room
+%  underneath it. The page is full, so if you add space in one place
+%  take it out of another or you will spill onto a third page.
+%  \workscale scales every one of them at once.
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114quiz}   % add [student] for the student copy
+
+\quiztitle{Quiz 2}
+\quizsections{1.7--2.1}
+\quizdate{September 9, 2026}
+\quizpoints{45}
+
+\begin{document}
+
+%=====================  PAGE 1 : Sections 1.6-1.8  ===================
+\prob[12]{Perform the indicated multiplication or division. DOUBLE-CHECK NEGATIVES}
+\threeparts{$\dfrac{1}{4}(-36) = $ \tblk[0.6in]{$-9$}}%
+{$(-10)(-4) = $ \tblk[0.6in]{$20$}}%
+{$0(-23) = $ \tblk[0.6in]{$0$}}
+\key{\hspace*{1.2em}(a) different signs, so the product is negative: $-\dfrac{36}{4} = -9$\\
+\hspace*{1.2em}(b) same signs, so the quotient is positive: $80 \div 4 = 20$\\
+\hspace*{1.2em}(c) zero times any number is zero}
+\work{2.5}
+
+\prob[8]{Evaluate each expression.}
+\twoparts{$2^3$}{$\dfrac{13 + 7}{3^2 - 2^2}$}
+\key{(a) $2^3 = 2\cdot 2\cdot 2 = 8$ \qquad\qquad
+(b) $\dfrac{13+7}{3^2-2^2} = \dfrac{20}{9-4} = \dfrac{20}{5} = 4$\\[2pt]
+\textit{[simplify the numerator and the denominator completely, then divide]}}
+\work{2.7}
+
+\prob[5]{Simplify the algebraic expression, if possible: \quad $28x^2 - 31x^2$}
+\key{$28x^2 - 31x^2 = (28 - 31)x^2 = -3x^2$ \quad
+\textit{[like terms: same variable, same exponent]}}
+\work{2.55}
+
+\newpage
+%=====================  PAGE 2 : Section 2.1  ========================
+\prob[6]{Determine whether each equation is linear or nonlinear. DO NOT SOLVE ANYTHING.}
+\twoparts{$7x + 16 = 23$ \quad \tblk[1.0in]{linear}}%
+{$6x^2 - 5 = 15$ \quad \tblk[1.0in]{nonlinear}}
+\key{\hspace*{1.6em}A linear equation has the variable to the first power only. In (b) the
+term $6x^2$ has an exponent of $2$, so it is nonlinear.}
+\work{0.5}
+
+\prob[5]{Solve using the addition property of equality. Check your proposed solution.}
+\vspace{3pt}\hspace*{1.6em}$x + \dfrac{5}{2} = \dfrac{11}{2}$
+\hfill Solution set: \tblk[0.9in]{$\{\,3\,\}$} \hspace*{1.2em}
+\key{\hspace*{1.6em}$x + \dfrac{5}{2} - \dfrac{5}{2} = \dfrac{11}{2} - \dfrac{5}{2}
+\;\Longrightarrow\; x = \dfrac{6}{2} = 3$\\[2pt]
+\hspace*{1.6em}Check: $3 + \dfrac{5}{2} = \dfrac{6}{2} + \dfrac{5}{2} = \dfrac{11}{2}$ \checkmark}
+\work{3.7}
+
+\prob[9]{Solve using the addition property of equality. Simplify each side first, then check.}
+\vspace{3pt}\hspace*{1.6em}$7 - 8x + 8 + 5x + 4x - 4 = 7 + 2\cdot 5$
+\hfill Solution set: \tblk[0.9in]{$\{\,6\,\}$} \hspace*{1.2em}
+\key{\hspace*{1.6em}Left: $(-8x + 5x + 4x) + (7 + 8 - 4) = x + 11$. \quad
+Right: $7 + 10 = 17$.\\[2pt]
+\hspace*{1.6em}$x + 11 = 17 \;\Longrightarrow\; x + 11 - 11 = 17 - 11 \;\Longrightarrow\; x = 6$\\[2pt]
+\hspace*{1.6em}Check: $7 - 48 + 8 + 30 + 24 - 4 = 17$ \checkmark}
+\work{4.2}
+
+\end{document}

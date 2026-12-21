@@ -1,0 +1,373 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 3.3 -- Slope
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from W6_D1.tex (the old day-by-day files).
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{3.3}{Slope}
+\lecturetime{51}{43}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:04}{From ``rises'' and ``falls'' to a number (Segment 1)}
+\pace{0:04}{0:12}{Rise, run, and the slope formula (Segment 2)}
+\pace{0:12}{0:20}{Finding slope from two points (Segment 3)}
+\pace{0:20}{0:30}{The two special cases: zero slope and undefined slope (Segment 4)}
+\pace{0:30}{0:37}{Parallel lines (Segment 5)}
+\pace{0:37}{0:45}{Perpendicular lines (Segment 6)}
+\pace{0:45}{0:51}{Slope as a rate of change (Segment 7)}
+\end{pacingplan}
+
+\colorkey{Four here: Slope of a line, Slope and parallel lines, Slope and perpendicular lines, and Slope as rate of change.}
+
+\begin{talkbox}{What today actually is, in three sentences}
+Since Week 5 you have been saying ``rises left to right'' and ``falls
+left to right'' without ever putting a number on \emph{how much}.
+Today that number gets a name --- \textbf{slope} --- and a formula,
+and it is going to be the single most-used word for the rest of the
+semester, including in Chapters 4 and beyond.\\[4pt]
+Nothing today \emph{replaces} anything you already have. Slope is a
+faster way to compare two lines than drawing both of them. The
+slope-intercept form in Section 3.4 is a faster way to graph a line
+than a three-point table, \emph{when the equation is already solved
+for $y$} --- and when it is not, you solve for $y$ first and then use
+the fast way. Say this out loud more than once: point-plotting and
+intercepts did not stop working, they are just slower for the jobs
+today's tools are built for.\\[4pt]
+\textbf{Section 3.4, Segment 3 is the segment that pays for the whole day.}
+Graphing from $y = mx + b$ is the technique this class will lean on
+the hardest between now and the final. Protect it the way you
+protected Section 3.4, Segment 6 last time --- by moving briskly through Section
+3.3, not by rushing Section 3.4, Segment 3 itself.
+\end{talkbox}
+
+\say{Opening line: ``For three classes now, every line you have drawn has either climbed the page or dropped down it, and you have described that with your hand and with the words `rises' and `falls.' That was always secretly a measurement waiting for a number. Today it gets one. Nothing about the lines changes -- only what we call how steep they are, and once we can put a number on steepness, we can compare lines, sort them, and eventually build one from scratch without ever plotting a single point. That last part is Section 3.4, and it is worth staying sharp for.''}
+
+\begin{cutlist}{8}{43}
+  \item \cut{\textbf{Segment 7, second half}} (3 min) --- the ``women'' line in the rate-of-change graph. \emph{Keep the men's line; it alone makes the point.}
+  \item \cut{\textbf{Example \ref{ex:perp2}}} in Segment 6 (3 min) --- the second perpendicular check.
+  \item \cut{\textbf{Example \ref{ex:par2}}} in Segment 5 (2 min) --- the second parallel check.
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. From ``rises'' and ``falls'' to a number}{4 min}
+
+\begin{talkbox}{Redraw two old lines and ask the question you have never asked}
+Sketch, quickly and side by side, two lines you have already drawn
+this semester: something like $y = 2x$ from Segment 7 of 3.1, and
+$y = -2x + 3$ from the optional example in the same segment. Both are
+already familiar --- one rises, one falls, you have said so before.\\[4pt]
+Now ask a question you have never asked in this room: \textbf{``Which
+one is steeper?''} If both are on the board at the same scale, the
+room can answer by eye. Then ask the harder version: \textbf{``How
+much steeper, exactly?''} Silence is the correct response. Eyeballing
+tells you \emph{that} one line climbs faster; it does not give you a
+number. \textbf{That missing number is what the rest of today builds.}
+\end{talkbox}
+
+\say{Four minutes, no examples, just the two old graphs and the two questions. Do not answer the second question yet -- let it hang into Segment 2, where the formula answers it. If the room is slow off the test-free morning, that is fine; this segment does not need energy, it needs the question to land.}
+
+%---------------------------------------------------------------
+\segment{2. Rise, run, and the slope formula \pnote{never cut}}{8 min}
+
+\begin{defbox}{Slope of a line}
+Given two distinct points $(x_1, y_1)$ and $(x_2, y_2)$ on a line, the
+\textbf{slope} of the line, denoted $m$, is
+\[
+m = \frac{\text{rise}}{\text{run}} = \frac{y_2 - y_1}{x_2 - x_1},
+\qquad x_2 \ne x_1.
+\]
+\textbf{Rise} is the change in $y$ (vertical). \textbf{Run} is the
+change in $x$ (horizontal).
+\end{defbox}
+
+\say{Draw two points on a fresh grid, connect them, then drop a dashed vertical segment and a dashed horizontal segment between them to make a right triangle -- the rise is the vertical leg, the run is the horizontal leg. This picture is the whole idea; the formula is just the picture written as arithmetic. Leave it on the board, you will point at it all period.\\[4pt]
+Write the formula only after the picture is up, and narrate the subtraction as ``second $y$ minus first $y$, over second $x$ minus first $x$'' rather than by letter -- it is easier to say correctly under pressure than ``$y_2$ minus $y_1$.''}
+
+\begin{talkbox}{It does not matter which point is ``first'' --- but you must be consistent}
+Either point may be $(x_1,y_1)$ and the other $(x_2,y_2)$; the slope
+comes out the same either way. \textbf{What you may not do} is subtract
+in one order on top and the opposite order on the bottom -- swap the
+order in the numerator only, or the denominator only, and the sign of
+the slope flips and is wrong.\\[4pt]
+Give them the fix, because it is the one that survives a test: label
+the two points \emph{before} you subtract anything, right on the page
+-- write $(x_1,y_1)$ under one point and $(x_2,y_2)$ under the other --
+and then the formula is just filling in blanks.
+\end{talkbox}
+
+%---------------------------------------------------------------
+\segment{3. Finding slope from two points \pnote{never cut the first example}}{8 min}
+
+\begin{example}[Find the slope of the line through $(1, 2)$ and $(4, 11)$.]
+\ans{%
+Label: $(x_1,y_1) = (1,2)$, \; $(x_2,y_2) = (4,11)$.
+\[
+m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{11 - 2}{4 - 1} = \frac{9}{3} = 3.
+\]
+The slope is $3$. Since the slope is \textbf{positive}, the line
+\textbf{rises} from left to right.}
+\say{Fully narrated. Write the labels under the points exactly as the talkbox said, before touching the fraction. Plot both points on a small grid after you finish and let the room see a positive, fairly steep line -- and say the number $3$ means ``up $3$ for every $1$ across,'' tying the abstract fraction back to the rise/run picture from Segment 2.}
+\end{example}
+
+\begin{example}[Find the slope of the line through $(-3, 6)$ and $(2, -4)$.]
+\ans{%
+Label: $(x_1,y_1) = (-3,6)$, \; $(x_2,y_2) = (2,-4)$.
+\[
+m = \frac{-4 - 6}{2 - (-3)} = \frac{-10}{5} = -2.
+\]
+The slope is $-2$. Since the slope is \textbf{negative}, the line
+\textbf{falls} from left to right.}
+\say{Half speed. The line to stop on is $2 - (-3)$ in the denominator -- subtracting a negative, from Week 1, and it is exactly where a rushed student drops a sign and turns $-2$ into $2$ or $-10$ into $-10/{-5}=2$. Ask the room to justify the $+3$ before moving on.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Find the slope of the line through $(0, -1)$ and $(5, 3)$. \cuttable]\label{ex:shallow}
+\ans{%
+$m = \dfrac{3-(-1)}{5-0} = \dfrac{4}{5}$. Positive slope; the line
+rises, and rises gently -- for every $5$ across, only $4$ up.}
+\say{No narration -- take it from the room. Its only job is a slope that is a proper fraction less than $1$, so the room sees a shallow positive slope right after a steep one, and starts reading the \emph{size} of $m$, not just its sign.}
+\end{example}
+\end{optional}
+
+\youtry{Find the slope through $(2, 3)$ and $(6, 15)$. \ans{$m = 3$} \qquad
+        Find the slope through $(-4, 5)$ and $(1, -5)$. \ans{$m = -2$}}
+
+%---------------------------------------------------------------
+\segment{4. The two special cases: zero slope and undefined slope \pnote{NEVER CUT --- highest error rate in 3.3}}{10 min}
+
+\begin{talkbox}{Do not state these. Build them, the same way you built horizontal and vertical lines.}
+This is the 3.3 version of Section 3.2, Segment 5, and it deserves
+the same treatment: do not announce the rule, make the arithmetic
+produce it.\\[4pt]
+\textbf{Zero slope.} When the two points have the \emph{same}
+$y$-coordinate, the rise is $0$ and $m = 0$. A slope of exactly zero is
+a \textbf{horizontal} line -- and if that word is ringing a bell, it
+should be, because $y = b$ was exactly this line three days ago.\\[4pt]
+\textbf{Undefined slope.} When the two points have the \emph{same}
+$x$-coordinate, the run is $0$, and division by $0$ is undefined. There
+is no slope -- not zero, \textbf{undefined} -- and the line is
+\textbf{vertical}, which was $x = a$ three days ago.\\[4pt]
+\textbf{The error to name out loud, because it is common and fluent:}
+students see ``slope $0$'' and think ``no steepness, so the line must
+be vertical, straight up,'' which is backwards. Say the fix plainly:
+\textbf{zero slope means zero rise -- flat -- horizontal.} No slope at
+all (undefined) is what happens when the run collapses -- and a line
+with no sideways motion at all is vertical.
+\end{talkbox}
+
+\begin{example}[Find the slope of the line through $(2, 5)$ and $(6, 5)$, or state that it is undefined. State whether the line is horizontal or vertical.]
+\ans{%
+\[
+m = \frac{5-5}{6-2} = \frac{0}{4} = 0.
+\]
+The slope is $0$. Since the slope is zero, the line is
+\textbf{horizontal}.}
+\say{Fully narrated. Plot both points -- same height, different horizontal position -- and let the room see the flat line before you write the word ``horizontal.'' Point at the numerator: rise of $0$ is not a computational accident, it is the definition of ``same height.''}
+\end{example}
+
+\begin{example}[Find the slope of the line through $(1, 4)$ and $(1, 6)$, or state that it is undefined. State whether the line is horizontal or vertical.]
+\ans{%
+\[
+m = \frac{6-4}{1-1} = \frac{2}{0}.
+\]
+Because division by $0$ is undefined, \textbf{the slope is undefined}.
+Since the slope is undefined, the line is \textbf{vertical}.}
+\say{Half speed. Plot both points -- same horizontal position, different height -- and let the room see the vertical line \emph{before} the division breaks. The moment to stop on is $\frac{2}{0}$ itself: do not write ``$= 0$'' out of habit and do not write ``$=$ undefined'' as if that were a number. Say the sentence: ``division by zero is undefined, so the slope itself does not exist here.''}
+\end{example}
+
+\begin{talkbox}{The fallback, and it is the same fallback as last time}
+\textbf{If you ever forget which is which on a test, plot the two
+points.} If they sit at the same height, the line between them is
+flat -- horizontal, slope $0$. If they sit at the same sideways
+position, the line between them stands straight up -- vertical, slope
+undefined. Two dots and a look answers it every time, and it cannot be
+argued with.
+\end{talkbox}
+
+\youtry{Find the slope through $(-2, 7)$ and $(4, 7)$; name horizontal or vertical.
+        \ans{$m=0$; horizontal} \qquad
+        Find the slope through $(3, -1)$ and $(3, 8)$; name horizontal or vertical.
+        \ans{undefined; vertical}}
+
+%---------------------------------------------------------------
+\segment{5. Parallel lines \pnote{never cut}}{7 min}
+
+\begin{defbox}{Slope and parallel lines}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item If two non-vertical lines are \textbf{parallel}, they have the \textbf{same slope}.
+  \item If two distinct non-vertical lines have the same slope, they are parallel.
+  \item Two distinct vertical lines (both with undefined slope) are parallel to each other.
+\end{enumerate}
+\end{defbox}
+
+\begin{example}[Show that the line through $(4, 2)$ and $(6, 6)$ is parallel to the line through $(0, -2)$ and $(1, 0)$.]
+\ans{%
+Slope of the first line: \; $m = \dfrac{6-2}{6-4} = \dfrac{4}{2} = 2$.\\[5pt]
+Slope of the second line: \; $m = \dfrac{0-(-2)}{1-0} = \dfrac{2}{1} = 2$.\\[5pt]
+The two slopes are equal, so \textbf{the lines are parallel.}}
+\say{Fully narrated. Compute both slopes fully, side by side on the board, before saying the word ``parallel'' -- the comparison is the content, not the conclusion. If time allows, sketch both lines quickly on the same small grid so the room sees two lines tilted identically but sitting in different places.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Are the lines through $(-1, 3)$, $(2, 9)$ and through $(0, 5)$, $(3, 10)$ parallel? \cuttable]\label{ex:par2}
+\ans{%
+First slope: $\dfrac{9-3}{2-(-1)} = \dfrac{6}{3} = 2$.\\[4pt]
+Second slope: $\dfrac{10-5}{3-0} = \dfrac{5}{3}$.\\[4pt]
+The slopes are \textbf{not} equal ($2 \ne \tfrac{5}{3}$), so the lines
+are \textbf{not} parallel.}
+\say{No narration. Its only job is to show a ``no'' answer -- every other example in this segment says yes, and a room that only ever sees confirming examples starts trusting the vocabulary instead of the arithmetic.}
+\end{example}
+\end{optional}
+
+\youtry{Is the line through $(0,1)$, $(3,7)$ parallel to the line through $(-2,0)$, $(0,4)$?
+        \ans{Slopes are both $2$: yes, parallel.}}
+
+%---------------------------------------------------------------
+\segment{6. Perpendicular lines}{8 min}
+
+\begin{defbox}{Slope and perpendicular lines}
+\begin{enumerate}[leftmargin=1.5em,nosep]
+  \item If two non-vertical lines are \textbf{perpendicular}, the \textbf{product of their slopes is $-1$}.
+  \item If the product of the slopes of two lines is $-1$, the lines are perpendicular.
+  \item A horizontal line (slope $0$) is perpendicular to a vertical line (undefined slope).
+\end{enumerate}
+Equivalently: the slopes of perpendicular lines are \textbf{negative
+reciprocals} of each other.
+\end{defbox}
+
+\begin{talkbox}{``Negative reciprocal'' is two instructions, not one -- give them separately}
+Flip the fraction, \emph{then} switch the sign. $\tfrac{2}{3}$ becomes
+$\tfrac{3}{2}$ becomes $-\tfrac{3}{2}$. Doing both at once in your head
+is where the errors live; doing them as two written steps is not.\\[4pt]
+And say the check explicitly, because it is the part that actually
+proves perpendicularity: \textbf{multiply the two slopes together.} If
+you get $-1$, you are done. Anything else, and they are not
+perpendicular, whatever the fractions happen to look like.
+\end{talkbox}
+
+\begin{example}[Show that the line through $(-1, 4)$ and $(3, 2)$ is perpendicular to the line through $(-2, -1)$ and $(2, 7)$.]
+\ans{%
+Slope of the first line: \; $m_1 = \dfrac{2-4}{3-(-1)} = \dfrac{-2}{4} = -\dfrac{1}{2}$.\\[5pt]
+Slope of the second line: \; $m_2 = \dfrac{7-(-1)}{2-(-2)} = \dfrac{8}{4} = 2$.\\[5pt]
+Product: \; $m_1 \cdot m_2 = \left(-\dfrac{1}{2}\right)(2) = -1$.\\[5pt]
+Since the product of the slopes is $-1$, \textbf{the lines are
+perpendicular.}}
+\say{Fully narrated, and write the product step even though it looks obvious -- ``$-\frac{1}{2}$ and $2$ are negative reciprocals'' is a claim; ``their product is $-1$'' is a checked fact, and the second is what you want them doing on a test, not eyeballing the fractions.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Are the lines through $(0,0)$, $(4,3)$ and through $(1,5)$, $(4,1)$ perpendicular? \cuttable]\label{ex:perp2}
+\ans{%
+$m_1 = \dfrac{3-0}{4-0} = \dfrac{3}{4}$. \qquad
+$m_2 = \dfrac{1-5}{4-1} = \dfrac{-4}{3}$.\\[5pt]
+Product: $\left(\dfrac{3}{4}\right)\left(-\dfrac{4}{3}\right) = -1$.
+\textbf{Perpendicular.}}
+\say{No narration -- take the two slopes from the room, then have someone multiply them out loud. This pair is the ``both fractions, both messy-looking'' case, which is the version students actually meet in the homework more than the clean-integer version above.}
+\end{example}
+\end{optional}
+
+\youtry{Are the lines through $(0,3)$, $(2,-1)$ and through $(1,0)$, $(3,4)$ perpendicular?
+        \ans{$m_1=-2$, $m_2=2$; product $=-4 \ne -1$: not perpendicular.}}
+
+%---------------------------------------------------------------
+\segment{7. Slope as a rate of change}{6 min}
+
+\begin{defbox}{Slope as rate of change}
+When $x$ and $y$ stand for real quantities, the slope of the line
+through two data points is a \textbf{rate of change}: it tells how
+fast $y$ changes for each unit change in $x$, in whatever units $y$
+and $x$ carry.
+\end{defbox}
+
+\begin{example}[In 1990, an estimated $9.0$ million U.S. adults lived alone; by 2008 that had risen to $14.7$ million. Find the slope of the line through $(1990, 9.0)$ and $(2008, 14.7)$, and say what it means.]
+\ans{%
+\[
+m = \frac{14.7 - 9.0}{2008 - 1990} = \frac{5.7}{18} \approx 0.32.
+\]
+The number of U.S. adults living alone increased by about $0.32$
+million (about $320{,}000$ people) \textbf{per year} between 1990 and
+2008.}
+\say{Fully narrated, and spend the time on the \emph{units}, not the arithmetic -- the division is ordinary, but ``millions of people per year'' is a genuinely new kind of answer to say out loud. Draw the two points on a small grid with the axes labeled ``year'' and ``millions living alone,'' echoing Section 3.4, Segment 1 of 3.1: an unlabeled rate-of-change graph is not readable by anyone.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Over the same period, the number of women living alone rose from $14.0$ million in 1990 to $18.3$ million in 2008. Find that rate of change, and compare it to the men's rate above. \cuttable]
+\ans{%
+\[
+m = \frac{18.3 - 14.0}{2008 - 1990} = \frac{4.3}{18} \approx 0.24.
+\]
+Women living alone increased by about $0.24$ million per year --
+\textbf{slower} than the men's rate of about $0.32$ million per year,
+even though there were more women living alone the whole time.}
+\say{No narration if you keep it -- have the room do the division and then ask which group's line is steeper on the shared grid. The point worth one sentence: a bigger starting number ($14.0$ vs.\ $9.0$) says nothing about which line climbs faster. Slope answers a different question than ``which is bigger right now.''}
+\end{example}
+\end{optional}
+
+\say{Bridge into the break: ``Every slope we have found today came from two points you already had. In fifty minutes, the whole point of Section 3.4 is that if the equation is written the right way, the slope is sitting right there in the equation -- no points, no subtraction, no formula. You just have to know where to look.''}
+
+\vspace{2pt}
+
+\end{document}
+
+%=====================================================================
+%  PLANNING NOTES carried over from W6_D1.tex, which covered
+%  Sections 3.3, 3.4. Segment and example numbers in these
+%  notes are the OLD ones. Safe to delete.
+%=====================================================================
+%  WHAT IS DIFFERENT ABOUT TODAY
+%  -----------------------------
+%  Four things.
+%
+%  First, the class is SHORT. 105 minutes, not 125. There is a real
+%  break in this file but it is five minutes, not the usual cushion,
+%  and the whole day is budgeted at 100 minutes of content. There is
+%  almost no slack. Read the cut list before you walk in, not during
+%  Segment 6.
+%
+%  Second, this is the day the number finally gets a name. Since
+%  Week 5 you have drawn a great many lines and said "rises left to
+%  right" or "falls left to right" out loud, over and over, without
+%  ever writing down a number for how steep. Today that number is
+%  called slope, and once it exists it will not go away again --
+%  it is the single most-used word for the rest of the course.
+%
+%  Third, the shape of the day is front-loaded: Section 3.3 is six
+%  short segments building one formula and its four faces (positive,
+%  negative, zero, undefined), then parallel and perpendicular lines,
+%  which are genuinely just "compare two slopes" dressed up as new
+%  vocabulary. Section 3.4 is where the payoff sits -- slope-intercept
+%  form turns the two-variable equation itself into a picture you can
+%  read at a glance, and Segment 10 (graphing from $y = mx+b$) is the
+%  technique they will use more than any other technique in this
+%  course, including on the final.
+%
+%  Fourth: everything today is a SPEED-UP of something they already
+%  have, never a replacement. Slope is a faster way to compare two
+%  lines than drawing both of them (that was 3.1/3.2's job). Slope-
+%  intercept graphing is a faster way to graph a line than a table of
+%  three points, when the equation cooperates. Say explicitly, more
+%  than once, that the old methods still work and are not being
+%  retired -- a student who thinks point-plotting is now "wrong"
+%  will fight the material instead of using it.
+%
+%  NINE BOARD BOXES, one of which is a table (the method-selection
+%  table in Segment 13). Budget about 11 minutes of writing. The green
+%  talkboxes are spoken over a worked example, 20-30 seconds each.
+%
+%  BRING A STRAIGHTEDGE, and bring it out earlier than usual: Segment
+%  2 needs one for the very first picture of the day.
+%

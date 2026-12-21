@@ -1,0 +1,196 @@
+%=====================================================================
+%  CCDM 114N -- Introductory Algebra
+%  Section 4.1 -- Solving Systems of Linear Equations by Graphing
+%
+%  Layout lives in ccdm114lecture.sty (same folder). Package options:
+%  tablet, nosolutions, nopatter, camera (= nosolutions + nopatter),
+%  novideo. Example: \usepackage[tablet,camera]{ccdm114lecture}
+%
+%  Built from the Pearson deck Section_4.1.pptx (Objectives 1--4). The
+%  deck's examples are used as-is; the pair-practice set is new.
+%=====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{ccdm114lecture}
+
+\lecturesection{4.1}{Solving Systems of Linear Equations by Graphing}
+\lecturetime{52}{48}   % minutes: everything / every blue item cut
+
+\begin{document}
+
+\begin{frontmatter}
+
+\begin{pacingplan}
+\pace{0:00}{0:08}{What a system is, and checking a point (Segment 1)}
+\pace{0:08}{0:26}{Solving by graphing (Segment 2)}
+\pace{0:26}{0:38}{No solution and infinitely many solutions (Segment 3)}
+\pace{0:38}{0:46}{The bridge toll (Segment 4)}
+\pace{0:46}{0:52}{Pair Practice --- 4.1 (Segment 5)}
+\end{pacingplan}
+
+\colorkey{Three here: Systems and their solutions, Solving a system by graphing and The number of solutions of a system.}
+
+\begin{talkbox}{What today actually is, in three sentences}
+All of Chapter 3 was \emph{one} line at a time. Today there are
+\textbf{two lines on the same axes}, and the only question is
+\textbf{where do they meet?} The meeting point is the one ordered pair
+that makes \emph{both} equations true --- that is what ``solution of a
+system'' means.\\[4pt]
+Two lines can meet in \textbf{one point}, \textbf{no point} (parallel),
+or \textbf{every point} (the same line). Those three pictures are the
+whole chapter; Sections 4.2 and 4.3 just find the same answers without
+graph paper.\\[4pt]
+\textbf{Nothing here is new graphing.} Intercepts and slope--intercept
+form, both straight from Chapter 3. The new skill is drawing
+\emph{accurately} and then \emph{checking}, because a picture can lie.
+\end{talkbox}
+
+\say{Opening line: ``For three weeks you have graphed one line at a time. Today you graph two on the same axes, and the answer to every problem is one question: where do they cross?''}
+
+\begin{cutlist}{4}{48}
+  \item \cut{\textbf{Example \ref{ex:41parallel2}}} in Segment 3 (3 min) --- a second parallel pair; Example \ref{ex:41parallel} already makes the point.
+  \item \cut{\textbf{Practice (d)}} in Segment 5 (1 min).
+\end{cutlist}
+
+\end{frontmatter}
+
+%---------------------------------------------------------------
+\segment{1. What a system is, and checking a point}{8 min}
+
+\begin{defbox}{Systems and their solutions}
+Two linear equations considered together form a
+\textbf{system of linear equations}.\\[2pt]
+A \textbf{solution} of the system is an ordered pair that makes
+\textbf{both} equations true.
+\end{defbox}
+
+\begin{example}[Show that $(2,1)$ is a solution of the system \ $3x+2y=8$, \ $4x-3y=5$.]\label{ex:41check}
+\ans{$3(2)+2(1)=6+2=8$ \ \checkmark \qquad $4(2)-3(1)=8-3=5$ \ \checkmark\\
+Both are true, so $(2,1)$ \textbf{is a solution}.}
+\say{Fast. The only habit you are building is ``replace $x$ with the first number, $y$ with the second, in \emph{both} equations.''}
+\end{example}
+
+\begin{example}[Determine whether $(3,2)$ is a solution of \ $-3x+6y=10$, \ $5x-8y=-2$.]\label{ex:41notsol}
+\ans{$-3(3)+6(2)=-9+12=3$, \ and $3\ne10$. \fails\\
+The first equation already fails, so $(3,2)$ \textbf{is not a solution}.
+No need to check the second.}
+\say{Point out the shortcut: one false equation is enough to say no. (It happens to fail the second one too: $15-16=-1\ne-2$. It did not need to.)}
+\end{example}
+
+\youtry{Is $(7,6)$ a solution of \ $2x-3y=-4$, \ $2x+y=4$?
+  \ans{First: $14-18=-4$ \checkmark. \ Second: $14+6=20\ne4$. \ \textbf{Not a solution} --- it is on one line only.}}
+
+\say{The you-try is the one worth a sentence: $(7,6)$ passes the \emph{first} check. A point can sit on one line and miss the other. ``Both'' is the whole definition.}
+
+%---------------------------------------------------------------
+\segment{2. Solving by graphing \pnote{never cut}}{18 min}
+
+\begin{defbox}{Solving a system by graphing}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item Graph the first equation.
+  \item Graph the second equation on the \textbf{same} axes.
+  \item If the lines cross, read the coordinates of the crossing point.
+  \item \textbf{Check} that point in \textbf{both} equations.
+\end{enumerate}
+\end{defbox}
+
+\say{Say why step 4 exists before you need it: you read the crossing point off a hand-drawn picture, and a picture can be off by a little. The check is what turns ``it looks like'' into ``it is.'' Draw carefully --- use a ruler or the grid lines.}
+
+\begin{example}[Solve by graphing: \ $4x+y=4$, \ $3x-y=3$.]\label{ex:41first}
+\withgrid{\ans{First line: $y=-4x+4$, \ slope $-4$, $y$-intercept $4$.\\
+Second line: $y=3x-3$, \ slope $3$, $y$-intercept $-3$.\\[3pt]
+The lines appear to cross at $(1,0)$.\\[3pt]
+Check: $4(1)+0=4$ \checkmark \quad $3(1)-0=3$ \checkmark\\
+Solution set: $\mathbf{\{(1,0)\}}$.}}
+{\parabolagrid{-5}{5}{-5}{5}{1}{%
+  \Line(-0.25,5)(2.25,-5)\Line(-0.6667,-5)(2.6667,5)\gpt{1}{0}}}
+\say{Slope--intercept form for both, straight from Section 3.4. Then make them say the solution as a set, $\{(1,0)\}$ --- the book writes it that way and so will the exam.}
+\end{example}
+
+\begin{example}[Solve by graphing using intercepts: \ $3x+2y=12$, \ $2x-y=1$.]\label{ex:41intercepts}
+\withgrid{\ans{$3x+2y=12$: \ $x$-intercept $4$, \ $y$-intercept $6$.\\
+$2x-y=1$: \ $x$-intercept $\tfrac12$, \ $y$-intercept $-1$.\\[3pt]
+The lines cross at $(2,3)$.\\[3pt]
+Check: $3(2)+2(3)=12$ \checkmark \quad $2(2)-3=1$ \checkmark\\
+Solution set: $\mathbf{\{(2,3)\}}$.}}
+{\parabolagrid{-2}{7}{-2}{7}{1}{%
+  \Line(-0.6667,7)(5.3333,-2)\Line(-0.5,-2)(4,7)\gpt{2}{3}}}
+\say{Intercepts are the fast way when the equation is in $Ax+By=C$ form: cover one variable, solve for the other. The $x$-intercept $\tfrac12$ is the reason to plot a third point --- half a square is easy to misplace, and $(2,3)$ from $y=2x-1$ confirms it.}
+\end{example}
+
+\youtry{Solve by graphing: \ $2x+y=6$, \ $2x-y=-2$.
+  \ans{Intercepts $(3,0),(0,6)$ and $(-1,0),(0,2)$. \ The lines cross at $(1,4)$; \ check: $2+4=6$, \ $2-4=-2$. \ $\{(1,4)\}$.}}
+
+%---------------------------------------------------------------
+\segment{3. No solution and infinitely many solutions \pnote{never cut}}{12 min}
+
+\begin{example}[Solve by graphing: \ $y=2x-3$, \ $y=2x+7$.]\label{ex:41parallel}
+\withgrid{\ans{Both slopes are $2$; the $y$-intercepts are $-3$ and $7$.\\[3pt]
+Same slope, different intercepts: the lines are \textbf{parallel} and never meet.\\[3pt]
+\textbf{No solution.} \ Solution set: $\varnothing$.}}
+{\parabolagrid{-6}{4}{-5}{8}{1}{%
+  \Line(-1,-5)(4,5)\Line(-6,-5)(0.5,8)}}
+\say{Ask before you graph: ``What do you notice about the slopes?'' Someone will say they are the same. Then graph and let the picture confirm it. The vocabulary word is \textbf{inconsistent} --- a system with no solution.}
+\end{example}
+
+\begin{optional}
+\begin{example}[Solve by graphing: \ $y=3x-2$, \ $y=3x+1$. \cuttable]\label{ex:41parallel2}
+\ans{Slopes $3$ and $3$; intercepts $-2$ and $1$. Parallel. \ \textbf{No solution}, \ $\varnothing$.}
+\say{If you are short on time, skip this one: it is the same lesson as the last example. If you have time, do it without graphing at all --- ``same slope, different intercept, so parallel, so empty set'' --- to show the shortcut.}
+\end{example}
+\end{optional}
+
+\begin{example}[Solve by graphing: \ $x+y=3$, \ $2x+2y=6$.]\label{ex:41same}
+\withgrid{\ans{$x+y=3$: \ intercepts $(3,0)$ and $(0,3)$.\\
+$2x+2y=6$: \ intercepts $(3,0)$ and $(0,3)$.\\[3pt]
+Same intercepts: the two equations are the \textbf{same line}.\\[3pt]
+\textbf{Infinitely many solutions}: \ $\{(x,y)\mid x+y=3\}$.}}
+{\parabolagrid{-2}{5}{-2}{5}{1}{%
+  \Line(-2,5)(5,-2)}}
+\say{The second equation is the first one doubled --- divide it by 2 and they are identical. Every point on the line works, so you cannot list them; write the set with the equation. Warn them: ``infinitely many solutions'' does \emph{not} mean ``every ordered pair'' --- $(0,0)$ is not a solution.}
+\end{example}
+
+\begin{defbox}{The number of solutions of a system}
+\begin{tabular}{@{}ll@{}}
+\textbf{Exactly one solution} & the lines cross at one point\\
+\textbf{No solution} ($\varnothing$) & the lines are parallel: same slope, different $y$-intercept\\
+\textbf{Infinitely many solutions} & the lines are identical: same slope, same $y$-intercept
+\end{tabular}
+\end{defbox}
+
+\say{Leave this box up --- Sections 4.2 and 4.3 come back to it, when the same three outcomes show up as algebra instead of pictures.}
+
+%---------------------------------------------------------------
+\segment{4. The bridge toll}{8 min}
+
+\begin{example}[A bridge toll is \$2. Using the bridge $x$ times a month costs $y=2x$ dollars. With a \$10 monthly discount pass, the toll drops to \$1, so the monthly cost is $y=x+10$. \ (a) Solve the system by graphing. \ (b) Interpret the solution.]\label{ex:41toll}
+\ans{\textbf{(a)} $y=2x$: \ $y$-intercept $0$, slope $2$. \quad $y=x+10$: \ $y$-intercept $10$, slope $1$.\\
+Use $0\le x\le20$ and $0\le y\le40$. The lines cross at $\mathbf{(10,20)}$.\\
+Check: $2(10)=20$ \checkmark \quad $10+10=20$ \checkmark\\[4pt]
+\textbf{(b)} Using the bridge \textbf{10 times} a month costs \textbf{\$20} either way.}
+\say{Set the window first: the costs get big, so count by 2 on the $x$-axis and by 4 on the $y$-axis. Then the question the room actually cares about: ``Should I buy the pass?'' Fewer than 10 trips, no --- the $y=2x$ line is lower. More than 10, yes. The crossing point is where the decision flips, which is the reason anyone solves a system in real life.}
+\end{example}
+
+%---------------------------------------------------------------
+\segment{5. Pair Practice --- 4.1 \pnote{never cut the first half}}{6 min}
+
+\say{Pairs, about four minutes of work, then one on the board. Look for a crossing point that was never checked. None of these is in the deck.}
+
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Is $(-1,3)$ a solution of \ $x+y=2$, \ $3x+y=0$?\\
+        \ans{$-1+3=2$ \checkmark \quad $-3+3=0$ \checkmark \quad \textbf{Yes.}}
+  \item Solve by graphing: \ $y=x+1$, \ $y=-x+5$.\\
+        \ans{The lines cross at $(2,3)$; check $3=2+1$, \ $3=-2+5$. \ $\mathbf{\{(2,3)\}}$.}
+  \item Solve by graphing: \ $y=-2x+4$, \ $2x+y=1$.\\
+        \ans{Second line: $y=-2x+1$. Same slope, different intercept: parallel. \ \textbf{No solution}, $\varnothing$.}
+\end{enumerate}
+\begin{optional}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,start=4]
+  \item Solve by graphing: \ $x-y=2$, \ $3x-3y=6$. \cuttable\\
+        \ans{Both are $y=x-2$. \ \textbf{Infinitely many solutions}: \ $\{(x,y)\mid x-y=2\}$.}
+\end{enumerate}
+\end{optional}
+
+\say{Put (c) on the board. The wrong answer to look for is a crossing point --- someone will draw two nearly parallel lines carelessly and ``find'' one. Ask how you could have known without graphing: rewrite $2x+y=1$ as $y=-2x+1$ and compare slopes.}
+
+\end{document}
